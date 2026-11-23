@@ -63,6 +63,11 @@ Due to a limitation within the Windows operating system, `clusterNetwork` CIDR a
 
 {% leveloffset +2 %}{% include "./modules/images-configuration-registry-mirror.md" %}{% endleveloffset %}
 
+**Additional resources**
+{._additional-resources}
+
+*   [Using node disruption policies to minimize disruption from machine config changes](/machine_configuration/machine-config-node-disruption#machine-config-node-disruption)
+
 {% leveloffset +2 %}{% include "./modules/images-configuration-registry-mirror-configuring.md" %}{% endleveloffset %}
 
 {% leveloffset +1 %}{% include "./modules/nodes-nodes-rebooting-gracefully.md" %}{% endleveloffset %}

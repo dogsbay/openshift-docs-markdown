@@ -48,3 +48,19 @@ For the complete list of fields and allowed values, see the `ExternalSecretsConf
 {% leveloffset +1 %}{% include "./modules/external-secrets-operator-mounting-bundle.md" %}{% endleveloffset %}
 
 {% leveloffset +1 %}{% include "./modules/external-secrets-operator-overriding-operand-arguments.md" %}{% endleveloffset %}
+
+{% leveloffset +1 %}{% include "./modules/external-secrets-operator-replicas.md" %}{% endleveloffset %}
+
+{% leveloffset +1 %}{% include "./modules/external-secrets-operator-configure-replicas.md" %}{% endleveloffset %}
+
+{% leveloffset +1 %}{% include "./modules/external-secrets-operator-advanced-overrides.md" %}{% endleveloffset %}
+
+{% leveloffset +1 %}{% include "./modules/external-secrets-operator-configure-advanced-overrides.md" %}{% endleveloffset %}
+
+{% leveloffset +1 %}{% include "./modules/external-secrets-operator-tls-security.md" %}{% endleveloffset %}
+
+{% leveloffset +1 %}{% include "./modules/external-secrets-operator-configure-tls-security.md" %}{% endleveloffset %}
+
+## Additional resources {id="external-secrets-log-levels-tls-security_additional-resources" ._additional-resources}
+
+*   [Configuring TLS security profiles](https://docs.redhat.com/en/documentation/openshift_container_platform/latest/html/security_and_compliance/tls-security-profiles)

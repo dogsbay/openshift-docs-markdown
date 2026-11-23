@@ -1,5 +1,5 @@
 {%- set _mod_docs_content_type = "REFERENCE" %}
-# componentName {id="eso-comoponent-name_{{ context }}"}
+# componentName {id="eso-component-name_{{ context }}"}
 
 The `componentName` field represents the different external-secrets components that can have network policies applied. {._abstract}
 

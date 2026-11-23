@@ -83,7 +83,6 @@ Resources:
   - name: openshift-compliance
   - name: openshift-compliance-monkey
   - name: openshift-container-security
-  - name: openshift-custom-domains-operator
   - name: openshift-customer-monitoring
   - name: openshift-deployment-validation-operator
   - name: openshift-managed-node-metadata-operator
@@ -171,8 +170,6 @@ Resources:
     name: osd-delete-backplane-serviceaccounts
   - namespace: openshift-cloud-ingress-operator
     name: cloud-ingress-operator
-  - namespace: openshift-custom-domains-operator
-    name: custom-domains-operator
   - namespace: openshift-managed-upgrade-operator
     name: managed-upgrade-operator
   - namespace: openshift-machine-api
@@ -298,7 +295,6 @@ Resources:
   - name: logger-clusterrole
   - name: openshift-backplane-managed-scripts-reader
   - name: openshift-splunk-forwarder-operator
-  - name: osd-custom-domains-dedicated-admin-cluster
   - name: osd-delete-backplane-script-resources
   - name: osd-delete-backplane-serviceaccounts
   - name: osd-delete-ownerrefs-serviceaccounts
@@ -338,8 +334,6 @@ Resources:
     name: muo-pullsecret-reader
   - namespace: openshift-config
     name: oao-openshiftconfig-reader
-  - namespace: openshift-custom-domains-operator
-    name: osd-rebalance-infra-nodes-openshift-pod-rebalance
   - namespace: openshift-customer-monitoring
     name: dedicated-admins-openshift-customer-monitoring
   - namespace: openshift-customer-monitoring
@@ -771,8 +765,6 @@ Resources:
     name: compliance-operator-registry
   - namespace: openshift-container-security
     name: container-security-operator-registry
-  - namespace: openshift-custom-domains-operator
-    name: custom-domains-operator-registry
   - namespace: openshift-deployment-validation-operator
     name: deployment-validation-operator-catalog
   - namespace: openshift-managed-node-metadata-operator
@@ -812,8 +804,6 @@ Resources:
     name: compliance-operator
   - namespace: openshift-container-security
     name: container-security-operator
-  - namespace: openshift-custom-domains-operator
-    name: custom-domains-operator
   - namespace: openshift-customer-monitoring
     name: openshift-customer-monitoring
   - namespace: openshift-deployment-validation-operator
@@ -851,8 +841,6 @@ Resources:
     name: compliance-operator-sub
   - namespace: openshift-container-security
     name: container-security-operator-sub
-  - namespace: openshift-custom-domains-operator
-    name: custom-domains-operator
   - namespace: openshift-deployment-validation-operator
     name: deployment-validation-operator
   - namespace: openshift-managed-node-metadata-operator
@@ -902,10 +890,6 @@ Resources:
     name: route-monitor-operator
   - namespace: openshift-file-integrity
     name: file-integrity-operator
-  - namespace: openshift-custom-domains-operator
-    name: managed-node-metadata-operator
-  - namespace: openshift-route-monitor-operator
-    name: custom-domains-operator
   - namespace: openshift-managed-upgrade-operator
     name: managed-upgrade-operator
   - namespace: openshift-ocm-agent-operator
@@ -942,7 +926,6 @@ Resources:
   - name: openshift-codeready-workspaces
   - name: openshift-compliance
   - name: openshift-container-security
-  - name: openshift-custom-domains-operator
   - name: openshift-customer-monitoring
   - name: openshift-deployment-validation-operator
   - name: openshift-managed-node-metadata-operator

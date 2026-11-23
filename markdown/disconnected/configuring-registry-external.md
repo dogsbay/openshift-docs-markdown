@@ -21,9 +21,6 @@ When you install a cluster using the method described in "Installing a cluster w
 However, you might want to configure your cluster to use an external image registry and mirror images to the registry instead.
 To do this, you must set up an external registry, successfully complete an update using images from the external registry, and finally delete `InternalReleaseImage` custom resource, which maintains an internal image registry in the cluster.
 
-{%- set FeatureName = "Configuring your cluster to use an external registry" %}
-{% include "./snippets/technology-preview.md" %}
-
 {% leveloffset +1 %}{% include "./modules/converting-external-registry-prereqs.md" %}{% endleveloffset %}
 
 **Additional resources**

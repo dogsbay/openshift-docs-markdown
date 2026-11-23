@@ -62,7 +62,7 @@ For clusters that use a default {{ op_system_first }}, Azure Red Hat OpenShift (
         {"offer":"rh-ocp-worker","publisher":"redhat","resourceID":"","sku":"rh-ocp-worker","type":"MarketplaceWithPlan","version":"4.16.20231023"}
         ```
     1.  Determine your image variant by comparing the output to the entries in the following table:
-        | Output parmeters | Variant |
+        | Output parameters | Variant |
         | --- | --- |
         | `resourceID` is non-empty | `no-purchase-plan` |
         | `publisher` is `azureopenshift` | `no-purchase-plan` |
