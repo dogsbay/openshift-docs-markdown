@@ -7,7 +7,7 @@ title: Provisioning APIs
 {%- set toc = "macro" -%}
 {%- set toc_title = true %}
 
-## BMCEventSubscription [metal3.io/v1alpha1] {id="_bmceventsubscription_metal3iov1alpha1"}
+## BMCEventSubscription [metal3.io/v1alpha1] {id="_bmceventsubscription_metal3_iov1alpha1"}
 
 
 Description
@@ -17,7 +17,7 @@ Description
 Type
 :     `object`
 
-## BareMetalHost [metal3.io/v1alpha1] {id="_baremetalhost_metal3iov1alpha1"}
+## BareMetalHost [metal3.io/v1alpha1] {id="_baremetalhost_metal3_iov1alpha1"}
 
 
 Description
@@ -27,7 +27,7 @@ Description
 Type
 :     `object`
 
-## DataImage [metal3.io/v1alpha1] {id="_dataimage_metal3iov1alpha1"}
+## DataImage [metal3.io/v1alpha1] {id="_dataimage_metal3_iov1alpha1"}
 
 
 Description
@@ -37,7 +37,7 @@ Description
 Type
 :     `object`
 
-## FirmwareSchema [metal3.io/v1alpha1] {id="_firmwareschema_metal3iov1alpha1"}
+## FirmwareSchema [metal3.io/v1alpha1] {id="_firmwareschema_metal3_iov1alpha1"}
 
 
 Description
@@ -47,7 +47,7 @@ Description
 Type
 :     `object`
 
-## HardwareData [metal3.io/v1alpha1] {id="_hardwaredata_metal3iov1alpha1"}
+## HardwareData [metal3.io/v1alpha1] {id="_hardwaredata_metal3_iov1alpha1"}
 
 
 Description
@@ -57,7 +57,7 @@ Description
 Type
 :     `object`
 
-## HostFirmwareComponents [metal3.io/v1alpha1] {id="_hostfirmwarecomponents_metal3iov1alpha1"}
+## HostFirmwareComponents [metal3.io/v1alpha1] {id="_hostfirmwarecomponents_metal3_iov1alpha1"}
 
 
 Description
@@ -67,7 +67,7 @@ Description
 Type
 :     `object`
 
-## HostFirmwareSettings [metal3.io/v1alpha1] {id="_hostfirmwaresettings_metal3iov1alpha1"}
+## HostFirmwareSettings [metal3.io/v1alpha1] {id="_hostfirmwaresettings_metal3_iov1alpha1"}
 
 
 Description
@@ -77,7 +77,7 @@ Description
 Type
 :     `object`
 
-## HostUpdatePolicy [metal3.io/v1alpha1] {id="_hostupdatepolicy_metal3iov1alpha1"}
+## HostUpdatePolicy [metal3.io/v1alpha1] {id="_hostupdatepolicy_metal3_iov1alpha1"}
 
 
 Description
@@ -87,7 +87,7 @@ Description
 Type
 :     `object`
 
-## Metal3Remediation [infrastructure.cluster.x-k8s.io/v1beta1] {id="_metal3remediation_infrastructureclusterx-k8siov1beta1"}
+## Metal3Remediation [infrastructure.cluster.x-k8s.io/v1beta1] {id="_metal3remediation_infrastructure_cluster_x_k8s_iov1beta1"}
 
 
 Description
@@ -97,7 +97,7 @@ Description
 Type
 :     `object`
 
-## Metal3RemediationTemplate [infrastructure.cluster.x-k8s.io/v1beta1] {id="_metal3remediationtemplate_infrastructureclusterx-k8siov1beta1"}
+## Metal3RemediationTemplate [infrastructure.cluster.x-k8s.io/v1beta1] {id="_metal3remediationtemplate_infrastructure_cluster_x_k8s_iov1beta1"}
 
 
 Description
@@ -107,7 +107,7 @@ Description
 Type
 :     `object`
 
-## PreprovisioningImage [metal3.io/v1alpha1] {id="_preprovisioningimage_metal3iov1alpha1"}
+## PreprovisioningImage [metal3.io/v1alpha1] {id="_preprovisioningimage_metal3_iov1alpha1"}
 
 
 Description
@@ -117,7 +117,7 @@ Description
 Type
 :     `object`
 
-## Provisioning [metal3.io/v1alpha1] {id="_provisioning_metal3iov1alpha1"}
+## Provisioning [metal3.io/v1alpha1] {id="_provisioning_metal3_iov1alpha1"}
 
 
 Description

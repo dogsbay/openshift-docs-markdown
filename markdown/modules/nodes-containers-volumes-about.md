@@ -20,7 +20,7 @@ to your pods.
 
 :::note
 
-`emptyDir` volume storage may be restricted by a quota based on the pod’s
+`emptyDir` volume storage may be restricted by a quota based on the pod's
 FSGroup, if the FSGroup parameter is enabled by your cluster administrator.
 
 :::

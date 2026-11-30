@@ -17,7 +17,7 @@ You can deploy a basic `ServiceMeshControlPlane` by using the web console.  In t
 
 1.  Log in to the {{ product_title }} web console as a user with the `cluster-admin` role. If you use {{ product_dedicated }}, you must have an account with the `dedicated-admin` role.
 1.  Create a project named `istio-system`.
-    1.  Navigate to **Home** → **Projects**.
+    1.  Navigate to **Home** -> **Projects**.
     1.  Click **Create Project**.
 {%- if not (openshift_rosa or openshift_rosa_hcp or openshift_dedcated) %}
     1.  In the **Name** field, enter `istio-system`. The `ServiceMeshControlPlane` resource must be installed in a project that is separate from your microservices and Operators.
@@ -28,7 +28,7 @@ You can deploy a basic `ServiceMeshControlPlane` by using the web console.  In t
     1.  In the **Name** field, enter `istio-system`. The `ServiceMeshControlPlane` resource must be installed in the `istio-system` project, separate from your microservices and Operators.
 {%- endif %}
     1.  Click **Create**.
-1.  Navigate to **Ecosystem** → **Installed Operators**.
+1.  Navigate to **Ecosystem** -> **Installed Operators**.
 1.  Click the {{ SMProductName }} Operator, then click **Istio Service Mesh Control Plane**.
 1.  On the **Istio Service Mesh Control Plane** tab, click **Create ServiceMeshControlPlane**.
     1.  Accept the default {{ SMProductShortName }} control plane version to take advantage of the features available in the most current version of the product. The version of the control plane determines the features available regardless of the version of the Operator.

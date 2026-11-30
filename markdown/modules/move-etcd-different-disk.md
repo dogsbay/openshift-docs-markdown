@@ -23,7 +23,7 @@ When the new disk is attached to the cluster, the etcd database is part of the r
 
 **Prerequisites**
 
-*   You have a backup of your cluster’s etcd data.
+*   You have a backup of your cluster's etcd data.
 *   You have installed the {{ oc_first }}.
 *   You have access to the cluster with `cluster-admin` privileges.
 *   You have attached additional disks before uploading the machine configuration.

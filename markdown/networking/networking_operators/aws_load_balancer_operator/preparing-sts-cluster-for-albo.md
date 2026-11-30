@@ -28,7 +28,7 @@ Before you start any {{ sts_first }} procedures, ensure that you meet the follow
     `{.spec.serviceAccountIssuer}`
     :   Specifies an OIDC DNS URL. An example URL is `https://rh-oidc.s3.us-east-1.amazonaws.com/28292va7ad7mr9r4he1fb09b14t59t4f`.
 
-*   You logged into the {{ aws_short }} management console, navigated to **IAM** → **Access management** → **Identity providers**, and located the OIDC Amazon Resource Name (ARN) information. An OIDC ARN example is `arn:aws:iam::777777777777:oidc-provider/<oidc_dns_url>`.
+*   You logged into the {{ aws_short }} management console, navigated to **IAM** -> **Access management** -> **Identity providers**, and located the OIDC Amazon Resource Name (ARN) information. An OIDC ARN example is `arn:aws:iam::777777777777:oidc-provider/<oidc_dns_url>`.
 
 **Additional resources**
 {._additional-resources}

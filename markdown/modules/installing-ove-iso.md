@@ -19,7 +19,7 @@ The size of the ISO image can vary depending on the release you select.
 1.  On the **Red Hat OpenShift Container Platform** tile, click **Create cluster**.
 1.  Click the **Datacenter** tab.
 1.  Under **Assisted Installer**, click **Create cluster**.
-1.  In the **Cluster details** page, select the toggle for "I’m installing on a disconnected/air-gapped/secured environment".
+1.  In the **Cluster details** page, select the toggle for "I'm installing on a disconnected/air-gapped/secured environment".
 1.  Select a version from the **OpenShift version** dropdown menu.
 1.  Click **Next**.
 1.  Optional: Preconfigure the ISO on the **Optional configurations** page:

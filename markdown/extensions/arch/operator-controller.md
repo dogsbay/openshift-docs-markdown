@@ -14,7 +14,7 @@ Operator Controller is the central component of {{ olmv1_first }} and consumes t
 **Additional resources**
 {._additional-resources}
 
-*   [Operator Lifecycle Manager (OLM) → Multitenancy and Operator colocation](/operators/understanding/olm/olm-colocation#olm-colocation)
+*   [Operator Lifecycle Manager (OLM) -> Multitenancy and Operator colocation](/operators/understanding/olm/olm-colocation#olm-colocation)
 *   [Supported extensions](/extensions/ce/olmv1-supported-extensions#olmv1-supported-extensions)
 
 {% leveloffset +2 %}{% include "./modules/olmv1-about-target-versions.md" %}{% endleveloffset %}

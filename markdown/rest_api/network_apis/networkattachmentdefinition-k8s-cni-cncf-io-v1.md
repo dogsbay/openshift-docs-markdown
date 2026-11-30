@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | NetworkAttachmentDefinition spec defines the desired state of a network attachment |
 
 ### .spec {id="_spec"}
@@ -53,7 +53,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update the specified NetworkAttachmentDefinition
     *   `PUT`: replace the specified NetworkAttachmentDefinition
 
-### /apis/k8s.cni.cncf.io/v1/network-attachment-definitions {id="_apisk8scnicncfiov1network-attachment-definitions"}
+### /apis/k8s.cni.cncf.io/v1/network-attachment-definitions {id="_apisk8s_cni_cncf_iov1network_attachment_definitions"}
 
 
 HTTP method
@@ -70,7 +70,7 @@ Description
 | 200 - OK | [`NetworkAttachmentDefinitionList`](/rest_api/objects/index#io-cncf-cni-k8s-v1-NetworkAttachmentDefinitionList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.cni.cncf.io/v1/namespaces/{{ namespace }}/network-attachment-definitions {id="_apisk8scnicncfiov1namespaces_namespace_network-attachment-definitions"}
+### /apis/k8s.cni.cncf.io/v1/namespaces/{{ namespace }}/network-attachment-definitions {asciidoc-title="/apis/k8s.cni.cncf.io/v1/namespaces/{{ namespace }}/network-attachment-definitions"}
 
 
 HTTP method
@@ -132,7 +132,7 @@ Description
 | 202 - Accepted | [`NetworkAttachmentDefinition`](/rest_api/network_apis/networkattachmentdefinition-k8s-cni-cncf-io-v1#networkattachmentdefinition-k8s-cni-cncf-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.cni.cncf.io/v1/namespaces/{{ namespace }}/network-attachment-definitions/{{ name }} {id="_apisk8scnicncfiov1namespaces_namespace_network-attachment-definitions_name"}
+### /apis/k8s.cni.cncf.io/v1/namespaces/{{ namespace }}/network-attachment-definitions/{{ name }} {asciidoc-title="/apis/k8s.cni.cncf.io/v1/namespaces/{{ namespace }}/network-attachment-definitions/{{ name }}"}
 
 **Global path parameters**
 

@@ -28,7 +28,7 @@ Type
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `grantMethod` | `string` | grantMethod is a required field which determines how to handle grants for this client. Valid grant handling methods are:  - auto:   always approves grant requests, useful for trusted clients  - prompt: prompts the end user for approval of grant requests, useful for third-party clients |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `redirectURIs` | `array (string)` | redirectURIs is the valid redirection URIs associated with a client |
 | `respondWithChallenges` | `boolean` | respondWithChallenges indicates whether the client wants authentication needed responses made in the form of challenges instead of redirects |
 | `scopeRestrictions` | `array` | scopeRestrictions describes which scopes this client can request.  Each requested scope is checked against each restriction.  If any restriction matches, then the scope is allowed. If no restriction matches, then the scope is denied. |
@@ -44,7 +44,7 @@ Description
 Type
 :     `array`
 
-### .scopeRestrictions[] {id="_scoperestrictions"}
+### .scopeRestrictions[] {id="_scoperestrictions_2"}
 
 Description
 :   ScopeRestriction describe one restriction on scopes.  Exactly one option must be non-nil.
@@ -58,7 +58,7 @@ Type
 | `clusterRole` | `object` | ClusterRoleScopeRestriction describes restrictions on cluster role scopes |
 | `literals` | `array (string)` | ExactValues means the scope has to match a particular set of strings exactly |
 
-### .scopeRestrictions[].clusterRole {id="_scoperestrictionsclusterrole"}
+### .scopeRestrictions[].clusterRole {id="_scoperestrictions_clusterrole"}
 
 Description
 :   ClusterRoleScopeRestriction describes restrictions on cluster role scopes
@@ -97,7 +97,7 @@ The following API endpoints are available:
 *   `/apis/oauth.openshift.io/v1/watch/oauthclients/{{ name }}`{minja}
     *   `GET`: watch changes to an object of kind OAuthClient. deprecated: use the &#x27;watch&#x27; parameter with a list operation instead, filtered to a single item with the &#x27;fieldSelector&#x27; parameter.
 
-### /apis/oauth.openshift.io/v1/oauthclients {id="_apisoauthopenshiftiov1oauthclients"}
+### /apis/oauth.openshift.io/v1/oauthclients {id="_apisoauth_openshift_iov1oauthclients"}
 
 
 HTTP method
@@ -165,7 +165,7 @@ Description
 | 202 - Accepted | [`OAuthClient`](/rest_api/oauth_apis/oauthclient-oauth-openshift-io-v1#oauthclient-oauth-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/oauth.openshift.io/v1/watch/oauthclients {id="_apisoauthopenshiftiov1watchoauthclients"}
+### /apis/oauth.openshift.io/v1/watch/oauthclients {id="_apisoauth_openshift_iov1watchoauthclients"}
 
 
 HTTP method
@@ -182,7 +182,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/oauth.openshift.io/v1/oauthclients/{{ name }} {id="_apisoauthopenshiftiov1oauthclients_name"}
+### /apis/oauth.openshift.io/v1/oauthclients/{{ name }} {asciidoc-title="/apis/oauth.openshift.io/v1/oauthclients/{{ name }}"}
 
 **Global path parameters**
 
@@ -279,7 +279,7 @@ Description
 | 201 - Created | [`OAuthClient`](/rest_api/oauth_apis/oauthclient-oauth-openshift-io-v1#oauthclient-oauth-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/oauth.openshift.io/v1/watch/oauthclients/{{ name }} {id="_apisoauthopenshiftiov1watchoauthclients_name"}
+### /apis/oauth.openshift.io/v1/watch/oauthclients/{{ name }} {asciidoc-title="/apis/oauth.openshift.io/v1/watch/oauthclients/{{ name }}"}
 
 **Global path parameters**
 

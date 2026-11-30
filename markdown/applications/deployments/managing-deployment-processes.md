@@ -11,7 +11,7 @@ title: Managing deployment processes
 
 {% include "./snippets/deployment-config-deprecated.md" %}
 
-You can manage `DeploymentConfig` objects from the {{ product_title }} web console’s **Workloads** page or by using the `oc` CLI, depending on your preference.  {._abstract}
+You can manage `DeploymentConfig` objects from the {{ product_title }} web console's **Workloads** page or by using the `oc` CLI, depending on your preference.  {._abstract}
 
 The following procedures show CLI usage unless otherwise stated.
 

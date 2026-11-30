@@ -57,7 +57,7 @@ where:
 
 
 `spec.subnetSelectorTerms`
-:   Specifies the VPC subnets where the {{ autonode }} launches worker nodes. Use tag-based selectors to target subnets that are different from the cluster’s default VPC subnets. Each entry in the list is a selector term that matches subnets by tags.
+:   Specifies the VPC subnets where the {{ autonode }} launches worker nodes. Use tag-based selectors to target subnets that are different from the cluster's default VPC subnets. Each entry in the list is a selector term that matches subnets by tags.
 
 
 `spec.securityGroupSelectorTerms`

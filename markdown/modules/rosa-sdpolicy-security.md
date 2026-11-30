@@ -27,7 +27,7 @@ In addition to normal users, {{ product_title }} provides access to a {{ product
 *   Can install Operators from the software catalog and perform all verbs in all `*.operators.coreos.com` API groups.
 
 ## Cluster administration role {id="rosa-sdpolicy-cluster-admin-role_{{ context }}"}
-The administrator of {{ product_title }} has default access to the `cluster-admin` role for your organization’s cluster. While logged into an account with the `cluster-admin` role, users have increased permissions to run privileged security contexts.
+The administrator of {{ product_title }} has default access to the `cluster-admin` role for your organization's cluster. While logged into an account with the `cluster-admin` role, users have increased permissions to run privileged security contexts.
 
 ## Project self-service {id="rosa-sdpolicy-project-self-service_{{ context }}"}
 By default, all users have the ability to create, update, and delete their projects. This can be restricted if a member of the `dedicated-admin` group removes the `self-provisioner` role from authenticated users:

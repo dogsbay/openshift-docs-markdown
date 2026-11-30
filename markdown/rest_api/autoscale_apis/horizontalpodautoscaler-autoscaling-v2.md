@@ -48,7 +48,7 @@ Required
 | `minReplicas` | `integer` | minReplicas is the lower limit for the number of replicas to which the autoscaler can scale down.  It defaults to 1 pod.  minReplicas is allowed to be 0 if the alpha feature gate HPAScaleToZero is enabled and at least one Object or External metric is configured.  Scaling is active as long as at least one metric value is available. |
 | `scaleTargetRef` | `object` | CrossVersionObjectReference contains enough information to let you identify the referred resource. |
 
-### .spec.behavior {id="_specbehavior"}
+### .spec.behavior {id="_spec_behavior"}
 
 Description
 :   HorizontalPodAutoscalerBehavior configures the scaling behavior of the target in both Up and Down directions (scaleUp and scaleDown fields respectively).
@@ -62,7 +62,7 @@ Type
 | `scaleDown` | `object` | HPAScalingRules configures the scaling behavior for one direction via scaling Policy Rules and a configurable metric tolerance.<br>Scaling Policy Rules are applied after calculating DesiredReplicas from metrics for the HPA. They can limit the scaling velocity by specifying scaling policies. They can prevent flapping by specifying the stabilization window, so that the number of replicas is not set instantly, instead, the safest value from the stabilization window is chosen.<br>The tolerance is applied to the metric values and prevents scaling too eagerly for small metric variations. (Note that setting a tolerance requires the beta HPAConfigurableTolerance feature gate to be enabled.) |
 | `scaleUp` | `object` | HPAScalingRules configures the scaling behavior for one direction via scaling Policy Rules and a configurable metric tolerance.<br>Scaling Policy Rules are applied after calculating DesiredReplicas from metrics for the HPA. They can limit the scaling velocity by specifying scaling policies. They can prevent flapping by specifying the stabilization window, so that the number of replicas is not set instantly, instead, the safest value from the stabilization window is chosen.<br>The tolerance is applied to the metric values and prevents scaling too eagerly for small metric variations. (Note that setting a tolerance requires the beta HPAConfigurableTolerance feature gate to be enabled.) |
 
-### .spec.behavior.scaleDown {id="_specbehaviorscaledown"}
+### .spec.behavior.scaleDown {id="_spec_behavior_scaledown"}
 
 Description
 :   HPAScalingRules configures the scaling behavior for one direction via scaling Policy Rules and a configurable metric tolerance.
@@ -85,7 +85,7 @@ Type
 | `stabilizationWindowSeconds` | `integer` | stabilizationWindowSeconds is the number of seconds for which past recommendations should be considered while scaling up or scaling down. StabilizationWindowSeconds must be greater than or equal to zero and less than or equal to 3600 (one hour). If not set, use the default values: - For scale up: 0 (i.e. no stabilization is done). - For scale down: 300 (i.e. the stabilization window is 300 seconds long). |
 | `tolerance` | [`Quantity`](/rest_api/objects/index#io-k8s-apimachinery-pkg-api-resource-Quantity) | tolerance is the tolerance on the ratio between the current and desired metric value under which no updates are made to the desired number of replicas (e.g. 0.01 for 1%). Must be greater than or equal to zero. If not set, the default cluster-wide tolerance is applied (by default 10%).<br>For example, if autoscaling is configured with a memory consumption target of 100Mi, and scale-down and scale-up tolerances of 5% and 1% respectively, scaling will be triggered when the actual consumption falls below 95Mi or exceeds 101Mi.<br>This is an beta field and requires the HPAConfigurableTolerance feature gate to be enabled. |
 
-### .spec.behavior.scaleDown.policies {id="_specbehaviorscaledownpolicies"}
+### .spec.behavior.scaleDown.policies {id="_spec_behavior_scaledown_policies"}
 
 Description
 :   policies is a list of potential scaling polices which can be used during scaling. If not set, use the default values: - For scale up: allow doubling the number of pods, or an absolute change of 4 pods in a 15s window. - For scale down: allow all pods to be removed in a 15s window.
@@ -94,7 +94,7 @@ Description
 Type
 :     `array`
 
-### .spec.behavior.scaleDown.policies[] {id="_specbehaviorscaledownpolicies"}
+### .spec.behavior.scaleDown.policies[] {id="_spec_behavior_scaledown_policies_2"}
 
 Description
 :   HPAScalingPolicy is a single policy which must hold true for a specified past interval.
@@ -115,7 +115,7 @@ Required
 | `type` | `string` | type is used to specify the scaling policy. |
 | `value` | `integer` | value contains the amount of change which is permitted by the policy. It must be greater than zero |
 
-### .spec.behavior.scaleUp {id="_specbehaviorscaleup"}
+### .spec.behavior.scaleUp {id="_spec_behavior_scaleup"}
 
 Description
 :   HPAScalingRules configures the scaling behavior for one direction via scaling Policy Rules and a configurable metric tolerance.
@@ -138,7 +138,7 @@ Type
 | `stabilizationWindowSeconds` | `integer` | stabilizationWindowSeconds is the number of seconds for which past recommendations should be considered while scaling up or scaling down. StabilizationWindowSeconds must be greater than or equal to zero and less than or equal to 3600 (one hour). If not set, use the default values: - For scale up: 0 (i.e. no stabilization is done). - For scale down: 300 (i.e. the stabilization window is 300 seconds long). |
 | `tolerance` | [`Quantity`](/rest_api/objects/index#io-k8s-apimachinery-pkg-api-resource-Quantity) | tolerance is the tolerance on the ratio between the current and desired metric value under which no updates are made to the desired number of replicas (e.g. 0.01 for 1%). Must be greater than or equal to zero. If not set, the default cluster-wide tolerance is applied (by default 10%).<br>For example, if autoscaling is configured with a memory consumption target of 100Mi, and scale-down and scale-up tolerances of 5% and 1% respectively, scaling will be triggered when the actual consumption falls below 95Mi or exceeds 101Mi.<br>This is an beta field and requires the HPAConfigurableTolerance feature gate to be enabled. |
 
-### .spec.behavior.scaleUp.policies {id="_specbehaviorscaleuppolicies"}
+### .spec.behavior.scaleUp.policies {id="_spec_behavior_scaleup_policies"}
 
 Description
 :   policies is a list of potential scaling polices which can be used during scaling. If not set, use the default values: - For scale up: allow doubling the number of pods, or an absolute change of 4 pods in a 15s window. - For scale down: allow all pods to be removed in a 15s window.
@@ -147,7 +147,7 @@ Description
 Type
 :     `array`
 
-### .spec.behavior.scaleUp.policies[] {id="_specbehaviorscaleuppolicies"}
+### .spec.behavior.scaleUp.policies[] {id="_spec_behavior_scaleup_policies_2"}
 
 Description
 :   HPAScalingPolicy is a single policy which must hold true for a specified past interval.
@@ -168,7 +168,7 @@ Required
 | `type` | `string` | type is used to specify the scaling policy. |
 | `value` | `integer` | value contains the amount of change which is permitted by the policy. It must be greater than zero |
 
-### .spec.metrics {id="_specmetrics"}
+### .spec.metrics {id="_spec_metrics"}
 
 Description
 :   metrics contains the specifications for which to use to calculate the desired replica count (the maximum replica count across all metrics will be used).  The desired replica count is calculated multiplying the ratio between the target value and the current value by the current number of pods.  Ergo, metrics used must decrease as the pod count is increased, and vice-versa.  See the individual metric source types for more information about how each type of metric must respond. If not set, the default metric will be set to 80% average CPU utilization.
@@ -177,7 +177,7 @@ Description
 Type
 :     `array`
 
-### .spec.metrics[] {id="_specmetrics"}
+### .spec.metrics[] {id="_spec_metrics_2"}
 
 Description
 :   MetricSpec specifies how to scale based on a single metric (only `type` and one other matching field should be set at once).
@@ -199,7 +199,7 @@ Required
 | `resource` | `object` | ResourceMetricSource indicates how to scale on a resource metric known to Kubernetes, as specified in requests and limits, describing each pod in the current scale target (e.g. CPU or memory).  The values will be averaged together before being compared to the target.  Such metrics are built in to Kubernetes, and have special scaling options on top of those available to normal per-pod metrics using the "pods" source.  Only one "target" type should be set. |
 | `type` | `string` | type is the type of metric source.  It should be one of "ContainerResource", "External", "Object", "Pods" or "Resource", each mapping to a matching field in the object. |
 
-### .spec.metrics[].containerResource {id="_specmetricscontainerresource"}
+### .spec.metrics[].containerResource {id="_spec_metrics_containerresource"}
 
 Description
 :   ContainerResourceMetricSource indicates how to scale on a resource metric known to Kubernetes, as specified in requests and limits, describing each pod in the current scale target (e.g. CPU or memory).  The values will be averaged together before being compared to the target.  Such metrics are built in to Kubernetes, and have special scaling options on top of those available to normal per-pod metrics using the "pods" source.  Only one "target" type should be set.
@@ -220,7 +220,7 @@ Required
 | `name` | `string` | name is the name of the resource in question. |
 | `target` | `object` | MetricTarget defines the target value, average value, or average utilization of a specific metric |
 
-### .spec.metrics[].containerResource.target {id="_specmetricscontainerresourcetarget"}
+### .spec.metrics[].containerResource.target {id="_spec_metrics_containerresource_target"}
 
 Description
 :   MetricTarget defines the target value, average value, or average utilization of a specific metric
@@ -240,7 +240,7 @@ Required
 | `type` | `string` | type represents whether the metric type is Utilization, Value, or AverageValue |
 | `value` | [`Quantity`](/rest_api/objects/index#io-k8s-apimachinery-pkg-api-resource-Quantity) | value is the target value of the metric (as a quantity). |
 
-### .spec.metrics[].external {id="_specmetricsexternal"}
+### .spec.metrics[].external {id="_spec_metrics_external"}
 
 Description
 :   ExternalMetricSource indicates how to scale on a metric not associated with any Kubernetes object (for example length of queue in cloud messaging service, or QPS from loadbalancer running outside of cluster).
@@ -259,7 +259,7 @@ Required
 | `metric` | `object` | MetricIdentifier defines the name and optionally selector for a metric |
 | `target` | `object` | MetricTarget defines the target value, average value, or average utilization of a specific metric |
 
-### .spec.metrics[].external.metric {id="_specmetricsexternalmetric"}
+### .spec.metrics[].external.metric {id="_spec_metrics_external_metric"}
 
 Description
 :   MetricIdentifier defines the name and optionally selector for a metric
@@ -277,7 +277,7 @@ Required
 | `name` | `string` | name is the name of the given metric |
 | `selector` | [`LabelSelector`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-LabelSelector) | selector is the string-encoded form of a standard kubernetes label selector for the given metric When set, it is passed as an additional parameter to the metrics server for more specific metrics scoping. When unset, just the metricName will be used to gather metrics. |
 
-### .spec.metrics[].external.target {id="_specmetricsexternaltarget"}
+### .spec.metrics[].external.target {id="_spec_metrics_external_target"}
 
 Description
 :   MetricTarget defines the target value, average value, or average utilization of a specific metric
@@ -297,7 +297,7 @@ Required
 | `type` | `string` | type represents whether the metric type is Utilization, Value, or AverageValue |
 | `value` | [`Quantity`](/rest_api/objects/index#io-k8s-apimachinery-pkg-api-resource-Quantity) | value is the target value of the metric (as a quantity). |
 
-### .spec.metrics[].object {id="_specmetricsobject"}
+### .spec.metrics[].object {id="_spec_metrics_object"}
 
 Description
 :   ObjectMetricSource indicates how to scale on a metric describing a kubernetes object (for example, hits-per-second on an Ingress object).
@@ -318,7 +318,7 @@ Required
 | `metric` | `object` | MetricIdentifier defines the name and optionally selector for a metric |
 | `target` | `object` | MetricTarget defines the target value, average value, or average utilization of a specific metric |
 
-### .spec.metrics[].object.describedObject {id="_specmetricsobjectdescribedobject"}
+### .spec.metrics[].object.describedObject {id="_spec_metrics_object_describedobject"}
 
 Description
 :   CrossVersionObjectReference contains enough information to let you identify the referred resource.
@@ -338,7 +338,7 @@ Required
 | `kind` | `string` | kind is the kind of the referent; More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
 | `name` | `string` | name is the name of the referent; More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 
-### .spec.metrics[].object.metric {id="_specmetricsobjectmetric"}
+### .spec.metrics[].object.metric {id="_spec_metrics_object_metric"}
 
 Description
 :   MetricIdentifier defines the name and optionally selector for a metric
@@ -356,7 +356,7 @@ Required
 | `name` | `string` | name is the name of the given metric |
 | `selector` | [`LabelSelector`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-LabelSelector) | selector is the string-encoded form of a standard kubernetes label selector for the given metric When set, it is passed as an additional parameter to the metrics server for more specific metrics scoping. When unset, just the metricName will be used to gather metrics. |
 
-### .spec.metrics[].object.target {id="_specmetricsobjecttarget"}
+### .spec.metrics[].object.target {id="_spec_metrics_object_target"}
 
 Description
 :   MetricTarget defines the target value, average value, or average utilization of a specific metric
@@ -376,7 +376,7 @@ Required
 | `type` | `string` | type represents whether the metric type is Utilization, Value, or AverageValue |
 | `value` | [`Quantity`](/rest_api/objects/index#io-k8s-apimachinery-pkg-api-resource-Quantity) | value is the target value of the metric (as a quantity). |
 
-### .spec.metrics[].pods {id="_specmetricspods"}
+### .spec.metrics[].pods {id="_spec_metrics_pods"}
 
 Description
 :   PodsMetricSource indicates how to scale on a metric describing each pod in the current scale target (for example, transactions-processed-per-second). The values will be averaged together before being compared to the target value.
@@ -395,7 +395,7 @@ Required
 | `metric` | `object` | MetricIdentifier defines the name and optionally selector for a metric |
 | `target` | `object` | MetricTarget defines the target value, average value, or average utilization of a specific metric |
 
-### .spec.metrics[].pods.metric {id="_specmetricspodsmetric"}
+### .spec.metrics[].pods.metric {id="_spec_metrics_pods_metric"}
 
 Description
 :   MetricIdentifier defines the name and optionally selector for a metric
@@ -413,7 +413,7 @@ Required
 | `name` | `string` | name is the name of the given metric |
 | `selector` | [`LabelSelector`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-LabelSelector) | selector is the string-encoded form of a standard kubernetes label selector for the given metric When set, it is passed as an additional parameter to the metrics server for more specific metrics scoping. When unset, just the metricName will be used to gather metrics. |
 
-### .spec.metrics[].pods.target {id="_specmetricspodstarget"}
+### .spec.metrics[].pods.target {id="_spec_metrics_pods_target"}
 
 Description
 :   MetricTarget defines the target value, average value, or average utilization of a specific metric
@@ -433,7 +433,7 @@ Required
 | `type` | `string` | type represents whether the metric type is Utilization, Value, or AverageValue |
 | `value` | [`Quantity`](/rest_api/objects/index#io-k8s-apimachinery-pkg-api-resource-Quantity) | value is the target value of the metric (as a quantity). |
 
-### .spec.metrics[].resource {id="_specmetricsresource"}
+### .spec.metrics[].resource {id="_spec_metrics_resource"}
 
 Description
 :   ResourceMetricSource indicates how to scale on a resource metric known to Kubernetes, as specified in requests and limits, describing each pod in the current scale target (e.g. CPU or memory).  The values will be averaged together before being compared to the target.  Such metrics are built in to Kubernetes, and have special scaling options on top of those available to normal per-pod metrics using the "pods" source.  Only one "target" type should be set.
@@ -452,7 +452,7 @@ Required
 | `name` | `string` | name is the name of the resource in question. |
 | `target` | `object` | MetricTarget defines the target value, average value, or average utilization of a specific metric |
 
-### .spec.metrics[].resource.target {id="_specmetricsresourcetarget"}
+### .spec.metrics[].resource.target {id="_spec_metrics_resource_target"}
 
 Description
 :   MetricTarget defines the target value, average value, or average utilization of a specific metric
@@ -472,7 +472,7 @@ Required
 | `type` | `string` | type represents whether the metric type is Utilization, Value, or AverageValue |
 | `value` | [`Quantity`](/rest_api/objects/index#io-k8s-apimachinery-pkg-api-resource-Quantity) | value is the target value of the metric (as a quantity). |
 
-### .spec.scaleTargetRef {id="_specscaletargetref"}
+### .spec.scaleTargetRef {id="_spec_scaletargetref"}
 
 Description
 :   CrossVersionObjectReference contains enough information to let you identify the referred resource.
@@ -516,7 +516,7 @@ Required
 | `lastScaleTime` | [`Time`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | lastScaleTime is the last time the HorizontalPodAutoscaler scaled the number of pods, used by the autoscaler to control how often the number of pods is changed. |
 | `observedGeneration` | `integer` | observedGeneration is the most recent generation observed by this autoscaler. |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   conditions is the set of conditions required for this autoscaler to scale its target, and indicates whether or not those conditions are met.
@@ -525,7 +525,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   HorizontalPodAutoscalerCondition describes the state of a HorizontalPodAutoscaler at a certain point.
@@ -543,11 +543,11 @@ Required
 | --- | --- | --- |
 | `lastTransitionTime` | [`Time`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | lastTransitionTime is the last time the condition transitioned from one status to another |
 | `message` | `string` | message is a human-readable explanation containing details about the transition |
-| `reason` | `string` | reason is the reason for the condition’s last transition. |
+| `reason` | `string` | reason is the reason for the condition's last transition. |
 | `status` | `string` | status is the status of the condition (True, False, Unknown) |
 | `type` | `string` | type describes the current condition |
 
-### .status.currentMetrics {id="_statuscurrentmetrics"}
+### .status.currentMetrics {id="_status_currentmetrics"}
 
 Description
 :   currentMetrics is the last read state of the metrics used by this autoscaler.
@@ -556,7 +556,7 @@ Description
 Type
 :     `array`
 
-### .status.currentMetrics[] {id="_statuscurrentmetrics"}
+### .status.currentMetrics[] {id="_status_currentmetrics_2"}
 
 Description
 :   MetricStatus describes the last-read state of a single metric.
@@ -578,7 +578,7 @@ Required
 | `resource` | `object` | ResourceMetricStatus indicates the current value of a resource metric known to Kubernetes, as specified in requests and limits, describing each pod in the current scale target (e.g. CPU or memory).  Such metrics are built in to Kubernetes, and have special scaling options on top of those available to normal per-pod metrics using the "pods" source. |
 | `type` | `string` | type is the type of metric source.  It will be one of "ContainerResource", "External", "Object", "Pods" or "Resource", each corresponds to a matching field in the object. |
 
-### .status.currentMetrics[].containerResource {id="_statuscurrentmetricscontainerresource"}
+### .status.currentMetrics[].containerResource {id="_status_currentmetrics_containerresource"}
 
 Description
 :   ContainerResourceMetricStatus indicates the current value of a resource metric known to Kubernetes, as specified in requests and limits, describing a single container in each pod in the current scale target (e.g. CPU or memory).  Such metrics are built in to Kubernetes, and have special scaling options on top of those available to normal per-pod metrics using the "pods" source.
@@ -599,7 +599,7 @@ Required
 | `current` | `object` | MetricValueStatus holds the current value for a metric |
 | `name` | `string` | name is the name of the resource in question. |
 
-### .status.currentMetrics[].containerResource.current {id="_statuscurrentmetricscontainerresourcecurrent"}
+### .status.currentMetrics[].containerResource.current {id="_status_currentmetrics_containerresource_current"}
 
 Description
 :   MetricValueStatus holds the current value for a metric
@@ -614,7 +614,7 @@ Type
 | `averageValue` | [`Quantity`](/rest_api/objects/index#io-k8s-apimachinery-pkg-api-resource-Quantity) | averageValue is the current value of the average of the metric across all relevant pods (as a quantity) |
 | `value` | [`Quantity`](/rest_api/objects/index#io-k8s-apimachinery-pkg-api-resource-Quantity) | value is the current value of the metric (as a quantity). |
 
-### .status.currentMetrics[].external {id="_statuscurrentmetricsexternal"}
+### .status.currentMetrics[].external {id="_status_currentmetrics_external"}
 
 Description
 :   ExternalMetricStatus indicates the current value of a global metric not associated with any Kubernetes object.
@@ -633,7 +633,7 @@ Required
 | `current` | `object` | MetricValueStatus holds the current value for a metric |
 | `metric` | `object` | MetricIdentifier defines the name and optionally selector for a metric |
 
-### .status.currentMetrics[].external.current {id="_statuscurrentmetricsexternalcurrent"}
+### .status.currentMetrics[].external.current {id="_status_currentmetrics_external_current"}
 
 Description
 :   MetricValueStatus holds the current value for a metric
@@ -648,7 +648,7 @@ Type
 | `averageValue` | [`Quantity`](/rest_api/objects/index#io-k8s-apimachinery-pkg-api-resource-Quantity) | averageValue is the current value of the average of the metric across all relevant pods (as a quantity) |
 | `value` | [`Quantity`](/rest_api/objects/index#io-k8s-apimachinery-pkg-api-resource-Quantity) | value is the current value of the metric (as a quantity). |
 
-### .status.currentMetrics[].external.metric {id="_statuscurrentmetricsexternalmetric"}
+### .status.currentMetrics[].external.metric {id="_status_currentmetrics_external_metric"}
 
 Description
 :   MetricIdentifier defines the name and optionally selector for a metric
@@ -666,7 +666,7 @@ Required
 | `name` | `string` | name is the name of the given metric |
 | `selector` | [`LabelSelector`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-LabelSelector) | selector is the string-encoded form of a standard kubernetes label selector for the given metric When set, it is passed as an additional parameter to the metrics server for more specific metrics scoping. When unset, just the metricName will be used to gather metrics. |
 
-### .status.currentMetrics[].object {id="_statuscurrentmetricsobject"}
+### .status.currentMetrics[].object {id="_status_currentmetrics_object"}
 
 Description
 :   ObjectMetricStatus indicates the current value of a metric describing a kubernetes object (for example, hits-per-second on an Ingress object).
@@ -687,7 +687,7 @@ Required
 | `describedObject` | `object` | CrossVersionObjectReference contains enough information to let you identify the referred resource. |
 | `metric` | `object` | MetricIdentifier defines the name and optionally selector for a metric |
 
-### .status.currentMetrics[].object.current {id="_statuscurrentmetricsobjectcurrent"}
+### .status.currentMetrics[].object.current {id="_status_currentmetrics_object_current"}
 
 Description
 :   MetricValueStatus holds the current value for a metric
@@ -702,7 +702,7 @@ Type
 | `averageValue` | [`Quantity`](/rest_api/objects/index#io-k8s-apimachinery-pkg-api-resource-Quantity) | averageValue is the current value of the average of the metric across all relevant pods (as a quantity) |
 | `value` | [`Quantity`](/rest_api/objects/index#io-k8s-apimachinery-pkg-api-resource-Quantity) | value is the current value of the metric (as a quantity). |
 
-### .status.currentMetrics[].object.describedObject {id="_statuscurrentmetricsobjectdescribedobject"}
+### .status.currentMetrics[].object.describedObject {id="_status_currentmetrics_object_describedobject"}
 
 Description
 :   CrossVersionObjectReference contains enough information to let you identify the referred resource.
@@ -722,7 +722,7 @@ Required
 | `kind` | `string` | kind is the kind of the referent; More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
 | `name` | `string` | name is the name of the referent; More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 
-### .status.currentMetrics[].object.metric {id="_statuscurrentmetricsobjectmetric"}
+### .status.currentMetrics[].object.metric {id="_status_currentmetrics_object_metric"}
 
 Description
 :   MetricIdentifier defines the name and optionally selector for a metric
@@ -740,7 +740,7 @@ Required
 | `name` | `string` | name is the name of the given metric |
 | `selector` | [`LabelSelector`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-LabelSelector) | selector is the string-encoded form of a standard kubernetes label selector for the given metric When set, it is passed as an additional parameter to the metrics server for more specific metrics scoping. When unset, just the metricName will be used to gather metrics. |
 
-### .status.currentMetrics[].pods {id="_statuscurrentmetricspods"}
+### .status.currentMetrics[].pods {id="_status_currentmetrics_pods"}
 
 Description
 :   PodsMetricStatus indicates the current value of a metric describing each pod in the current scale target (for example, transactions-processed-per-second).
@@ -759,7 +759,7 @@ Required
 | `current` | `object` | MetricValueStatus holds the current value for a metric |
 | `metric` | `object` | MetricIdentifier defines the name and optionally selector for a metric |
 
-### .status.currentMetrics[].pods.current {id="_statuscurrentmetricspodscurrent"}
+### .status.currentMetrics[].pods.current {id="_status_currentmetrics_pods_current"}
 
 Description
 :   MetricValueStatus holds the current value for a metric
@@ -774,7 +774,7 @@ Type
 | `averageValue` | [`Quantity`](/rest_api/objects/index#io-k8s-apimachinery-pkg-api-resource-Quantity) | averageValue is the current value of the average of the metric across all relevant pods (as a quantity) |
 | `value` | [`Quantity`](/rest_api/objects/index#io-k8s-apimachinery-pkg-api-resource-Quantity) | value is the current value of the metric (as a quantity). |
 
-### .status.currentMetrics[].pods.metric {id="_statuscurrentmetricspodsmetric"}
+### .status.currentMetrics[].pods.metric {id="_status_currentmetrics_pods_metric"}
 
 Description
 :   MetricIdentifier defines the name and optionally selector for a metric
@@ -792,7 +792,7 @@ Required
 | `name` | `string` | name is the name of the given metric |
 | `selector` | [`LabelSelector`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-LabelSelector) | selector is the string-encoded form of a standard kubernetes label selector for the given metric When set, it is passed as an additional parameter to the metrics server for more specific metrics scoping. When unset, just the metricName will be used to gather metrics. |
 
-### .status.currentMetrics[].resource {id="_statuscurrentmetricsresource"}
+### .status.currentMetrics[].resource {id="_status_currentmetrics_resource"}
 
 Description
 :   ResourceMetricStatus indicates the current value of a resource metric known to Kubernetes, as specified in requests and limits, describing each pod in the current scale target (e.g. CPU or memory).  Such metrics are built in to Kubernetes, and have special scaling options on top of those available to normal per-pod metrics using the "pods" source.
@@ -811,7 +811,7 @@ Required
 | `current` | `object` | MetricValueStatus holds the current value for a metric |
 | `name` | `string` | name is the name of the resource in question. |
 
-### .status.currentMetrics[].resource.current {id="_statuscurrentmetricsresourcecurrent"}
+### .status.currentMetrics[].resource.current {id="_status_currentmetrics_resource_current"}
 
 Description
 :   MetricValueStatus holds the current value for a metric
@@ -886,7 +886,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/autoscaling/v2/namespaces/{{ namespace }}/horizontalpodautoscalers {id="_apisautoscalingv2namespaces_namespace_horizontalpodautoscalers"}
+### /apis/autoscaling/v2/namespaces/{{ namespace }}/horizontalpodautoscalers {asciidoc-title="/apis/autoscaling/v2/namespaces/{{ namespace }}/horizontalpodautoscalers"}
 
 
 HTTP method
@@ -954,7 +954,7 @@ Description
 | 202 - Accepted | [`HorizontalPodAutoscaler`](/rest_api/autoscale_apis/horizontalpodautoscaler-autoscaling-v2#horizontalpodautoscaler-autoscaling-v2) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/autoscaling/v2/watch/namespaces/{{ namespace }}/horizontalpodautoscalers {id="_apisautoscalingv2watchnamespaces_namespace_horizontalpodautoscalers"}
+### /apis/autoscaling/v2/watch/namespaces/{{ namespace }}/horizontalpodautoscalers {asciidoc-title="/apis/autoscaling/v2/watch/namespaces/{{ namespace }}/horizontalpodautoscalers"}
 
 
 HTTP method
@@ -971,7 +971,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/autoscaling/v2/namespaces/{{ namespace }}/horizontalpodautoscalers/{{ name }} {id="_apisautoscalingv2namespaces_namespace_horizontalpodautoscalers_name"}
+### /apis/autoscaling/v2/namespaces/{{ namespace }}/horizontalpodautoscalers/{{ name }} {asciidoc-title="/apis/autoscaling/v2/namespaces/{{ namespace }}/horizontalpodautoscalers/{{ name }}"}
 
 **Global path parameters**
 
@@ -1068,7 +1068,7 @@ Description
 | 201 - Created | [`HorizontalPodAutoscaler`](/rest_api/autoscale_apis/horizontalpodautoscaler-autoscaling-v2#horizontalpodautoscaler-autoscaling-v2) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/autoscaling/v2/watch/namespaces/{{ namespace }}/horizontalpodautoscalers/{{ name }} {id="_apisautoscalingv2watchnamespaces_namespace_horizontalpodautoscalers_name"}
+### /apis/autoscaling/v2/watch/namespaces/{{ namespace }}/horizontalpodautoscalers/{{ name }} {asciidoc-title="/apis/autoscaling/v2/watch/namespaces/{{ namespace }}/horizontalpodautoscalers/{{ name }}"}
 
 **Global path parameters**
 
@@ -1091,7 +1091,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/autoscaling/v2/namespaces/{{ namespace }}/horizontalpodautoscalers/{{ name }}/status {id="_apisautoscalingv2namespaces_namespace_horizontalpodautoscalers_name_status"}
+### /apis/autoscaling/v2/namespaces/{{ namespace }}/horizontalpodautoscalers/{{ name }}/status {asciidoc-title="/apis/autoscaling/v2/namespaces/{{ namespace }}/horizontalpodautoscalers/{{ name }}/status"}
 
 **Global path parameters**
 

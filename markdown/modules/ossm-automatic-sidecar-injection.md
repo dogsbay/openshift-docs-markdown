@@ -18,7 +18,7 @@ When deploying an application, you must opt-in to injection by configuring the l
     ```terminal
     oc get deployment -n bookinfo ratings-v1 -o yaml
     ```
-1.  Open the application’s `Deployment` YAML file in an editor.
+1.  Open the application's `Deployment` YAML file in an editor.
 1.  Add `spec.template.metadata.labels.sidecar.istio/inject` to your Deployment YAML file and set `sidecar.istio.io/inject` to `true` as shown in the following example.
     ```yaml title="Example snippet from bookinfo deployment-ratings-v1.yaml"
     apiVersion: apps/v1

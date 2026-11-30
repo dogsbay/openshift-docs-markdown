@@ -14,10 +14,10 @@ You can view the **Logging/Elasticsearch Nodes** and **OpenShift Logging** dashb
 To launch the dashboards:
 
 {% if not (openshift_rosa or openshift_dedicated) %}
-1.  In the {{ product_title }} web console, click **Observe** → **Dashboards**.
+1.  In the {{ product_title }} web console, click **Observe** -> **Dashboards**.
 {% endif %}
 {% if openshift_rosa or openshift_dedicated %}
-1.  In the {{ product_title }} {{ hybrid_console }}, click **Observe** → **Dashboards**.
+1.  In the {{ product_title }} {{ hybrid_console }}, click **Observe** -> **Dashboards**.
 {% endif %}
 1.  On the **Dashboards** page, select **Logging/Elasticsearch Nodes** or **OpenShift Logging** from the **Dashboard** menu.
 

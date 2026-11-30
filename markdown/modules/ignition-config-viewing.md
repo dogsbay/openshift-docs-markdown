@@ -5,11 +5,11 @@ You can view Ignition configuration files to inspect how cluster nodes are initi
 
 Here are a few things you can learn from the `bootstrap.ign` file:
 
-*   Format: The format of the file is defined in the [Ignition config spec](https://coreos.github.io/ignition/configuration-v3_2/). Files of the same format are used later by the Machine Config Operator (MCO) to merge changes into a machine’s configuration.
-*   Contents: Because the bootstrap machine serves the Ignition configs for other machines, both master and worker machine Ignition config information is stored in the `bootstrap.ign`, along with the bootstrap machine’s configuration.
+*   Format: The format of the file is defined in the [Ignition config spec](https://coreos.github.io/ignition/configuration-v3_2/). Files of the same format are used later by the Machine Config Operator (MCO) to merge changes into a machine's configuration.
+*   Contents: Because the bootstrap machine serves the Ignition configs for other machines, both master and worker machine Ignition config information is stored in the `bootstrap.ign`, along with the bootstrap machine's configuration.
 *   Size: The file is more than 1300 lines long, with paths to various types of resources.
 *   The content of each file that gets copied to the machine is actually encoded into data URLs, which tends to make the content a bit clumsy to read. (Use the `jq` and `base64` commands shown previously to make the content more readable.)
-*   Configuration: The different sections of the Ignition config file are generally meant to contain files that are just dropped into a machine’s file system, rather than commands to modify existing files. For example, instead of having a section on NFS that configures that service, you would just add an NFS configuration file, which would then be started by the init process when the system comes up.
+*   Configuration: The different sections of the Ignition config file are generally meant to contain files that are just dropped into a machine's file system, rather than commands to modify existing files. For example, instead of having a section on NFS that configures that service, you would just add an NFS configuration file, which would then be started by the init process when the system comes up.
 *   users: A user named `core` is created, with your SSH key assigned to that user. This means that you can log in to the cluster with that user name and your credentials.
 *   storage: The storage section identifies files that are added to each machine. A few notable files include `/root/.docker/config.json` (which provides credentials your cluster needs to pull from container image registries) and a bunch of manifest files in `/opt/openshift/manifests` that are used to configure your cluster.
 *   systemd: The `systemd` section holds content used to create `systemd` unit files. Those files are used to start up services at boot time and manage those services on running systems.

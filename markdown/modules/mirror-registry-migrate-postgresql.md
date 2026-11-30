@@ -3,7 +3,7 @@
 
 If your _mirror registry for Red&#160;Hat OpenShift_ 2.0.x installation uses PostgreSQL, you can migrate to 3.0 by using the `mirror-registry migrate` command.  {._abstract}
 
-The PostgreSQL migration path converts the PostgreSQL data to SQLite and installs the new registry. The `mirror-registry migrate` command handles the database connection automatically by re-executing itself inside the PostgreSQL container’s network namespace using `nsenter`.
+The PostgreSQL migration path converts the PostgreSQL data to SQLite and installs the new registry. The `mirror-registry migrate` command handles the database connection automatically by re-executing itself inside the PostgreSQL container's network namespace using `nsenter`.
 
 
 :::important
@@ -24,7 +24,7 @@ A failed PostgreSQL migration is safe to retry after addressing the root cause a
 
 **Prerequisites**
 
-*   The 2.0.x `quay-postgres` container and `quay-pod` must be running. The migration connects to PostgreSQL through the pod’s network namespace.
+*   The 2.0.x `quay-postgres` container and `quay-pod` must be running. The migration connects to PostgreSQL through the pod's network namespace.
 *   The old `quay-app` service must be stoppable.
 *   No existing 3.0 Quadlet installation may be present. Uninstall it first if needed.
 *   Sufficient free disk space is available for the new data directory. The migration copies data rather than moving it.

@@ -13,4 +13,4 @@ The `opentelemetry-collector.yaml` file includes specific parameters that are us
 
 The amount and complexity of the data depends on predefined configurations. These configurations determine the number of data sources and the amount of collected data that is transmitted. These configurations are defined as `small`, `medium`, and `large`. `Large` is the default configuration.
 
-Replace the values of the `exporters.otlp.endpoint` and `services.telemetry.metrics.readers[0].endpoint` fields with the IP address or hostname of the remote back end. This IP address resolves to the local node’s host name. Any unreachable endpoint is reported in the {{ microshift_short }} observability service logs.
+Replace the values of the `exporters.otlp.endpoint` and `services.telemetry.metrics.readers[0].endpoint` fields with the IP address or hostname of the remote back end. This IP address resolves to the local node's host name. Any unreachable endpoint is reported in the {{ microshift_short }} observability service logs.

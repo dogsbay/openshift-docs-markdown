@@ -22,7 +22,7 @@ The AWS SDK allows {{ product_title }} to check quotas, but the AWS SDK calculat
 :::
 
 
-If you need to modify or increase a specific AWS quota, see Amazon’s documentation on [requesting a quota increase](https://docs.aws.amazon.com/servicequotas/latest/userguide/request-quota-increase.html). Large quota requests are submitted to Amazon Support for review, and can take some time to be approved. If your quota request is urgent, contact AWS Support.
+If you need to modify or increase a specific AWS quota, see Amazon's documentation on [requesting a quota increase](https://docs.aws.amazon.com/servicequotas/latest/userguide/request-quota-increase.html). Large quota requests are submitted to Amazon Support for review, and can take some time to be approved. If your quota request is urgent, contact AWS Support.
 
 **{{ product_title }}-required service quota**
 

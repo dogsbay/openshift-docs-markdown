@@ -20,7 +20,7 @@ object definition.
 
 When the OAuth server receives token requests for a client to which the user
 has not previously granted permission, the action that the OAuth server
-takes is dependent on the OAuth client’s grant strategy.
+takes is dependent on the OAuth client's grant strategy.
 
 The OAuth client requesting token must provide its own grant strategy.
 

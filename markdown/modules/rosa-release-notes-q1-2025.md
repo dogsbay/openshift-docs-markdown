@@ -76,7 +76,7 @@ Red&#160;Hat SRE log-based alerting endpoints have been updated
 {% if openshift_rosa_hcp %}
 
 {{ product_title }} now creates independent security groups for the AWS PrivateLink endpoint and worker nodes
-:   {{ product_title }} clusters version 4.17.2 and greater can now add additional AWS security groups to the AWS PrivateLink endpoint to allow additional ingress traffic to the cluster’s API. For more information, see [Adding additional AWS security groups to the AWS PrivateLink endpoint](https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/4/html-single/install_clusters/index#rosa-hcp-aws-private-security-groups_rosa-hcp-aws-private-creating-cluster).
+:   {{ product_title }} clusters version 4.17.2 and greater can now add additional AWS security groups to the AWS PrivateLink endpoint to allow additional ingress traffic to the cluster's API. For more information, see [Adding additional AWS security groups to the AWS PrivateLink endpoint](https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/4/html-single/install_clusters/index#rosa-hcp-aws-private-security-groups_rosa-hcp-aws-private-creating-cluster).
 
 
 Egress zero is now generally available on {{ product_title }} clusters

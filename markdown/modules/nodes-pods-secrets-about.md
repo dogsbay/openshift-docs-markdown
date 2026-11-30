@@ -31,7 +31,7 @@ stringData:
 where:
 
 `type`
-:   Specifies the structure of the secret’s key names and values.
+:   Specifies the structure of the secret's key names and values.
 
 `data`
 :   Specifies the allowable format for the keys in the `data` field must meet the guidelines in the **DNS_SUBDOMAIN** value as described in "Identifiers and Names in Kubernetes" in the  Kubernetes documentation.
@@ -54,13 +54,13 @@ You must create a secret before creating the pods that depend on that secret.
 When creating secrets:
 
 *   Create a secret object with secret data.
-*   Update the pod’s service account to allow the reference to the secret.
+*   Update the pod's service account to allow the reference to the secret.
 *   Create a pod, which consumes the secret as an environment variable or as a file
 (using a `secret` volume).
 
 ## Types of secrets {id="nodes-pods-secrets-about-types_{{ context }}"}
 
-The value in the `type` field indicates the structure of the secret’s key names and values. The type can be used to
+The value in the `type` field indicates the structure of the secret's key names and values. The type can be used to
 enforce the presence of user names and keys in the secret object. If you do not want validation, use the `opaque` type,
 which is the default.
 

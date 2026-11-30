@@ -33,7 +33,7 @@ Operator groups control which namespaces an Operator watches and how Operator Li
 {._additional-resources}
 
 {%- if not (openshift_dedicated or openshift_rosa or openshift_rosa_hcp) %}
-*   [Operator Lifecycle Manager (OLM) → Multitenancy and Operator colocation](/operators/understanding/olm/olm-colocation#olm-colocation)
+*   [Operator Lifecycle Manager (OLM) -> Multitenancy and Operator colocation](/operators/understanding/olm/olm-colocation#olm-colocation)
 {%- endif %}
 *   [Operators in multitenant clusters](/operators/understanding/olm-multitenancy#olm-multitenancy)
 {%- if not (openshift_dedicated or openshift_rosa or openshift_rosa_hcp) %}

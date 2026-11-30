@@ -13,8 +13,8 @@ After upgrading to {{ product_version }}, any existing long-lived service accoun
 :::
 
 
-This image pull secret is necessary to integrate the {{ product_registry }} into the cluster’s user authentication and authorization system.
+This image pull secret is necessary to integrate the {{ product_registry }} into the cluster's user authentication and authorization system.
 
-However, if you do not enable the `ImageRegistry` capability or if you disable the integrated {{ product_registry }} in the Cluster Image Registry Operator’s configuration, an image pull secret is not generated for each service account.
+However, if you do not enable the `ImageRegistry` capability or if you disable the integrated {{ product_registry }} in the Cluster Image Registry Operator's configuration, an image pull secret is not generated for each service account.
 
 When the integrated {{ product_registry }} is disabled on a cluster that previously had it enabled, the previously generated image pull secrets are deleted automatically.

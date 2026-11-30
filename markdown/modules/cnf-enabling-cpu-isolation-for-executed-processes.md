@@ -63,7 +63,7 @@ The Node Tuning Operator (NTO) automatically enables the `ExecCPUAffinity` featu
         *   **Integer CPUs**: The CPU request must be a whole integer.
             *   **SMT/Hyperthreading**: On systems where Simultaneous Multithreading (SMT) is enabled, the request should typically be a multiple of the threads per core, which is usually 2, to ensure exclusive core allocation.
             *   **Fractional Requests**: Pods with fractional CPU requests do not trigger the `ExecCPUAffinity` logic and follow the previous scheduling behavior.
-        *   **Capacity**: Ensure your cluster has sufficient isolated CPU capacity available in the node’s allocated pool to satisfy the request.
+        *   **Capacity**: Ensure your cluster has sufficient isolated CPU capacity available in the node's allocated pool to satisfy the request.
         
         :::
 
@@ -144,6 +144,6 @@ The Node Tuning Operator (NTO) automatically enables the `ExecCPUAffinity` featu
         $ taskset -pc <PID>
         ```
 
-        Compare the taskset output against the container’s dedicated CPU set from Step 1.
+        Compare the taskset output against the container's dedicated CPU set from Step 1.
 
-        In this example, while the container has access to CPUs 4-5, the `ExecCPUAffinity` logic has pinned the exec process specifically to CPU 4. This confirms the pinning logic is active and that your primary workload’s exclusive CPUs remain undisturbed.
+        In this example, while the container has access to CPUs 4-5, the `ExecCPUAffinity` logic has pinned the exec process specifically to CPU 4. This confirms the pinning logic is active and that your primary workload's exclusive CPUs remain undisturbed.

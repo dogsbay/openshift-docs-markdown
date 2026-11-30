@@ -56,7 +56,7 @@ so that image and application authors can create an image for specific environme
 
 **Verification**
 
-*   Check the container’s logs for the `MY_CONFIGMAP_VALUE` value by using the following command:
+*   Check the container's logs for the `MY_CONFIGMAP_VALUE` value by using the following command:
     ```terminal
     $ oc logs -p dapi-env-test-pod
     ```

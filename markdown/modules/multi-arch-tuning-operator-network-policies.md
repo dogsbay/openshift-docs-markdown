@@ -5,7 +5,7 @@ The Multiarch Tuning Operator restricts network traffic to and from its workload
 
 The Operator creates the following network policies:
 
-*   A policy that protects the Operator’s own controller manager workload. The Operator recreates this policy if it is deleted.
+*   A policy that protects the Operator's own controller manager workload. The Operator recreates this policy if it is deleted.
 *   Policies that protect the pod placement operands, such as the pod placement controller, the pod placement webhook, and the ENOEXEC event handler workloads. These policies are created when you create the `ClusterPodPlacementConfig` object and are deleted when you delete the `ClusterPodPlacementConfig` object.
 
 Depending on the workload, the network policies allow the following traffic:

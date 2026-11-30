@@ -32,7 +32,7 @@ can create a `CatalogSource` object that references an index image. The software
 
 :::tip
 
-Alternatively, you can use the web console to manage catalog sources. From the **Administration** → **Cluster Settings** → **Configuration** → **OperatorHub** page, click the **Sources** tab, where you can create, update, delete, disable, and enable individual sources.
+Alternatively, you can use the web console to manage catalog sources. From the **Administration** -> **Cluster Settings** -> **Configuration** -> **OperatorHub** page, click the **Sources** tab, where you can create, update, delete, disable, and enable individual sources.
 
 :::
 
@@ -42,7 +42,7 @@ Alternatively, you can use the web console to manage catalog sources. From the *
 
 :::tip
 
-Alternatively, you can use the web console to manage catalog sources. From the **Home** → **Search** page, select a project, click the **Resources** drop-down and search for `CatalogSource`. You can create, update, delete, disable, and enable individual sources.
+Alternatively, you can use the web console to manage catalog sources. From the **Home** -> **Search** page, select a project, click the **Resources** drop-down and search for `CatalogSource`. You can create, update, delete, disable, and enable individual sources.
 
 :::
 

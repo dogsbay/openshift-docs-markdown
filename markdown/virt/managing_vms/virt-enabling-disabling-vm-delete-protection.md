@@ -9,7 +9,7 @@ title: Enable or disable virtual machine delete protection
 
 You can prevent accidental deletion of a virtual machine (VM) by enabling delete protection. If delete protection is enabled, you must disable it before you can delete that VM. {._abstract}
 
-You enable or disable delete protection from either the command line or the VM’s **VirtualMachine details** page in the {{ product_title }} web console. The option is disabled by default.
+You enable or disable delete protection from either the command line or the VM's **VirtualMachine details** page in the {{ product_title }} web console. The option is disabled by default.
 
 You can also choose to remove availability of the delete protection option for any VMs in a cluster you administer. In this case, VMs with the feature already enabled retain the protection, while the option is unavailable for any newly created VMs.
 

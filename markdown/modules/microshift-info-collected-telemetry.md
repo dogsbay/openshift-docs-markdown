@@ -37,7 +37,7 @@ Usage information
 
 :::note
 
-Telemetry does not collect identifying information such as usernames or passwords. Red&#160;Hat does not intend to collect personal information. If Red&#160;Hat discovers that personal information has been inadvertently received, Red&#160;Hat deletes such information. To the extent that any Telemetry constitutes personal data, refer to the [Red&#160;Hat Privacy Statement](https://www.redhat.com/en/about/privacy-policy) for more information about Red&#160;Hat’s privacy practices.
+Telemetry does not collect identifying information such as usernames or passwords. Red&#160;Hat does not intend to collect personal information. If Red&#160;Hat discovers that personal information has been inadvertently received, Red&#160;Hat deletes such information. To the extent that any Telemetry constitutes personal data, refer to the [Red&#160;Hat Privacy Statement](https://www.redhat.com/en/about/privacy-policy) for more information about Red&#160;Hat's privacy practices.
 
 :::
 

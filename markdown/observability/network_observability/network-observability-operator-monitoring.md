@@ -7,7 +7,7 @@ title: Monitor the Network Observability Operator
 # Monitor the Network Observability Operator {id="network-observability-operator-monitoring"}
 {%- set context = "network_observability" %}
 
-Use the {{ product_title }} web console to monitor alerts related to the Network Observability Operator’s health. This helps you maintain system stability and quickly detect operational issues. {._abstract}
+Use the {{ product_title }} web console to monitor alerts related to the Network Observability Operator's health. This helps you maintain system stability and quickly detect operational issues. {._abstract}
 
 {% leveloffset +1 %}{% include "./modules/network-observability-health-dashboard-overview.md" %}{% endleveloffset %}
 

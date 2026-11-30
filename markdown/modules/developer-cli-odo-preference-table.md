@@ -11,4 +11,4 @@ The following table shows the available options for setting preference keys for 
 | `BuildTimeout` | Timeout for waiting for a build of the git component to complete. | 300 seconds |
 | `PushTimeout` | Timeout for waiting for a component to start. | 240 seconds |
 | `Ephemeral` | Controls whether `odo` should create an `emptyDir` volume to store source code. | True |
-| `ConsentTelemetry` | Controls whether `odo` can collect telemetry for the user’s `odo` usage. | False |
+| `ConsentTelemetry` | Controls whether `odo` can collect telemetry for the user's `odo` usage. | False |

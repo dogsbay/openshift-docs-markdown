@@ -1,11 +1,11 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Adding vCenter root CA certificates to your system trust {id="installation-adding-vcenter-root-certificates_{{ context }}"}
 
-Because the installation program requires access to your vCenter’s API, you must add your vCenter’s trusted root CA certificates to your system trust before you install an {{ product_title }} cluster. {._abstract}
+Because the installation program requires access to your vCenter's API, you must add your vCenter's trusted root CA certificates to your system trust before you install an {{ product_title }} cluster. {._abstract}
 
 **Procedure**
 
-1.  From the vCenter home page, download the vCenter’s root CA certificates. Click **Download trusted root CA certificates** in the vSphere Web Services SDK section. The `<vCenter>/certs/download.zip` file downloads.
+1.  From the vCenter home page, download the vCenter's root CA certificates. Click **Download trusted root CA certificates** in the vSphere Web Services SDK section. The `<vCenter>/certs/download.zip` file downloads.
 1.  Extract the compressed file that contains the vCenter root CA certificates. The contents of the compressed file resemble the following file structure:
     ```
     certs

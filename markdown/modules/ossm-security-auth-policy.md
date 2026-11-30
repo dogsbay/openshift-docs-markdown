@@ -49,7 +49,7 @@ An authorization policy includes a selector, an action, and a list of rules:
 
 Consider the following examples for other common configurations.
 
-## Configure intra-project communication {id="_configure_intra-project_communication"}
+## Configure intra-project communication {id="_configure_intra_project_communication"}
 
 You can use `AuthorizationPolicy` to configure your {{ SMProductShortName }} control plane to allow or deny the traffic communicating with your mesh or services in your mesh.
 
@@ -75,7 +75,7 @@ spec:
        notNamespaces: ["bookinfo"]
 ```
 
-### Creating allow-all and default deny-all authorization policies {id="_creating_allow-all_and_default_deny-all_authorization_policies"}
+### Creating allow-all and default deny-all authorization policies {id="_creating_allow_all_and_default_deny_all_authorization_policies"}
 
 The following example shows an allow-all authorization policy that allows full access to all workloads in the `bookinfo` namespace.
 

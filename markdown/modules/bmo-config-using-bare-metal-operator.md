@@ -3,14 +3,14 @@
 
 When deploying {{ product_title }} on bare-metal hosts, there are times when you need to make changes to the host either before or after provisioning. {._abstract}
 
-This can include inspecting the host’s hardware, firmware, and firmware details. It can also include formatting disks or changing modifiable firmware settings.
+This can include inspecting the host's hardware, firmware, and firmware details. It can also include formatting disks or changing modifiable firmware settings.
 
 You can use the Bare Metal Operator (BMO) to provision, manage, and inspect bare-metal hosts in your cluster. The BMO can complete the following operations:
 
 *   Provision bare-metal hosts to the cluster with a specific image.
 *   Turn a host on or off.
 *   Inspect hardware details of the host and report them to the bare-metal host.
-*   Upgrade or downgrade a host’s firmware to a specific version.
+*   Upgrade or downgrade a host's firmware to a specific version.
 *   Inspect firmware and configure BIOS settings.
 *   Clean disk contents for the host before or after provisioning the host.
 

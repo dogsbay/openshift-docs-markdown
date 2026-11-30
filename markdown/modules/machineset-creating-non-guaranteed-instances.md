@@ -20,7 +20,7 @@
 # Creating Spot VMs by using compute machine sets {id="_creating_spot_vms_by_using_compute_machine_sets"}
 {% endif %}
 {% if gcp %}
-# Creating Spot VMs by using compute machine sets {id="_creating_spot_vms_by_using_compute_machine_sets"}
+# Creating Spot VMs by using compute machine sets {id="_creating_spot_vms_by_using_compute_machine_sets_2"}
 {% endif %}
 {% if gcp_legacy_preempt %}
 # Creating preemptible VM instances by using compute machine sets {id="_creating_preemptible_vm_instances_by_using_compute_machine_sets"}

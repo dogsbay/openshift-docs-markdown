@@ -28,7 +28,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec holds configuration that could apply to any operator. |
 | `status` | `object` | status holds the information about the state of an operator.  It is consistent with status information across the Kubernetes ecosystem. |
 
@@ -53,27 +53,27 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `conditions` | `array` | conditions describes the state of the operator’s managed and monitored components. |
-| `conditions[]` | `object` | ClusterOperatorStatusCondition represents the state of the operator’s managed and monitored components. |
+| `conditions` | `array` | conditions describes the state of the operator's managed and monitored components. |
+| `conditions[]` | `object` | ClusterOperatorStatusCondition represents the state of the operator's managed and monitored components. |
 | `extension` | `` | extension contains any additional status information specific to the operator which owns this status object. |
 | `relatedObjects` | `array` | relatedObjects is a list of objects that are "interesting" or related to this operator.  Common uses are: 1. the detailed resource driving the operator 2. operator namespaces 3. operand namespaces |
 | `relatedObjects[]` | `object` | ObjectReference contains enough information to let you inspect or modify the referred object. |
 | `versions` | `array` | versions is a slice of operator and operand version tuples.  Operators which manage multiple operands will have multiple operand entries in the array.  Available operators must report the version of the operator itself with the name "operator". An operator reports a new "operator" version when it has rolled out the new version to all of its operands. |
 | `versions[]` | `object` |  |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
-:   conditions describes the state of the operator’s managed and monitored components.
+:   conditions describes the state of the operator's managed and monitored components.
 
 
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
-:   ClusterOperatorStatusCondition represents the state of the operator’s
+:   ClusterOperatorStatusCondition represents the state of the operator's
     managed and monitored components.
 
 
@@ -90,11 +90,11 @@ Required
 | --- | --- | --- |
 | `lastTransitionTime` | `string` | lastTransitionTime is the time of the last update to the current status property. |
 | `message` | `string` | message provides additional information about the current condition. This is only to be consumed by humans.  It may contain Line Feed characters (U+000A), which should be rendered as new lines. |
-| `reason` | `string` | reason is the CamelCase reason for the condition’s current status. |
+| `reason` | `string` | reason is the CamelCase reason for the condition's current status. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type specifies the aspect reported by this condition. |
 
-### .status.relatedObjects {id="_statusrelatedobjects"}
+### .status.relatedObjects {id="_status_relatedobjects"}
 
 Description
 :   relatedObjects is a list of objects that are "interesting" or related to this operator.  Common uses are:
@@ -106,7 +106,7 @@ Description
 Type
 :     `array`
 
-### .status.relatedObjects[] {id="_statusrelatedobjects"}
+### .status.relatedObjects[] {id="_status_relatedobjects_2"}
 
 Description
 :   ObjectReference contains enough information to let you inspect or modify the referred object.
@@ -128,7 +128,7 @@ Required
 | `namespace` | `string` | namespace of the referent. |
 | `resource` | `string` | resource of the referent. |
 
-### .status.versions {id="_statusversions"}
+### .status.versions {id="_status_versions"}
 
 Description
 :   versions is a slice of operator and operand version tuples.  Operators which manage multiple operands will have multiple
@@ -139,7 +139,7 @@ Description
 Type
 :     `array`
 
-### .status.versions[] {id="_statusversions"}
+### .status.versions[] {id="_status_versions_2"}
 
 Description
 
@@ -175,7 +175,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified ClusterOperator
     *   `PUT`: replace status of the specified ClusterOperator
 
-### /apis/config.openshift.io/v1/clusteroperators {id="_apisconfigopenshiftiov1clusteroperators"}
+### /apis/config.openshift.io/v1/clusteroperators {id="_apisconfig_openshift_iov1clusteroperators"}
 
 
 HTTP method
@@ -237,7 +237,7 @@ Description
 | 202 - Accepted | [`ClusterOperator`](/rest_api/config_apis/clusteroperator-config-openshift-io-v1#clusteroperator-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/clusteroperators/{{ name }} {id="_apisconfigopenshiftiov1clusteroperators_name"}
+### /apis/config.openshift.io/v1/clusteroperators/{{ name }} {asciidoc-title="/apis/config.openshift.io/v1/clusteroperators/{{ name }}"}
 
 **Global path parameters**
 
@@ -333,7 +333,7 @@ Description
 | 201 - Created | [`ClusterOperator`](/rest_api/config_apis/clusteroperator-config-openshift-io-v1#clusteroperator-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/clusteroperators/{{ name }}/status {id="_apisconfigopenshiftiov1clusteroperators_name_status"}
+### /apis/config.openshift.io/v1/clusteroperators/{{ name }}/status {asciidoc-title="/apis/config.openshift.io/v1/clusteroperators/{{ name }}/status"}
 
 **Global path parameters**
 

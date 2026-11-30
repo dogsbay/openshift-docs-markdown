@@ -90,4 +90,4 @@ certificate authority that you configured in a custom PKI.
     The certificate secret name should match the value used to update the CR.
 
     Once the IngressController CR has been modified, the Ingress Operator
-    updates the Ingress Controller’s deployment to use the custom certificate.
+    updates the Ingress Controller's deployment to use the custom certificate.

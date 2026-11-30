@@ -37,7 +37,7 @@ If an endpoint is not specified, {{ microshift_short }} Observability does not s
     # ...
     ```
 
-    Replace `${env:OTEL_BACKEND}` with the IP address or hostname of the remote back end. This IP address resolves to the local node’s hostname. An unreachable endpoint is reported in the {{ microshift_short }} service logs.
+    Replace `${env:OTEL_BACKEND}` with the IP address or hostname of the remote back end. This IP address resolves to the local node's hostname. An unreachable endpoint is reported in the {{ microshift_short }} service logs.
 1.  Each time that you update the `opentelemetry-collector.yaml` file, you must restart {{ microshift_short }} Observability to apply the updates.
 
     Restart {{ microshift_short }} Observability by entering the following command:

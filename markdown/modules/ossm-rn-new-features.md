@@ -9,7 +9,7 @@ This release of {{ SMProductName }} updates the {{ SMProductName }} Operator ver
 
 This release addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.12 and later.
 
-### Component versions for {{ SMProductName }} version 2.5.1 {id="_component_versions_for_smproductname_version_251"}
+### Component versions for {{ SMProductName }} version 2.5.1 {asciidoc-title="Component versions for {{ SMProductName }} version 2.5.1"}
 
 | Component | Version |
 | --- | --- |
@@ -25,7 +25,7 @@ This release adds new features, addresses Common Vulnerabilities and Exposures (
 
 This release ends maintenance support for OpenShift {{ SMProductShortName }} version 2.2. If you are using OpenShift {{ SMProductShortName }} version 2.2, you should update to a supported version.
 
-### Component versions for {{ SMProductName }} version 2.5 {id="_component_versions_for_smproductname_version_25"}
+### Component versions for {{ SMProductName }} version 2.5 {asciidoc-title="Component versions for {{ SMProductName }} version 2.5"}
 
 | Component | Version |
 | --- | --- |
@@ -33,14 +33,14 @@ This release ends maintenance support for OpenShift {{ SMProductShortName }} ver
 | Envoy Proxy | 1.26.8 |
 | Kiali | 1.73.4 |
 
-### Istio 1.18 support {id="_istio_118_support"}
+### Istio 1.18 support {id="_istio_1_18_support"}
 
 Service Mesh 2.5 is based on Istio 1.18, which brings in new features and product enhancements. While {{ SMProductName }} supports many Istio 1.18 features, the following exceptions should be noted:
 
 *   Ambient mesh is not supported
 *   QuickAssist Technology (QAT) PrivateKeyProvider in Istio is not supported
 
-### Cluster-Wide mesh migration {id="_cluster-wide_mesh_migration"}
+### Cluster-Wide mesh migration {id="_cluster_wide_mesh_migration"}
 
 This release adds documentation for migrating from a multitenant mesh to a cluster-wide mesh. For more information, see the following documentation:
 
@@ -49,11 +49,11 @@ This release adds documentation for migrating from a multitenant mesh to a clust
 *   "Defining which namespaces receive sidecar injection in a cluster-wide mesh"
 *   "Excluding individual pods from a cluster-wide mesh"
 
-### {{ SMProductName }} Operator on ARM-based clusters {id="_smproductname_operator_on_arm-based_clusters"}
+### {{ SMProductName }} Operator on ARM-based clusters {asciidoc-title="{{ SMProductName }} Operator on ARM-based clusters"}
 
 This release provides the {{ SMProductName }} Operator on ARM-based clusters as a generally available feature.
 
-### Integration with {{ DTProductName }} (Tempo) Stack {id="_integration_with_dtproductname_tempo_stack"}
+### Integration with {{ DTProductName }} (Tempo) Stack {asciidoc-title="Integration with {{ DTProductName }} (Tempo) Stack"}
 
 This release introduces a generally available integration of the tracing extension provider(s). You can expose tracing data to the {{ DTProductName }} (Tempo) stack by appending a named element and the `zipkin` provider to the `spec.meshConfig.extensionProviders` specification. Then, a telemetry custom resource configures Istio proxies to collect trace spans and send them to the Tempo distributor service endpoint.
 
@@ -113,7 +113,7 @@ A new version of the Gateway API custom resource definition (CRD) is now availab
 
 This release of {{ SMProductName }} is included with the {{ SMProductName }} Operator 2.5.1, addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.12 and later.
 
-### Component versions for {{ SMProductName }} version 2.4.7 {id="_component_versions_for_smproductname_version_247"}
+### Component versions for {{ SMProductName }} version 2.4.7 {asciidoc-title="Component versions for {{ SMProductName }} version 2.4.7"}
 
 | Component | Version |
 | --- | --- |
@@ -125,31 +125,31 @@ This release of {{ SMProductName }} is included with the {{ SMProductName }} Ope
 
 This release of {{ SMProductName }} is included with the {{ SMProductName }} Operator 2.5.0, addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.12 and later.
 
-### Component versions for {{ SMProductName }} version 2.4.6 {id="_component_versions_for_smproductname_version_246"}
+### Component versions for {{ SMProductName }} version 2.4.6 {asciidoc-title="Component versions for {{ SMProductName }} version 2.4.6"}
 | Component | Version |
 | --- | --- |
 | Istio | 1.16.7 |
 | Envoy Proxy | 1.24.12 |
 | Kiali | 1.65.11 |
 
-## New features {{ SMProductName }} version 2.4.5 {id="_new_features_smproductname_version_245"}
+## New features {{ SMProductName }} version 2.4.5 {asciidoc-title="New features {{ SMProductName }} version 2.4.5"}
 
 This release of {{ SMProductName }} updates the {{ SMProductName }} Operator version to 2.4.5, and includes the following `ServiceMeshControlPlane` resource version updates: 2.4.5, 2.3.9 and 2.2.12.
 
 This release addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.11 and later.
 
-### Component versions included in {{ SMProductName }} version 2.4.5 {id="_component_versions_included_in_smproductname_version_245"}
+### Component versions included in {{ SMProductName }} version 2.4.5 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.4.5"}
 | Component | Version |
 | --- | --- |
 | Istio | 1.16.7 |
 | Envoy Proxy | 1.24.12 |
 | Kiali | 1.65.11 |
 
-## New features {{ SMProductName }} version 2.4.4 {id="_new_features_smproductname_version_244"}
+## New features {{ SMProductName }} version 2.4.4 {asciidoc-title="New features {{ SMProductName }} version 2.4.4"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.11 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.4.4 {id="_component_versions_included_in_smproductname_version_244"}
+### Component versions included in {{ SMProductName }} version 2.4.4 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.4.4"}
 | Component | Version |
 | --- | --- |
 | Istio | 1.16.7 |
@@ -157,7 +157,7 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.47.0 |
 | Kiali | 1.65.10 |
 
-## New features {{ SMProductName }} version 2.4.3 {id="_new_features_smproductname_version_243"}
+## New features {{ SMProductName }} version 2.4.3 {asciidoc-title="New features {{ SMProductName }} version 2.4.3"}
 
 {% if not (openshift_rosa or openshift_rosa_hcp or openshift_dedicated) %}
 *   The {{ SMProductName }} Operator is now available on ARM-based clusters as a Technology Preview feature.
@@ -166,7 +166,7 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 *   Common Vulnerabilities and Exposures (CVEs) have been addressed.
 *   This release is supported on {{ product_title }} 4.10 and newer versions.
 
-### Component versions included in {{ SMProductName }} version 2.4.3 {id="_component_versions_included_in_smproductname_version_243"}
+### Component versions included in {{ SMProductName }} version 2.4.3 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.4.3"}
 | Component | Version |
 | --- | --- |
 | Istio | 1.16.7 |
@@ -175,7 +175,7 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Kiali | 1.65.8 |
 
 {%- if not (openshift_rosa or openshift_rosa_hcp or openshift_dedicated) %}
-### {{ SMProductName }} operator to ARM-based clusters {id="_smproductname_operator_to_arm-based_clusters"}
+### {{ SMProductName }} operator to ARM-based clusters {asciidoc-title="{{ SMProductName }} operator to ARM-based clusters"}
 {%- set FeatureName = "{{ SMProductName }} operator to ARM based clusters" %}
 {% include "./snippets/technology-preview.md" %}
 
@@ -186,11 +186,11 @@ This release makes the {{ SMProductName }} Operator available on ARM-based clust
 
 This enhancement adds the `envoyExtAuthzGrpc` field to configure an external authorization provider using the gRPC API.
 
-## New features {{ SMProductName }} version 2.4.2 {id="_new_features_smproductname_version_242"}
+## New features {{ SMProductName }} version 2.4.2 {asciidoc-title="New features {{ SMProductName }} version 2.4.2"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.10 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.4.2 {id="_component_versions_included_in_smproductname_version_242"}
+### Component versions included in {{ SMProductName }} version 2.4.2 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.4.2"}
 
 | Component | Version |
 | --- | --- |
@@ -199,11 +199,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.42.0 |
 | Kiali | 1.65.7 |
 
-## New features {{ SMProductName }} version 2.4.1 {id="_new_features_smproductname_version_241"}
+## New features {{ SMProductName }} version 2.4.1 {asciidoc-title="New features {{ SMProductName }} version 2.4.1"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.10 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.4.1 {id="_component_versions_included_in_smproductname_version_241"}
+### Component versions included in {{ SMProductName }} version 2.4.1 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.4.1"}
 
 | Component | Version |
 | --- | --- |
@@ -212,11 +212,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.42.0 |
 | Kiali | 1.65.7 |
 
-## New features {{ SMProductName }} version 2.4 {id="_new_features_smproductname_version_24"}
+## New features {{ SMProductName }} version 2.4 {asciidoc-title="New features {{ SMProductName }} version 2.4"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.10 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.4 {id="_component_versions_included_in_smproductname_version_24"}
+### Component versions included in {{ SMProductName }} version 2.4 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.4"}
 
 | Component | Version |
 | --- | --- |
@@ -225,7 +225,7 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.42.0 |
 | Kiali | 1.65.6 |
 
-### Cluster-wide deployments {id="_cluster-wide_deployments"}
+### Cluster-wide deployments {id="_cluster_wide_deployments"}
 This enhancement introduces a generally available version of cluster-wide deployments. A cluster-wide deployment contains a service mesh control plane that monitors resources for an entire cluster. The control plane uses a single query across all namespaces to monitor each Istio or Kubernetes resource that affects the mesh configuration. Reducing the number of queries the control plane performs in a cluster-wide deployment improves performance.
 
 ### Support for discovery selectors {id="_support_for_discovery_selectors"}
@@ -246,7 +246,7 @@ spec:
           - spark
 ```
 
-### Integration with cert-manager istio-csr {id="_integration_with_cert-manager_istio-csr"}
+### Integration with cert-manager istio-csr {id="_integration_with_cert_manager_istio_csr"}
 With this update, {{ SMProductName }} integrates with the `cert-manager` controller and the `istio-csr` agent. `cert-manager` adds certificates and certificate issuers as resource types in Kubernetes clusters, and simplifies the process of obtaining, renewing, and using those certificates. `cert-manager` provides and rotates an intermediate CA certificate for Istio. Integration with `istio-csr` enables users to delegate signing certificate requests from Istio proxies to `cert-manager`. `ServiceMeshControlPlane` v2.4 accepts CA certificates provided by `cert-manager` as `cacerts` secret.
 
 
@@ -294,14 +294,14 @@ Single stack IPv6 support is not available on {{ ibm_power_name }}, {{ ibm_z_nam
 
 
 {% if not (openshift_rosa or openshift_rosa_hcp or openshift_dedicated) %}
-### {{ product_title }} Gateway API support {id="_product_title_gateway_api_support"}
+### {{ product_title }} Gateway API support {asciidoc-title="{{ product_title }} Gateway API support"}
 {%- set FeatureName = "{{ product_title }} Gateway API support" %}
 {% include "./snippets/technology-preview.md" %}
 
 This enhancement introduces an updated Technology Preview version of the {{ product_title }} Gateway API. By default, the {{ product_title }} Gateway API is disabled.
 {% endif %}
 
-### Enabling {{ product_title }} Gateway API {id="_enabling_product_title_gateway_api"}
+### Enabling {{ product_title }} Gateway API {asciidoc-title="Enabling {{ product_title }} Gateway API"}
 To enable the {{ product_title }} Gateway API, set the value of the `enabled` field to `true` in the `techPreview.gatewayAPI` specification of the `ServiceMeshControlPlane` resource.
 
 ```yaml
@@ -335,7 +335,7 @@ spec:
 
 {% endif %}
 
-### Istio 1.16 support {id="_istio_116_support"}
+### Istio 1.16 support {id="_istio_1_16_support"}
 {{ SMProductShortName }} 2.4 is based on Istio 1.16, which brings in new features and product enhancements. While many Istio 1.16 features are supported, the following exceptions should be noted:
 
 *   HBONE protocol for sidecars is an experimental feature that is not supported.
@@ -348,7 +348,7 @@ spec:
 
 This release of {{ SMProductName }} is included with the {{ SMProductName }} Operator 2.5.1, addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.12 and later.
 
-### Component versions for {{ SMProductName }} version 2.3.11 {id="_component_versions_for_smproductname_version_2311"}
+### Component versions for {{ SMProductName }} version 2.3.11 {asciidoc-title="Component versions for {{ SMProductName }} version 2.3.11"}
 
 | Component | Version |
 | --- | --- |
@@ -360,18 +360,18 @@ This release of {{ SMProductName }} is included with the {{ SMProductName }} Ope
 
 This release of {{ SMProductName }} is included with the {{ SMProductName }} Operator 2.5.0, addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.12 and later.
 
-### Component versions for {{ SMProductName }} version 2.3.10 {id="_component_versions_for_smproductname_version_2310"}
+### Component versions for {{ SMProductName }} version 2.3.10 {asciidoc-title="Component versions for {{ SMProductName }} version 2.3.10"}
 | Component | Version |
 | --- | --- |
 | Istio | 1.14.5 |
 | Envoy Proxy | 1.22.11 |
 | Kiali | 1.57.14 |
 
-## New features {{ SMProductName }} version 2.3.9 {id="_new_features_smproductname_version_239"}
+## New features {{ SMProductName }} version 2.3.9 {asciidoc-title="New features {{ SMProductName }} version 2.3.9"}
 
 This release of {{ SMProductName }} is included with the {{ SMProductName }} Operator 2.4.5, addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.11 and later.
 
-### Component versions included in {{ SMProductName }} version 2.3.9 {id="_component_versions_included_in_smproductname_version_239"}
+### Component versions included in {{ SMProductName }} version 2.3.9 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.3.9"}
 | Component | Version |
 | --- | --- |
 | Istio | 1.14.5 |
@@ -379,11 +379,11 @@ This release of {{ SMProductName }} is included with the {{ SMProductName }} Ope
 | Jaeger | 1.47.0 |
 | Kiali | 1.57.14 |
 
-## New features {{ SMProductName }} version 2.3.8 {id="_new_features_smproductname_version_238"}
+## New features {{ SMProductName }} version 2.3.8 {asciidoc-title="New features {{ SMProductName }} version 2.3.8"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.11 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.3.8 {id="_component_versions_included_in_smproductname_version_238"}
+### Component versions included in {{ SMProductName }} version 2.3.8 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.3.8"}
 | Component | Version |
 | --- | --- |
 | Istio | 1.14.5 |
@@ -391,11 +391,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.47.0 |
 | Kiali | 1.57.13 |
 
-## New features {{ SMProductName }} version 2.3.7 {id="_new_features_smproductname_version_237"}
+## New features {{ SMProductName }} version 2.3.7 {asciidoc-title="New features {{ SMProductName }} version 2.3.7"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.10 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.3.7 {id="_component_versions_included_in_smproductname_version_237"}
+### Component versions included in {{ SMProductName }} version 2.3.7 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.3.7"}
 
 | Component | Version |
 | --- | --- |
@@ -404,11 +404,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.42.0 |
 | Kiali | 1.57.11 |
 
-## New features {{ SMProductName }} version 2.3.6 {id="_new_features_smproductname_version_236"}
+## New features {{ SMProductName }} version 2.3.6 {asciidoc-title="New features {{ SMProductName }} version 2.3.6"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.10 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.3.6 {id="_component_versions_included_in_smproductname_version_236"}
+### Component versions included in {{ SMProductName }} version 2.3.6 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.3.6"}
 
 | Component | Version |
 | --- | --- |
@@ -417,11 +417,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.42.0 |
 | Kiali | 1.57.10 |
 
-## New features {{ SMProductName }} version 2.3.5 {id="_new_features_smproductname_version_235"}
+## New features {{ SMProductName }} version 2.3.5 {asciidoc-title="New features {{ SMProductName }} version 2.3.5"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.10 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.3.5 {id="_component_versions_included_in_smproductname_version_235"}
+### Component versions included in {{ SMProductName }} version 2.3.5 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.3.5"}
 
 | Component | Version |
 | --- | --- |
@@ -430,11 +430,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.42.0 |
 | Kiali | 1.57.10 |
 
-## New features {{ SMProductName }} version 2.3.4 {id="_new_features_smproductname_version_234"}
+## New features {{ SMProductName }} version 2.3.4 {asciidoc-title="New features {{ SMProductName }} version 2.3.4"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.10 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.3.4 {id="_component_versions_included_in_smproductname_version_234"}
+### Component versions included in {{ SMProductName }} version 2.3.4 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.3.4"}
 
 | Component | Version |
 | --- | --- |
@@ -443,11 +443,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.42.0 |
 | Kiali | 1.57.9 |
 
-## New features {{ SMProductName }} version 2.3.3 {id="_new_features_smproductname_version_233"}
+## New features {{ SMProductName }} version 2.3.3 {asciidoc-title="New features {{ SMProductName }} version 2.3.3"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.9 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.3.3 {id="_component_versions_included_in_smproductname_version_233"}
+### Component versions included in {{ SMProductName }} version 2.3.3 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.3.3"}
 
 | Component | Version |
 | --- | --- |
@@ -456,11 +456,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.42.0 |
 | Kiali | 1.57.7 |
 
-## New features {{ SMProductName }} version 2.3.2 {id="_new_features_smproductname_version_232"}
+## New features {{ SMProductName }} version 2.3.2 {asciidoc-title="New features {{ SMProductName }} version 2.3.2"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.9 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.3.2 {id="_component_versions_included_in_smproductname_version_232"}
+### Component versions included in {{ SMProductName }} version 2.3.2 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.3.2"}
 
 | Component | Version |
 | --- | --- |
@@ -469,11 +469,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.39 |
 | Kiali | 1.57.6 |
 
-## New features {{ SMProductName }} version 2.3.1 {id="_new_features_smproductname_version_231"}
+## New features {{ SMProductName }} version 2.3.1 {asciidoc-title="New features {{ SMProductName }} version 2.3.1"}
 
 This release of {{ SMProductName }} introduces new features, addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.9 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.3.1 {id="_component_versions_included_in_smproductname_version_231"}
+### Component versions included in {{ SMProductName }} version 2.3.1 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.3.1"}
 
 | Component | Version |
 | --- | --- |
@@ -482,11 +482,11 @@ This release of {{ SMProductName }} introduces new features, addresses Common Vu
 | Jaeger | 1.39 |
 | Kiali | 1.57.5 |
 
-## New features {{ SMProductName }} version 2.3 {id="_new_features_smproductname_version_23"}
+## New features {{ SMProductName }} version 2.3 {asciidoc-title="New features {{ SMProductName }} version 2.3"}
 
 This release of {{ SMProductName }} introduces new features, addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.9 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.3 {id="_component_versions_included_in_smproductname_version_23"}
+### Component versions included in {{ SMProductName }} version 2.3 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.3"}
 
 | Component | Version |
 | --- | --- |
@@ -507,7 +507,7 @@ This name change does not affect previous releases or any `istio-cni-node` CNI D
 
 This release introduces generally available support for Gateway injection. Gateway configurations are applied to standalone Envoy proxies that are running at the edge of the mesh, rather than the sidecar Envoy proxies running alongside your service workloads. This enables the ability to customize gateway options. When using gateway injection, you must create the following resources in the namespace where you want to run your gateway proxy: `Service`, `Deployment`, `Role`, and `RoleBinding`.
 
-### Istio 1.14 Support {id="_istio_114_support"}
+### Istio 1.14 Support {id="_istio_1_14_support"}
 
 {{ SMProductShortName }} 2.3 is based on Istio 1.14, which brings in new features and product enhancements. While many Istio 1.14 features are supported, the following exceptions should be noted:
 
@@ -526,7 +526,7 @@ This release introduces a Technology Preview version of the {{ product_title }} 
 {% endif %}
 
 {% if not (openshift_rosa or openshift_rosa_hcp or openshift_dedicated) %}
-### Cluster-wide deployment {id="_cluster-wide_deployment"}
+### Cluster-wide deployment {id="_cluster_wide_deployment"}
 {%- set FeatureName = "Cluster-wide deployment" %}
 {% include "./snippets/technology-preview.md" %}
 
@@ -541,7 +541,7 @@ This cluster-wide deployment documentation is only applicable for control planes
 
 {% endif %}
 
-#### Configuring cluster-wide deployment {id="_configuring_cluster-wide_deployment"}
+#### Configuring cluster-wide deployment {id="_configuring_cluster_wide_deployment"}
 
 The following example `ServiceMeshControlPlane` object configures a cluster-wide deployment.
 
@@ -575,11 +575,11 @@ Additionally, the SMMR must also be configured for cluster-wide deployment. This
 ```
 1.  Adds all namespaces to the mesh, including any namespaces you subsequently create. The following namespaces are not part of the mesh: kube, openshift, kube-* and openshift-*.
 
-## New features {{ SMProductName }} version 2.2.12 {id="_new_features_smproductname_version_2212"}
+## New features {{ SMProductName }} version 2.2.12 {asciidoc-title="New features {{ SMProductName }} version 2.2.12"}
 
 This release of {{ SMProductName }} is included with the {{ SMProductName }} Operator 2.4.5, addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.11 and later.
 
-### Component versions included in {{ SMProductName }} version 2.2.12 {id="_component_versions_included_in_smproductname_version_2212"}
+### Component versions included in {{ SMProductName }} version 2.2.12 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.2.12"}
 | Component | Version |
 | --- | --- |
 | Istio | 1.12.9 |
@@ -587,11 +587,11 @@ This release of {{ SMProductName }} is included with the {{ SMProductName }} Ope
 | Jaeger | 1.47.0 |
 | Kiali | 1.48.11 |
 
-## New features {{ SMProductName }} version 2.2.11 {id="_new_features_smproductname_version_2211"}
+## New features {{ SMProductName }} version 2.2.11 {asciidoc-title="New features {{ SMProductName }} version 2.2.11"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.11 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.2.11 {id="_component_versions_included_in_smproductname_version_2211"}
+### Component versions included in {{ SMProductName }} version 2.2.11 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.2.11"}
 | Component | Version |
 | --- | --- |
 | Istio | 1.12.9 |
@@ -599,11 +599,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.47.0 |
 | Kiali | 1.48.10 |
 
-## New features {{ SMProductName }} version 2.2.10 {id="_new_features_smproductname_version_2210"}
+## New features {{ SMProductName }} version 2.2.10 {asciidoc-title="New features {{ SMProductName }} version 2.2.10"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.10 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.2.10 {id="_component_versions_included_in_smproductname_version_2210"}
+### Component versions included in {{ SMProductName }} version 2.2.10 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.2.10"}
 
 | Component | Version |
 | --- | --- |
@@ -612,11 +612,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.42.0 |
 | Kiali | 1.48.8 |
 
-## New features {{ SMProductName }} version 2.2.9 {id="_new_features_smproductname_version_229"}
+## New features {{ SMProductName }} version 2.2.9 {asciidoc-title="New features {{ SMProductName }} version 2.2.9"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.10 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.2.9 {id="_component_versions_included_in_smproductname_version_229"}
+### Component versions included in {{ SMProductName }} version 2.2.9 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.2.9"}
 
 | Component | Version |
 | --- | --- |
@@ -625,11 +625,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.42.0 |
 | Kiali | 1.48.7 |
 
-## New features {{ SMProductName }} version 2.2.8 {id="_new_features_smproductname_version_228"}
+## New features {{ SMProductName }} version 2.2.8 {asciidoc-title="New features {{ SMProductName }} version 2.2.8"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.10 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.2.8 {id="_component_versions_included_in_smproductname_version_228"}
+### Component versions included in {{ SMProductName }} version 2.2.8 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.2.8"}
 
 | Component | Version |
 | --- | --- |
@@ -638,11 +638,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.42.0 |
 | Kiali | 1.48.7 |
 
-## New features {{ SMProductName }} version 2.2.7 {id="_new_features_smproductname_version_227"}
+## New features {{ SMProductName }} version 2.2.7 {asciidoc-title="New features {{ SMProductName }} version 2.2.7"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.10 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.2.7 {id="_component_versions_included_in_smproductname_version_227"}
+### Component versions included in {{ SMProductName }} version 2.2.7 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.2.7"}
 
 | Component | Version |
 | --- | --- |
@@ -651,11 +651,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.42.0 |
 | Kiali | 1.48.6 |
 
-## New features {{ SMProductName }} version 2.2.6 {id="_new_features_smproductname_version_226"}
+## New features {{ SMProductName }} version 2.2.6 {asciidoc-title="New features {{ SMProductName }} version 2.2.6"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.9 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.2.6 {id="_component_versions_included_in_smproductname_version_226"}
+### Component versions included in {{ SMProductName }} version 2.2.6 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.2.6"}
 
 | Component | Version |
 | --- | --- |
@@ -664,11 +664,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.39 |
 | Kiali | 1.48.5 |
 
-## New features {{ SMProductName }} version 2.2.5 {id="_new_features_smproductname_version_225"}
+## New features {{ SMProductName }} version 2.2.5 {asciidoc-title="New features {{ SMProductName }} version 2.2.5"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.9 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.2.5 {id="_component_versions_included_in_smproductname_version_225"}
+### Component versions included in {{ SMProductName }} version 2.2.5 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.2.5"}
 
 | Component | Version |
 | --- | --- |
@@ -677,11 +677,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.39 |
 | Kiali | 1.48.3 |
 
-## New features {{ SMProductName }} version 2.2.4 {id="_new_features_smproductname_version_224"}
+## New features {{ SMProductName }} version 2.2.4 {asciidoc-title="New features {{ SMProductName }} version 2.2.4"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.9 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.2.4 {id="_component_versions_included_in_smproductname_version_224"}
+### Component versions included in {{ SMProductName }} version 2.2.4 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.2.4"}
 
 | Component | Version |
 | --- | --- |
@@ -690,11 +690,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.36.14 |
 | Kiali | 1.48.3 |
 
-## New features {{ SMProductName }} version 2.2.3 {id="_new_features_smproductname_version_223"}
+## New features {{ SMProductName }} version 2.2.3 {asciidoc-title="New features {{ SMProductName }} version 2.2.3"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), bug fixes, and is supported on {{ product_title }} 4.9 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.2.3 {id="_component_versions_included_in_smproductname_version_223"}
+### Component versions included in {{ SMProductName }} version 2.2.3 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.2.3"}
 
 | Component | Version |
 | --- | --- |
@@ -703,11 +703,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.36 |
 | Kiali | 1.48.3 |
 
-## New features {{ SMProductName }} version 2.2.2 {id="_new_features_smproductname_version_222"}
+## New features {{ SMProductName }} version 2.2.2 {asciidoc-title="New features {{ SMProductName }} version 2.2.2"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), bug fixes, and is supported on {{ product_title }} 4.9 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.2.2 {id="_component_versions_included_in_smproductname_version_222"}
+### Component versions included in {{ SMProductName }} version 2.2.2 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.2.2"}
 
 | Component | Version |
 | --- | --- |
@@ -720,11 +720,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 
 With this enhancement, in addition to copying annotations, you can copy specific labels for an OpenShift route. {{ SMProductName }} copies all labels and annotations present in the Istio Gateway resource (with the exception of annotations starting with kubectl.kubernetes.io) into the managed OpenShift Route resource.
 
-## New features {{ SMProductName }} version 2.2.1 {id="_new_features_smproductname_version_221"}
+## New features {{ SMProductName }} version 2.2.1 {asciidoc-title="New features {{ SMProductName }} version 2.2.1"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), bug fixes, and is supported on {{ product_title }} 4.9 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.2.1 {id="_component_versions_included_in_smproductname_version_221"}
+### Component versions included in {{ SMProductName }} version 2.2.1 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.2.1"}
 
 | Component | Version |
 | --- | --- |
@@ -733,11 +733,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.34.1 |
 | Kiali | 1.48.2-1 |
 
-## New features {{ SMProductName }} 2.2 {id="_new_features_smproductname_22"}
+## New features {{ SMProductName }} 2.2 {asciidoc-title="New features {{ SMProductName }} 2.2"}
 
 This release of {{ SMProductName }} adds new features and enhancements, and is supported on {{ product_title }} 4.9 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.2 {id="_component_versions_included_in_smproductname_version_22"}
+### Component versions included in {{ SMProductName }} version 2.2 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.2"}
 
 | Component | Version |
 | --- | --- |
@@ -752,16 +752,16 @@ This release adds support for the `WasmPlugin` API and deprecates the `ServiceMe
 ### Red Hat OpenShift Service on AWS support {id="_red_hat_openshift_service_on_aws_support"}
 This release introduces service mesh support for Red Hat OpenShift Service on AWS, including multi-cluster federation.
 
-### `istio-node` DaemonSet renamed {id="_istio-node_daemonset_renamed"}
+### `istio-node` DaemonSet renamed {id="_istio_node_daemonset_renamed"}
 This release, the `istio-node` DaemonSet is renamed to `istio-cni-node` to match the name in upstream Istio.
 
 ### Envoy sidecar networking changes {id="_envoy_sidecar_networking_changes"}
 Istio 1.10 updated Envoy to send traffic to the application container using `eth0` rather than `lo` by default.
 
-### Service Mesh Control Plane 1.1 {id="_service_mesh_control_plane_11"}
+### Service Mesh Control Plane 1.1 {id="_service_mesh_control_plane_1_1"}
 This release marks the end of support for {{ SMProductShortName }} Control Planes based on Service Mesh 1.1 for all platforms.
 
-### Istio 1.12 Support {id="_istio_112_support"}
+### Istio 1.12 Support {id="_istio_1_12_support"}
 
 {{ SMProductShortName }} 2.2 is based on Istio 1.12, which brings in new features and product enhancements. While many Istio 1.12 features are supported, the following unsupported features should be noted:
 
@@ -820,11 +820,11 @@ If the Kubernetes API deployment controller is disabled, you must manually deplo
       type: Hostname
 ```
 
-## New features {{ SMProductName }} 2.1.6 {id="_new_features_smproductname_216"}
+## New features {{ SMProductName }} 2.1.6 {asciidoc-title="New features {{ SMProductName }} 2.1.6"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.9 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.1.6 {id="_component_versions_included_in_smproductname_version_216"}
+### Component versions included in {{ SMProductName }} version 2.1.6 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.1.6"}
 
 | Component | Version |
 | --- | --- |
@@ -833,11 +833,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.36 |
 | Kiali | 1.36.16 |
 
-## New features {{ SMProductName }} 2.1.5.2 {id="_new_features_smproductname_2152"}
+## New features {{ SMProductName }} 2.1.5.2 {asciidoc-title="New features {{ SMProductName }} 2.1.5.2"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), contains bug fixes, and is supported on {{ product_title }} 4.9 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.1.5.2 {id="_component_versions_included_in_smproductname_version_2152"}
+### Component versions included in {{ SMProductName }} version 2.1.5.2 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.1.5.2"}
 
 | Component | Version |
 | --- | --- |
@@ -846,11 +846,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.36 |
 | Kiali | 1.24.17 |
 
-## New features {{ SMProductName }} 2.1.5.1 {id="_new_features_smproductname_2151"}
+## New features {{ SMProductName }} 2.1.5.1 {asciidoc-title="New features {{ SMProductName }} 2.1.5.1"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), bug fixes, and is supported on {{ product_title }} 4.9 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.1.5.1 {id="_component_versions_included_in_smproductname_version_2151"}
+### Component versions included in {{ SMProductName }} version 2.1.5.1 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.1.5.1"}
 
 | Component | Version |
 | --- | --- |
@@ -859,11 +859,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.36 |
 | Kiali | 1.36.13 |
 
-## New features {{ SMProductName }} 2.1.5 {id="_new_features_smproductname_215"}
+## New features {{ SMProductName }} 2.1.5 {asciidoc-title="New features {{ SMProductName }} 2.1.5"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), bug fixes, and is supported on {{ product_title }} 4.9 and later versions.
 
-### Component versions included in {{ SMProductName }} version 2.1.5 {id="_component_versions_included_in_smproductname_version_215"}
+### Component versions included in {{ SMProductName }} version 2.1.5 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.1.5"}
 
 | Component | Version |
 | --- | --- |
@@ -872,11 +872,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.36 |
 | Kiali | 1.36.12-1 |
 
-## New features {{ SMProductName }} 2.1.4 {id="_new_features_smproductname_214"}
+## New features {{ SMProductName }} 2.1.4 {asciidoc-title="New features {{ SMProductName }} 2.1.4"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-### Component versions included in {{ SMProductName }} version 2.1.4 {id="_component_versions_included_in_smproductname_version_214"}
+### Component versions included in {{ SMProductName }} version 2.1.4 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.1.4"}
 
 | Component | Version |
 | --- | --- |
@@ -885,11 +885,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.30.2 |
 | Kiali | 1.36.12-1 |
 
-## New features {{ SMProductName }} 2.1.3 {id="_new_features_smproductname_213"}
+## New features {{ SMProductName }} 2.1.3 {asciidoc-title="New features {{ SMProductName }} 2.1.3"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-### Component versions included in {{ SMProductName }} version 2.1.3 {id="_component_versions_included_in_smproductname_version_213"}
+### Component versions included in {{ SMProductName }} version 2.1.3 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.1.3"}
 
 | Component | Version |
 | --- | --- |
@@ -898,11 +898,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.30.2 |
 | Kiali | 1.36.10-2 |
 
-## New features {{ SMProductName }} 2.1.2.1 {id="_new_features_smproductname_2121"}
+## New features {{ SMProductName }} 2.1.2.1 {asciidoc-title="New features {{ SMProductName }} 2.1.2.1"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-### Component versions included in {{ SMProductName }} version 2.1.2.1 {id="_component_versions_included_in_smproductname_version_2121"}
+### Component versions included in {{ SMProductName }} version 2.1.2.1 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.1.2.1"}
 
 | Component | Version |
 | --- | --- |
@@ -911,13 +911,13 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.30.2 |
 | Kiali | 1.36.9 |
 
-## New features {{ SMProductName }} 2.1.2 {id="_new_features_smproductname_212"}
+## New features {{ SMProductName }} 2.1.2 {asciidoc-title="New features {{ SMProductName }} 2.1.2"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
 With this release, the {{ JaegerName }} Operator is now installed to the `openshift-distributed-tracing` namespace by default.  Previously the default installation had been in the `openshift-operator` namespace.
 
-### Component versions included in {{ SMProductName }} version 2.1.2 {id="_component_versions_included_in_smproductname_version_212"}
+### Component versions included in {{ SMProductName }} version 2.1.2 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.1.2"}
 
 | Component | Version |
 | --- | --- |
@@ -926,13 +926,13 @@ With this release, the {{ JaegerName }} Operator is now installed to the `opensh
 | Jaeger | 1.30.1 |
 | Kiali | 1.36.8 |
 
-## New features {{ SMProductName }} 2.1.1 {id="_new_features_smproductname_211"}
+## New features {{ SMProductName }} 2.1.1 {asciidoc-title="New features {{ SMProductName }} 2.1.1"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
 This release also adds the ability to disable the automatic creation of network policies.
 
-### Component versions included in {{ SMProductName }} version 2.1.1 {id="_component_versions_included_in_smproductname_version_211"}
+### Component versions included in {{ SMProductName }} version 2.1.1 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.1.1"}
 
 | Component | Version |
 | --- | --- |
@@ -957,7 +957,7 @@ When you disable `spec.security.manageNetworkPolicy` {{ SMProductName }} will no
 
 **Procedure**
 
-1.  In the {{ product_title }} web console, click **Ecosystem** → **Installed Operators**.
+1.  In the {{ product_title }} web console, click **Ecosystem** -> **Installed Operators**.
 1.  Select the project where you installed the {{ SMProductShortName }} control plane, for example `istio-system`, from the Project menu.
 1.  Click the {{ SMProductName }} Operator. In the **Istio Service Mesh Control Plane** column, click the name of your `ServiceMeshControlPlane`, for example `basic-install`.
 1.  On the **Create ServiceMeshControlPlane Details** page, click `YAML` to modify your configuration.
@@ -972,11 +972,11 @@ When you disable `spec.security.manageNetworkPolicy` {{ SMProductName }} will no
     ```
 1.  Click **Save**.
 
-## New features and enhancements {{ SMProductName }} 2.1 {id="_new_features_and_enhancements_smproductname_21"}
+## New features and enhancements {{ SMProductName }} 2.1 {asciidoc-title="New features and enhancements {{ SMProductName }} 2.1"}
 
 This release of {{ SMProductName }} adds support for Istio 1.9.8, Envoy Proxy 1.17.1, Jaeger 1.24.1, and Kiali 1.36.5 on {{ product_title }} 4.6 EUS, 4.7, 4.8, 4.9, along with new features and enhancements.
 
-### Component versions included in {{ SMProductName }} version 2.1 {id="_component_versions_included_in_smproductname_version_21"}
+### Component versions included in {{ SMProductName }} version 2.1 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.1"}
 
 | Component | Version |
 | --- | --- |
@@ -1000,7 +1000,7 @@ Service Mesh Federation is not supported between clusters on Red Hat OpenShift S
 Service Mesh Federation is not supported between clusters on Red Hat OpenShift Service on AWS or OpenShift Dedicated.
 {% endif %}
 
-### OVN-Kubernetes Container Network Interface (CNI) generally available {id="_ovn-kubernetes_container_network_interface_cni_generally_available"}
+### OVN-Kubernetes Container Network Interface (CNI) generally available {id="_ovn_kubernetes_container_network_interface_cni_generally_available"}
 
 The OVN-Kubernetes Container Network Interface (CNI) was previously introduced as a Technology Preview feature in {{ SMProductName }} 2.0.1 and is now generally available in {{ SMProductName }} 2.1 and 2.0.x for use on {{ product_title }} 4.7.32, {{ product_title }} 4.8.12, and {{ product_title }} 4.9.
 
@@ -1016,7 +1016,7 @@ With Mixer now officially removed, OpenShift Service Mesh 2.1 does not support t
 
 3scale 2.11 introduces an updated Service Mesh integration based on  `WebAssembly`.
 
-### Istio 1.9 Support {id="_istio_19_support"}
+### Istio 1.9 Support {id="_istio_1_9_support"}
 
 {{ SMProductShortName }} 2.1 is based on Istio 1.9, which brings in a large number of new features and product enhancements. While the majority of Istio 1.9 features are supported, the following exceptions should be noted:
 
@@ -1043,11 +1043,11 @@ Kiali 1.36 includes the following features and enhancements:
 *   Namespace and cluster boxing to support federated service mesh views
 *   New validations, wizards, and distributed tracing enhancements
 
-## New features {{ SMProductName }} 2.0.11.1 {id="_new_features_smproductname_20111"}
+## New features {{ SMProductName }} 2.0.11.1 {asciidoc-title="New features {{ SMProductName }} 2.0.11.1"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), bug fixes, and is supported on {{ product_title }} 4.9 or later.
 
-### Component versions included in {{ SMProductName }} version 2.0.11.1 {id="_component_versions_included_in_smproductname_version_20111"}
+### Component versions included in {{ SMProductName }} version 2.0.11.1 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.0.11.1"}
 
 | Component | Version |
 | --- | --- |
@@ -1056,11 +1056,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.36 |
 | Kiali | 1.24.17 |
 
-## New features {{ SMProductName }} 2.0.11 {id="_new_features_smproductname_2011"}
+## New features {{ SMProductName }} 2.0.11 {asciidoc-title="New features {{ SMProductName }} 2.0.11"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs), bug fixes, and is supported on {{ product_title }} 4.9 or later.
 
-### Component versions included in {{ SMProductName }} version 2.0.11 {id="_component_versions_included_in_smproductname_version_2011"}
+### Component versions included in {{ SMProductName }} version 2.0.11 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.0.11"}
 
 | Component | Version |
 | --- | --- |
@@ -1069,11 +1069,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.36 |
 | Kiali | 1.24.16-1 |
 
-## New features {{ SMProductName }} 2.0.10 {id="_new_features_smproductname_2010"}
+## New features {{ SMProductName }} 2.0.10 {asciidoc-title="New features {{ SMProductName }} 2.0.10"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-### Component versions included in {{ SMProductName }} version 2.0.10 {id="_component_versions_included_in_smproductname_version_2010"}
+### Component versions included in {{ SMProductName }} version 2.0.10 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.0.10"}
 
 | Component | Version |
 | --- | --- |
@@ -1082,11 +1082,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.28.0 |
 | Kiali | 1.24.16-1 |
 
-## New features {{ SMProductName }} 2.0.9 {id="_new_features_smproductname_209"}
+## New features {{ SMProductName }} 2.0.9 {asciidoc-title="New features {{ SMProductName }} 2.0.9"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-### Component versions included in {{ SMProductName }} version 2.0.9 {id="_component_versions_included_in_smproductname_version_209"}
+### Component versions included in {{ SMProductName }} version 2.0.9 {asciidoc-title="Component versions included in {{ SMProductName }} version 2.0.9"}
 
 | Component | Version |
 | --- | --- |
@@ -1095,15 +1095,15 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Jaeger | 1.24.1 |
 | Kiali | 1.24.11 |
 
-## New features {{ SMProductName }} 2.0.8 {id="_new_features_smproductname_208"}
+## New features {{ SMProductName }} 2.0.8 {asciidoc-title="New features {{ SMProductName }} 2.0.8"}
 
 This release of {{ SMProductName }} addresses bug fixes.
 
-## New features {{ SMProductName }} 2.0.7.1 {id="_new_features_smproductname_2071"}
+## New features {{ SMProductName }} 2.0.7.1 {asciidoc-title="New features {{ SMProductName }} 2.0.7.1"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs).
 
-### Change in how {{ SMProductName }} handles URI fragments {id="_change_in_how_smproductname_handles_uri_fragments"}
+### Change in how {{ SMProductName }} handles URI fragments {asciidoc-title="Change in how {{ SMProductName }} handles URI fragments"}
 
 {{ SMProductName }} contains a remotely exploitable vulnerability, [CVE-2021-39156](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-39156), where an HTTP request with a fragment (a section in the end of a URI that begins with a # character) in the URI path could bypass the Istio URI path-based authorization policies. For instance, an Istio authorization policy denies requests sent to the URI path `/user/profile`. In the vulnerable versions, a request with URI path `/user/profile#section1` bypasses the deny policy and routes to the backend (with the normalized URI `path /user/profile%23section1`), possibly leading to a security incident.
 
@@ -1172,12 +1172,12 @@ spec:
         hosts: ["httpbin.example.com:*"]
 ```
 
-## New features {{ SMProductName }} 2.0.7 {id="_new_features_smproductname_207"}
+## New features {{ SMProductName }} 2.0.7 {asciidoc-title="New features {{ SMProductName }} 2.0.7"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
 {% if not (openshift_rosa_hcp or openshift_rosa) %}
-## {{ SMProductName }} on {{ product_dedicated }} and Microsoft Azure Red Hat OpenShift {id="_smproductname_on_product_dedicated_and_microsoft_azure_red_hat_openshift"}
+## {{ SMProductName }} on {{ product_dedicated }} and Microsoft Azure Red Hat OpenShift {asciidoc-title="{{ SMProductName }} on {{ product_dedicated }} and Microsoft Azure Red Hat OpenShift"}
 
 {{ SMProductName }} is now supported through {{ product_dedicated }} and Microsoft Azure Red Hat OpenShift.
 {% endif %}
@@ -1187,15 +1187,15 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 {{ SMProductName }} is now supported through {{ product_dedicated }}.
 {% endif %}
 
-## New features {{ SMProductName }} 2.0.6 {id="_new_features_smproductname_206"}
+## New features {{ SMProductName }} 2.0.6 {asciidoc-title="New features {{ SMProductName }} 2.0.6"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-## New features {{ SMProductName }} 2.0.5 {id="_new_features_smproductname_205"}
+## New features {{ SMProductName }} 2.0.5 {asciidoc-title="New features {{ SMProductName }} 2.0.5"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-## New features {{ SMProductName }} 2.0.4 {id="_new_features_smproductname_204"}
+## New features {{ SMProductName }} 2.0.4 {asciidoc-title="New features {{ SMProductName }} 2.0.4"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
@@ -1385,7 +1385,7 @@ spec:
 
 ```
 
-## New features {{ SMProductName }} 2.0.3 {id="_new_features_smproductname_203"}
+## New features {{ SMProductName }} 2.0.3 {asciidoc-title="New features {{ SMProductName }} 2.0.3"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
@@ -1394,7 +1394,7 @@ In addition, this release has the following new features:
 *   Added an option to the `must-gather` data collection tool that gathers information from a specified {{ SMProductShortName }} control plane namespace. For more information, see [OSSM-351](https://issues.redhat.com/browse/OSSM-351).
 *   Improved performance for {{ SMProductShortName }} control planes with hundreds of namespaces
 
-## New features {{ SMProductName }} 2.0.2 {id="_new_features_smproductname_202"}
+## New features {{ SMProductName }} 2.0.2 {asciidoc-title="New features {{ SMProductName }} 2.0.2"}
 
 {% if not (openshift_rosa_hcp or openshift_rosa) %}
 This release of {{ SMProductName }} adds support for {{ ibm_z_name }} and {{ ibm_power_name }} Systems. It also addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
@@ -1403,23 +1403,23 @@ This release of {{ SMProductName }} adds support for {{ ibm_z_name }} and {{ ibm
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 {% endif %}
 
-## New features {{ SMProductName }} 2.0.1 {id="_new_features_smproductname_201"}
+## New features {{ SMProductName }} 2.0.1 {asciidoc-title="New features {{ SMProductName }} 2.0.1"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-## New features {{ SMProductName }} 2.0 {id="_new_features_smproductname_20"}
+## New features {{ SMProductName }} 2.0 {asciidoc-title="New features {{ SMProductName }} 2.0"}
 
 This release of {{ SMProductName }} adds support for Istio 1.6.5, Jaeger 1.20.0, Kiali 1.24.2, and the 3scale Istio Adapter 2.0 and {{ product_title }} 4.6.
 
 In addition, this release has the following new features:
 
 *   Simplifies installation, upgrades, and management of the {{ SMProductShortName }} control plane.
-*   Reduces the {{ SMProductShortName }} control plane’s resource usage and startup time.
+*   Reduces the {{ SMProductShortName }} control plane's resource usage and startup time.
 *   Improves performance by reducing inter-control plane communication over networking.
-    *   Adds support for Envoy’s Secret Discovery Service (SDS). SDS is a more secure and efficient mechanism for delivering secrets to Envoy side car proxies.
+    *   Adds support for Envoy's Secret Discovery Service (SDS). SDS is a more secure and efficient mechanism for delivering secrets to Envoy side car proxies.
 *   Removes the need to use Kubernetes Secrets, which have well known security risks.
 *   Improves performance during certificate rotation, as proxies no longer require a restart to recognize new certificates.
-    *   Adds support for Istio’s Telemetry v2 architecture, which is built using WebAssembly extensions. This new architecture brings significant performance improvements.
+    *   Adds support for Istio's Telemetry v2 architecture, which is built using WebAssembly extensions. This new architecture brings significant performance improvements.
     *   Updates the ServiceMeshControlPlane resource to v2 with a streamlined configuration to make it easier to manage the {{ SMProductShortName }} Control Plane.
 
 {% if not (openshift_rosa_hcp or openshift_rosa or openshift_dedicated) %}

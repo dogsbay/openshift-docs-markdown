@@ -39,7 +39,7 @@ You use a different command to gather logs about an unsuccessful installation th
 
         where:
         *   `installation_directory`:: Specifies the same directory you specified when you ran `./openshift-install create cluster`. This directory contains the {{ product_title }} definition files that the installation program creates.
-        *   `<bootstrap_address>`:: Specifies the fully qualified domain name or IP address of the cluster’s bootstrap machine.
+        *   `<bootstrap_address>`:: Specifies the fully qualified domain name or IP address of the cluster's bootstrap machine.
         *   `<master_*_address>`:: For each control plane, or master, machine in your cluster, replace this placeholder with its fully qualified domain name or IP address.
 
             :::note

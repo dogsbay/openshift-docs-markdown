@@ -12,8 +12,8 @@ You can configure dedicated resources for virtual machines that were created fro
 
 **Procedure**
 
-1.  In the {{ product_title }} console, click **Virtualization** → **VirtualMachines** from the side menu.
+1.  In the {{ product_title }} console, click **Virtualization** -> **VirtualMachines** from the side menu.
 1.  Select a virtual machine to open the **VirtualMachine details** page.
-1.  On the **Configuration → Scheduling** tab, click the edit icon beside **Dedicated Resources**.
+1.  On the **Configuration -> Scheduling** tab, click the edit icon beside **Dedicated Resources**.
 1.  Select **Schedule this workload with dedicated resources (guaranteed policy)**.
 1.  Click **Save**.

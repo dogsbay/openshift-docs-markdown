@@ -60,7 +60,7 @@ You can create a {{ product_title }} cluster with Federal Information Processing
     ```terminal
     $ NODE=$(oc get nodes --no-headers | awk '$2=="Ready"{print $1; exit}')
     ```
-1.  Check your cluster’s FIPS status by running the following command:
+1.  Check your cluster's FIPS status by running the following command:
     ```terminal
     $ oc debug node/${NODE} --to-namespace=default -- chroot /host bash -c 'set -x; \
     update-crypto-policies --show; \

@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | OperatorSpec defines the desired state of Operator |
 | `status` | `object` | OperatorStatus defines the observed state of an Operator and its components |
 
@@ -47,7 +47,7 @@ Type
 | --- | --- | --- |
 | `components` | `object` | Components describes resources that compose the operator. |
 
-### .status.components {id="_statuscomponents"}
+### .status.components {id="_status_components"}
 
 Description
 :   Components describes resources that compose the operator.
@@ -62,14 +62,14 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `labelSelector` | `object` | LabelSelector is a label query over a set of resources used to select the operator’s components |
-| `refs` | `array` | Refs are a set of references to the operator’s component resources, selected with LabelSelector. |
+| `labelSelector` | `object` | LabelSelector is a label query over a set of resources used to select the operator's components |
+| `refs` | `array` | Refs are a set of references to the operator's component resources, selected with LabelSelector. |
 | `refs[]` | `object` | RichReference is a reference to a resource, enriched with its status conditions. |
 
-### .status.components.labelSelector {id="_statuscomponentslabelselector"}
+### .status.components.labelSelector {id="_status_components_labelselector"}
 
 Description
-:   LabelSelector is a label query over a set of resources used to select the operator’s components
+:   LabelSelector is a label query over a set of resources used to select the operator's components
 
 
 Type
@@ -81,7 +81,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .status.components.labelSelector.matchExpressions {id="_statuscomponentslabelselectormatchexpressions"}
+### .status.components.labelSelector.matchExpressions {id="_status_components_labelselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -90,7 +90,7 @@ Description
 Type
 :     `array`
 
-### .status.components.labelSelector.matchExpressions[] {id="_statuscomponentslabelselectormatchexpressions"}
+### .status.components.labelSelector.matchExpressions[] {id="_status_components_labelselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -108,19 +108,19 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .status.components.refs {id="_statuscomponentsrefs"}
+### .status.components.refs {id="_status_components_refs"}
 
 Description
-:   Refs are a set of references to the operator’s component resources, selected with LabelSelector.
+:   Refs are a set of references to the operator's component resources, selected with LabelSelector.
 
 
 Type
 :     `array`
 
-### .status.components.refs[] {id="_statuscomponentsrefs"}
+### .status.components.refs[] {id="_status_components_refs_2"}
 
 Description
 :   RichReference is a reference to a resource, enriched with its status conditions.
@@ -133,7 +133,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | API version of the referent. |
 | `conditions` | `array` | Conditions represents the latest state of the component. |
-| `conditions[]` | `object` | Condition represent the latest available observations of an component’s state. |
+| `conditions[]` | `object` | Condition represent the latest available observations of an component's state. |
 | `fieldPath` | `string` | If referring to a piece of an object instead of an entire object, this string should contain a valid JSON/Go field access statement, such as desiredState.manifest.containers[2]. For example, if the object reference is to a container within a pod, this would take on a value like: "spec.containers{{ name }}" (where "name" refers to the name of the container that triggered the event) or if no container name is specified "spec.containers[2]" (container with index 2 in this pod). This syntax is chosen only to have some well-defined way of referencing a part of an object. |
 | `kind` | `string` | Kind of the referent. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
 | `name` | `string` | Name of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
@@ -141,7 +141,7 @@ Type
 | `resourceVersion` | `string` | Specific resourceVersion to which this reference is made, if any. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency |
 | `uid` | `string` | UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids |
 
-### .status.components.refs[].conditions {id="_statuscomponentsrefsconditions"}
+### .status.components.refs[].conditions {id="_status_components_refs_conditions"}
 
 Description
 :   Conditions represents the latest state of the component.
@@ -150,10 +150,10 @@ Description
 Type
 :     `array`
 
-### .status.components.refs[].conditions[] {id="_statuscomponentsrefsconditions"}
+### .status.components.refs[].conditions[] {id="_status_components_refs_conditions_2"}
 
 Description
-:   Condition represent the latest available observations of an component’s state.
+:   Condition represent the latest available observations of an component's state.
 
 
 Type
@@ -169,7 +169,7 @@ Required
 | `lastTransitionTime` | `string` | Last time the condition transitioned from one status to another. |
 | `lastUpdateTime` | `string` | Last time the condition was probed |
 | `message` | `string` | A human readable message indicating details about the transition. |
-| `reason` | `string` | The reason for the condition’s last transition. |
+| `reason` | `string` | The reason for the condition's last transition. |
 | `status` | `string` | Status of the condition, one of True, False, Unknown. |
 | `type` | `string` | Type of condition. |
 
@@ -191,7 +191,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified Operator
     *   `PUT`: replace status of the specified Operator
 
-### /apis/operators.coreos.com/v1/operators {id="_apisoperatorscoreoscomv1operators"}
+### /apis/operators.coreos.com/v1/operators {id="_apisoperators_coreos_comv1operators"}
 
 
 HTTP method
@@ -253,7 +253,7 @@ Description
 | 202 - Accepted | [`Operator`](/rest_api/operatorhub_apis/operator-operators-coreos-com-v1#operator-operators-coreos-com-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operators.coreos.com/v1/operators/{{ name }} {id="_apisoperatorscoreoscomv1operators_name"}
+### /apis/operators.coreos.com/v1/operators/{{ name }} {asciidoc-title="/apis/operators.coreos.com/v1/operators/{{ name }}"}
 
 **Global path parameters**
 
@@ -349,7 +349,7 @@ Description
 | 201 - Created | [`Operator`](/rest_api/operatorhub_apis/operator-operators-coreos-com-v1#operator-operators-coreos-com-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operators.coreos.com/v1/operators/{{ name }}/status {id="_apisoperatorscoreoscomv1operators_name_status"}
+### /apis/operators.coreos.com/v1/operators/{{ name }}/status {asciidoc-title="/apis/operators.coreos.com/v1/operators/{{ name }}/status"}
 
 **Global path parameters**
 

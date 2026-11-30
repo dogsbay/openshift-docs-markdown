@@ -19,7 +19,7 @@
 
     :::important
 
-    Because increasing the load generates CPU intensive calculations, the page can become unresponsive. This is an expected response. Click **Increase the Load** only once. For more information about the process, see the [microservice’s GitHub repository](https://github.com/openshift-cs/ostoy/blob/master/microservice/app.js#L32). 
+    Because increasing the load generates CPU intensive calculations, the page can become unresponsive. This is an expected response. Click **Increase the Load** only once. For more information about the process, see the [microservice's GitHub repository](https://github.com/openshift-cs/ostoy/blob/master/microservice/app.js#L32). 
     
     :::
 
@@ -37,7 +37,7 @@
 
 Check your pod counts with one of the following methods:
 
-*   In the OSToy application’s web UI, see the remote pods box:
+*   In the OSToy application's web UI, see the remote pods box:
     ![HPA Main](/images/deploy-scale-hpa-mainpage.png)
 
     Because there is only one pod, increasing the workload should trigger an increase of pods.

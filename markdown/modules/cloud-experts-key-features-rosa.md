@@ -13,11 +13,11 @@ The following sections show the key features of using {{ product_title }}. {{ pr
 *   **Optimized clusters:** Choose from memory-optimized, compute-optimized, or general purpose EC2 instance types with clusters sized to meet your needs.
 *   **Global availability:** Refer to the _Additional Resources_ for information on availability regions.
 
-## {{ product_title }} and Kubernetes {id="_product_title_and_kubernetes"}
+## {{ product_title }} and Kubernetes {asciidoc-title="{{ product_title }} and Kubernetes"}
 In {{ product_title }}, everything you need to deploy and manage containers is bundled, including container management, Operators, networking, load balancing, service mesh, CI/CD, firewall, monitoring, registry, authentication, and authorization capabilities. These components are tested together for unified operations as a complete platform. Automated cluster operations, including over-the-air platform upgrades, further enhance your Kubernetes experience.
 
 ## Basic responsibilities {id="_basic_responsibilities"}
-In general, cluster deployment and upkeep is Red&#160;Hat’s or AWS’s responsibility, while applications, users, and data is the customer’s responsibility.
+In general, cluster deployment and upkeep is Red&#160;Hat's or AWS's responsibility, while applications, users, and data is the customer's responsibility.
 
 ## Roadmap and feature requests {id="_roadmap_and_feature_requests"}
 Visit the [{{ product_title }} roadmap](https://github.com/openshift-cs/managed-openshift/projects/2) to stay up-to-date with the status of features currently in development. Open a new issue if you have any suggestions for the product team.
@@ -29,7 +29,7 @@ See the _Additional Resources_ for the product regional availability page for an
 {{ product_title }} is currently compliant with SOC-2 type 2, SOC 3, ISO-27001, ISO 27017, ISO 27018, HIPAA, GDPR, and PCI-DSS. We are also currently working towards FedRAMP High.
 
 ## Administrators {id="_administrators"}
-A {{ product_title }} customer’s administrator can manage users and quotas in addition to accessing all user-created projects.
+A {{ product_title }} customer's administrator can manage users and quotas in addition to accessing all user-created projects.
 
 ## OpenShift versions and upgrades {id="_openshift_versions_and_upgrades"}
 {{ product_title }} is a managed service which is based on OpenShift Container Platform. You can view the current version and life cycle dates in the _Additional resources_.

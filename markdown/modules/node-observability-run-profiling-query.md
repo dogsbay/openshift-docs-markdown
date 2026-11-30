@@ -56,7 +56,7 @@ You can request only one profiling query at any point of time.
 
 
     The profiling query is complete once the status is `True` and type is `Finished`.
-1.  Retrieve the profiling data from the container’s `/run/node-observability` path by running the following bash script:
+1.  Retrieve the profiling data from the container's `/run/node-observability` path by running the following bash script:
     ```bash
     for a in $(oc get nodeobservabilityrun nodeobservabilityrun -o yaml | yq .status.agents[].name); do
       echo "agent ${a}"

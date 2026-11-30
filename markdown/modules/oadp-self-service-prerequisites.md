@@ -7,5 +7,5 @@ Configure your cluster environment to enable {{ oadp_short }} Self-Service backu
 *   The cluster administrator has completed the following tasks:
     *   Created a namespace `admin` user account.
     *   Created a namespace for the namespace `admin` user.
-    *   Assigned appropriate privileges for the namespace admin user’s namespace. This ensures that the namespace admin user is authorized to access and perform backup and restore operations in their assigned namespace.
+    *   Assigned appropriate privileges for the namespace admin user's namespace. This ensures that the namespace admin user is authorized to access and perform backup and restore operations in their assigned namespace.
 *   Optionally, the cluster administrator can create a `NonAdminBackupStorageLocation` (NABSL) CR for the namespace `admin` user.

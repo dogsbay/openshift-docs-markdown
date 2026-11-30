@@ -10,9 +10,9 @@ You can customize a developer catalog by using the form view in the Web Console.
 
 **Procedure**
 
-1.  In the **Administrator** perspective, navigate to **Administration** → **Cluster Settings**.
+1.  In the **Administrator** perspective, navigate to **Administration** -> **Cluster Settings**.
 1.  Select the **Configuration** tab and click the **Console (operator.openshift.io)** resource.
-1.  Click **Actions** → **Customize**.
+1.  Click **Actions** -> **Customize**.
 1.  Enable or disable items in the **Pre-pinned navigation items**, **Add page**, and **Developer Catalog** sections.
 
     **Verification**

@@ -30,9 +30,9 @@ apiVersion: olm.operatorframework.io/v1
 ```
 Installs the latest release that can be resolved from the specified channel. Updates to the channel are automatically installed. Specify the value of the `channels` parameter as an array. This field is optional
 
-If you specify the Operator or extension’s target version in the CR, {{ olmv1 }} installs the specified version. When the target version is specified in the CR, {{ olmv1 }} does not change the target version when updates are published to the catalog.
+If you specify the Operator or extension's target version in the CR, {{ olmv1 }} installs the specified version. When the target version is specified in the CR, {{ olmv1 }} does not change the target version when updates are published to the catalog.
 
-If you want to update the version of the Operator that is installed on the cluster, you must manually edit the Operator’s CR. Specifying an Operator’s target version pins the Operator’s version to the specified release.
+If you want to update the version of the Operator that is installed on the cluster, you must manually edit the Operator's CR. Specifying an Operator's target version pins the Operator's version to the specified release.
 
 ```yaml title="Example CR with the target version specified"
 apiVersion: olm.operatorframework.io/v1

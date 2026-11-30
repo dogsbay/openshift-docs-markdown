@@ -35,7 +35,7 @@ Use SSH only if you cannot connect to the node with the `oc debug` command.
     ```terminal
     $ oc debug node/<node_name>
     ```
-1.  Set `/host` as the root directory within the debug shell. The debug pod mounts the host’s root file system in `/host` within the pod. By changing the root directory to `/host`, you can run binaries contained in the host’s executable paths:
+1.  Set `/host` as the root directory within the debug shell. The debug pod mounts the host's root file system in `/host` within the pod. By changing the root directory to `/host`, you can run binaries contained in the host's executable paths:
     ```terminal
     # chroot /host
     ```

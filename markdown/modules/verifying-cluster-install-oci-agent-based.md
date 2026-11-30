@@ -54,19 +54,19 @@ Verify that your cluster was installed and is running effectively on {{ oci_dist
 
 **Procedure**
 
-*   After you deploy the compute instance on a self-managed node in your {{ product_title }} cluster, monitor the cluster’s status by choosing one of the following options:
+*   After you deploy the compute instance on a self-managed node in your {{ product_title }} cluster, monitor the cluster's status by choosing one of the following options:
     *   From the {{ product_title }} CLI, enter the following command:
         ```terminal
         $ ./openshift-install agent wait-for install-complete --log-level debug
         ```
 
         Check the status of the `rendezvous` host node that runs the bootstrap node.  After the host reboots, the host forms part of the cluster.
-    *   Use the `kubeconfig` API to check the status of various {{ product_title }} components. For the  `KUBECONFIG` environment variable, set the relative path of the cluster’s `kubeconfig` configuration file:
+    *   Use the `kubeconfig` API to check the status of various {{ product_title }} components. For the  `KUBECONFIG` environment variable, set the relative path of the cluster's `kubeconfig` configuration file:
         ```terminal
         $  export KUBECONFIG=~/auth/kubeconfig
         ```
 
-        Check the status of each of the cluster’s self-managed nodes. CCM applies a label to each node to designate the node as running in a cluster on {{ oci }}.
+        Check the status of each of the cluster's self-managed nodes. CCM applies a label to each node to designate the node as running in a cluster on {{ oci }}.
         ```terminal
         $ oc get nodes -A
         ```
@@ -77,7 +77,7 @@ Verify that your cluster was installed and is running effectively on {{ oci_dist
         main-2.private.agenttest.oraclevcn.com Ready  control-plane, master 15m v1.27.4+d7fa83f
         ```
 
-        Check the status of each of the cluster’s Operators, with the CCM Operator status being a good indicator that your cluster is running.
+        Check the status of each of the cluster's Operators, with the CCM Operator status being a good indicator that your cluster is running.
         ```terminal
         $ oc get co
         ```

@@ -30,7 +30,7 @@ Required
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
 | `labels` | `object (string)` | labels is a optional set of labels that are applied to every object during the Template to Config transformation. |
 | `message` | `string` | message is an optional instructional message that will be displayed when this template is instantiated. This field should inform the user how to utilize the newly created resources. Parameter substitution will be performed on the message before being displayed so that generated credentials and other parameters can be included in the output. |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `objects` | [`array (RawExtension)`](/rest_api/objects/index#io-k8s-apimachinery-pkg-runtime-RawExtension) | objects is an array of resources to include in this template. If a namespace value is hardcoded in the object, it will be removed during template instantiation, however if the namespace value is, or contains, a ${{ PARAMETER_REFERENCE }}, the resolved value after parameter substitution will be respected and the object will be created in that namespace. |
 | `parameters` | `array` | parameters is an optional array of Parameters used during the Template to Config transformation. |
 | `parameters[]` | `object` | Parameter defines a name/value variable that is to be processed during the Template to Config transformation. |
@@ -44,7 +44,7 @@ Description
 Type
 :     `array`
 
-### .parameters[] {id="_parameters"}
+### .parameters[] {id="_parameters_2"}
 
 Description
 :   Parameter defines a name/value variable that is to be processed during the Template to Config transformation.
@@ -91,7 +91,7 @@ The following API endpoints are available:
 *   `/apis/template.openshift.io/v1/watch/namespaces/{{ namespace }}/templates/{{ name }}`{minja}
     *   `GET`: watch changes to an object of kind Template. deprecated: use the &#x27;watch&#x27; parameter with a list operation instead, filtered to a single item with the &#x27;fieldSelector&#x27; parameter.
 
-### /apis/template.openshift.io/v1/templates {id="_apistemplateopenshiftiov1templates"}
+### /apis/template.openshift.io/v1/templates {id="_apistemplate_openshift_iov1templates"}
 
 
 HTTP method
@@ -108,7 +108,7 @@ Description
 | 200 - OK | [`TemplateList`](/rest_api/objects/index#com-github-openshift-api-template-v1-TemplateList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/template.openshift.io/v1/watch/templates {id="_apistemplateopenshiftiov1watchtemplates"}
+### /apis/template.openshift.io/v1/watch/templates {id="_apistemplate_openshift_iov1watchtemplates"}
 
 
 HTTP method
@@ -125,7 +125,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/template.openshift.io/v1/namespaces/{{ namespace }}/templates {id="_apistemplateopenshiftiov1namespaces_namespace_templates"}
+### /apis/template.openshift.io/v1/namespaces/{{ namespace }}/templates {asciidoc-title="/apis/template.openshift.io/v1/namespaces/{{ namespace }}/templates"}
 
 
 HTTP method
@@ -193,7 +193,7 @@ Description
 | 202 - Accepted | [`Template`](/rest_api/template_apis/template-template-openshift-io-v1#template-template-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/template.openshift.io/v1/watch/namespaces/{{ namespace }}/templates {id="_apistemplateopenshiftiov1watchnamespaces_namespace_templates"}
+### /apis/template.openshift.io/v1/watch/namespaces/{{ namespace }}/templates {asciidoc-title="/apis/template.openshift.io/v1/watch/namespaces/{{ namespace }}/templates"}
 
 
 HTTP method
@@ -210,7 +210,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/template.openshift.io/v1/namespaces/{{ namespace }}/templates/{{ name }} {id="_apistemplateopenshiftiov1namespaces_namespace_templates_name"}
+### /apis/template.openshift.io/v1/namespaces/{{ namespace }}/templates/{{ name }} {asciidoc-title="/apis/template.openshift.io/v1/namespaces/{{ namespace }}/templates/{{ name }}"}
 
 **Global path parameters**
 
@@ -307,7 +307,7 @@ Description
 | 201 - Created | [`Template`](/rest_api/template_apis/template-template-openshift-io-v1#template-template-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/template.openshift.io/v1/namespaces/{{ namespace }}/processedtemplates {id="_apistemplateopenshiftiov1namespaces_namespace_processedtemplates"}
+### /apis/template.openshift.io/v1/namespaces/{{ namespace }}/processedtemplates {asciidoc-title="/apis/template.openshift.io/v1/namespaces/{{ namespace }}/processedtemplates"}
 
 **Global query parameters**
 
@@ -339,7 +339,7 @@ Description
 | 202 - Accepted | [`Template`](/rest_api/template_apis/template-template-openshift-io-v1#template-template-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/template.openshift.io/v1/watch/namespaces/{{ namespace }}/templates/{{ name }} {id="_apistemplateopenshiftiov1watchnamespaces_namespace_templates_name"}
+### /apis/template.openshift.io/v1/watch/namespaces/{{ namespace }}/templates/{{ name }} {asciidoc-title="/apis/template.openshift.io/v1/watch/namespaces/{{ namespace }}/templates/{{ name }}"}
 
 **Global path parameters**
 

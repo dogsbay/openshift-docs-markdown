@@ -22,6 +22,6 @@ metadata:
 
 :::note
 
-Open ports are accessible on the pod’s default network IP, not its UDN network IP.
+Open ports are accessible on the pod's default network IP, not its UDN network IP.
 
 :::

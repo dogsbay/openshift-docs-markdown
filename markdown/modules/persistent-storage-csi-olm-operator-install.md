@@ -23,7 +23,7 @@ Install and configure the {{ FeatureName }} Container Storage Interface (CSI) Dr
 
 1.  Log in to the web console.
 1.  Install the {{ FeatureName }} CSI Operator:
-    1.  Click **Ecosystem** → **Software Catalog**.
+    1.  Click **Ecosystem** -> **Software Catalog**.
     1.  Locate the {{ FeatureName }} CSI Operator by typing **{{ FeatureName }} CSI** in the filter box.
     1.  Click the **{{ FeatureName }} CSI Driver Operator** button.
 

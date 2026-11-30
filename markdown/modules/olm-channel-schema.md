@@ -5,7 +5,7 @@ The `olm.channel` schema defines a channel within a package, the bundle entries 
 
 If a bundle entry represents an edge in multiple `olm.channel` blobs, it can only appear once per channel.
 
-It is valid for an entry’s `replaces` value to reference another bundle name that cannot be found in this catalog or another catalog. However, all other channel invariants must hold true, such as a channel not having multiple heads.
+It is valid for an entry's `replaces` value to reference another bundle name that cannot be found in this catalog or another catalog. However, all other channel invariants must hold true, such as a channel not having multiple heads.
 
 :::details{title="`olm.channel` schema"}
 ```go

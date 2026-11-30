@@ -5,12 +5,12 @@ Create an Amazon CloudFront distribution that directs traffic through AWS Web Ap
 
 **Procedure**
 
-1.  Retrieve the newly created custom ingress controller’s Network Load Balancer (NLB) hostname:
+1.  Retrieve the newly created custom ingress controller's Network Load Balancer (NLB) hostname:
     ```terminal
     $ NLB=$(oc -n openshift-ingress get service router-cloudfront-waf \
       -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')
     ```
-1.  Import your certificate into Amazon Certificate Manager, where `cert.pem` is your wildcard certificate, `fullchain.pem` is your wildcard certificate’s chain and `privkey.pem` is your wildcard certificate’s private key.
+1.  Import your certificate into Amazon Certificate Manager, where `cert.pem` is your wildcard certificate, `fullchain.pem` is your wildcard certificate's chain and `privkey.pem` is your wildcard certificate’s private key.
 
     :::note
 

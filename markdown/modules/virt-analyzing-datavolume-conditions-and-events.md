@@ -50,7 +50,7 @@ operation to fail, changing the Status from `True` to `False`.
     In the `Events` section, the `Reason` and `Message` contain additional
     troubleshooting information about the failed operation. In this example,
     the `Message` displays an inability to connect due to a `404`, listed in the
-    `Events` section’s first `Warning`.
+    `Events` section's first `Warning`.
 
     From this information, you conclude that an import operation was running,
     creating contention for other operations that are

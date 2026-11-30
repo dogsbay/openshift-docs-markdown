@@ -29,4 +29,4 @@ These instructions may not be complete, so consult the vendor or community provi
 
 **Result**
 
-After you have removed the third-party vSphere CSI Driver from the {{ product_title }} cluster, installation of Red Hat’s vSphere CSI Driver Operator automatically resumes, and any conditions that could block upgrades to {{ product_title }} 4.11, or later, are automatically removed. If you had existing vSphere CSI PV objects, their lifecycle is now managed by Red Hat’s vSphere CSI Driver Operator.
+After you have removed the third-party vSphere CSI Driver from the {{ product_title }} cluster, installation of Red Hat's vSphere CSI Driver Operator automatically resumes, and any conditions that could block upgrades to {{ product_title }} 4.11, or later, are automatically removed. If you had existing vSphere CSI PV objects, their lifecycle is now managed by Red Hat's vSphere CSI Driver Operator.

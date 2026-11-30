@@ -1,8 +1,8 @@
 # Managing allowed secrets {id="service-accounts-managing-secrets_{{ context }}"}
 
-You can use the service account’s secrets in your application’s pods for:
+You can use the service account's secrets in your application's pods for:
 
-*   Image pull secrets, providing credentials used to pull images for the pod’s containers
+*   Image pull secrets, providing credentials used to pull images for the pod's containers
 *   Mountable secrets, injecting the contents of secrets into containers as files
 
 **Procedure**
@@ -14,12 +14,12 @@ You can use the service account’s secrets in your application’s pods for:
 
     secret/<secret_name>
     ```
-1.  To allow a secret to be used as an image pull secret by a service account’s
+1.  To allow a secret to be used as an image pull secret by a service account's
 pods, run:
     ```
     $ oc secrets link --for=pull <serviceaccount-name> <secret-name>
     ```
-1.  To allow a secret to be mounted by a service account’s pods, run:
+1.  To allow a secret to be mounted by a service account's pods, run:
     ```
     $ oc secrets link --for=mount <serviceaccount-name> <secret-name>
     ```

@@ -22,7 +22,7 @@ The documentation for installer-provisioned installation on cloud providers is b
 
 {% endif %}
 {% if openshift_origin %}
-    # Additional requirements for installing {{ sno_okd }} on a cloud provider {id="_additional_requirements_for_installing_sno_okd_on_a_cloud_provider"}
+    # Additional requirements for installing {{ sno_okd }} on a cloud provider {asciidoc-title="Additional requirements for installing {{ sno_okd }} on a cloud provider"}
 
 Compared to installing a high-availability cluster, there are additional requirements for installing {{ sno_okd }}. {._abstract}
 

@@ -79,7 +79,7 @@ You must create a domain zone in CIS in the same account as your cluster. You mu
         :::
 
 1.  Open the CIS web console, navigate to the **Overview** page, and note your CIS name servers. These name servers are used in the next step. For more information, see "CIS web console".
-1.  Configure the name servers for your domains or subdomains at the domain’s registrar or DNS provider. For more information, see the {{ ibm_cloud_name }} documentation for "Configuring name servers".
+1.  Configure the name servers for your domains or subdomains at the domain's registrar or DNS provider. For more information, see the {{ ibm_cloud_name }} documentation for "Configuring name servers".
 
 {% if context == "installing-ibm-cloud-account-power-vs" %}
 {%- set ibm_power_vs = "" -%}

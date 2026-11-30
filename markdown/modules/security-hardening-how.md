@@ -23,7 +23,7 @@ Although bare metal {{ op_system }} installations are more difficult, they offer
 
 ## Hardening during installation {id="security-harden-during-installation_{{ context }}"}
 
-You can interrupt the {{ product_title }} installation process and change Ignition configs. Through Ignition configs, you can add your own files and systemd services to the {{ op_system }} nodes. You can also make some basic security-related changes to the `install-config.yaml` file used for installation. Contents added in this way are available at each node’s first boot.
+You can interrupt the {{ product_title }} installation process and change Ignition configs. Through Ignition configs, you can add your own files and systemd services to the {{ op_system }} nodes. You can also make some basic security-related changes to the `install-config.yaml` file used for installation. Contents added in this way are available at each node's first boot.
 
 ## Hardening after the cluster is running {id="security-harden-after-installation_{{ context }}"}
 After the {{ product_title }} cluster is up and running, there are several ways to apply hardening features to {{ op_system }}:

@@ -26,7 +26,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | EgressServiceSpec defines the desired state of EgressService |
 | `status` | `object` | EgressServiceStatus defines the observed state of EgressService |
 
@@ -42,16 +42,16 @@ Type
 | Property | Type | Description |
 | --- | --- | --- |
 | `network` | `string` | The network which this service should send egress and corresponding ingress replies to. This is typically implemented as VRF mapping, representing a numeric id or string name of a routing table which by omission uses the default host routing. |
-| `nodeSelector` | `object` | Allows limiting the nodes that can be selected to handle the service’s traffic when sourceIPBy=LoadBalancerIP. When present only a node whose labels match the specified selectors can be selected for handling the service’s traffic. When it is not specified any node in the cluster can be chosen to manage the service’s traffic. |
+| `nodeSelector` | `object` | Allows limiting the nodes that can be selected to handle the service's traffic when sourceIPBy=LoadBalancerIP. When present only a node whose labels match the specified selectors can be selected for handling the service's traffic. When it is not specified any node in the cluster can be chosen to manage the service's traffic. |
 | `sourceIPBy` | `string` | Determines the source IP of egress traffic originating from the pods backing the LoadBalancer Service. When `LoadBalancerIP` the source IP is set to its LoadBalancer ingress IP. When `Network` the source IP is set according to the interface of the Network, leveraging the masquerade rules that are already in place. Typically these rules specify SNAT to the IP of the outgoing interface, which means the packet will typically leave with the IP of the node. |
 
-### .spec.nodeSelector {id="_specnodeselector"}
+### .spec.nodeSelector {id="_spec_nodeselector"}
 
 Description
-:   Allows limiting the nodes that can be selected to handle the service’s traffic when sourceIPBy=LoadBalancerIP.
+:   Allows limiting the nodes that can be selected to handle the service's traffic when sourceIPBy=LoadBalancerIP.
     When present only a node whose labels match the specified selectors can be selected
-    for handling the service’s traffic.
-    When it is not specified any node in the cluster can be chosen to manage the service’s traffic.
+    for handling the service's traffic.
+    When it is not specified any node in the cluster can be chosen to manage the service's traffic.
 
 
 Type
@@ -63,7 +63,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.nodeSelector.matchExpressions {id="_specnodeselectormatchexpressions"}
+### .spec.nodeSelector.matchExpressions {id="_spec_nodeselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -72,7 +72,7 @@ Description
 Type
 :     `array`
 
-### .spec.nodeSelector.matchExpressions[] {id="_specnodeselectormatchexpressions"}
+### .spec.nodeSelector.matchExpressions[] {id="_spec_nodeselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -90,7 +90,7 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
 ### .status {id="_status"}
@@ -108,7 +108,7 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `host` | `string` | The name of the node selected to handle the service’s traffic. In case sourceIPBy=Network the field will be set to "ALL". |
+| `host` | `string` | The name of the node selected to handle the service's traffic. In case sourceIPBy=Network the field will be set to "ALL". |
 
 ## API endpoints {id="_api_endpoints"}
 
@@ -130,7 +130,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified EgressService
     *   `PUT`: replace status of the specified EgressService
 
-### /apis/k8s.ovn.org/v1/egressservices {id="_apisk8sovnorgv1egressservices"}
+### /apis/k8s.ovn.org/v1/egressservices {id="_apisk8s_ovn_orgv1egressservices"}
 
 
 HTTP method
@@ -147,7 +147,7 @@ Description
 | 200 - OK | [`EgressServiceList`](/rest_api/objects/index#org-ovn-k8s-v1-EgressServiceList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.ovn.org/v1/namespaces/{{ namespace }}/egressservices {id="_apisk8sovnorgv1namespaces_namespace_egressservices"}
+### /apis/k8s.ovn.org/v1/namespaces/{{ namespace }}/egressservices {asciidoc-title="/apis/k8s.ovn.org/v1/namespaces/{{ namespace }}/egressservices"}
 
 
 HTTP method
@@ -209,7 +209,7 @@ Description
 | 202 - Accepted | [`EgressService`](/rest_api/network_apis/egressservice-k8s-ovn-org-v1#egressservice-k8s-ovn-org-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.ovn.org/v1/namespaces/{{ namespace }}/egressservices/{{ name }} {id="_apisk8sovnorgv1namespaces_namespace_egressservices_name"}
+### /apis/k8s.ovn.org/v1/namespaces/{{ namespace }}/egressservices/{{ name }} {asciidoc-title="/apis/k8s.ovn.org/v1/namespaces/{{ namespace }}/egressservices/{{ name }}"}
 
 **Global path parameters**
 
@@ -305,7 +305,7 @@ Description
 | 201 - Created | [`EgressService`](/rest_api/network_apis/egressservice-k8s-ovn-org-v1#egressservice-k8s-ovn-org-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.ovn.org/v1/namespaces/{{ namespace }}/egressservices/{{ name }}/status {id="_apisk8sovnorgv1namespaces_namespace_egressservices_name_status"}
+### /apis/k8s.ovn.org/v1/namespaces/{{ namespace }}/egressservices/{{ name }}/status {asciidoc-title="/apis/k8s.ovn.org/v1/namespaces/{{ namespace }}/egressservices/{{ name }}/status"}
 
 **Global path parameters**
 

@@ -26,7 +26,7 @@ Required
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `data` | [`RawExtension`](/rest_api/objects/index#io-k8s-apimachinery-pkg-runtime-RawExtension) | Data is the serialized representation of the state. |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `revision` | `integer` | Revision indicates the revision of the state represented by Data. |
 
 ## API endpoints {id="_api_endpoints"}
@@ -85,7 +85,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/namespaces/{{ namespace }}/controllerrevisions {id="_apisappsv1namespaces_namespace_controllerrevisions"}
+### /apis/apps/v1/namespaces/{{ namespace }}/controllerrevisions {asciidoc-title="/apis/apps/v1/namespaces/{{ namespace }}/controllerrevisions"}
 
 
 HTTP method
@@ -153,7 +153,7 @@ Description
 | 202 - Accepted | [`ControllerRevision`](/rest_api/metadata_apis/controllerrevision-apps-v1#controllerrevision-apps-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/watch/namespaces/{{ namespace }}/controllerrevisions {id="_apisappsv1watchnamespaces_namespace_controllerrevisions"}
+### /apis/apps/v1/watch/namespaces/{{ namespace }}/controllerrevisions {asciidoc-title="/apis/apps/v1/watch/namespaces/{{ namespace }}/controllerrevisions"}
 
 
 HTTP method
@@ -170,7 +170,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/namespaces/{{ namespace }}/controllerrevisions/{{ name }} {id="_apisappsv1namespaces_namespace_controllerrevisions_name"}
+### /apis/apps/v1/namespaces/{{ namespace }}/controllerrevisions/{{ name }} {asciidoc-title="/apis/apps/v1/namespaces/{{ namespace }}/controllerrevisions/{{ name }}"}
 
 **Global path parameters**
 
@@ -267,7 +267,7 @@ Description
 | 201 - Created | [`ControllerRevision`](/rest_api/metadata_apis/controllerrevision-apps-v1#controllerrevision-apps-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/watch/namespaces/{{ namespace }}/controllerrevisions/{{ name }} {id="_apisappsv1watchnamespaces_namespace_controllerrevisions_name"}
+### /apis/apps/v1/watch/namespaces/{{ namespace }}/controllerrevisions/{{ name }} {asciidoc-title="/apis/apps/v1/watch/namespaces/{{ namespace }}/controllerrevisions/{{ name }}"}
 
 **Global path parameters**
 

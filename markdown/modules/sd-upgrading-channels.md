@@ -25,7 +25,7 @@ By moving from channel groups to channels, you can have more control over your c
 
 :::important
 
-The channel group option is being deprecated. If you set a channel group only, {{ product_title }} will default to preserving the current channel’s target version. For example, a `stable-4.20` cluster moving to the `eus` channel group will use the `eus-4.20` channel by default, if the current cluster version is a member of the `eus-4.20` channel.
+The channel group option is being deprecated. If you set a channel group only, {{ product_title }} will default to preserving the current channel's target version. For example, a `stable-4.20` cluster moving to the `eus` channel group will use the `eus-4.20` channel by default, if the current cluster version is a member of the `eus-4.20` channel.
 
 :::
 
@@ -43,7 +43,7 @@ The process for updating your cluster is based on the updates that are available
     If you select `stable-4.21`, the available updates might be 4.19.14, 4.19.17, 4.19.20, 4.19.23, 4.19.27, 4.20.0, 4.20.3, 4.20.4, 4.20.6, 4.20.7, with all the z-stream or patch updates displayed right through to the y+2 version of 4.21.0.
 
 {% if openshift_rosa or openshift_rosa_hcp %}
-You can change your cluster’s channel either through the Cluster Overview → Details page in the web console or by using the `rosa edit cluster` command in {{ rosa_cli }}.
+You can change your cluster's channel either through the Cluster Overview → Details page in the web console or by using the `rosa edit cluster` command in {{ rosa_cli }}.
 {% endif %}
 
 When you have set the channel and an update is initiated, the Cluster Version Operator (CVO) retrieves the target release image and begins applying the changes to the cluster.

@@ -54,7 +54,7 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `nodeSelector` | `object (string)` | nodeSelector lists labels that must be present on nodes that support this RuntimeClass. Pods using this RuntimeClass can only be scheduled to a node matched by this selector. The RuntimeClass nodeSelector is merged with a pod’s existing nodeSelector. Any conflicts will cause the pod to be rejected in admission. |
+| `nodeSelector` | `object (string)` | nodeSelector lists labels that must be present on nodes that support this RuntimeClass. Pods using this RuntimeClass can only be scheduled to a node matched by this selector. The RuntimeClass nodeSelector is merged with a pod's existing nodeSelector. Any conflicts will cause the pod to be rejected in admission. |
 | `tolerations` | [`array (Toleration)`](/rest_api/objects/index#io-k8s-api-core-v1-Toleration) | tolerations are appended (excluding duplicates) to pods running with this RuntimeClass during admission, effectively unioning the set of nodes tolerated by the pod and the RuntimeClass. |
 
 ## API endpoints {id="_api_endpoints"}
@@ -75,7 +75,7 @@ The following API endpoints are available:
 *   `/apis/node.k8s.io/v1/watch/runtimeclasses/{{ name }}`{minja}
     *   `GET`: watch changes to an object of kind RuntimeClass. deprecated: use the &#x27;watch&#x27; parameter with a list operation instead, filtered to a single item with the &#x27;fieldSelector&#x27; parameter.
 
-### /apis/node.k8s.io/v1/runtimeclasses {id="_apisnodek8siov1runtimeclasses"}
+### /apis/node.k8s.io/v1/runtimeclasses {id="_apisnode_k8s_iov1runtimeclasses"}
 
 
 HTTP method
@@ -143,7 +143,7 @@ Description
 | 202 - Accepted | [`RuntimeClass`](/rest_api/node_apis/runtimeclass-node-k8s-io-v1#runtimeclass-node-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/node.k8s.io/v1/watch/runtimeclasses {id="_apisnodek8siov1watchruntimeclasses"}
+### /apis/node.k8s.io/v1/watch/runtimeclasses {id="_apisnode_k8s_iov1watchruntimeclasses"}
 
 
 HTTP method
@@ -160,7 +160,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/node.k8s.io/v1/runtimeclasses/{{ name }} {id="_apisnodek8siov1runtimeclasses_name"}
+### /apis/node.k8s.io/v1/runtimeclasses/{{ name }} {asciidoc-title="/apis/node.k8s.io/v1/runtimeclasses/{{ name }}"}
 
 **Global path parameters**
 
@@ -257,7 +257,7 @@ Description
 | 201 - Created | [`RuntimeClass`](/rest_api/node_apis/runtimeclass-node-k8s-io-v1#runtimeclass-node-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/node.k8s.io/v1/watch/runtimeclasses/{{ name }} {id="_apisnodek8siov1watchruntimeclasses_name"}
+### /apis/node.k8s.io/v1/watch/runtimeclasses/{{ name }} {asciidoc-title="/apis/node.k8s.io/v1/watch/runtimeclasses/{{ name }}"}
 
 **Global path parameters**
 

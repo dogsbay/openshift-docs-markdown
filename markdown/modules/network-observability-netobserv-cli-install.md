@@ -39,7 +39,7 @@ You can use `podman` or `docker` to run the installation commands. This procedur
     $ podman cp netobserv-cli:/oc-netobserv .
     $ podman rm netobserv-cli
     ```
-1.  Move the extracted file to a directory that is on the system’s `PATH`, such as `/usr/local/bin/`, by running the following command:
+1.  Move the extracted file to a directory that is on the system's `PATH`, such as `/usr/local/bin/`, by running the following command:
     ```terminal
     $ sudo mv oc-netobserv /usr/local/bin/
     ```

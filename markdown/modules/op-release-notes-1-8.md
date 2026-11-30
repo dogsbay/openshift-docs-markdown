@@ -213,7 +213,7 @@ In addition to the fixes and stability improvements, the following sections high
 *   In {{ pipelines_title }} 1.8, the `timeout` field in `PipelineRun` has been deprecated. Instead, use the `PipelineRun.Timeouts` field, which is now promoted from an alpha feature to a stable feature.
 
     Because this feature is available by default, you no longer need to set the `pipeline.enable-api-fields` field to `alpha` in the `TektonConfig` custom resource definition.
-*   In {{ pipelines_title }} 1.8, `init` containers are omitted from the `LimitRange` object’s default request calculations.
+*   In {{ pipelines_title }} 1.8, `init` containers are omitted from the `LimitRange` object's default request calculations.
 
 ## Known issues {id="known-issues-1-8_{{ context }}"}
 

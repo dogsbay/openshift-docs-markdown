@@ -7,7 +7,7 @@ title: Enabling direct authentication with an external OIDC identity provider
 # Enabling direct authentication with an external OIDC identity provider {id="external-auth"}
 {%- set context = "external-auth" %}
 
-Configure {{ product_title }} to use an external OpenID Connect (OIDC) identity provider directly for token-based authentication, replacing the built-in OAuth server with your organization’s existing identity infrastructure. {._abstract}
+Configure {{ product_title }} to use an external OpenID Connect (OIDC) identity provider directly for token-based authentication, replacing the built-in OAuth server with your organization's existing identity infrastructure. {._abstract}
 
 {% leveloffset +1 %}{% include "./modules/external-auth-about.md" %}{% endleveloffset %}
 

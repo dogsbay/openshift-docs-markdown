@@ -5,7 +5,7 @@ Deploy a custom `AlertingRule` and `FlowMetric` configuration to monitor TCP fla
 
 **Procedure**
 
-1.  In the web console, navigate to **Ecosystem** → **Installed Operators**.
+1.  In the web console, navigate to **Ecosystem** -> **Installed Operators**.
 1.  In the **Provided APIs** heading for the **NetObserv Operator**, select **FlowMetric**.
 1.  In the **Project**  dropdown list, select the project of the Network Observability Operator instance.
 1.  Click **Create FlowMetric**.
@@ -65,11 +65,11 @@ Deploy a custom `AlertingRule` and `FlowMetric` configuration to monitor TCP fla
     # ...
     ```
 
-    In this example, the threshold for the alert is `300`; however, you can adapt this value empirically. A threshold that is too low might produce false-positives, and if it’s too high it might miss actual attacks.
+    In this example, the threshold for the alert is `300`; however, you can adapt this value empirically. A threshold that is too low might produce false-positives, and if it's too high it might miss actual attacks.
 
 **Verification**
 
 1.  In the web console, click **Manage Columns** in the **Network Traffic** table view and click **TCP flags**.
 1.  In the **Network Traffic** table view, filter on **TCP protocol SYN TCPFlag**. A large number of flows with the same **byteSize** indicates a SYN flood.
-1.  Go to **Observe** → **Alerting** and select the **Alerting Rules** tab.
+1.  Go to **Observe** -> **Alerting** and select the **Alerting Rules** tab.
 1.  Filter on **netobserv-synflood-in alert**. The alert should fire when SYN flooding occurs.

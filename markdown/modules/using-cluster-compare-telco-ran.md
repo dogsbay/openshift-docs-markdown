@@ -2,7 +2,7 @@
 
 # Comparing a cluster with the telco RAN DU reference configuration {id="using-cluster-compare-telco-ran_{{ context }}"}
 
-After you deploy a telco RAN DU cluster, you can use the `cluster-compare` plugin to assess the cluster’s compliance with the telco RAN DU reference design specifications (RDS).  {._abstract}
+After you deploy a telco RAN DU cluster, you can use the `cluster-compare` plugin to assess the cluster's compliance with the telco RAN DU reference design specifications (RDS).  {._abstract}
 
 The `cluster-compare` plugin is an OpenShift CLI (`oc`) plugin. The plugin uses a telco RAN DU reference configuration to validate the cluster with the telco RAN DU custom resources (CRs).
 

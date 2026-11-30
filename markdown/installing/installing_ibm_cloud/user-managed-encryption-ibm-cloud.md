@@ -11,7 +11,7 @@ By default, {{ product_title }} uses provider-managed encryption to secure the r
 
 You can specify that:
 
-*   The same root key applies to all cluster machines by specifying the key as part of the cluster’s default machine configuration. All managed storage classes are updated with this key, so data volumes provisioned after installation are also encrypted by using this key.
+*   The same root key applies to all cluster machines by specifying the key as part of the cluster's default machine configuration. All managed storage classes are updated with this key, so data volumes provisioned after installation are also encrypted by using this key.
 *   Separate root keys apply to the control plane and compute machine pools.
 
 When you bring your own root key, you change the `install-config.yaml` file to specify the Cloud Resource Name (CRN) of the root key by using the `encryptionKey` parameter.

@@ -18,7 +18,7 @@ After downloading the image from the resultant URL, you can import the image int
 
 ## Networking requirements {id="installation-ibm-powervc-infra-requirements-networking_{{ context }}"}
 
-## {{ ibm_power_vc_name }} network {id="_ibm_power_vc_name_network"}
+## {{ ibm_power_vc_name }} network {asciidoc-title="{{ ibm_power_vc_name }} network"}
 Installation requires at least one PowerVC network. Ideally the network should be dedicated to your {{ product_title }} cluster and not shared with other workloads.
 
 IBM recommends that the network is set as a DHCP network in {{ ibm_power_vc_name }}. You must have a DHCP server set up to assign addresses for this network. When using this type of network, {{ ibm_power_vc_name }} is not aware of the IP address that is assigned to the created servers.

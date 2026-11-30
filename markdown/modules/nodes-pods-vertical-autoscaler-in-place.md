@@ -6,7 +6,7 @@ The Vertical Pod Autoscaler Operator (VPA) contains an optional `InPlaceOrRecrea
 If an in-place resize is not possible, the VPA falls back to the `Recreate` mode and restarts the pod in order to update the resources. When in `InPlaceOrRecreate` mode, the VPA falls back to always recreating pods in the following scenarios:
 
 *   The in-place update is considered _infeasible_ for reasons including the following reasons:
-    *   The requested resources exceed the node’s total capacity.
+    *   The requested resources exceed the node's total capacity.
     *   The pod is a static pod.
     *   The containers has swap enabled.
     *   The pod is managed by a static `cpuManagerPolicy` or `memoryManagerPolicy` parameter.

@@ -10,7 +10,7 @@ Oversubscribing the physical resources on a node affects resource guarantees the
 
 Some of the tested maximums are stretched only in a single dimension. They will vary when many objects are running on the cluster.
 
-The numbers noted in this documentation are based on Red Hat’s test methodology, setup, configuration, and tunings. These numbers can vary based on your own individual setup and environments.
+The numbers noted in this documentation are based on Red Hat's test methodology, setup, configuration, and tunings. These numbers can vary based on your own individual setup and environments.
 
 :::
 
@@ -21,7 +21,7 @@ While planning your environment, determine how many pods are expected to fit per
 required pods per cluster / pods per node = total number of nodes needed
 ```
 
-The default maximum number of pods per node is 250. However, the number of pods that fit on a node is dependent on the application itself. Consider the application’s memory, CPU, and storage requirements, as described in "How to plan your environment according to application requirements".
+The default maximum number of pods per node is 250. However, the number of pods that fit on a node is dependent on the application itself. Consider the application's memory, CPU, and storage requirements, as described in "How to plan your environment according to application requirements".
 
 
 Example scenario

@@ -2,7 +2,7 @@
 
 # Configuring manual matching between CRs and templates {id="cluster-compare-manual-match_{{ context }}"}
 
-In some cases, the `cluster-compare` plugin’s default matching might not work as expected. You can manually define how a custom resource (CR) maps to a template by using a user configuration file. {._abstract}
+In some cases, the `cluster-compare` plugin's default matching might not work as expected. You can manually define how a custom resource (CR) maps to a template by using a user configuration file. {._abstract}
 
 By default, the plugin maps a CR to a template based on the `apiversion`, `kind`, `name`, and `namespace` fields. However, multiple templates might match a single CR. For example, this can occur in the following scenarios:
 

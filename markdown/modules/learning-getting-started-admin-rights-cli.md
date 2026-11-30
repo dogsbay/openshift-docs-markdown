@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Using the {{ rosa_cli }} {id="learning-getting-started-admin-rights-cli_{{ context }}"}
 
-To allow specific users to manage your environment, you can use the {{ rosa_cli }} to grant administrative access to your user roles. Assigning these permissions ensures that authorized team members can effectively configure and monitor your cluster’s resources. {._abstract}
+To allow specific users to manage your environment, you can use the {{ rosa_cli }} to grant administrative access to your user roles. Assigning these permissions ensures that authorized team members can effectively configure and monitor your cluster's resources. {._abstract}
 
 Red&#160;Hat offers two types of admin privileges:
 

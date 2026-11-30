@@ -25,7 +25,7 @@ You can configure full physical core allocation by modifying the `cpuManagerPoli
     ```
     *   You must set the `cpuManagerPolicy: static` policy to enable exclusive CPU allocation. This setting is a prerequisite for configuring the `cpuManagerPolicyOptions` settings.
     *   You must set the `full-pcpus-only: true` policy option so that the static CPU Manager policy only allocates full physical cores.
-    *   You must reserve 1 CPU for the system by setting `cpu: "1"` in the `kubeReserved` settings. This ensures that the cluster remains stable, by requiring that the system’s core functions always have access to the CPU that they need to work correctly.
+    *   You must reserve 1 CPU for the system by setting `cpu: "1"` in the `kubeReserved` settings. This ensures that the cluster remains stable, by requiring that the system's core functions always have access to the CPU that they need to work correctly.
 1.  Run the following command to apply the changes to the `KubeletConfig` CR:
     ```terminal
     $ oc apply -f <filename>.yaml

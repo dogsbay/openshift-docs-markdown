@@ -5,7 +5,7 @@ You can update the VirtIO drivers and the QEMU guest agent on a Windows virtual 
 
 **Prerequisites**
 
-*   The `container-native-virtualization/virtio-win` container disk must be attached to the VM as a SATA CD drive. You can mount the disk from the web console by selecting the **Mount Windows drivers disk** checkbox on the **Configuration** → **Storage** tab.
+*   The `container-native-virtualization/virtio-win` container disk must be attached to the VM as a SATA CD drive. You can mount the disk from the web console by selecting the **Mount Windows drivers disk** checkbox on the **Configuration** -> **Storage** tab.
 
 **Procedure**
 

@@ -33,7 +33,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec defines the specification of desired Service selection for target discovery by Prometheus. |
 | `status` | `object` | status defines the status subresource. It is under active development and is updated only when the "StatusForConfigurationResources" feature gate is enabled.<br>Most recent observed status of the ServiceMonitor. Read-only. More info: https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api-conventions.md#spec-and-status |
 
@@ -60,7 +60,7 @@ Required
 | `endpoints` | `array` | endpoints defines the list of endpoints part of this ServiceMonitor. Defines how to scrape metrics from Kubernetes [Endpoints](https://kubernetes.io/docs/concepts/services-networking/service/#endpoints) objects. In most cases, an Endpoints object is backed by a Kubernetes [Service](https://kubernetes.io/docs/concepts/services-networking/service/) object with the same name and labels. |
 | `endpoints[]` | `object` | Endpoint defines an endpoint serving Prometheus metrics to be scraped by Prometheus. |
 | `fallbackScrapeProtocol` | `string` | fallbackScrapeProtocol defines the protocol to use if a scrape returns blank, unparseable, or otherwise invalid Content-Type.<br>It requires Prometheus >= v3.0.0. |
-| `jobLabel` | `string` | jobLabel selects the label from the associated Kubernetes `Service` object which will be used as the `job` label for all metrics.<br>For example if `jobLabel` is set to `foo` and the Kubernetes `Service` object is labeled with `foo: bar`, then Prometheus adds the `job="bar"` label to all ingested metrics.<br>If the value of this field is empty or if the label doesn’t exist for the given Service, the `job` label of the metrics defaults to the name of the associated Kubernetes `Service`. |
+| `jobLabel` | `string` | jobLabel selects the label from the associated Kubernetes `Service` object which will be used as the `job` label for all metrics.<br>For example if `jobLabel` is set to `foo` and the Kubernetes `Service` object is labeled with `foo: bar`, then Prometheus adds the `job="bar"` label to all ingested metrics.<br>If the value of this field is empty or if the label doesn't exist for the given Service, the `job` label of the metrics defaults to the name of the associated Kubernetes `Service`. |
 | `keepDroppedTargets` | `integer` | keepDroppedTargets defines the per-scrape limit on the number of targets dropped by relabeling that will be kept in memory. 0 means no limit.<br>It requires Prometheus >= v2.47.0. |
 | `labelLimit` | `integer` | labelLimit defines the per-scrape limit on number of labels that will be accepted for a sample.<br>It requires Prometheus >= v2.27.0. |
 | `labelNameLengthLimit` | `integer` | labelNameLengthLimit defines the per-scrape limit on length of labels name that will be accepted for a sample.<br>It requires Prometheus >= v2.27.0. |
@@ -80,7 +80,7 @@ Required
 | `targetLabels` | `array (string)` | targetLabels defines the labels which are transferred from the associated Kubernetes `Service` object onto the ingested metrics. |
 | `targetLimit` | `integer` | targetLimit defines a limit on the number of scraped targets that will be accepted. |
 
-### .spec.attachMetadata {id="_specattachmetadata"}
+### .spec.attachMetadata {id="_spec_attachmetadata"}
 
 Description
 :   attachMetadata defines additional metadata which is added to the
@@ -97,7 +97,7 @@ Type
 | --- | --- | --- |
 | `node` | `boolean` | node when set to true, Prometheus attaches node metadata to the discovered targets.<br>The Prometheus service account must have the `list` and `watch` permissions on the `Nodes` objects. |
 
-### .spec.endpoints {id="_specendpoints"}
+### .spec.endpoints {id="_spec_endpoints"}
 
 Description
 :   endpoints defines the list of endpoints part of this ServiceMonitor.
@@ -108,7 +108,7 @@ Description
 Type
 :     `array`
 
-### .spec.endpoints[] {id="_specendpoints"}
+### .spec.endpoints[] {id="_spec_endpoints_2"}
 
 Description
 :   Endpoint defines an endpoint serving Prometheus metrics to be scraped by
@@ -127,7 +127,7 @@ Type
 | `enableHttp2` | `boolean` | enableHttp2 can be used to disable HTTP2. |
 | `filterRunning` | `boolean` | filterRunning when true, the pods which are not running (e.g. either in Failed or Succeeded state) are dropped during the target discovery.<br>If unset, the filtering is enabled.<br>More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-phase |
 | `followRedirects` | `boolean` | followRedirects defines whether the client should follow HTTP 3xx redirects. |
-| `honorLabels` | `boolean` | honorLabels defines when true the metric’s labels when they collide with the target’s labels. |
+| `honorLabels` | `boolean` | honorLabels defines when true the metric's labels when they collide with the target's labels. |
 | `honorTimestamps` | `boolean` | honorTimestamps defines whether Prometheus preserves the timestamps when exposed by the target. |
 | `interval` | `string` | interval at which Prometheus scrapes the metrics from the target.<br>If empty, Prometheus uses the global scrape interval. |
 | `metricRelabelings` | `array` | metricRelabelings defines the relabeling rules to apply to the samples before ingestion. |
@@ -143,15 +143,15 @@ Type
 | `proxyConnectHeader{}[]` | `object` | SecretKeySelector selects a key of a Secret. |
 | `proxyFromEnvironment` | `boolean` | proxyFromEnvironment defines whether to use the proxy configuration defined by environment variables (HTTP_PROXY, HTTPS_PROXY, and NO_PROXY).<br>It requires Prometheus >= v2.43.0, Alertmanager >= v0.25.0 or Thanos >= v0.32.0. |
 | `proxyUrl` | `string` | proxyUrl defines the HTTP proxy server to use. |
-| `relabelings` | `array` | relabelings defines the relabeling rules to apply the target’s metadata labels.<br>The Operator automatically adds relabelings for a few standard Kubernetes fields.<br>The original scrape job’s name is available via the `\__tmp_prometheus_job_name` label.<br>More info: https://prometheus.io/docs/prometheus/latest/configuration/configuration/#relabel_config |
+| `relabelings` | `array` | relabelings defines the relabeling rules to apply the target's metadata labels.<br>The Operator automatically adds relabelings for a few standard Kubernetes fields.<br>The original scrape job's name is available via the `\__tmp_prometheus_job_name` label.<br>More info: https://prometheus.io/docs/prometheus/latest/configuration/configuration/#relabel_config |
 | `relabelings[]` | `object` | RelabelConfig allows dynamic rewriting of the label set for targets, alerts, scraped samples and remote write samples.<br>More info: https://prometheus.io/docs/prometheus/latest/configuration/configuration/#relabel_config |
 | `scheme` | `string` | scheme defines the HTTP scheme to use when scraping the metrics. |
-| `scrapeTimeout` | `string` | scrapeTimeout defines the timeout after which Prometheus considers the scrape to be failed.<br>If empty, Prometheus uses the global scrape timeout unless it is less than the target’s scrape interval value in which the latter is used. The value cannot be greater than the scrape interval otherwise the operator will reject the resource. |
-| `targetPort` | `integer-or-string` | targetPort defines the name or number of the target port of the `Pod` object behind the Service. The port must be specified with the container’s port property. |
+| `scrapeTimeout` | `string` | scrapeTimeout defines the timeout after which Prometheus considers the scrape to be failed.<br>If empty, Prometheus uses the global scrape timeout unless it is less than the target's scrape interval value in which the latter is used. The value cannot be greater than the scrape interval otherwise the operator will reject the resource. |
+| `targetPort` | `integer-or-string` | targetPort defines the name or number of the target port of the `Pod` object behind the Service. The port must be specified with the container's port property. |
 | `tlsConfig` | `object` | tlsConfig defines TLS configuration used by the client. |
 | `trackTimestampsStaleness` | `boolean` | trackTimestampsStaleness defines whether Prometheus tracks staleness of the metrics that have an explicit timestamp present in scraped data. Has no effect if `honorTimestamps` is false.<br>It requires Prometheus >= v2.48.0. |
 
-### .spec.endpoints[].authorization {id="_specendpointsauthorization"}
+### .spec.endpoints[].authorization {id="_spec_endpoints_authorization"}
 
 Description
 :   authorization configures the Authorization header credentials used by
@@ -169,7 +169,7 @@ Type
 | `credentials` | `object` | credentials defines a key of a Secret in the namespace that contains the credentials for authentication. |
 | `type` | `string` | type defines the authentication type. The value is case-insensitive.<br>"Basic" is not a supported value.<br>Default: "Bearer" |
 
-### .spec.endpoints[].authorization.credentials {id="_specendpointsauthorizationcredentials"}
+### .spec.endpoints[].authorization.credentials {id="_spec_endpoints_authorization_credentials"}
 
 Description
 :   credentials defines a key of a Secret in the namespace that contains the credentials for authentication.
@@ -188,7 +188,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.endpoints[].basicAuth {id="_specendpointsbasicauth"}
+### .spec.endpoints[].basicAuth {id="_spec_endpoints_basicauth"}
 
 Description
 :   basicAuth defines the Basic Authentication credentials used by the
@@ -206,7 +206,7 @@ Type
 | `password` | `object` | password defines a key of a Secret containing the password for authentication. |
 | `username` | `object` | username defines a key of a Secret containing the username for authentication. |
 
-### .spec.endpoints[].basicAuth.password {id="_specendpointsbasicauthpassword"}
+### .spec.endpoints[].basicAuth.password {id="_spec_endpoints_basicauth_password"}
 
 Description
 :   password defines a key of a Secret containing the password for
@@ -226,7 +226,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.endpoints[].basicAuth.username {id="_specendpointsbasicauthusername"}
+### .spec.endpoints[].basicAuth.username {id="_spec_endpoints_basicauth_username"}
 
 Description
 :   username defines a key of a Secret containing the username for
@@ -246,7 +246,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.endpoints[].bearerTokenSecret {id="_specendpointsbearertokensecret"}
+### .spec.endpoints[].bearerTokenSecret {id="_spec_endpoints_bearertokensecret"}
 
 Description
 :   bearerTokenSecret defines a key of a Secret containing the bearer token
@@ -274,7 +274,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.endpoints[].metricRelabelings {id="_specendpointsmetricrelabelings"}
+### .spec.endpoints[].metricRelabelings {id="_spec_endpoints_metricrelabelings"}
 
 Description
 :   metricRelabelings defines the relabeling rules to apply to the
@@ -284,7 +284,7 @@ Description
 Type
 :     `array`
 
-### .spec.endpoints[].metricRelabelings[] {id="_specendpointsmetricrelabelings"}
+### .spec.endpoints[].metricRelabelings[] {id="_spec_endpoints_metricrelabelings_2"}
 
 Description
 :   RelabelConfig allows dynamic rewriting of the label set for targets, alerts,
@@ -307,7 +307,7 @@ Type
 | `sourceLabels` | `array (string)` | sourceLabels defines the source labels select values from existing labels. Their content is concatenated using the configured Separator and matched against the configured regular expression. |
 | `targetLabel` | `string` | targetLabel defines the label to which the resulting string is written in a replacement.<br>It is mandatory for `Replace`, `HashMod`, `Lowercase`, `Uppercase`, `KeepEqual` and `DropEqual` actions.<br>Regex capture groups are available. |
 
-### .spec.endpoints[].oauth2 {id="_specendpointsoauth2"}
+### .spec.endpoints[].oauth2 {id="_spec_endpoints_oauth2"}
 
 Description
 :   oauth2 defines the OAuth2 settings used by the client.
@@ -330,8 +330,8 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `clientId` | `object` | clientId defines a key of a Secret or ConfigMap containing the OAuth2 client’s ID. |
-| `clientSecret` | `object` | clientSecret defines a key of a Secret containing the OAuth2 client’s secret. |
+| `clientId` | `object` | clientId defines a key of a Secret or ConfigMap containing the OAuth2 client's ID. |
+| `clientSecret` | `object` | clientSecret defines a key of a Secret containing the OAuth2 client's secret. |
 | `endpointParams` | `object (string)` | endpointParams configures the HTTP parameters to append to the token URL. |
 | `noProxy` | `string` | noProxy defines a comma-separated string that can contain IPs, CIDR notation, domain names that should be excluded from proxying. IP and domain names can contain port numbers.<br>It requires Prometheus >= v2.43.0, Alertmanager >= v0.25.0 or Thanos >= v0.32.0. |
 | `proxyConnectHeader` | `object` | proxyConnectHeader optionally specifies headers to send to proxies during CONNECT requests.<br>It requires Prometheus >= v2.43.0, Alertmanager >= v0.25.0 or Thanos >= v0.32.0. |
@@ -343,11 +343,11 @@ Required
 | `tlsConfig` | `object` | tlsConfig defines the TLS configuration to use when connecting to the OAuth2 server. It requires Prometheus >= v2.43.0. |
 | `tokenUrl` | `string` | tokenUrl defines the URL to fetch the token from. |
 
-### .spec.endpoints[].oauth2.clientId {id="_specendpointsoauth2clientid"}
+### .spec.endpoints[].oauth2.clientId {id="_spec_endpoints_oauth2_clientid"}
 
 Description
 :   clientId defines a key of a Secret or ConfigMap containing the
-    OAuth2 client’s ID.
+    OAuth2 client's ID.
 
 
 Type
@@ -358,7 +358,7 @@ Type
 | `configMap` | `object` | configMap defines the ConfigMap containing data to use for the targets. |
 | `secret` | `object` | secret defines the Secret containing data to use for the targets. |
 
-### .spec.endpoints[].oauth2.clientId.configMap {id="_specendpointsoauth2clientidconfigmap"}
+### .spec.endpoints[].oauth2.clientId.configMap {id="_spec_endpoints_oauth2_clientid_configmap"}
 
 Description
 :   configMap defines the ConfigMap containing data to use for the targets.
@@ -377,7 +377,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the ConfigMap or its key must be defined |
 
-### .spec.endpoints[].oauth2.clientId.secret {id="_specendpointsoauth2clientidsecret"}
+### .spec.endpoints[].oauth2.clientId.secret {id="_spec_endpoints_oauth2_clientid_secret"}
 
 Description
 :   secret defines the Secret containing data to use for the targets.
@@ -396,11 +396,11 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.endpoints[].oauth2.clientSecret {id="_specendpointsoauth2clientsecret"}
+### .spec.endpoints[].oauth2.clientSecret {id="_spec_endpoints_oauth2_clientsecret"}
 
 Description
 :   clientSecret defines a key of a Secret containing the OAuth2
-    client’s secret.
+    client's secret.
 
 
 Type
@@ -416,7 +416,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.endpoints[].oauth2.proxyConnectHeader {id="_specendpointsoauth2proxyconnectheader"}
+### .spec.endpoints[].oauth2.proxyConnectHeader {id="_spec_endpoints_oauth2_proxyconnectheader"}
 
 Description
 :   proxyConnectHeader optionally specifies headers to send to
@@ -429,7 +429,7 @@ Description
 Type
 :     `object`
 
-### .spec.endpoints[].oauth2.proxyConnectHeader{} {id="_specendpointsoauth2proxyconnectheader"}
+### .spec.endpoints[].oauth2.proxyConnectHeader{} {id="_spec_endpoints_oauth2_proxyconnectheader_2"}
 
 Description
 
@@ -437,7 +437,7 @@ Description
 Type
 :     `array`
 
-### .spec.endpoints[].oauth2.proxyConnectHeader{}[] {id="_specendpointsoauth2proxyconnectheader"}
+### .spec.endpoints[].oauth2.proxyConnectHeader{}[] {id="_spec_endpoints_oauth2_proxyconnectheader_3"}
 
 Description
 :   SecretKeySelector selects a key of a Secret.
@@ -456,7 +456,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.endpoints[].oauth2.tlsConfig {id="_specendpointsoauth2tlsconfig"}
+### .spec.endpoints[].oauth2.tlsConfig {id="_spec_endpoints_oauth2_tlsconfig"}
 
 Description
 :   tlsConfig defines the TLS configuration to use when connecting to the OAuth2 server.
@@ -476,7 +476,7 @@ Type
 | `minVersion` | `string` | minVersion defines the minimum acceptable TLS version.<br>It requires Prometheus >= v2.35.0 or Thanos >= v0.28.0. |
 | `serverName` | `string` | serverName is used to verify the hostname for the targets. |
 
-### .spec.endpoints[].oauth2.tlsConfig.ca {id="_specendpointsoauth2tlsconfigca"}
+### .spec.endpoints[].oauth2.tlsConfig.ca {id="_spec_endpoints_oauth2_tlsconfig_ca"}
 
 Description
 :   ca defines the Certificate authority used when verifying server certificates.
@@ -490,7 +490,7 @@ Type
 | `configMap` | `object` | configMap defines the ConfigMap containing data to use for the targets. |
 | `secret` | `object` | secret defines the Secret containing data to use for the targets. |
 
-### .spec.endpoints[].oauth2.tlsConfig.ca.configMap {id="_specendpointsoauth2tlsconfigcaconfigmap"}
+### .spec.endpoints[].oauth2.tlsConfig.ca.configMap {id="_spec_endpoints_oauth2_tlsconfig_ca_configmap"}
 
 Description
 :   configMap defines the ConfigMap containing data to use for the targets.
@@ -509,7 +509,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the ConfigMap or its key must be defined |
 
-### .spec.endpoints[].oauth2.tlsConfig.ca.secret {id="_specendpointsoauth2tlsconfigcasecret"}
+### .spec.endpoints[].oauth2.tlsConfig.ca.secret {id="_spec_endpoints_oauth2_tlsconfig_ca_secret"}
 
 Description
 :   secret defines the Secret containing data to use for the targets.
@@ -528,7 +528,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.endpoints[].oauth2.tlsConfig.cert {id="_specendpointsoauth2tlsconfigcert"}
+### .spec.endpoints[].oauth2.tlsConfig.cert {id="_spec_endpoints_oauth2_tlsconfig_cert"}
 
 Description
 :   cert defines the Client certificate to present when doing client-authentication.
@@ -542,7 +542,7 @@ Type
 | `configMap` | `object` | configMap defines the ConfigMap containing data to use for the targets. |
 | `secret` | `object` | secret defines the Secret containing data to use for the targets. |
 
-### .spec.endpoints[].oauth2.tlsConfig.cert.configMap {id="_specendpointsoauth2tlsconfigcertconfigmap"}
+### .spec.endpoints[].oauth2.tlsConfig.cert.configMap {id="_spec_endpoints_oauth2_tlsconfig_cert_configmap"}
 
 Description
 :   configMap defines the ConfigMap containing data to use for the targets.
@@ -561,7 +561,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the ConfigMap or its key must be defined |
 
-### .spec.endpoints[].oauth2.tlsConfig.cert.secret {id="_specendpointsoauth2tlsconfigcertsecret"}
+### .spec.endpoints[].oauth2.tlsConfig.cert.secret {id="_spec_endpoints_oauth2_tlsconfig_cert_secret"}
 
 Description
 :   secret defines the Secret containing data to use for the targets.
@@ -580,7 +580,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.endpoints[].oauth2.tlsConfig.keySecret {id="_specendpointsoauth2tlsconfigkeysecret"}
+### .spec.endpoints[].oauth2.tlsConfig.keySecret {id="_spec_endpoints_oauth2_tlsconfig_keysecret"}
 
 Description
 :   keySecret defines the Secret containing the client key file for the targets.
@@ -599,7 +599,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.endpoints[].params {id="_specendpointsparams"}
+### .spec.endpoints[].params {id="_spec_endpoints_params"}
 
 Description
 :   params define optional HTTP URL parameters.
@@ -608,7 +608,7 @@ Description
 Type
 :     `object`
 
-### .spec.endpoints[].proxyConnectHeader {id="_specendpointsproxyconnectheader"}
+### .spec.endpoints[].proxyConnectHeader {id="_spec_endpoints_proxyconnectheader"}
 
 Description
 :   proxyConnectHeader optionally specifies headers to send to
@@ -621,7 +621,7 @@ Description
 Type
 :     `object`
 
-### .spec.endpoints[].proxyConnectHeader{} {id="_specendpointsproxyconnectheader"}
+### .spec.endpoints[].proxyConnectHeader{} {id="_spec_endpoints_proxyconnectheader_2"}
 
 Description
 
@@ -629,7 +629,7 @@ Description
 Type
 :     `array`
 
-### .spec.endpoints[].proxyConnectHeader{}[] {id="_specendpointsproxyconnectheader"}
+### .spec.endpoints[].proxyConnectHeader{}[] {id="_spec_endpoints_proxyconnectheader_3"}
 
 Description
 :   SecretKeySelector selects a key of a Secret.
@@ -648,17 +648,17 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.endpoints[].relabelings {id="_specendpointsrelabelings"}
+### .spec.endpoints[].relabelings {id="_spec_endpoints_relabelings"}
 
 Description
-:   relabelings defines the relabeling rules to apply the target’s
+:   relabelings defines the relabeling rules to apply the target's
     metadata labels.
 
 
     The Operator automatically adds relabelings for a few standard Kubernetes fields.
 
 
-    The original scrape job’s name is available via the `\__tmp_prometheus_job_name` label.
+    The original scrape job's name is available via the `\__tmp_prometheus_job_name` label.
 
 
     More info: https://prometheus.io/docs/prometheus/latest/configuration/configuration/#relabel_config
@@ -667,7 +667,7 @@ Description
 Type
 :     `array`
 
-### .spec.endpoints[].relabelings[] {id="_specendpointsrelabelings"}
+### .spec.endpoints[].relabelings[] {id="_spec_endpoints_relabelings_2"}
 
 Description
 :   RelabelConfig allows dynamic rewriting of the label set for targets, alerts,
@@ -690,7 +690,7 @@ Type
 | `sourceLabels` | `array (string)` | sourceLabels defines the source labels select values from existing labels. Their content is concatenated using the configured Separator and matched against the configured regular expression. |
 | `targetLabel` | `string` | targetLabel defines the label to which the resulting string is written in a replacement.<br>It is mandatory for `Replace`, `HashMod`, `Lowercase`, `Uppercase`, `KeepEqual` and `DropEqual` actions.<br>Regex capture groups are available. |
 
-### .spec.endpoints[].tlsConfig {id="_specendpointstlsconfig"}
+### .spec.endpoints[].tlsConfig {id="_spec_endpoints_tlsconfig"}
 
 Description
 :   tlsConfig defines TLS configuration used by the client.
@@ -712,7 +712,7 @@ Type
 | `minVersion` | `string` | minVersion defines the minimum acceptable TLS version.<br>It requires Prometheus >= v2.35.0 or Thanos >= v0.28.0. |
 | `serverName` | `string` | serverName is used to verify the hostname for the targets. |
 
-### .spec.endpoints[].tlsConfig.ca {id="_specendpointstlsconfigca"}
+### .spec.endpoints[].tlsConfig.ca {id="_spec_endpoints_tlsconfig_ca"}
 
 Description
 :   ca defines the Certificate authority used when verifying server certificates.
@@ -726,7 +726,7 @@ Type
 | `configMap` | `object` | configMap defines the ConfigMap containing data to use for the targets. |
 | `secret` | `object` | secret defines the Secret containing data to use for the targets. |
 
-### .spec.endpoints[].tlsConfig.ca.configMap {id="_specendpointstlsconfigcaconfigmap"}
+### .spec.endpoints[].tlsConfig.ca.configMap {id="_spec_endpoints_tlsconfig_ca_configmap"}
 
 Description
 :   configMap defines the ConfigMap containing data to use for the targets.
@@ -745,7 +745,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the ConfigMap or its key must be defined |
 
-### .spec.endpoints[].tlsConfig.ca.secret {id="_specendpointstlsconfigcasecret"}
+### .spec.endpoints[].tlsConfig.ca.secret {id="_spec_endpoints_tlsconfig_ca_secret"}
 
 Description
 :   secret defines the Secret containing data to use for the targets.
@@ -764,7 +764,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.endpoints[].tlsConfig.cert {id="_specendpointstlsconfigcert"}
+### .spec.endpoints[].tlsConfig.cert {id="_spec_endpoints_tlsconfig_cert"}
 
 Description
 :   cert defines the Client certificate to present when doing client-authentication.
@@ -778,7 +778,7 @@ Type
 | `configMap` | `object` | configMap defines the ConfigMap containing data to use for the targets. |
 | `secret` | `object` | secret defines the Secret containing data to use for the targets. |
 
-### .spec.endpoints[].tlsConfig.cert.configMap {id="_specendpointstlsconfigcertconfigmap"}
+### .spec.endpoints[].tlsConfig.cert.configMap {id="_spec_endpoints_tlsconfig_cert_configmap"}
 
 Description
 :   configMap defines the ConfigMap containing data to use for the targets.
@@ -797,7 +797,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the ConfigMap or its key must be defined |
 
-### .spec.endpoints[].tlsConfig.cert.secret {id="_specendpointstlsconfigcertsecret"}
+### .spec.endpoints[].tlsConfig.cert.secret {id="_spec_endpoints_tlsconfig_cert_secret"}
 
 Description
 :   secret defines the Secret containing data to use for the targets.
@@ -816,7 +816,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.endpoints[].tlsConfig.keySecret {id="_specendpointstlsconfigkeysecret"}
+### .spec.endpoints[].tlsConfig.keySecret {id="_spec_endpoints_tlsconfig_keysecret"}
 
 Description
 :   keySecret defines the Secret containing the client key file for the targets.
@@ -835,7 +835,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.namespaceSelector {id="_specnamespaceselector"}
+### .spec.namespaceSelector {id="_spec_namespaceselector"}
 
 Description
 :   namespaceSelector defines in which namespace(s) Prometheus should discover the services.
@@ -850,7 +850,7 @@ Type
 | `any` | `boolean` | any defines the boolean describing whether all namespaces are selected in contrast to a list restricting them. |
 | `matchNames` | `array (string)` | matchNames defines the list of namespace names to select from. |
 
-### .spec.selector {id="_specselector"}
+### .spec.selector {id="_spec_selector"}
 
 Description
 :   selector defines the label selector to select the Kubernetes `Endpoints` objects to scrape metrics from.
@@ -865,7 +865,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.selector.matchExpressions {id="_specselectormatchexpressions"}
+### .spec.selector.matchExpressions {id="_spec_selector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -874,7 +874,7 @@ Description
 Type
 :     `array`
 
-### .spec.selector.matchExpressions[] {id="_specselectormatchexpressions"}
+### .spec.selector.matchExpressions[] {id="_spec_selector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -892,7 +892,7 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
 ### .status {id="_status"}
@@ -915,7 +915,7 @@ Type
 | `bindings` | `array` | bindings defines the list of workload resources (Prometheus, PrometheusAgent, ThanosRuler or Alertmanager) which select the configuration resource. |
 | `bindings[]` | `object` | WorkloadBinding is a link between a configuration resource and a workload resource. |
 
-### .status.bindings {id="_statusbindings"}
+### .status.bindings {id="_status_bindings"}
 
 Description
 :   bindings defines the list of workload resources (Prometheus, PrometheusAgent, ThanosRuler or Alertmanager) which select the configuration resource.
@@ -924,7 +924,7 @@ Description
 Type
 :     `array`
 
-### .status.bindings[] {id="_statusbindings"}
+### .status.bindings[] {id="_status_bindings_2"}
 
 Description
 :   WorkloadBinding is a link between a configuration resource and a workload resource.
@@ -949,7 +949,7 @@ Required
 | `namespace` | `string` | namespace defines the namespace of the referenced object. |
 | `resource` | `string` | resource defines the type of resource being referenced (e.g. Prometheus, PrometheusAgent, ThanosRuler or Alertmanager). |
 
-### .status.bindings[].conditions {id="_statusbindingsconditions"}
+### .status.bindings[].conditions {id="_status_bindings_conditions"}
 
 Description
 :   conditions defines the current state of the configuration resource when bound to the referenced Workload object.
@@ -958,7 +958,7 @@ Description
 Type
 :     `array`
 
-### .status.bindings[].conditions[] {id="_statusbindingsconditions"}
+### .status.bindings[].conditions[] {id="_status_bindings_conditions_2"}
 
 Description
 :   ConfigResourceCondition describes the status of configuration resources linked to Prometheus, PrometheusAgent, Alertmanager or ThanosRuler.
@@ -976,9 +976,9 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `lastTransitionTime` | `string` | lastTransitionTime defines the time of the last update to the current status property. |
-| `message` | `string` | message defines the human-readable message indicating details for the condition’s last transition. |
+| `message` | `string` | message defines the human-readable message indicating details for the condition's last transition. |
 | `observedGeneration` | `integer` | observedGeneration defines the .metadata.generation that the condition was set based upon. For instance, if `.metadata.generation` is currently 12, but the `.status.conditions[].observedGeneration` is 9, the condition is out of date with respect to the current state of the object. |
-| `reason` | `string` | reason for the condition’s last transition. |
+| `reason` | `string` | reason for the condition's last transition. |
 | `status` | `string` | status of the condition. |
 | `type` | `string` | type of the condition being reported. Currently, only "Accepted" is supported. |
 
@@ -1002,7 +1002,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified ServiceMonitor
     *   `PUT`: replace status of the specified ServiceMonitor
 
-### /apis/monitoring.coreos.com/v1/servicemonitors {id="_apismonitoringcoreoscomv1servicemonitors"}
+### /apis/monitoring.coreos.com/v1/servicemonitors {id="_apismonitoring_coreos_comv1servicemonitors"}
 
 
 HTTP method
@@ -1019,7 +1019,7 @@ Description
 | 200 - OK | [`ServiceMonitorList`](/rest_api/objects/index#com-coreos-monitoring-v1-ServiceMonitorList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/servicemonitors {id="_apismonitoringcoreoscomv1namespaces_namespace_servicemonitors"}
+### /apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/servicemonitors {asciidoc-title="/apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/servicemonitors"}
 
 
 HTTP method
@@ -1081,7 +1081,7 @@ Description
 | 202 - Accepted | [`ServiceMonitor`](/rest_api/monitoring_apis/servicemonitor-monitoring-coreos-com-v1#servicemonitor-monitoring-coreos-com-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/servicemonitors/{{ name }} {id="_apismonitoringcoreoscomv1namespaces_namespace_servicemonitors_name"}
+### /apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/servicemonitors/{{ name }} {asciidoc-title="/apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/servicemonitors/{{ name }}"}
 
 **Global path parameters**
 
@@ -1177,7 +1177,7 @@ Description
 | 201 - Created | [`ServiceMonitor`](/rest_api/monitoring_apis/servicemonitor-monitoring-coreos-com-v1#servicemonitor-monitoring-coreos-com-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/servicemonitors/{{ name }}/status {id="_apismonitoringcoreoscomv1namespaces_namespace_servicemonitors_name_status"}
+### /apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/servicemonitors/{{ name }}/status {asciidoc-title="/apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/servicemonitors/{{ name }}/status"}
 
 **Global path parameters**
 

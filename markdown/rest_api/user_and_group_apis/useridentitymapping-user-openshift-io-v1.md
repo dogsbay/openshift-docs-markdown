@@ -25,7 +25,7 @@ Type
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `identity` | [`ObjectReference`](/rest_api/objects/index#io-k8s-api-core-v1-ObjectReference) | identity is a reference to an identity |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `user` | [`ObjectReference`](/rest_api/objects/index#io-k8s-api-core-v1-ObjectReference) | user is a reference to a user |
 
 ## API endpoints {id="_api_endpoints"}
@@ -40,7 +40,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update the specified UserIdentityMapping
     *   `PUT`: replace the specified UserIdentityMapping
 
-### /apis/user.openshift.io/v1/useridentitymappings {id="_apisuseropenshiftiov1useridentitymappings"}
+### /apis/user.openshift.io/v1/useridentitymappings {id="_apisuser_openshift_iov1useridentitymappings"}
 
 **Global query parameters**
 
@@ -72,7 +72,7 @@ Description
 | 202 - Accepted | [`UserIdentityMapping`](/rest_api/user_and_group_apis/useridentitymapping-user-openshift-io-v1#useridentitymapping-user-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/user.openshift.io/v1/useridentitymappings/{{ name }} {id="_apisuseropenshiftiov1useridentitymappings_name"}
+### /apis/user.openshift.io/v1/useridentitymappings/{{ name }} {asciidoc-title="/apis/user.openshift.io/v1/useridentitymappings/{{ name }}"}
 
 **Global path parameters**
 

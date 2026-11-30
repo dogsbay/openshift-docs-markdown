@@ -94,7 +94,7 @@ replicas or nodes.
     :   Specifies the label selector that determines which pods belong to the daemon set.
 
     `spec.template.metadata.labels.name`
-    :   Specifies the pod template’s label selector. Must match the label selector above.
+    :   Specifies the pod template's label selector. Must match the label selector above.
 
     `spec.template.spec.nodeSelector`
     :   Specifies the node selector that determines on which nodes pod replicas should be deployed. A matching label must be present on the node.

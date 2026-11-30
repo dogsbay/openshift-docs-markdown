@@ -8,7 +8,10 @@ By default, {{ product_title }} uses a script on each worker node to automatical
 
 :::important
 
-If you updated your cluster from a version earlier than 4.21, automatic allocation of system resources is disabled by default. To enable the feature, delete the `50-worker-auto-sizing-disabled` machine config.
+If you updated your cluster from a version earlier than 4.21, automatic allocation of system resources is disabled by default. 
+
+*   To enable the feature for worker nodes, delete the `50-worker-auto-sizing-disabled` machine config. 
+*   To enable the feature for control plane nodes, create a `KubeletConfig` custom resource (CR) to set the `spec.autoSizingReserved` parameter to `true`. Enabling the feature for control plane nodes might cause resource starvation on those nodes. For information on using `KubeletConfig` CRs, see "Configuring MCO-related custom resources".
 
 :::
 

@@ -45,10 +45,10 @@ If you cannot resolve an {{ product_title }} issue by using the Red&#160;Hat Kno
         1.  Find the value in the **Cluster ID** field of the **Details** section of the **Overview** tab.
 {%- endif %}
     *   To manually obtain your cluster ID using the {{ product_title }} web console:
-        1.  Navigate to **Home** → **Overview**.
+        1.  Navigate to **Home** -> **Overview**.
         1.  Find the value in the **Cluster ID** field of the **Details** section.
     *   Or, open a new support case from the {{ product_title }} web console, which automatically fills in your cluster ID.
-        1.  From the toolbar, navigate to **(?) Help** → **Open Support Case**.
+        1.  From the toolbar, navigate to **(?) Help** -> **Open Support Case**.
         1.  The **Cluster ID** value automatically fills in.
     *   To obtain your cluster ID using the OpenShift CLI (`oc`), run the following command:
         ```terminal

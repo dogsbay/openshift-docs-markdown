@@ -362,7 +362,7 @@ You can deploy machines with ultra disks on {{ azure_first }} by editing your ma
 {% endif %}
 
 {% if cpmso %}
-*   To use an ultra disk on the control plane, reconfigure your workload to use the control plane’s ultra disk mount point.
+*   To use an ultra disk on the control plane, reconfigure your workload to use the control plane's ultra disk mount point.
 {% endif %}
 
 {% if context == "creating-machineset-azure" %}

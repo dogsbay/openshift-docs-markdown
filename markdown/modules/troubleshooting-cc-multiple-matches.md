@@ -2,7 +2,7 @@
 
 # Troubleshooting multiple template matches for the same CR {id="troubleshooting-cc-multiple-matches_{{ context }}"}
 
-In some cases, more than one cluster CR can match a template because they feature the same `apiVersion`, `namespace`, and `kind`. The plugin’s default matching compares the CR that features the least differences. {._abstract}
+In some cases, more than one cluster CR can match a template because they feature the same `apiVersion`, `namespace`, and `kind`. The plugin's default matching compares the CR that features the least differences. {._abstract}
 
 You can optionally configure your reference configuration to avoid this situation.
 

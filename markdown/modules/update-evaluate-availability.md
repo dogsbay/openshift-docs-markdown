@@ -3,7 +3,7 @@
 
 The Cluster Version Operator (CVO) periodically queries the OpenShift Update Service (OSUS) for the most recent data about update possibilities. {._abstract}
 
-This data is based on the cluster’s subscribed channel.
+This data is based on the cluster's subscribed channel.
 The CVO then saves information about update recommendations into either the `availableUpdates` or `conditionalUpdates` field of its `ClusterVersion` resource.
 
 The CVO periodically checks the conditional updates for update risks.

@@ -11,7 +11,7 @@ To install and configure logging on your {{ product_title }} cluster, an Operato
 
 **Procedure**
 
-1.  In the {{ product_title }} web console **Administrator** perspective, go to **Ecosystem** → **Software Catalog**.
+1.  In the {{ product_title }} web console **Administrator** perspective, go to **Ecosystem** -> **Software Catalog**.
 1.  Type {{ loki_op }} in the **Filter by keyword** field. Click **{{ loki_op }}** in the list of available Operators, and then click **Install**.
 
     :::important
@@ -31,7 +31,7 @@ To install and configure logging on your {{ product_title }} cluster, an Operato
 
     If the approval strategy in the subscription is set to **Automatic**, the update process initiates as soon as a new Operator version is available in the selected channel. If the approval strategy is set to **Manual**, you must manually approve pending updates.
 1.  Install the Red&#160;Hat OpenShift Logging Operator:
-    1.  In the {{ product_title }} web console, click **Ecosystem** → **Software Catalog**.
+    1.  In the {{ product_title }} web console, click **Ecosystem** -> **Software Catalog**.
     1.  Choose  **Red&#160;Hat OpenShift Logging** from the list of available Operators, and click **Install**.
     1.  Ensure that the **A specific namespace on the cluster** is selected under **Installation Mode**.
     1.  Ensure that **Operator recommended namespace** is **openshift-logging** under **Installed Namespace**.
@@ -45,7 +45,7 @@ To install and configure logging on your {{ product_title }} cluster, an Operato
         *   The **Automatic** strategy allows Operator Lifecycle Manager (OLM) to automatically update the Operator when a new version is available.
         *   The **Manual** strategy requires a user with appropriate credentials to approve the Operator update.
     1.  Click **Install**.
-1.  Go to the **Ecosystem** → **Installed Operators** page. Click the **All instances** tab.
+1.  Go to the **Ecosystem** -> **Installed Operators** page. Click the **All instances** tab.
 1.  From the **Create new** drop-down list, select **LokiStack**.
 1.  Select **YAML view**, and then use the following template to create a `LokiStack` CR:
     ```yaml title="Example LokiStack CR"
@@ -85,7 +85,7 @@ To install and configure logging on your {{ product_title }} cluster, an Operato
 
 1.  Click **Create**.
 1.  Create an OpenShift Logging instance:
-    1.  Switch to the **Administration** → **Custom Resource Definitions** page.
+    1.  Switch to the **Administration** -> **Custom Resource Definitions** page.
     1.  On the **Custom Resource Definitions** page, click **ClusterLogging**.
     1.  On the **Custom Resource Definition details** page, select **View Instances** from the **Actions** menu.
     1.  On the **ClusterLoggings** page, click **Create ClusterLogging**.
@@ -124,7 +124,7 @@ To install and configure logging on your {{ product_title }} cluster, an Operato
 
 **Verification**
 
-1.  Go to **Ecosystem** → **Installed Operators**.
+1.  Go to **Ecosystem** -> **Installed Operators**.
 1.  Make sure the **openshift-logging** project is selected.
 1.  In the **Status** column, verify that you see green checkmarks with **InstallSucceeded** and the text **Up to date**.
 

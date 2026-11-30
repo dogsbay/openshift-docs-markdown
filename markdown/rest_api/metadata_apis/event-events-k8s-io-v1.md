@@ -31,10 +31,10 @@ Required
 | `deprecatedSource` | [`EventSource`](/rest_api/objects/index#io-k8s-api-core-v1-EventSource) | deprecatedSource is the deprecated field assuring backward compatibility with core.v1 Event type. |
 | `eventTime` | [`MicroTime`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-MicroTime) | eventTime is the time when this Event was first observed. It is required. |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `note` | `string` | note is a human-readable description of the status of this operation. Maximal length of the note is 1kB, but libraries should be prepared to handle values up to 64kB. |
 | `reason` | `string` | reason is why the action was taken. It is human-readable. This field cannot be empty for new Events and it can have at most 128 characters. |
-| `regarding` | [`ObjectReference`](/rest_api/objects/index#io-k8s-api-core-v1-ObjectReference) | regarding contains the object this Event is about. In most cases it’s an Object reporting controller implements, e.g. ReplicaSetController implements ReplicaSets and this event is emitted because it acts on some changes in a ReplicaSet object. |
+| `regarding` | [`ObjectReference`](/rest_api/objects/index#io-k8s-api-core-v1-ObjectReference) | regarding contains the object this Event is about. In most cases it's an Object reporting controller implements, e.g. ReplicaSetController implements ReplicaSets and this event is emitted because it acts on some changes in a ReplicaSet object. |
 | `related` | [`ObjectReference`](/rest_api/objects/index#io-k8s-api-core-v1-ObjectReference) | related is the optional secondary object for more complex actions. E.g. when regarding object triggers a creation or deletion of related object. |
 | `reportingController` | `string` | reportingController is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`. This field cannot be empty for new Events. |
 | `reportingInstance` | `string` | reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`. This field cannot be empty for new Events and it can have at most 128 characters. |
@@ -82,7 +82,7 @@ The following API endpoints are available:
 *   `/apis/events.k8s.io/v1/watch/namespaces/{{ namespace }}/events/{{ name }}`{minja}
     *   `GET`: watch changes to an object of kind Event. deprecated: use the &#x27;watch&#x27; parameter with a list operation instead, filtered to a single item with the &#x27;fieldSelector&#x27; parameter.
 
-### /apis/events.k8s.io/v1/events {id="_apiseventsk8siov1events"}
+### /apis/events.k8s.io/v1/events {id="_apisevents_k8s_iov1events"}
 
 
 HTTP method
@@ -99,7 +99,7 @@ Description
 | 200 - OK | [`EventList`](/rest_api/objects/index#io-k8s-api-events-v1-EventList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/events.k8s.io/v1/watch/events {id="_apiseventsk8siov1watchevents"}
+### /apis/events.k8s.io/v1/watch/events {id="_apisevents_k8s_iov1watchevents"}
 
 
 HTTP method
@@ -116,7 +116,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/events.k8s.io/v1/namespaces/{{ namespace }}/events {id="_apiseventsk8siov1namespaces_namespace_events"}
+### /apis/events.k8s.io/v1/namespaces/{{ namespace }}/events {asciidoc-title="/apis/events.k8s.io/v1/namespaces/{{ namespace }}/events"}
 
 
 HTTP method
@@ -184,7 +184,7 @@ Description
 | 202 - Accepted | [`Event`](/rest_api/metadata_apis/event-events-k8s-io-v1#event-events-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/events.k8s.io/v1/watch/namespaces/{{ namespace }}/events {id="_apiseventsk8siov1watchnamespaces_namespace_events"}
+### /apis/events.k8s.io/v1/watch/namespaces/{{ namespace }}/events {asciidoc-title="/apis/events.k8s.io/v1/watch/namespaces/{{ namespace }}/events"}
 
 
 HTTP method
@@ -201,7 +201,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/events.k8s.io/v1/namespaces/{{ namespace }}/events/{{ name }} {id="_apiseventsk8siov1namespaces_namespace_events_name"}
+### /apis/events.k8s.io/v1/namespaces/{{ namespace }}/events/{{ name }} {asciidoc-title="/apis/events.k8s.io/v1/namespaces/{{ namespace }}/events/{{ name }}"}
 
 **Global path parameters**
 
@@ -298,7 +298,7 @@ Description
 | 201 - Created | [`Event`](/rest_api/metadata_apis/event-events-k8s-io-v1#event-events-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/events.k8s.io/v1/watch/namespaces/{{ namespace }}/events/{{ name }} {id="_apiseventsk8siov1watchnamespaces_namespace_events_name"}
+### /apis/events.k8s.io/v1/watch/namespaces/{{ namespace }}/events/{{ name }} {asciidoc-title="/apis/events.k8s.io/v1/watch/namespaces/{{ namespace }}/events/{{ name }}"}
 
 **Global path parameters**
 

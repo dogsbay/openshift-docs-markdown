@@ -9,7 +9,7 @@ This design enforces some key conditions before initiating an update, but there 
 
 ## Choose versions recommended by the OpenShift Update Service {id="recommended-versions_{{ context }}"}
 
-The OpenShift Update Service (OSUS) provides update recommendations based on cluster characteristics such as the cluster’s subscribed channel.
+The OpenShift Update Service (OSUS) provides update recommendations based on cluster characteristics such as the cluster's subscribed channel.
 The Cluster Version Operator saves these recommendations as either recommended or conditional updates.
 
 While it is possible to attempt an update to a version that is not recommended by OSUS, following a recommended update path protects users from encountering known issues or unintended consequences on the cluster.
@@ -22,7 +22,7 @@ Critical alerts must always be addressed as soon as possible, but it is especial
 
 Failing to address critical alerts before beginning an update can cause problematic conditions for the cluster.
 
-In the **Administrator** perspective of the web console, navigate to **Observe** → **Alerting** to find critical alerts.
+In the **Administrator** perspective of the web console, navigate to **Observe** -> **Alerting** to find critical alerts.
 
 ## Ensure that the cluster is in an Upgradeable state {id="cluster-upgradeable_{{ context }}"}
 
@@ -46,9 +46,9 @@ It is not possible to update a cluster to {{ product_title }} 4.17 if it is usin
 
 ## Ensure that enough spare nodes are available {id="nodes-ready_{{ context }}"}
 
-A cluster should not be running with little to no spare node capacity, especially when initiating a cluster update. Nodes that are not running and available may limit a cluster’s ability to perform an update with minimal disruption to cluster workloads.
+A cluster should not be running with little to no spare node capacity, especially when initiating a cluster update. Nodes that are not running and available may limit a cluster's ability to perform an update with minimal disruption to cluster workloads.
 
-Depending on the configured value of the cluster’s `maxUnavailable` spec, the cluster might not be able to apply machine configuration changes to nodes if there is an unavailable node. Additionally, if compute nodes do not have enough spare capacity, workloads might not be able to temporarily shift to another node while the first node is taken offline for an update.
+Depending on the configured value of the cluster's `maxUnavailable` spec, the cluster might not be able to apply machine configuration changes to nodes if there is an unavailable node. Additionally, if compute nodes do not have enough spare capacity, workloads might not be able to temporarily shift to another node while the first node is taken offline for an update.
 
 Make sure that you have enough available nodes in each worker pool, as well as enough spare capacity on your compute nodes, to increase the chance of successful node updates.
 
@@ -60,7 +60,7 @@ The default setting for `maxUnavailable` is `1` for all the machine config pools
 :::
 
 
-## Ensure that the cluster’s PodDisruptionBudget is properly configured {id="pod-disruption-budget_{{ context }}"}
+## Ensure that the cluster's PodDisruptionBudget is properly configured {id="pod-disruption-budget_{{ context }}"}
 
 You can use the `PodDisruptionBudget` object to define the minimum number or percentage of pod replicas that must be available at any given time.
 This configuration protects workloads from disruptions during maintenance tasks such as cluster updates.

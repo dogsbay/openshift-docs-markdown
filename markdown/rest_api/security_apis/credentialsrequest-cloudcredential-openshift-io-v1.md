@@ -25,7 +25,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | CredentialsRequestSpec defines the desired state of CredentialsRequest |
 | `status` | `object` | CredentialsRequestStatus defines the observed state of CredentialsRequest |
 
@@ -49,7 +49,7 @@ Required
 | `secretRef` | `object` | SecretRef points to the secret where the credentials should be stored once generated. |
 | `serviceAccountNames` | `array (string)` | ServiceAccountNames contains a list of ServiceAccounts that will use permissions associated with this CredentialsRequest. This is not used by CCO, but the information is needed for being able to properly set up access control in the cloud provider when the ServiceAccounts are used as part of the cloud credentials flow. |
 
-### .spec.secretRef {id="_specsecretref"}
+### .spec.secretRef {id="_spec_secretref"}
 
 Description
 :   SecretRef points to the secret where the credentials should be stored once generated.
@@ -93,7 +93,7 @@ Required
 | `providerStatus` | `` | ProviderStatus contains cloud provider specific status. |
 | `provisioned` | `boolean` | Provisioned is true once the credentials have been initially provisioned. |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   Conditions includes detailed status for the CredentialsRequest
@@ -102,7 +102,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   CredentialsRequestCondition contains details for any of the conditions on a CredentialsRequest object
@@ -121,7 +121,7 @@ Required
 | `lastProbeTime` | `string` | LastProbeTime is the last time we probed the condition |
 | `lastTransitionTime` | `string` | LastTransitionTime is the last time the condition transitioned from one status to another. |
 | `message` | `string` | Message is a human-readable message indicating details about the last transition |
-| `reason` | `string` | Reason is a unique, one-word, CamelCase reason for the condition’s last transition |
+| `reason` | `string` | Reason is a unique, one-word, CamelCase reason for the condition's last transition |
 | `status` | `string` | Status is the status of the condition |
 | `type` | `string` | Type is the specific type of the condition |
 
@@ -145,7 +145,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified CredentialsRequest
     *   `PUT`: replace status of the specified CredentialsRequest
 
-### /apis/cloudcredential.openshift.io/v1/credentialsrequests {id="_apiscloudcredentialopenshiftiov1credentialsrequests"}
+### /apis/cloudcredential.openshift.io/v1/credentialsrequests {id="_apiscloudcredential_openshift_iov1credentialsrequests"}
 
 
 HTTP method
@@ -162,7 +162,7 @@ Description
 | 200 - OK | [`CredentialsRequestList`](/rest_api/objects/index#io-openshift-cloudcredential-v1-CredentialsRequestList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/cloudcredential.openshift.io/v1/namespaces/{{ namespace }}/credentialsrequests {id="_apiscloudcredentialopenshiftiov1namespaces_namespace_credentialsrequests"}
+### /apis/cloudcredential.openshift.io/v1/namespaces/{{ namespace }}/credentialsrequests {asciidoc-title="/apis/cloudcredential.openshift.io/v1/namespaces/{{ namespace }}/credentialsrequests"}
 
 
 HTTP method
@@ -224,7 +224,7 @@ Description
 | 202 - Accepted | [`CredentialsRequest`](/rest_api/security_apis/credentialsrequest-cloudcredential-openshift-io-v1#credentialsrequest-cloudcredential-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/cloudcredential.openshift.io/v1/namespaces/{{ namespace }}/credentialsrequests/{{ name }} {id="_apiscloudcredentialopenshiftiov1namespaces_namespace_credentialsrequests_name"}
+### /apis/cloudcredential.openshift.io/v1/namespaces/{{ namespace }}/credentialsrequests/{{ name }} {asciidoc-title="/apis/cloudcredential.openshift.io/v1/namespaces/{{ namespace }}/credentialsrequests/{{ name }}"}
 
 **Global path parameters**
 
@@ -320,7 +320,7 @@ Description
 | 201 - Created | [`CredentialsRequest`](/rest_api/security_apis/credentialsrequest-cloudcredential-openshift-io-v1#credentialsrequest-cloudcredential-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/cloudcredential.openshift.io/v1/namespaces/{{ namespace }}/credentialsrequests/{{ name }}/status {id="_apiscloudcredentialopenshiftiov1namespaces_namespace_credentialsrequests_name_status"}
+### /apis/cloudcredential.openshift.io/v1/namespaces/{{ namespace }}/credentialsrequests/{{ name }}/status {asciidoc-title="/apis/cloudcredential.openshift.io/v1/namespaces/{{ namespace }}/credentialsrequests/{{ name }}/status"}
 
 **Global path parameters**
 

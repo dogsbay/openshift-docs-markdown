@@ -36,7 +36,7 @@ You can make an inference request against the AI model server that is using the 
 
 **Verification**
 
-1.  To determine the model’s prediction, get the index of the highest element in the `.outputs[0].data` to determine the model’s predicted value by using the following Python script:
+1.  To determine the model's prediction, get the index of the highest element in the `.outputs[0].data` to determine the model's predicted value by using the following Python script:
     ```python
     import json
     with open('response.json') as f:
@@ -49,8 +49,8 @@ You can make an inference request against the AI model server that is using the 
     309
     ```
 
-    In this example, the element labeled `309` is the model’s response.
-1.  Validate the output against [resnet’s input data](https://github.com/openvinotoolkit/model_server/blob/main/client/common/resnet_input_images.txt), for example:
+    In this example, the element labeled `309` is the model's response.
+1.  Validate the output against [resnet's input data](https://github.com/openvinotoolkit/model_server/blob/main/client/common/resnet_input_images.txt), for example:
     ```text
     ../../../../demos/common/static/images/bee.jpeg 309
     ```

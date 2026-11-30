@@ -57,7 +57,7 @@ cluster service consumer
 
 
 cluster service provider
-:   Users who assume this role typically have the `cluster-admin` role on the management cluster and have RBAC to monitor and own the availability of the HyperShift Operator and the control planes for the tenant’s hosted clusters. The cluster service provider persona is responsible for several activities, including the following examples:
+:   Users who assume this role typically have the `cluster-admin` role on the management cluster and have RBAC to monitor and own the availability of the HyperShift Operator and the control planes for the tenant's hosted clusters. The cluster service provider persona is responsible for several activities, including the following examples:
 
     *   Owning service-level objects for control plane availability, uptime, and stability
     *   Configuring the cloud account for the management cluster to host control planes

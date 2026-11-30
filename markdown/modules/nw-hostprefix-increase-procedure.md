@@ -1,14 +1,14 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Increase the per-node subnet size {id="nw-hostprefix-increase-procedure_{{ context }}"}
 
-To increase the number of pod IP addresses available per node, enlarge each node’s OVN-Kubernetes pod subnet by updating the `k8s.ovn.org/node-subnets` annotation on the node while the Cluster Version Operator (CVO) and Cluster Network Operator (CNO) are scaled down. {._abstract}
+To increase the number of pod IP addresses available per node, enlarge each node's OVN-Kubernetes pod subnet by updating the `k8s.ovn.org/node-subnets` annotation on the node while the Cluster Version Operator (CVO) and Cluster Network Operator (CNO) are scaled down. {._abstract}
 
 
 :::important
 
 *   This workflow increases per-node subnets only. Complete this workflow in a representative non-production environment before you apply it to production.
 *   On {{ product_title }} 4.22 and later, including 5.0, scaling the network operator to `0` replicas is not enough. The CVO reconciles the network operator deployment back to `1` replica unless you also scale the CVO to `0` first.
-*   Choose target subnets that do not overlap. Enlarging a `/23` to a `/21` can collide with another node’s existing allocation; if that happens, select a non-overlapping `/21` block from the cluster network CIDR.
+*   Choose target subnets that do not overlap. Enlarging a `/23` to a `/21` can collide with another node's existing allocation; if that happens, select a non-overlapping `/21` block from the cluster network CIDR.
 *   If your workloads require modified drain behavior, adjust the `oc adm drain` options. Review the "Node drain options for hostPrefix changes" reference before you execute node maintenance.
 
 :::

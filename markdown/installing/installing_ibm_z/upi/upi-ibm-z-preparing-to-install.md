@@ -26,7 +26,7 @@ Before installing {{ product_title }} on {{ ibm_z_name }} or {{ ibm_linuxone_nam
     
     :::
 
-*   Generating an SSH key pair. You can use this key pair to authenticate into the {{ product_title }} cluster’s nodes after it is deployed.
+*   Generating an SSH key pair. You can use this key pair to authenticate into the {{ product_title }} cluster's nodes after it is deployed.
 
 *   Validating DNS resolution.
 

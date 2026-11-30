@@ -9,7 +9,7 @@ After both the account-wide Operator roles and policies are created, the user ca
 
 ![{{ product_title }} cluster creation flow diagram](/images/cloud-experts-sts-explained_creation_flow_hcp.png)
 
-When a new role is needed, the workload currently using the Red&#160;Hat role will assume the role in the AWS account, obtain temporary credentials from AWS STS, and begin performing the actions by using API calls within the user’s AWS account as permitted by the assumed role’s permissions policy. The credentials are temporary and have a maximum duration of one hour.
+When a new role is needed, the workload currently using the Red&#160;Hat role will assume the role in the AWS account, obtain temporary credentials from AWS STS, and begin performing the actions by using API calls within the user's AWS account as permitted by the assumed role's permissions policy. The credentials are temporary and have a maximum duration of one hour.
 
 ![High-level AWS STS workflow for {{ product_title }}](/images/cloud-experts-sts-explained_highlevel.png)
 

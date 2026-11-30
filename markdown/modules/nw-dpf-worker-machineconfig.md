@@ -9,7 +9,7 @@ The `MachineConfigPool` groups DPU-equipped worker nodes so that the Machine Con
 The MachineConfig resource performs several configuration tasks required by DPF:
 
 *   **Bridge Configuration**: Creates a `br-ex` bridge interface that enables communication between the DPU and the hosted cluster control plane running on the management cluster. This name must match the `dpuNodeOOBBridgeName` value in the `DPFOperatorConfig` resource, or DPU provisioning fails. For more information refer to [DPF Operator Prerequisites](https://networking-docs.nvidia.com/dpf/26.4.1/host-network-configuration-prerequisites).
-*   **OVS Service Management**: Disables OpenShift’s default OVS services on x86 worker nodes. This is required for OVN-Kubernetes DPU Host mode operation, where networking functions are offloaded to the DPU rather than running on the host CPU.
+*   **OVS Service Management**: Disables OpenShift's default OVS services on x86 worker nodes. This is required for OVN-Kubernetes DPU Host mode operation, where networking functions are offloaded to the DPU rather than running on the host CPU.
 *   **IP Rules Configuration**: Sets routing rules required for pod-to-host control-plane traffic.
 
 **Prerequisites**

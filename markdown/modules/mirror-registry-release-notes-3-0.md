@@ -5,13 +5,13 @@ See the _mirror registry for Red&#160;Hat OpenShift_ 3.0 release notes for infor
 
 ## Mirror registry for Red&#160;Hat OpenShift 3.0.0 (Technology Preview) {id="mirror-registry-for-openshift-3-0-0_{{ context }}"}
 
-Issued: TBA September 2026
+Issued: 23 November 2026
 
-_Mirror registry for Red&#160;Hat OpenShift_ 3.0 is now available with Red&#160;Hat Quay TBD.
+_Mirror registry for Red&#160;Hat OpenShift_ 3.0 is now available.
 
 The following advisory is available for the _mirror registry for Red&#160;Hat OpenShift_:
 
-*   [RHBA-2026:TBA - mirror registry for Red&#160;Hat OpenShift 3.0.0](https://access.redhat.com/errata/RHBA-2026:TBA)
+*   [RHBA-2026:102615 - mirror registry for Red&#160;Hat OpenShift 3.0.0](https://access.redhat.com/errata/RHBA-2026:102615)
 
 The following new features are available with _mirror registry for Red&#160;Hat OpenShift_ 3.0:
 

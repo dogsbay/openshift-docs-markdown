@@ -111,7 +111,7 @@ When installing an AWS Load Balancer Operator for use with a ROSA cluster in an 
         
         :::
 
-    1.  Attach the operator’s permission policy to the role:
+    1.  Attach the operator's permission policy to the role:
         ```terminal
         $ curl -o albo-operator-permission-policy.json https://raw.githubusercontent.com/openshift/aws-load-balancer-operator/release-1.1/hack/operator-permission-policy.json
         $ aws iam put-role-policy --role-name albo-operator --policy-name perms-policy-albo-operator --policy-document file://albo-operator-permission-policy.json
@@ -165,7 +165,7 @@ When installing an AWS Load Balancer Operator for use with a ROSA cluster in an 
         
         :::
 
-    1.  Attach the controller’s permission policy to the role:
+    1.  Attach the controller's permission policy to the role:
         ```terminal
         $ curl -o albo-controller-permission-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v2.4.7/docs/install/iam_policy.json
         $ aws iam put-role-policy --role-name albo-controller --policy-name perms-policy-albo-controller --policy-document file://albo-controller-permission-policy.json

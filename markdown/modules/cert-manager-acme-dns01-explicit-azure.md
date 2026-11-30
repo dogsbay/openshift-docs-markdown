@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Configure an ACME issuer by using explicit credentials for Microsoft Azure DNS {id="cert-manager-acme-dns01-explicit-azure_{{ context }}"}
 
-You can use {{ cert_manager_operator }} to set up an ACME issuer to solve DNS-01 challenges by using explicit credentials on Microsoft Azure. This procedure uses _Let’s Encrypt_ as the ACME CA server and shows how to solve DNS-01 challenges with Azure DNS. {._abstract}
+You can use {{ cert_manager_operator }} to set up an ACME issuer to solve DNS-01 challenges by using explicit credentials on Microsoft Azure. This procedure uses _Let's Encrypt_ as the ACME CA server and shows how to solve DNS-01 challenges with Azure DNS. {._abstract}
 
 **Prerequisites**
 
@@ -18,7 +18,7 @@ You can use {{ cert_manager_operator }} to set up an ACME issuer to solve DNS-01
 
 1.  Optional: Override the nameserver settings for the DNS-01 self check.
 
-    This step is required only when the target public-hosted zone overlaps with the cluster’s default private-hosted zone.
+    This step is required only when the target public-hosted zone overlaps with the cluster's default private-hosted zone.
     1.  Edit the `CertManager` resource by running the following command:
         ```terminal
         $ oc edit certmanager cluster
@@ -99,7 +99,7 @@ You can use {{ cert_manager_operator }} to set up an ACME issuer to solve DNS-01
         :   Specifies the name of the secret to store the ACME account private key in.
 
         `<server>`
-        :   Specifies the URL to access the ACME server’s `directory` endpoint. This example uses the _Let’s Encrypt_ staging environment.
+        :   Specifies the URL to access the ACME server's `directory` endpoint. This example uses the _Let's Encrypt_ staging environment.
 
         `<azure_client_id>`
         :   Specifies your Azure client ID.

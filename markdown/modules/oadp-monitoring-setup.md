@@ -26,7 +26,7 @@ For more information about setting up the monitoring stack, see [Configuring use
     ```terminal
     $ oc edit configmap cluster-monitoring-config -n openshift-monitoring
     ```
-1.  Add or enable the `enableUserWorkload` option in the `data` section’s `config.yaml` field by using the following command:
+1.  Add or enable the `enableUserWorkload` option in the `data` section's `config.yaml` field by using the following command:
     ```yaml
     apiVersion: v1
     kind: ConfigMap

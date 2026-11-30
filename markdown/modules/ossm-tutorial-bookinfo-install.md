@@ -35,14 +35,14 @@ The commands in this section assume the {{ SMProductShortName }} control plane p
 
 **Procedure**
 
-1.  Click **Home** → **Projects**.
+1.  Click **Home** -> **Projects**.
 1.  Click **Create Project**.
 1.  Enter `bookinfo` as the **Project Name**, enter a **Display Name**, and enter a **Description**, then click **Create**.
     *   Alternatively, you can run this command from the CLI to create the `bookinfo` project.
         ```terminal
         $ oc new-project bookinfo
         ```
-1.  Click **Ecosystem** → **Installed Operators**.
+1.  Click **Ecosystem** -> **Installed Operators**.
 1.  Click the **Project** menu and use the {{ SMProductShortName }} control plane namespace. In this example, use `istio-system`.
 1.  Click the **{{ SMProductName }}** Operator.
 1.  Click the **Istio Service Mesh Member Roll** tab.

@@ -7,7 +7,7 @@ You can view the logs for the OpenShift API server, Kubernetes API server, OpenS
 
 :::note
 
-In {{ product_title }} deployments, customers who are not using the Customer Cloud Subscription (CCS) model must request a copy of your cluster’s audit logs by contacting Red Hat Support. This is because viewing API server audit logs requires `cluster-admin` privileges.
+In {{ product_title }} deployments, customers who are not using the Customer Cloud Subscription (CCS) model must request a copy of your cluster's audit logs by contacting Red Hat Support. This is because viewing API server audit logs requires `cluster-admin` privileges.
 
 :::
 

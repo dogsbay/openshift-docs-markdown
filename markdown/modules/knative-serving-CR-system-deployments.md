@@ -15,7 +15,7 @@ In the following example, a `KnativeServing` CR overrides the `webhook` deployme
 
 :::note
 
-The `KnativeServing` CR label and annotation settings override the deployment’s labels and annotations for both the deployment itself and the resulting pods.
+The `KnativeServing` CR label and annotation settings override the deployment's labels and annotations for both the deployment itself and the resulting pods.
 
 :::
 

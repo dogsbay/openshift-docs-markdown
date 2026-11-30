@@ -23,7 +23,7 @@ The DPF deployment creates a specialized networking infrastructure consisting of
 
 
 {{ product_title }} management cluster
-:   The management cluster runs on the server’s main x86 CPU cores. It hosts the actual business logic, such as AI workloads or enterprise applications.
+:   The management cluster runs on the server's main x86 CPU cores. It hosts the actual business logic, such as AI workloads or enterprise applications.
 
     The management cluster serves as the primary administrative interface and the host cluster that provisions and manages both the fleet of DPUs and user workloads. In a Host Trusted deployment, the worker nodes in this cluster are the physical servers that house the BlueField DPUs.
 

@@ -48,7 +48,7 @@ You can create either a wildcard record or specific records. While the following
 
 
     The output of this command is the load balancer hosted zone ID.
-1.  Obtain the public hosted zone ID for your cluster’s domain:
+1.  Obtain the public hosted zone ID for your cluster's domain:
     ```terminal
     $ aws route53 list-hosted-zones-by-name \
                 --dns-name "<domain_name>" \

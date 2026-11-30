@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Consuming container values using environment variables {id="nodes-containers-downward-api-container-values-envars_{{ context }}"}
 
-When using environment variables in a container, you can specify that the variable’s value should come from a `FieldRef` source instead of the literal value specified. {._abstract}
+When using environment variables in a container, you can specify that the variable's value should come from a `FieldRef` source instead of the literal value specified. {._abstract}
 
 Only constant attributes of the pod can be consumed this way, because environment
 variables cannot be updated after a process is started in a way that allows the

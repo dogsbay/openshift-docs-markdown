@@ -29,7 +29,7 @@ You can implement FlexVolumes by using a list of operations to call and the inst
 *   Expected output: default JSON
 
 `mountdevice`
-:   Mounts a volume’s device to a directory where individual pods can then bind mount.
+:   Mounts a volume's device to a directory where individual pods can then bind mount.
     This call-out does not pass "secrets" specified in the FlexVolume spec. If your driver requires secrets, do not implement this call-out.
 
 *   Arguments: `<mount-dir>` `<json>`
@@ -37,7 +37,7 @@ You can implement FlexVolumes by using a list of operations to call and the inst
 *   Expected output: default JSON
 
 `unmountdevice`
-:   Unmounts a volume’s device from a directory.
+:   Unmounts a volume's device from a directory.
 
 *   Arguments: `<mount-dir>`
 *   Executed on: node

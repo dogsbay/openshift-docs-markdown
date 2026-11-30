@@ -8,7 +8,7 @@ Each {{ product_title }} cluster includes a fully managed control plane, applica
 {{ product_title }} provides enterprise-ready enhancements to Kubernetes, including the following enhancements:
 
 *   {{ product_title }} clusters are deployed on AWS or {{ gcp_short }} environments and can be used as part of a hybrid approach for application management.
-*   Integrated Red Hat technology. Major components in {{ product_title }} come from Red Hat Enterprise Linux and related Red Hat technologies. {{ product_title }} benefits from the intense testing and certification initiatives for Red Hat’s enterprise quality software.
+*   Integrated Red Hat technology. Major components in {{ product_title }} come from Red Hat Enterprise Linux and related Red Hat technologies. {{ product_title }} benefits from the intense testing and certification initiatives for Red Hat's enterprise quality software.
 *   Open source development model. Development is completed in the open, and the source code is available from public software repositories. This open collaboration fosters rapid innovation and development.
 
 To learn about options for assets you can create when you build and deploy containerized Kubernetes applications in {{ OCP }}, see "Understanding {{ OCP }} development".

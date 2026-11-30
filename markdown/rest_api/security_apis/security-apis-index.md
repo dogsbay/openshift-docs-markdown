@@ -7,7 +7,7 @@ title: Security APIs
 {%- set toc = "macro" -%}
 {%- set toc_title = true %}
 
-## CertificateSigningRequest [certificates.k8s.io/v1] {id="_certificatesigningrequest_certificatesk8siov1"}
+## CertificateSigningRequest [certificates.k8s.io/v1] {id="_certificatesigningrequest_certificates_k8s_iov1"}
 
 
 Description
@@ -25,7 +25,7 @@ Description
 Type
 :     `object`
 
-## CredentialsRequest [cloudcredential.openshift.io/v1] {id="_credentialsrequest_cloudcredentialopenshiftiov1"}
+## CredentialsRequest [cloudcredential.openshift.io/v1] {id="_credentialsrequest_cloudcredential_openshift_iov1"}
 
 
 Description
@@ -35,7 +35,7 @@ Description
 Type
 :     `object`
 
-## PodSecurityPolicyReview [security.openshift.io/v1] {id="_podsecuritypolicyreview_securityopenshiftiov1"}
+## PodSecurityPolicyReview [security.openshift.io/v1] {id="_podsecuritypolicyreview_security_openshift_iov1"}
 
 
 Description
@@ -48,7 +48,7 @@ Description
 Type
 :     `object`
 
-## PodSecurityPolicySelfSubjectReview [security.openshift.io/v1] {id="_podsecuritypolicyselfsubjectreview_securityopenshiftiov1"}
+## PodSecurityPolicySelfSubjectReview [security.openshift.io/v1] {id="_podsecuritypolicyselfsubjectreview_security_openshift_iov1"}
 
 
 Description
@@ -61,7 +61,7 @@ Description
 Type
 :     `object`
 
-## PodSecurityPolicySubjectReview [security.openshift.io/v1] {id="_podsecuritypolicysubjectreview_securityopenshiftiov1"}
+## PodSecurityPolicySubjectReview [security.openshift.io/v1] {id="_podsecuritypolicysubjectreview_security_openshift_iov1"}
 
 
 Description
@@ -74,7 +74,7 @@ Description
 Type
 :     `object`
 
-## RangeAllocation [security.openshift.io/v1] {id="_rangeallocation_securityopenshiftiov1"}
+## RangeAllocation [security.openshift.io/v1] {id="_rangeallocation_security_openshift_iov1"}
 
 
 Description
@@ -97,7 +97,7 @@ Description
 Type
 :     `object`
 
-## SecurityContextConstraints [security.openshift.io/v1] {id="_securitycontextconstraints_securityopenshiftiov1"}
+## SecurityContextConstraints [security.openshift.io/v1] {id="_securitycontextconstraints_security_openshift_iov1"}
 
 
 Description

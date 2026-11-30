@@ -33,8 +33,8 @@ Required
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
 | `lastTimestamp` | [`Time`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | The time at which the most recent occurrence of this event was recorded. |
 | `message` | `string` | A human-readable description of the status of this operation. |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
-| `reason` | `string` | This should be a short, machine understandable string that gives the reason for the transition into the object’s current status. |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `reason` | `string` | This should be a short, machine understandable string that gives the reason for the transition into the object's current status. |
 | `related` | `object` | ObjectReference contains enough information to let you inspect or modify the referred object. |
 | `reportingComponent` | `string` | Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`. |
 | `reportingInstance` | `string` | ID of the controller instance, e.g. `kubelet-xyzf`. |
@@ -164,7 +164,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/{{ namespace }}/events {id="_apiv1namespaces_namespace_events"}
+### /api/v1/namespaces/{{ namespace }}/events {asciidoc-title="/api/v1/namespaces/{{ namespace }}/events"}
 
 
 HTTP method
@@ -232,7 +232,7 @@ Description
 | 202 - Accepted | [`Event`](/rest_api/metadata_apis/event-v1#event-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/namespaces/{{ namespace }}/events {id="_apiv1watchnamespaces_namespace_events"}
+### /api/v1/watch/namespaces/{{ namespace }}/events {asciidoc-title="/api/v1/watch/namespaces/{{ namespace }}/events"}
 
 
 HTTP method
@@ -249,7 +249,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/{{ namespace }}/events/{{ name }} {id="_apiv1namespaces_namespace_events_name"}
+### /api/v1/namespaces/{{ namespace }}/events/{{ name }} {asciidoc-title="/api/v1/namespaces/{{ namespace }}/events/{{ name }}"}
 
 **Global path parameters**
 
@@ -346,7 +346,7 @@ Description
 | 201 - Created | [`Event`](/rest_api/metadata_apis/event-v1#event-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/namespaces/{{ namespace }}/events/{{ name }} {id="_apiv1watchnamespaces_namespace_events_name"}
+### /api/v1/watch/namespaces/{{ namespace }}/events/{{ name }} {asciidoc-title="/api/v1/watch/namespaces/{{ namespace }}/events/{{ name }}"}
 
 **Global path parameters**
 

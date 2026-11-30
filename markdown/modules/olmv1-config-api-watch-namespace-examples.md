@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "REFERENCE" %}
 # Watch namespace configuration examples {id="olmv1-config-api-watch-namespace-examples_{{ context }}"}
 
-To configure the `watchNamespace` field correctly for your bundle’s install mode, see the following examples. These show valid configurations for Operators that support the `AllNamespaces`, `OwnNamespace`, and `SingleNamespace` install modes. {._abstract}
+To configure the `watchNamespace` field correctly for your bundle's install mode, see the following examples. These show valid configurations for Operators that support the `AllNamespaces`, `OwnNamespace`, and `SingleNamespace` install modes. {._abstract}
 
 ```yaml title="Example AllNamespaces install mode"
 apiVersion: olm.operatorframework.io/v1

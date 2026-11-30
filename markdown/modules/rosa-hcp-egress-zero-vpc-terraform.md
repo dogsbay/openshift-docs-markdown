@@ -32,7 +32,7 @@ The Terraform instructions are for testing and demonstration purposes. Your own 
     ```
 
     A message confirming the initialization appears when this process completes.
-1.  To build your VPC Terraform plan based on the existing Terraform template, run the `plan` command. You must include your AWS region, availability zones, CIDR blocks, and private subnets. You can choose to specify a cluster name. A `rosa-zero-egress.tfplan` file is added to the `hypershift-tf` directory after the `terraform plan` completes. For more detailed options, see the [Terraform VPC repository’s README file](https://github.com/openshift-cs/terraform-vpc-example/blob/main/README.md).
+1.  To build your VPC Terraform plan based on the existing Terraform template, run the `plan` command. You must include your AWS region, availability zones, CIDR blocks, and private subnets. You can choose to specify a cluster name. A `rosa-zero-egress.tfplan` file is added to the `hypershift-tf` directory after the `terraform plan` completes. For more detailed options, see the [Terraform VPC repository's README file](https://github.com/openshift-cs/terraform-vpc-example/blob/main/README.md).
     ```terminal
     $ terraform plan -out rosa-zero-egress.tfplan -var region=<aws_region> \
           -var 'availability_zones=<availability_zones>' \

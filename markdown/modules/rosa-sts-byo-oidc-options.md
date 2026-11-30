@@ -33,7 +33,7 @@ $ rosa create oidc-config --mode=<auto|manual>
 
 ## managed {id="rosa-sts-byo-oidc-managed_{{ context }}"}
 
-Creates an OIDC configuration that is hosted under Red&#160;Hat’s AWS account. This command creates a private key that responds directly with an OIDC Config ID for you to use when creating the STS cluster.
+Creates an OIDC configuration that is hosted under Red&#160;Hat's AWS account. This command creates a private key that responds directly with an OIDC Config ID for you to use when creating the STS cluster.
 
 ```terminal title="Example"
 $ rosa create oidc-config --managed

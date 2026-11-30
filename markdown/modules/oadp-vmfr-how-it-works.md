@@ -24,7 +24,7 @@ The file restore phase makes the discovered backup files accessible. When you cr
 1.  Triggers Velero restore objects for the PVCs for each backup. The restore objects use `includedResources` to restore only `PersistentVolumeClaims` (PVCs) and `VolumeSnapshots`, and use `orLabelSelectors` to target specific PVCs by their `velero.kubevirt.io/pvc-uid` label. A `namespaceMapping` redirects the restored PVCs to the temporary namespace.
 1.  Creates a file-serving pod with an initialization container and access sidecars.
 
-## File-serving pod architecture {id="_file-serving_pod_architecture"}
+## File-serving pod architecture {id="_file_serving_pod_architecture"}
 
 The file-serving pod uses `libguestfs` and FUSE to mount VM disk images without requiring privileged access. The initialization container performs the following steps:
 

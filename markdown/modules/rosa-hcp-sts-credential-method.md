@@ -3,7 +3,7 @@
 
 As part of {{ product_title }}, Red&#160;Hat requires the necessary permissions to manage infrastructure resources in your AWS account. {._abstract}
 
-{{ product_title }} Identity and Access Management (IAM) Security Token Service (STS) policies grant the cluster’s automation software limited, short-term access to resources in your AWS account.
+{{ product_title }} Identity and Access Management (IAM) Security Token Service (STS) policies grant the cluster's automation software limited, short-term access to resources in your AWS account.
 
 The STS method uses predefined roles and policies to grant temporary, least-privilege permissions to IAM roles. The credentials typically expire an hour after being requested. Once expired, they are no longer recognized by AWS and no longer have account access to make API requests with them.
 

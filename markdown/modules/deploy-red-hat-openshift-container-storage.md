@@ -2,7 +2,7 @@
 
 | If you are looking for {{ rh_storage_first }} information about... | See the following {{ rh_storage_first }} documentation: |
 | --- | --- |
-| What’s new, known issues, notable bug fixes, and Technology Previews | [OpenShift Data Foundation 4.12 Release Notes](https://access.redhat.com/documentation/en-us/red_hat_openshift_data_foundation/4.12/html/4.12_release_notes) |
+| What's new, known issues, notable bug fixes, and Technology Previews | [OpenShift Data Foundation 4.12 Release Notes](https://access.redhat.com/documentation/en-us/red_hat_openshift_data_foundation/4.12/html/4.12_release_notes) |
 | Supported workloads, layouts, hardware and software requirements, sizing and scaling recommendations | [Planning your OpenShift Data Foundation 4.12 deployment](https://access.redhat.com/documentation/en-us/red_hat_openshift_data_foundation/4.12/html/planning_your_deployment) |
 | Instructions on deploying {{ rh_storage }} to use an external Red Hat Ceph Storage cluster | [Deploying OpenShift Data Foundation 4.12 in external mode](https://access.redhat.com/documentation/en-us/red_hat_openshift_data_foundation/4.12/html/deploying_openshift_data_foundation_in_external_mode) |
 | Instructions on deploying {{ rh_storage }} to local storage on bare metal infrastructure | [Deploying OpenShift Data Foundation 4.12 using bare metal infrastructure](https://access.redhat.com/documentation/en-us/red_hat_openshift_data_foundation/4.12/html/deploying_openshift_data_foundation_using_bare_metal_infrastructure) |

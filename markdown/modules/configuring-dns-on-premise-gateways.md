@@ -21,5 +21,5 @@ Although the Ingress Operator automatically creates a `DNSRecord` custom resourc
     ```
 
     Note the IP address listed in the `ADDRESS` column.
-1.  Access your organization’s DNS provider or server.
-1.  Create a DNS record, such as an A record or wildcard A record, that maps the listener’s hostname to the external IP address of your gateway.
+1.  Access your organization's DNS provider or server.
+1.  Create a DNS record, such as an A record or wildcard A record, that maps the listener's hostname to the external IP address of your gateway.

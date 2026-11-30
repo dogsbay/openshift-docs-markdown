@@ -39,12 +39,12 @@ where:
 :   Alias of the proxy.
 
 `spec.proxy.authorization.UserToken`
-:   If the service proxy request must contain the logged-in user’s {{ product_title }} access token, you must set the authorization field to `UserToken`.
+:   If the service proxy request must contain the logged-in user's {{ product_title }} access token, you must set the authorization field to `UserToken`.
 
     :::note
 
 
-    If the service proxy request does not contain the logged-in user’s {{ product_title }} access token, set the authorization field to `None`.
+    If the service proxy request does not contain the logged-in user's {{ product_title }} access token, set the authorization field to `None`.
     
     :::
 

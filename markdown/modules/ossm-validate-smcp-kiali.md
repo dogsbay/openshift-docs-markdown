@@ -15,7 +15,7 @@ You can use the Kiali console to validate your {{ SMProductShortName }} installa
 
 **Procedure**
 
-1.  In the {{ product_title }} web console, navigate to **Networking** → **Routes**.
+1.  In the {{ product_title }} web console, navigate to **Networking** -> **Routes**.
 1.  On the **Routes** page, select the {{ SMProductShortName }} control plane project, for example `istio-system`, from the **Namespace** menu.
 
     The **Location** column displays the linked address for each route.

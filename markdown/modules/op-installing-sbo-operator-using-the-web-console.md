@@ -5,7 +5,7 @@ You can install {{ servicebinding_title }} using the {{ product_title }} softwar
 
 **Procedure**
 
-1.  In the **Administrator** perspective of the web console, navigate to **Ecosystem** → **Software Catalog**.
+1.  In the **Administrator** perspective of the web console, navigate to **Ecosystem** -> **Software Catalog**.
 1.  Use the **Filter by keyword** box to search for `{{ servicebinding_title }}`{minja} in the catalog. Click the **{{ servicebinding_title }}** tile.
 1.  Read the brief description about the Operator on the **{{ servicebinding_title }}** page. Click **Install**.
 1.  On the **Install Operator** page:

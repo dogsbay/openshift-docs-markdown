@@ -25,7 +25,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `target` | `object` | ObjectReference contains enough information to let you inspect or modify the referred object. |
 
 ### .target {id="_target"}
@@ -56,7 +56,7 @@ The following API endpoints are available:
 *   `/api/v1/namespaces/{{ namespace }}/pods/{{ name }}/binding`{minja}
     *   `POST`: create binding of a Pod
 
-### /api/v1/namespaces/{{ namespace }}/bindings {id="_apiv1namespaces_namespace_bindings"}
+### /api/v1/namespaces/{{ namespace }}/bindings {asciidoc-title="/api/v1/namespaces/{{ namespace }}/bindings"}
 
 **Global query parameters**
 
@@ -88,7 +88,7 @@ Description
 | 202 - Accepted | [`Binding`](/rest_api/metadata_apis/binding-v1#binding-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/{{ namespace }}/pods/{{ name }}/binding {id="_apiv1namespaces_namespace_pods_name_binding"}
+### /api/v1/namespaces/{{ namespace }}/pods/{{ name }}/binding {asciidoc-title="/api/v1/namespaces/{{ namespace }}/pods/{{ name }}/binding"}
 
 **Global path parameters**
 

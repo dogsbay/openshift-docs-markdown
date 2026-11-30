@@ -13,7 +13,7 @@ Updating a WIF configuration is only applicable for y-stream updates. For an ove
 
 Before upgrading a WIF-enabled {{ product_title }} cluster to a newer version, you must update the wif-config to that version as well. If you do not update the wif-config version before attempting to upgrade the cluster version, the cluster version upgrade will fail.
 
-As part of Red&#160;Hat’s ongoing commitment to the principle of least privilege, certain permissions previously assigned to the `osd-deployer` service account in WIF configurations have been removed. These changes help enhance the security of your clusters by ensuring that service accounts have only the permissions they need to perform their functions.
+As part of Red&#160;Hat's ongoing commitment to the principle of least privilege, certain permissions previously assigned to the `osd-deployer` service account in WIF configurations have been removed. These changes help enhance the security of your clusters by ensuring that service accounts have only the permissions they need to perform their functions.
 
 For the complete list of WIF configuration roles and their assigned permissions, see [managed-cluster-config](https://github.com/openshift/managed-cluster-config/blob/master/resources/wif/4.22/vanilla.yaml).
 

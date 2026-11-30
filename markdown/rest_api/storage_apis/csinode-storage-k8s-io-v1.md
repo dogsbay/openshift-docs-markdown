@@ -9,7 +9,7 @@ title: "CSINode [storage.k8s.io/v1]"
 
 
 Description
-:   CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the node-driver-registrar sidecar container, the kubelet will automatically populate the CSINode object for the CSI driver as part of kubelet plugin registration. CSINode has the same name as a node. If the object is missing, it means either there are no CSI Drivers available on the node, or the Kubelet version is low enough that it doesn’t create this object. CSINode has an OwnerReference that points to the corresponding node object.
+:   CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the node-driver-registrar sidecar container, the kubelet will automatically populate the CSINode object for the CSI driver as part of kubelet plugin registration. CSINode has the same name as a node. If the object is missing, it means either there are no CSI Drivers available on the node, or the Kubelet version is low enough that it doesn't create this object. CSINode has an OwnerReference that points to the corresponding node object.
 
 
 Type
@@ -25,7 +25,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. metadata.name must be the Kubernetes node name. |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. metadata.name must be the Kubernetes node name. |
 | `spec` | `object` | CSINodeSpec holds information about the specification of all CSI drivers installed on a node |
 
 ### .spec {id="_spec"}
@@ -46,7 +46,7 @@ Required
 | `drivers` | `array` | drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty. |
 | `drivers[]` | `object` | CSINodeDriver holds information about the specification of one CSI driver installed on a node |
 
-### .spec.drivers {id="_specdrivers"}
+### .spec.drivers {id="_spec_drivers"}
 
 Description
 :   drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty.
@@ -55,7 +55,7 @@ Description
 Type
 :     `array`
 
-### .spec.drivers[] {id="_specdrivers"}
+### .spec.drivers[] {id="_spec_drivers_2"}
 
 Description
 :   CSINodeDriver holds information about the specification of one CSI driver installed on a node
@@ -76,7 +76,7 @@ Required
 | `nodeID` | `string` | nodeID of the node from the driver point of view. This field enables Kubernetes to communicate with storage systems that do not share the same nomenclature for nodes. For example, Kubernetes may refer to a given node as "node1", but the storage system may refer to the same node as "nodeA". When Kubernetes issues a command to the storage system to attach a volume to a specific node, it can use this field to refer to the node name using the ID that the storage system will understand, e.g. "nodeA" instead of "node1". This field is required. |
 | `topologyKeys` | `array (string)` | topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology. |
 
-### .spec.drivers[].allocatable {id="_specdriversallocatable"}
+### .spec.drivers[].allocatable {id="_spec_drivers_allocatable"}
 
 Description
 :   VolumeNodeResources is a set of resource limits for scheduling of volumes.
@@ -107,7 +107,7 @@ The following API endpoints are available:
 *   `/apis/storage.k8s.io/v1/watch/csinodes/{{ name }}`{minja}
     *   `GET`: watch changes to an object of kind CSINode. deprecated: use the &#x27;watch&#x27; parameter with a list operation instead, filtered to a single item with the &#x27;fieldSelector&#x27; parameter.
 
-### /apis/storage.k8s.io/v1/csinodes {id="_apisstoragek8siov1csinodes"}
+### /apis/storage.k8s.io/v1/csinodes {id="_apisstorage_k8s_iov1csinodes"}
 
 
 HTTP method
@@ -175,7 +175,7 @@ Description
 | 202 - Accepted | [`CSINode`](/rest_api/storage_apis/csinode-storage-k8s-io-v1#csinode-storage-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/watch/csinodes {id="_apisstoragek8siov1watchcsinodes"}
+### /apis/storage.k8s.io/v1/watch/csinodes {id="_apisstorage_k8s_iov1watchcsinodes"}
 
 
 HTTP method
@@ -192,7 +192,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/csinodes/{{ name }} {id="_apisstoragek8siov1csinodes_name"}
+### /apis/storage.k8s.io/v1/csinodes/{{ name }} {asciidoc-title="/apis/storage.k8s.io/v1/csinodes/{{ name }}"}
 
 **Global path parameters**
 
@@ -289,7 +289,7 @@ Description
 | 201 - Created | [`CSINode`](/rest_api/storage_apis/csinode-storage-k8s-io-v1#csinode-storage-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/watch/csinodes/{{ name }} {id="_apisstoragek8siov1watchcsinodes_name"}
+### /apis/storage.k8s.io/v1/watch/csinodes/{{ name }} {asciidoc-title="/apis/storage.k8s.io/v1/watch/csinodes/{{ name }}"}
 
 **Global path parameters**
 

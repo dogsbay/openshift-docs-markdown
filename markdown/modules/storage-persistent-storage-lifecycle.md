@@ -24,7 +24,7 @@ Claims remain unbound indefinitely if a matching volume does not exist or cannot
 ## Use pods and claimed PVs {id="using-pods_{{ context }}"}
 Pods use claims as volumes. The cluster inspects the claim to find the bound volume and mounts that volume for a pod. For those volumes that support multiple access modes, you must specify which mode applies when you use the claim as a volume in a pod.
 
-After you have a claim, and that claim is bound, the bound PV belongs to you for as long as you need it. You can schedule pods and access claimed PVs by including `persistentVolumeClaim` in the pod’s volumes block.
+After you have a claim, and that claim is bound, the bound PV belongs to you for as long as you need it. You can schedule pods and access claimed PVs by including `persistentVolumeClaim` in the pod's volumes block.
 
 
 :::note
@@ -56,10 +56,10 @@ If a user deletes a PVC that is in active use by a pod, the PVC is not removed i
 
 ## Release a persistent volume {id="releasing_{{ context }}"}
 When you are finished with a volume, you can delete the PVC object from the API, which allows reclamation of the resource. The volume is
-considered released when the claim is deleted, but it is not yet available for another claim. The previous claimant’s data remains on the volume and must be handled according to policy.
+considered released when the claim is deleted, but it is not yet available for another claim. The previous claimant's data remains on the volume and must be handled according to policy.
 
 ## Reclaim policy for persistent volumes {id="reclaiming_{{ context }}"}
-The reclaim policy of a persistent volume tells the cluster what to do with the volume after it is released. A volume’s reclaim policy can be `Retain`, `Recycle`, or `Delete`.
+The reclaim policy of a persistent volume tells the cluster what to do with the volume after it is released. A volume's reclaim policy can be `Retain`, `Recycle`, or `Delete`.
 
 *   `Retain` reclaim policy allows manual reclamation of the resource for
 those volume plugins that support it.

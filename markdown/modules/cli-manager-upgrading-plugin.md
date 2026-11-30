@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Upgrading a plugin with the {{ cli_manager }} {id="cli-manager-upgrading-plugin-yamls_{{ context }}"}
 
-You can upgrade a CLI plugin to a newer version with the {{ cli_manager }} by directly editing the plugin’s resource YAML file. {._abstract}
+You can upgrade a CLI plugin to a newer version with the {{ cli_manager }} by directly editing the plugin's resource YAML file. {._abstract}
 
 **Prerequisites**
 

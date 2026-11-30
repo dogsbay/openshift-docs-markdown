@@ -26,7 +26,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | OperatorHubSpec defines the desired state of OperatorHub |
 | `status` | `object` | OperatorHubStatus defines the observed state of OperatorHub. The current state of the default hub sources will always be reflected here. |
 
@@ -45,7 +45,7 @@ Type
 | `sources` | `array` | sources is the list of default hub sources and their configuration. If the list is empty, it implies that the default hub sources are enabled on the cluster unless disableAllDefaultSources is true. If disableAllDefaultSources is true and sources is not empty, the configuration present in sources will take precedence. The list of default hub sources and their current state will always be reflected in the status block. |
 | `sources[]` | `object` | HubSource is used to specify the hub source and its configuration |
 
-### .spec.sources {id="_specsources"}
+### .spec.sources {id="_spec_sources"}
 
 Description
 :   sources is the list of default hub sources and their configuration.
@@ -60,7 +60,7 @@ Description
 Type
 :     `array`
 
-### .spec.sources[] {id="_specsources"}
+### .spec.sources[] {id="_spec_sources_2"}
 
 Description
 :   HubSource is used to specify the hub source and its configuration
@@ -89,7 +89,7 @@ Type
 | `sources` | `array` | sources encapsulates the result of applying the configuration for each hub source |
 | `sources[]` | `object` | HubSourceStatus is used to reflect the current state of applying the configuration to a default source |
 
-### .status.sources {id="_statussources"}
+### .status.sources {id="_status_sources"}
 
 Description
 :   sources encapsulates the result of applying the configuration for each
@@ -99,7 +99,7 @@ Description
 Type
 :     `array`
 
-### .status.sources[] {id="_statussources"}
+### .status.sources[] {id="_status_sources_2"}
 
 Description
 :   HubSourceStatus is used to reflect the current state of applying the
@@ -134,7 +134,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified OperatorHub
     *   `PUT`: replace status of the specified OperatorHub
 
-### /apis/config.openshift.io/v1/operatorhubs {id="_apisconfigopenshiftiov1operatorhubs"}
+### /apis/config.openshift.io/v1/operatorhubs {id="_apisconfig_openshift_iov1operatorhubs"}
 
 
 HTTP method
@@ -196,7 +196,7 @@ Description
 | 202 - Accepted | [`OperatorHub`](/rest_api/config_apis/operatorhub-config-openshift-io-v1#operatorhub-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/operatorhubs/{{ name }} {id="_apisconfigopenshiftiov1operatorhubs_name"}
+### /apis/config.openshift.io/v1/operatorhubs/{{ name }} {asciidoc-title="/apis/config.openshift.io/v1/operatorhubs/{{ name }}"}
 
 **Global path parameters**
 
@@ -292,7 +292,7 @@ Description
 | 201 - Created | [`OperatorHub`](/rest_api/config_apis/operatorhub-config-openshift-io-v1#operatorhub-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/operatorhubs/{{ name }}/status {id="_apisconfigopenshiftiov1operatorhubs_name_status"}
+### /apis/config.openshift.io/v1/operatorhubs/{{ name }}/status {asciidoc-title="/apis/config.openshift.io/v1/operatorhubs/{{ name }}/status"}
 
 **Global path parameters**
 

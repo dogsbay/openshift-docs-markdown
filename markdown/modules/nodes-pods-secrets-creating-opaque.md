@@ -29,5 +29,5 @@ As an administrator, you can create an opaque secret, which allows you to store 
     $ oc create -f <filename>.yaml
     ```
 1.  To use the secret in a pod:
-    1.  Update the pod’s service account to reference the secret, as shown in the "Understanding how to create secrets" section.
+    1.  Update the pod's service account to reference the secret, as shown in the "Understanding how to create secrets" section.
     1.  Create the pod, which consumes the secret as an environment variable or as a file (using a `secret` volume), as shown in the "Understanding how to create secrets" section.

@@ -11,11 +11,11 @@ You can apply the following filter types to a rule:
 
 
 `requestHeaderModifier`
-:   Modifies an HTTP request’s headers. Only one modifier per header may be specified. Multiple values for a header must be comma-separated. Up to 16 header filters may be listed. Fields are one of Set, Add, Remove. Set, Add, and Remove may modify, add, and remove up to 16 header values that match a given name.
+:   Modifies an HTTP request's headers. Only one modifier per header may be specified. Multiple values for a header must be comma-separated. Up to 16 header filters may be listed. Fields are one of Set, Add, Remove. Set, Add, and Remove may modify, add, and remove up to 16 header values that match a given name.
 
 
 `responseHeaderModifier`
-:   Available on {{ SMProductName }}, this extended filter modifies an HTTP response’s headers with the same constraints as requestHeaderModifier.
+:   Available on {{ SMProductName }}, this extended filter modifies an HTTP response's headers with the same constraints as requestHeaderModifier.
 
 
 `requestMirror`
@@ -23,7 +23,7 @@ You can apply the following filter types to a rule:
 
 
 `urlRewrite`
-:   Available on {{ SMProductName }}, this extended filter modifies an HTTP request’s hostname, path, or both. It may not be used in combination with the requestRedirect filter. However, the path semantics for requestRedirect can also be used for urlRewrite, i.e. (type: replaceFullPath | replacePrefixMatch, string values for replaceFullPath or replacePrefixMatch).
+:   Available on {{ SMProductName }}, this extended filter modifies an HTTP request's hostname, path, or both. It may not be used in combination with the requestRedirect filter. However, the path semantics for requestRedirect can also be used for urlRewrite, i.e. (type: replaceFullPath | replacePrefixMatch, string values for replaceFullPath or replacePrefixMatch).
 
 ## Example: requestRedirect filter {id="_example_requestredirect_filter"}
 

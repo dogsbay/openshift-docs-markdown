@@ -13,5 +13,5 @@ Before installing an {{ product_title }} cluster on {{ ibm_cloud_name }} in a di
         You cannot use the VPC that the installation program provisions by default.
 *   If you plan on configuring endpoint gateways to use {{ ibm_cloud_name }} Virtual Private Endpoints, consider the following requirements:
     *   Endpoint gateway support is currently limited to the `us-east` and `us-south` regions.
-    *   The VPC must allow traffic to and from the endpoint gateways. You can use the VPC’s default security group, or a new security group, to allow traffic on port 443.
+    *   The VPC must allow traffic to and from the endpoint gateways. You can use the VPC's default security group, or a new security group, to allow traffic on port 443.
 *   You configured the `ccoctl` utility before you installed the cluster.

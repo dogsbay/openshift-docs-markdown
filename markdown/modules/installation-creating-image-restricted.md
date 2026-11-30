@@ -23,7 +23,7 @@ environment. {._abstract}
 
 **Procedure**
 
-1.  Log in to the Red Hat Customer Portal’s [Product Downloads page](https://access.redhat.com/downloads/content/290).
+1.  Log in to the Red Hat Customer Portal's [Product Downloads page](https://access.redhat.com/downloads/content/290).
 1.  Under **Version**, select the most recent release of {{ product_title }} {{ product_version }} for RHEL 8.
 
     :::important

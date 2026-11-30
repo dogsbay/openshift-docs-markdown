@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | If the Labels of a ReplicaSet are empty, they are defaulted to be the same as the Pod(s) that the ReplicaSet manages. Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | If the Labels of a ReplicaSet are empty, they are defaulted to be the same as the Pod(s) that the ReplicaSet manages. Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | ReplicaSetSpec is the specification of a ReplicaSet. |
 | `status` | `object` | ReplicaSetStatus represents the current status of a ReplicaSet. |
 
@@ -42,7 +42,7 @@ Required
 | --- | --- | --- |
 | `minReadySeconds` | `integer` | Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready) |
 | `replicas` | `integer` | Replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset |
-| `selector` | [`LabelSelector`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-LabelSelector) | Selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template’s labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors |
+| `selector` | [`LabelSelector`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-LabelSelector) | Selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors |
 | `template` | [`PodTemplateSpec`](/rest_api/objects/index#io-k8s-api-core-v1-PodTemplateSpec) | Template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template |
 
 ### .status {id="_status"}
@@ -61,7 +61,7 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `availableReplicas` | `integer` | The number of available non-terminating pods (ready for at least minReadySeconds) for this replica set. |
-| `conditions` | `array` | Represents the latest available observations of a replica set’s current state. |
+| `conditions` | `array` | Represents the latest available observations of a replica set's current state. |
 | `conditions[]` | `object` | ReplicaSetCondition describes the state of a replica set at a certain point. |
 | `fullyLabeledReplicas` | `integer` | The number of non-terminating pods that have labels matching the labels of the pod template of the replicaset. |
 | `observedGeneration` | `integer` | ObservedGeneration reflects the generation of the most recently observed ReplicaSet. |
@@ -69,16 +69,16 @@ Required
 | `replicas` | `integer` | Replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset |
 | `terminatingReplicas` | `integer` | The number of terminating pods for this replica set. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.<br>This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default). |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
-:   Represents the latest available observations of a replica set’s current state.
+:   Represents the latest available observations of a replica set's current state.
 
 
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   ReplicaSetCondition describes the state of a replica set at a certain point.
@@ -96,7 +96,7 @@ Required
 | --- | --- | --- |
 | `lastTransitionTime` | [`Time`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | The last time the condition transitioned from one status to another. |
 | `message` | `string` | A human readable message indicating details about the transition. |
-| `reason` | `string` | The reason for the condition’s last transition. |
+| `reason` | `string` | The reason for the condition's last transition. |
 | `status` | `string` | Status of the condition, one of True, False, Unknown. |
 | `type` | `string` | Type of replica set condition. |
 
@@ -160,7 +160,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/namespaces/{{ namespace }}/replicasets {id="_apisappsv1namespaces_namespace_replicasets"}
+### /apis/apps/v1/namespaces/{{ namespace }}/replicasets {asciidoc-title="/apis/apps/v1/namespaces/{{ namespace }}/replicasets"}
 
 
 HTTP method
@@ -228,7 +228,7 @@ Description
 | 202 - Accepted | [`ReplicaSet`](/rest_api/workloads_apis/replicaset-apps-v1#replicaset-apps-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/watch/namespaces/{{ namespace }}/replicasets {id="_apisappsv1watchnamespaces_namespace_replicasets"}
+### /apis/apps/v1/watch/namespaces/{{ namespace }}/replicasets {asciidoc-title="/apis/apps/v1/watch/namespaces/{{ namespace }}/replicasets"}
 
 
 HTTP method
@@ -245,7 +245,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/namespaces/{{ namespace }}/replicasets/{{ name }} {id="_apisappsv1namespaces_namespace_replicasets_name"}
+### /apis/apps/v1/namespaces/{{ namespace }}/replicasets/{{ name }} {asciidoc-title="/apis/apps/v1/namespaces/{{ namespace }}/replicasets/{{ name }}"}
 
 **Global path parameters**
 
@@ -342,7 +342,7 @@ Description
 | 201 - Created | [`ReplicaSet`](/rest_api/workloads_apis/replicaset-apps-v1#replicaset-apps-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/watch/namespaces/{{ namespace }}/replicasets/{{ name }} {id="_apisappsv1watchnamespaces_namespace_replicasets_name"}
+### /apis/apps/v1/watch/namespaces/{{ namespace }}/replicasets/{{ name }} {asciidoc-title="/apis/apps/v1/watch/namespaces/{{ namespace }}/replicasets/{{ name }}"}
 
 **Global path parameters**
 
@@ -365,7 +365,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/namespaces/{{ namespace }}/replicasets/{{ name }}/status {id="_apisappsv1namespaces_namespace_replicasets_name_status"}
+### /apis/apps/v1/namespaces/{{ namespace }}/replicasets/{{ name }}/status {asciidoc-title="/apis/apps/v1/namespaces/{{ namespace }}/replicasets/{{ name }}/status"}
 
 **Global path parameters**
 

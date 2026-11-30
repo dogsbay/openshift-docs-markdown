@@ -19,7 +19,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta meta/v1`](/rest_api/objects/index#objectmeta-meta-v1) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta meta/v1`](/rest_api/objects/index#objectmeta-meta-v1) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | PersistentVolumeSpec is the specification of a persistent volume. |
 | `status` | `object` | PersistentVolumeStatus is the current status of a persistent volume. |
 
@@ -37,21 +37,21 @@ Type
 | Property | Type | Description |
 | --- | --- | --- |
 | `accessModes` | `array (string)` | AccessModes contains all ways the volume can be mounted. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#access-modes |
-| `awsElasticBlockStore` | [`AWSElasticBlockStoreVolumeSource core/v1`](/rest_api/objects/index#awselasticblockstorevolumesource-core-v1) | AWSElasticBlockStore represents an AWS Disk resource that is attached to a kubelet’s host machine and then exposed to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore |
+| `awsElasticBlockStore` | [`AWSElasticBlockStoreVolumeSource core/v1`](/rest_api/objects/index#awselasticblockstorevolumesource-core-v1) | AWSElasticBlockStore represents an AWS Disk resource that is attached to a kubelet's host machine and then exposed to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore |
 | `azureDisk` | [`AzureDiskVolumeSource core/v1`](/rest_api/objects/index#azurediskvolumesource-core-v1) | AzureDisk represents an Azure Data Disk mount on the host and bind mount to the pod. |
 | `azureFile` | [`AzureFilePersistentVolumeSource core/v1`](/rest_api/objects/index#azurefilepersistentvolumesource-core-v1) | AzureFile represents an Azure File Service mount on the host and bind mount to the pod. |
-| `capacity` | [`object (Quantity api/none)`](/rest_api/objects/index#quantity-api-none) | A description of the persistent volume’s resources and capacity. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#capacity |
-| `cephfs` | [`CephFSPersistentVolumeSource core/v1`](/rest_api/objects/index#cephfspersistentvolumesource-core-v1) | CephFS represents a Ceph FS mount on the host that shares a pod’s lifetime |
+| `capacity` | [`object (Quantity api/none)`](/rest_api/objects/index#quantity-api-none) | A description of the persistent volume's resources and capacity. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#capacity |
+| `cephfs` | [`CephFSPersistentVolumeSource core/v1`](/rest_api/objects/index#cephfspersistentvolumesource-core-v1) | CephFS represents a Ceph FS mount on the host that shares a pod's lifetime |
 | `cinder` | [`CinderPersistentVolumeSource core/v1`](/rest_api/objects/index#cinderpersistentvolumesource-core-v1) | Cinder represents a cinder volume attached and mounted on kubelets host machine. More info: https://examples.k8s.io/mysql-cinder-pd/README.md |
 | `claimRef` | [`ObjectReference core/v1`](/rest_api/objects/index#objectreference-core-v1) | ClaimRef is part of a bi-directional binding between PersistentVolume and PersistentVolumeClaim. Expected to be non-nil when bound. claim.VolumeName is the authoritative bind between PV and PVC. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#binding |
 | `csi` | [`CSIPersistentVolumeSource core/v1`](/rest_api/objects/index#csipersistentvolumesource-core-v1) | CSI represents storage that is handled by an external CSI driver (Beta feature). |
-| `fc` | [`FCVolumeSource core/v1`](/rest_api/objects/index#fcvolumesource-core-v1) | FC represents a Fibre Channel resource that is attached to a kubelet’s host machine and then exposed to the pod. |
+| `fc` | [`FCVolumeSource core/v1`](/rest_api/objects/index#fcvolumesource-core-v1) | FC represents a Fibre Channel resource that is attached to a kubelet's host machine and then exposed to the pod. |
 | `flexVolume` | [`FlexPersistentVolumeSource core/v1`](/rest_api/objects/index#flexpersistentvolumesource-core-v1) | FlexVolume represents a generic volume resource that is provisioned/attached using an exec based plugin. |
-| `flocker` | [`FlockerVolumeSource core/v1`](/rest_api/objects/index#flockervolumesource-core-v1) | Flocker represents a Flocker volume attached to a kubelet’s host machine and exposed to the pod for its usage. This depends on the Flocker control service being running |
-| `gcePersistentDisk` | [`GCEPersistentDiskVolumeSource core/v1`](/rest_api/objects/index#gcepersistentdiskvolumesource-core-v1) | GCEPersistentDisk represents a GCE Disk resource that is attached to a kubelet’s host machine and then exposed to the pod. Provisioned by an admin. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk |
+| `flocker` | [`FlockerVolumeSource core/v1`](/rest_api/objects/index#flockervolumesource-core-v1) | Flocker represents a Flocker volume attached to a kubelet's host machine and exposed to the pod for its usage. This depends on the Flocker control service being running |
+| `gcePersistentDisk` | [`GCEPersistentDiskVolumeSource core/v1`](/rest_api/objects/index#gcepersistentdiskvolumesource-core-v1) | GCEPersistentDisk represents a GCE Disk resource that is attached to a kubelet's host machine and then exposed to the pod. Provisioned by an admin. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk |
 | `glusterfs` | [`GlusterfsPersistentVolumeSource core/v1`](/rest_api/objects/index#glusterfspersistentvolumesource-core-v1) | Glusterfs represents a Glusterfs volume that is attached to a host and exposed to the pod. Provisioned by an admin. More info: https://examples.k8s.io/volumes/glusterfs/README.md |
 | `hostPath` | [`HostPathVolumeSource core/v1`](/rest_api/objects/index#hostpathvolumesource-core-v1) | HostPath represents a directory on the host. Provisioned by a developer or tester. This is useful for single-node development and testing only! On-host storage is not supported in any way and WILL NOT WORK in a multi-node cluster. More info: https://kubernetes.io/docs/concepts/storage/volumes#hostpath |
-| `iscsi` | [`ISCSIPersistentVolumeSource core/v1`](/rest_api/objects/index#iscsipersistentvolumesource-core-v1) | ISCSI represents an ISCSI Disk resource that is attached to a kubelet’s host machine and then exposed to the pod. Provisioned by an admin. |
+| `iscsi` | [`ISCSIPersistentVolumeSource core/v1`](/rest_api/objects/index#iscsipersistentvolumesource-core-v1) | ISCSI represents an ISCSI Disk resource that is attached to a kubelet's host machine and then exposed to the pod. Provisioned by an admin. |
 | `local` | [`LocalVolumeSource core/v1`](/rest_api/objects/index#localvolumesource-core-v1) | Local represents directly-attached storage with node affinity |
 | `mountOptions` | `array (string)` | A list of mount options, e.g. ["ro", "soft"]. Not validated - mount will simply fail if one is invalid. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes/#mount-options |
 | `nfs` | [`NFSVolumeSource core/v1`](/rest_api/objects/index#nfsvolumesource-core-v1) | NFS represents an NFS mount on the host. Provisioned by an admin. More info: https://kubernetes.io/docs/concepts/storage/volumes#nfs |
@@ -59,11 +59,11 @@ Type
 | `persistentVolumeReclaimPolicy` | `string` | What happens to a persistent volume when released from its claim. Valid options are Retain (default for manually created PersistentVolumes), Delete (default for dynamically provisioned PersistentVolumes), and Recycle (deprecated). Recycle must be supported by the volume plugin underlying this PersistentVolume. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#reclaiming |
 | `photonPersistentDisk` | [`PhotonPersistentDiskVolumeSource core/v1`](/rest_api/objects/index#photonpersistentdiskvolumesource-core-v1) | PhotonPersistentDisk represents a PhotonController persistent disk attached and mounted on kubelets host machine |
 | `portworxVolume` | [`PortworxVolumeSource core/v1`](/rest_api/objects/index#portworxvolumesource-core-v1) | PortworxVolume represents a portworx volume attached and mounted on kubelets host machine |
-| `quobyte` | [`QuobyteVolumeSource core/v1`](/rest_api/objects/index#quobytevolumesource-core-v1) | Quobyte represents a Quobyte mount on the host that shares a pod’s lifetime |
-| `rbd` | [`RBDPersistentVolumeSource core/v1`](/rest_api/objects/index#rbdpersistentvolumesource-core-v1) | RBD represents a Rados Block Device mount on the host that shares a pod’s lifetime. More info: https://examples.k8s.io/volumes/rbd/README.md |
+| `quobyte` | [`QuobyteVolumeSource core/v1`](/rest_api/objects/index#quobytevolumesource-core-v1) | Quobyte represents a Quobyte mount on the host that shares a pod's lifetime |
+| `rbd` | [`RBDPersistentVolumeSource core/v1`](/rest_api/objects/index#rbdpersistentvolumesource-core-v1) | RBD represents a Rados Block Device mount on the host that shares a pod's lifetime. More info: https://examples.k8s.io/volumes/rbd/README.md |
 | `scaleIO` | [`ScaleIOPersistentVolumeSource core/v1`](/rest_api/objects/index#scaleiopersistentvolumesource-core-v1) | ScaleIO represents a ScaleIO persistent volume attached and mounted on Kubernetes nodes. |
 | `storageClassName` | `string` | Name of StorageClass to which this persistent volume belongs. Empty value means that this volume does not belong to any StorageClass. |
-| `storageos` | [`StorageOSPersistentVolumeSource core/v1`](/rest_api/objects/index#storageospersistentvolumesource-core-v1) | StorageOS represents a StorageOS volume that is attached to the kubelet’s host machine and mounted into the pod More info: https://examples.k8s.io/volumes/storageos/README.md |
+| `storageos` | [`StorageOSPersistentVolumeSource core/v1`](/rest_api/objects/index#storageospersistentvolumesource-core-v1) | StorageOS represents a StorageOS volume that is attached to the kubelet's host machine and mounted into the pod More info: https://examples.k8s.io/volumes/storageos/README.md |
 | `volumeMode` | `string` | volumeMode defines if a volume is intended to be used with a formatted filesystem or to remain in raw block state. Value of Filesystem is implied when not included in spec. |
 | `vsphereVolume` | [`VsphereVirtualDiskVolumeSource core/v1`](/rest_api/objects/index#vspherevirtualdiskvolumesource-core-v1) | VsphereVolume represents a vSphere volume attached and mounted on kubelets host machine |
 
@@ -201,7 +201,7 @@ Description
 | --- | --- |
 | 200 - OK | [`PersistentVolume core/v1`](/rest_api/workloads_apis/persistentvolume-core-v1#persistentvolume-core-v1) |
 
-### /api/v1/persistentvolumes/{{ name }} {id="_apiv1persistentvolumes_name"}
+### /api/v1/persistentvolumes/{{ name }} {asciidoc-title="/api/v1/persistentvolumes/{{ name }}"}
 
 **Global path parameters**
 
@@ -313,7 +313,7 @@ Description
 | --- | --- |
 | 200 - OK | [`PersistentVolume core/v1`](/rest_api/workloads_apis/persistentvolume-core-v1#persistentvolume-core-v1) |
 
-### /api/v1/persistentvolumes/{{ name }}/status {id="_apiv1persistentvolumes_name_status"}
+### /api/v1/persistentvolumes/{{ name }}/status {asciidoc-title="/api/v1/persistentvolumes/{{ name }}/status"}
 
 **Global path parameters**
 

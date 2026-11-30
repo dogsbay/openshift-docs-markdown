@@ -55,7 +55,7 @@ Appears in: [PrometheusK8sConfig](#prometheusk8sconfig),
 
 ## AlertmanagerMainConfig {id="_alertmanagermainconfig"}
 
-### Description {id="_description"}
+### Description {id="_description_2"}
 
 The `AlertmanagerMainConfig` resource defines settings for the Alertmanager component in the `openshift-monitoring` namespace.
 
@@ -70,12 +70,12 @@ Appears in: [ClusterMonitoringConfiguration](#clustermonitoringconfiguration)
 | resources | *v1.ResourceRequirements | Defines resource requests and limits for the Alertmanager container. |
 | secrets | []string | Defines a list of secrets to be mounted into Alertmanager. The secrets must reside within the same namespace as the Alertmanager object. They are added as volumes named `secret-<secret-name>` and mounted at `/etc/alertmanager/secrets/<secret-name>` in the `alertmanager` container of the Alertmanager pods. |
 | tolerations | []v1.Toleration | Defines tolerations for the pods. |
-| topologySpreadConstraints | []v1.TopologySpreadConstraint | Defines a pod’s topology spread constraints. |
+| topologySpreadConstraints | []v1.TopologySpreadConstraint | Defines a pod's topology spread constraints. |
 | volumeClaimTemplate | *monv1.EmbeddedPersistentVolumeClaim | Defines persistent storage for Alertmanager. Use this setting to configure the persistent volume claim, including storage class, volume size, and name. |
 
 ## AlertmanagerUserWorkloadConfig {id="_alertmanageruserworkloadconfig"}
 
-### Description {id="_description"}
+### Description {id="_description_3"}
 
 The `AlertmanagerUserWorkloadConfig` resource defines the settings for the Alertmanager instance used for user-defined projects.
 
@@ -90,12 +90,12 @@ Appears in: [UserWorkloadConfiguration](#userworkloadconfiguration)
 | secrets | []string | Defines a list of secrets to be mounted into Alertmanager. The secrets must be located within the same namespace as the Alertmanager object. They are added as volumes named `secret-<secret-name>` and mounted at `/etc/alertmanager/secrets/<secret-name>` in the `alertmanager` container of the Alertmanager pods. |
 | nodeSelector | map[string]string | Defines the nodes on which the pods are scheduled. |
 | tolerations | []v1.Toleration | Defines tolerations for the pods. |
-| topologySpreadConstraints | []v1.TopologySpreadConstraint | Defines a pod’s topology spread constraints. |
+| topologySpreadConstraints | []v1.TopologySpreadConstraint | Defines a pod's topology spread constraints. |
 | volumeClaimTemplate | *monv1.EmbeddedPersistentVolumeClaim | Defines persistent storage for Alertmanager. Use this setting to configure the persistent volume claim, including storage class, volume size and name. |
 
 ## ClusterMonitoringConfiguration {id="_clustermonitoringconfiguration"}
 
-### Description {id="_description"}
+### Description {id="_description_4"}
 
 The `ClusterMonitoringConfiguration` resource defines settings that customize the default platform monitoring stack through the `cluster-monitoring-config` config map in the `openshift-monitoring` namespace.
 
@@ -117,7 +117,7 @@ The `ClusterMonitoringConfiguration` resource defines settings that customize th
 
 ## KubeStateMetricsConfig {id="_kubestatemetricsconfig"}
 
-### Description {id="_description"}
+### Description {id="_description_5"}
 
 The `KubeStateMetricsConfig` resource defines settings for the `kube-state-metrics` agent.
 
@@ -128,11 +128,11 @@ Appears in: [ClusterMonitoringConfiguration](#clustermonitoringconfiguration)
 | nodeSelector | map[string]string | Defines the nodes on which the pods are scheduled. |
 | resources | *v1.ResourceRequirements | Defines resource requests and limits for the `KubeStateMetrics` container. |
 | tolerations | []v1.Toleration | Defines tolerations for the pods. |
-| topologySpreadConstraints | []v1.TopologySpreadConstraint | Defines a pod’s topology spread constraints. |
+| topologySpreadConstraints | []v1.TopologySpreadConstraint | Defines a pod's topology spread constraints. |
 
 ## MetricsServerConfig {id="_metricsserverconfig"}
 
-### Description {id="_description"}
+### Description {id="_description_6"}
 
 The `MetricsServerConfig` resource defines settings for the Metrics Server component.
 
@@ -145,11 +145,11 @@ Appears in: [ClusterMonitoringConfiguration](#clustermonitoringconfiguration)
 | tolerations | []v1.Toleration | Defines tolerations for the pods. |
 | verbosity | uint8 | Defines the verbosity of log messages for Metrics Server. Valid values are positive integers, values over 10 are usually unnecessary. The default value is `0`. |
 | resources | *v1.ResourceRequirements | Defines resource requests and limits for the Metrics Server container. |
-| topologySpreadConstraints | []v1.TopologySpreadConstraint | Defines a pod’s topology spread constraints. |
+| topologySpreadConstraints | []v1.TopologySpreadConstraint | Defines a pod's topology spread constraints. |
 
 ## MonitoringPluginConfig {id="_monitoringpluginconfig"}
 
-### Description {id="_description"}
+### Description {id="_description_7"}
 
 The `MonitoringPluginConfig` resource defines settings for the web console plugin component in the `openshift-monitoring` namespace.
 
@@ -160,11 +160,11 @@ Appears in: [ClusterMonitoringConfiguration](#clustermonitoringconfiguration)
 | nodeSelector | map[string]string | Defines the nodes on which the pods are scheduled. |
 | resources | *v1.ResourceRequirements | Defines resource requests and limits for the `console-plugin` container. |
 | tolerations | []v1.Toleration | Defines tolerations for the pods. |
-| topologySpreadConstraints | []v1.TopologySpreadConstraint | Defines a pod’s topology spread constraints. |
+| topologySpreadConstraints | []v1.TopologySpreadConstraint | Defines a pod's topology spread constraints. |
 
 ## NodeExporterCollectorBuddyInfoConfig {id="_nodeexportercollectorbuddyinfoconfig"}
 
-### Description {id="_description"}
+### Description {id="_description_8"}
 
 The `NodeExporterCollectorBuddyInfoConfig` resource works as an on/off switch for the `buddyinfo` collector of the `node-exporter` agent. By default, the `buddyinfo` collector is disabled.
 
@@ -176,7 +176,7 @@ Appears in: [NodeExporterCollectorConfig](#nodeexportercollectorconfig)
 
 ## NodeExporterCollectorConfig {id="_nodeexportercollectorconfig"}
 
-### Description {id="_description"}
+### Description {id="_description_9"}
 
 The `NodeExporterCollectorConfig` resource defines settings for individual collectors of the `node-exporter` agent.
 
@@ -196,7 +196,7 @@ Appears in: [NodeExporterConfig](#nodeexporterconfig)
 
 ## NodeExporterCollectorCpufreqConfig {id="_nodeexportercollectorcpufreqconfig"}
 
-### Description {id="_description"}
+### Description {id="_description_10"}
 
 Use the `NodeExporterCollectorCpufreqConfig` resource to enable or disable the `cpufreq` collector of the `node-exporter` agent. By default, the `cpufreq` collector is disabled. Under certain circumstances, enabling the `cpufreq` collector increases CPU usage on machines with many cores. If you enable this collector and have machines with many cores, monitor your systems closely for excessive CPU usage.
 
@@ -208,7 +208,7 @@ Appears in: [NodeExporterCollectorConfig](#nodeexportercollectorconfig)
 
 ## NodeExporterCollectorKSMDConfig {id="_nodeexportercollectorksmdconfig"}
 
-### Description {id="_description"}
+### Description {id="_description_11"}
 
 Use the `NodeExporterCollectorKSMDConfig` resource to enable or disable the `ksmd` collector of the `node-exporter` agent. By default, the `ksmd` collector is disabled.
 
@@ -220,7 +220,7 @@ Appears in: [NodeExporterCollectorConfig](#nodeexportercollectorconfig)
 
 ## NodeExporterCollectorMountStatsConfig {id="_nodeexportercollectormountstatsconfig"}
 
-### Description {id="_description"}
+### Description {id="_description_12"}
 
 Use the `NodeExporterCollectorMountStatsConfig` resource to enable or disable the `mountstats` collector of the `node-exporter` agent. By default, the `mountstats` collector is disabled. If you enable the collector, the following metrics become available: `node_mountstats_nfs_read_bytes_total`, `node_mountstats_nfs_write_bytes_total`, and `node_mountstats_nfs_operations_requests_total`. Be aware that these metrics can have a high cardinality. If you enable this collector, closely monitor any increases in memory usage for the `prometheus-k8s` pods.
 
@@ -232,7 +232,7 @@ Appears in: [NodeExporterCollectorConfig](#nodeexportercollectorconfig)
 
 ## NodeExporterCollectorNetClassConfig {id="_nodeexportercollectornetclassconfig"}
 
-### Description {id="_description"}
+### Description {id="_description_13"}
 
 Use the `NodeExporterCollectorNetClassConfig` resource to enable or disable the `netclass` collector of the `node-exporter` agent. By default, the `netclass` collector is enabled. If you disable this collector, these metrics become unavailable: `node_network_info`, `node_network_address_assign_type`, `node_network_carrier`, `node_network_carrier_changes_total`, `node_network_carrier_up_changes_total`, `node_network_carrier_down_changes_total`, `node_network_device_id`, `node_network_dormant`, `node_network_flags`, `node_network_iface_id`, `node_network_iface_link`, `node_network_iface_link_mode`, `node_network_mtu_bytes`, `node_network_name_assign_type`, `node_network_net_dev_group`, `node_network_speed_bytes`, `node_network_transmit_queue_length`, and `node_network_protocol_type`.
 
@@ -245,7 +245,7 @@ Appears in: [NodeExporterCollectorConfig](#nodeexportercollectorconfig)
 
 ## NodeExporterCollectorNetDevConfig {id="_nodeexportercollectornetdevconfig"}
 
-### Description {id="_description"}
+### Description {id="_description_14"}
 
 Use the `NodeExporterCollectorNetDevConfig` resource to enable or disable the `netdev` collector of the `node-exporter` agent. By default, the `netdev` collector is enabled. If disabled, these metrics become unavailable: `node_network_receive_bytes_total`, `node_network_receive_compressed_total`, `node_network_receive_drop_total`, `node_network_receive_errs_total`, `node_network_receive_fifo_total`, `node_network_receive_frame_total`, `node_network_receive_multicast_total`, `node_network_receive_nohandler_total`, `node_network_receive_packets_total`, `node_network_transmit_bytes_total`, `node_network_transmit_carrier_total`, `node_network_transmit_colls_total`, `node_network_transmit_compressed_total`, `node_network_transmit_drop_total`, `node_network_transmit_errs_total`, `node_network_transmit_fifo_total`, and `node_network_transmit_packets_total`.
 
@@ -257,7 +257,7 @@ Appears in: [NodeExporterCollectorConfig](#nodeexportercollectorconfig)
 
 ## NodeExporterCollectorProcessesConfig {id="_nodeexportercollectorprocessesconfig"}
 
-### Description {id="_description"}
+### Description {id="_description_15"}
 
 Use the `NodeExporterCollectorProcessesConfig` resource to enable or disable the `processes` collector of the `node-exporter` agent. If the collector is enabled, the following metrics become available: `node_processes_max_processes`, `node_processes_pids`, `node_processes_state`, `node_processes_threads`, `node_processes_threads_state`. The metric `node_processes_state` and `node_processes_threads_state` can have up to five series each, depending on the state of the processes and threads. The possible states of a process or a thread are: `D` (UNINTERRUPTABLE_SLEEP), `R` (RUNNING & RUNNABLE), `S` (INTERRUPTABLE_SLEEP), `T` (STOPPED), or `Z` (ZOMBIE). By default, the `processes` collector is disabled.
 
@@ -269,9 +269,9 @@ Appears in: [NodeExporterCollectorConfig](#nodeexportercollectorconfig)
 
 ## NodeExporterCollectorSystemdConfig {id="_nodeexportercollectorsystemdconfig"}
 
-### Description {id="_description"}
+### Description {id="_description_16"}
 
-Use the `NodeExporterCollectorSystemdConfig` resource to enable or disable the `systemd` collector of the `node-exporter` agent. By default, the `systemd` collector is disabled. If enabled, the following metrics become available: `node_systemd_system_running`, `node_systemd_units`, `node_systemd_version`. If the unit uses a socket, it also generates the following metrics: `node_systemd_socket_accepted_connections_total`, `node_systemd_socket_current_connections`, `node_systemd_socket_refused_connections_total`.  You can use the `units` parameter to select the `systemd` units to be included by the `systemd` collector. The selected units are used to generate the `node_systemd_unit_state` metric, which shows the state of each `systemd` unit. However, this metric’s cardinality might be high (at least five series per unit per node). If you enable this collector with a long list of selected units, closely monitor the `prometheus-k8s` deployment for excessive memory usage. Note that the `node_systemd_timer_last_trigger_seconds` metric is only shown if you have configured the value of the `units` parameter as `logrotate.timer`.
+Use the `NodeExporterCollectorSystemdConfig` resource to enable or disable the `systemd` collector of the `node-exporter` agent. By default, the `systemd` collector is disabled. If enabled, the following metrics become available: `node_systemd_system_running`, `node_systemd_units`, `node_systemd_version`. If the unit uses a socket, it also generates the following metrics: `node_systemd_socket_accepted_connections_total`, `node_systemd_socket_current_connections`, `node_systemd_socket_refused_connections_total`.  You can use the `units` parameter to select the `systemd` units to be included by the `systemd` collector. The selected units are used to generate the `node_systemd_unit_state` metric, which shows the state of each `systemd` unit. However, this metric's cardinality might be high (at least five series per unit per node). If you enable this collector with a long list of selected units, closely monitor the `prometheus-k8s` deployment for excessive memory usage. Note that the `node_systemd_timer_last_trigger_seconds` metric is only shown if you have configured the value of the `units` parameter as `logrotate.timer`.
 
 Appears in: [NodeExporterCollectorConfig](#nodeexportercollectorconfig)
 
@@ -282,7 +282,7 @@ Appears in: [NodeExporterCollectorConfig](#nodeexportercollectorconfig)
 
 ## NodeExporterCollectorTcpStatConfig {id="_nodeexportercollectortcpstatconfig"}
 
-### Description {id="_description"}
+### Description {id="_description_17"}
 
 The `NodeExporterCollectorTcpStatConfig` resource works as an on/off switch for the `tcpstat` collector of the `node-exporter` agent. By default, the `tcpstat` collector is disabled.
 
@@ -294,7 +294,7 @@ Appears in: [NodeExporterCollectorConfig](#nodeexportercollectorconfig)
 
 ## NodeExporterConfig {id="_nodeexporterconfig"}
 
-### Description {id="_description"}
+### Description {id="_description_18"}
 
 The `NodeExporterConfig` resource defines settings for the `node-exporter` agent.
 
@@ -303,13 +303,13 @@ Appears in: [ClusterMonitoringConfiguration](#clustermonitoringconfiguration)
 | Property | Type | Description |
 | --- | --- | --- |
 | collectors | [NodeExporterCollectorConfig](#nodeexportercollectorconfig) | Defines which collectors are enabled and their additional configuration parameters. |
-| maxProcs | uint32 | The target number of CPUs on which the node-exporter’s process will run. The default value is `0`, which means that node-exporter runs on all CPUs. If a kernel deadlock occurs or if performance degrades when reading from `sysfs` concurrently, you can change this value to `1`, which limits node-exporter to running on one CPU. For nodes with a high CPU count, you can set the limit to a low number, which  saves resources by preventing Go routines from being scheduled to run on all CPUs. However, I/O performance degrades if the `maxProcs` value is set too low and there are many metrics to collect. |
+| maxProcs | uint32 | The target number of CPUs on which the node-exporter's process will run. The default value is `0`, which means that node-exporter runs on all CPUs. If a kernel deadlock occurs or if performance degrades when reading from `sysfs` concurrently, you can change this value to `1`, which limits node-exporter to running on one CPU. For nodes with a high CPU count, you can set the limit to a low number, which  saves resources by preventing Go routines from being scheduled to run on all CPUs. However, I/O performance degrades if the `maxProcs` value is set too low and there are many metrics to collect. |
 | ignoredNetworkDevices | *[]string | A list of network devices, defined as regular expressions, that you want to exclude from the relevant collector configuration such as `netdev` and `netclass`. If no list is specified, the Cluster Monitoring Operator uses a predefined list of devices to be excluded to minimize the impact on memory usage. If the list is empty, no devices are excluded. If you modify this setting, monitor the `prometheus-k8s` deployment closely for excessive memory usage. |
 | resources | *v1.ResourceRequirements | Defines resource requests and limits for the `NodeExporter` container. |
 
 ## OpenShiftStateMetricsConfig {id="_openshiftstatemetricsconfig"}
 
-### Description {id="_description"}
+### Description {id="_description_19"}
 
 The `OpenShiftStateMetricsConfig` resource defines settings for the `openshift-state-metrics` agent.
 
@@ -320,11 +320,11 @@ Appears in: [ClusterMonitoringConfiguration](#clustermonitoringconfiguration)
 | nodeSelector | map[string]string | Defines the nodes on which the pods are scheduled. |
 | resources | *v1.ResourceRequirements | Defines resource requests and limits for the `OpenShiftStateMetrics` container. |
 | tolerations | []v1.Toleration | Defines tolerations for the pods. |
-| topologySpreadConstraints | []v1.TopologySpreadConstraint | Defines the pod’s topology spread constraints. |
+| topologySpreadConstraints | []v1.TopologySpreadConstraint | Defines the pod's topology spread constraints. |
 
 ## PrometheusK8sConfig {id="_prometheusk8sconfig"}
 
-### Description {id="_description"}
+### Description {id="_description_20"}
 
 The `PrometheusK8sConfig` resource defines settings for the Prometheus component.
 
@@ -333,7 +333,7 @@ Appears in: [ClusterMonitoringConfiguration](#clustermonitoringconfiguration)
 | Property | Type | Description |
 | --- | --- | --- |
 | additionalAlertmanagerConfigs | [][AdditionalAlertmanagerConfig](#additionalalertmanagerconfig) | Configures additional Alertmanager instances that receive alerts from the Prometheus component. By default, no additional Alertmanager instances are configured. |
-| enforcedBodySizeLimit | string | Enforces a body size limit for Prometheus scraped metrics. If a scraped target’s body response is larger than the limit, the scrape will fail. The following values are valid: an empty value to specify no limit, a numeric value in Prometheus size format (such as `64MB`), or the string `automatic`, which indicates that the limit will be automatically calculated based on cluster capacity. The default value is empty, which indicates no limit. |
+| enforcedBodySizeLimit | string | Enforces a body size limit for Prometheus scraped metrics. If a scraped target's body response is larger than the limit, the scrape will fail. The following values are valid: an empty value to specify no limit, a numeric value in Prometheus size format (such as `64MB`), or the string `automatic`, which indicates that the limit will be automatically calculated based on cluster capacity. The default value is empty, which indicates no limit. |
 | externalLabels | ExternalLabels | Defines labels to be added to any time series or alerts when communicating with external systems such as federation, remote storage, and Alertmanager. The type is map[string]string. By default, no labels are added. |
 | logLevel | string | Defines the log level setting for Prometheus. The possible values are: `error`, `warn`, `info`, and `debug`. The default value is `info`. |
 | nodeSelector | map[string]string | Defines the nodes on which the pods are scheduled. |
@@ -343,13 +343,13 @@ Appears in: [ClusterMonitoringConfiguration](#clustermonitoringconfiguration)
 | retention | string | Defines the duration for which Prometheus retains data. This definition must be specified using the following regular expression pattern: `[0-9]+(ms\|s\|m\|h\|d\|w\|y)` (ms = milliseconds, s= seconds,m = minutes, h = hours, d = days, w = weeks, y = years). The default value is `15d`. |
 | retentionSize | string | Defines the maximum amount of disk space used by data blocks plus the write-ahead log (WAL). Supported values are `B`, `KB`, `KiB`, `MB`, `MiB`, `GB`, `GiB`, `TB`, `TiB`, `PB`, `PiB`, `EB`, and `EiB`. By default, no limit is defined. |
 | tolerations | []v1.Toleration | Defines tolerations for the pods. |
-| topologySpreadConstraints | []v1.TopologySpreadConstraint | Defines the pod’s topology spread constraints. |
+| topologySpreadConstraints | []v1.TopologySpreadConstraint | Defines the pod's topology spread constraints. |
 | collectionProfile | CollectionProfile | Defines the metrics collection profile that Prometheus uses to collect metrics from the platform components. Supported values are `full` or `minimal`. In the `full` profile (default), Prometheus collects all metrics that are exposed by the platform components. In the `minimal` profile, Prometheus only collects metrics necessary for the default platform alerts, recording rules, telemetry, and console dashboards. |
 | volumeClaimTemplate | *monv1.EmbeddedPersistentVolumeClaim | Defines persistent storage for Prometheus. Use this setting to configure the persistent volume claim, including storage class, volume size and name. |
 
 ## PrometheusOperatorConfig {id="_prometheusoperatorconfig"}
 
-### Description {id="_description"}
+### Description {id="_description_21"}
 
 The `PrometheusOperatorConfig` resource defines settings for the Prometheus Operator component.
 
@@ -362,11 +362,11 @@ Appears in: [ClusterMonitoringConfiguration](#clustermonitoringconfiguration),
 | nodeSelector | map[string]string | Defines the nodes on which the pods are scheduled. |
 | resources | *v1.ResourceRequirements | Defines resource requests and limits for the `PrometheusOperator` container. |
 | tolerations | []v1.Toleration | Defines tolerations for the pods. |
-| topologySpreadConstraints | []v1.TopologySpreadConstraint | Defines the pod’s topology spread constraints. |
+| topologySpreadConstraints | []v1.TopologySpreadConstraint | Defines the pod's topology spread constraints. |
 
 ## PrometheusOperatorAdmissionWebhookConfig {id="_prometheusoperatoradmissionwebhookconfig"}
 
-### Description {id="_description"}
+### Description {id="_description_22"}
 
 The `PrometheusOperatorAdmissionWebhookConfig` resource defines settings for the admission webhook workload for Prometheus Operator.
 
@@ -375,11 +375,11 @@ Appears in: [ClusterMonitoringConfiguration](#clustermonitoringconfiguration)
 | Property | Type | Description |
 | --- | --- | --- |
 | resources | *v1.ResourceRequirements | Defines resource requests and limits for the `prometheus-operator-admission-webhook` container. |
-| topologySpreadConstraints | []v1.TopologySpreadConstraint | Defines a pod’s topology spread constraints. |
+| topologySpreadConstraints | []v1.TopologySpreadConstraint | Defines a pod's topology spread constraints. |
 
 ## PrometheusRestrictedConfig {id="_prometheusrestrictedconfig"}
 
-### Description {id="_description"}
+### Description {id="_description_23"}
 
 The `PrometheusRestrictedConfig` resource defines the settings for the Prometheus component that monitors user-defined projects.
 
@@ -404,16 +404,16 @@ Appears in: [UserWorkloadConfiguration](#userworkloadconfiguration)
 | retention | string | Defines the duration for which Prometheus retains data. This definition must be specified using the following regular expression pattern: `[0-9]+(ms\|s\|m\|h\|d\|w\|y)` (ms = milliseconds, s= seconds,m = minutes, h = hours, d = days, w = weeks, y = years). The default value is `24h`. |
 | retentionSize | string | Defines the maximum amount of disk space used by data blocks plus the write-ahead log (WAL). Supported values are `B`, `KB`, `KiB`, `MB`, `MiB`, `GB`, `GiB`, `TB`, `TiB`, `PB`, `PiB`, `EB`, and `EiB`. The default value is `nil`. |
 | tolerations | []v1.Toleration | Defines tolerations for the pods. |
-| topologySpreadConstraints | []v1.TopologySpreadConstraint | Defines the pod’s topology spread constraints. |
+| topologySpreadConstraints | []v1.TopologySpreadConstraint | Defines the pod's topology spread constraints. |
 | volumeClaimTemplate | *monv1.EmbeddedPersistentVolumeClaim | Defines persistent storage for Prometheus. Use this setting to configure the storage class and size of a volume. |
 
 ## RemoteWriteSpec {id="_remotewritespec"}
 
-### Description {id="_description"}
+### Description {id="_description_24"}
 
 The `RemoteWriteSpec` resource defines the settings for remote write storage.
 
-### Required {id="_required"}
+### Required {id="_required_2"}
 *   `url`
 
 Appears in: [PrometheusK8sConfig](#prometheusk8sconfig),
@@ -439,11 +439,11 @@ Appears in: [PrometheusK8sConfig](#prometheusk8sconfig),
 
 ## TLSConfig {id="_tlsconfig"}
 
-### Description {id="_description"}
+### Description {id="_description_25"}
 
 The `TLSConfig` resource configures the settings for TLS connections.
 
-### Required {id="_required"}
+### Required {id="_required_3"}
 *   `insecureSkipVerify`
 
 Appears in: [AdditionalAlertmanagerConfig](#additionalalertmanagerconfig)
@@ -487,11 +487,11 @@ Appears in: [AdditionalAlertmanagerConfig](#additionalalertmanagerconfig)
 
 ## TelemeterClientConfig {id="_telemeterclientconfig"}
 
-### Description {id="_description"}
+### Description {id="_description_26"}
 
 `TelemeterClientConfig` defines settings for the Telemeter Client component.
 
-### Required {id="_required"}
+### Required {id="_required_4"}
 *   `nodeSelector`
 *   `tolerations`
 
@@ -502,11 +502,11 @@ Appears in: [ClusterMonitoringConfiguration](#clustermonitoringconfiguration)
 | nodeSelector | map[string]string | Defines the nodes on which the pods are scheduled. |
 | resources | *v1.ResourceRequirements | Defines resource requests and limits for the `TelemeterClient` container. |
 | tolerations | []v1.Toleration | Defines tolerations for the pods. |
-| topologySpreadConstraints | []v1.TopologySpreadConstraint | Defines the pod’s topology spread constraints. |
+| topologySpreadConstraints | []v1.TopologySpreadConstraint | Defines the pod's topology spread constraints. |
 
 ## ThanosQuerierConfig {id="_thanosquerierconfig"}
 
-### Description {id="_description"}
+### Description {id="_description_27"}
 
 The `ThanosQuerierConfig` resource defines settings for the Thanos Querier component.
 
@@ -520,11 +520,11 @@ Appears in: [ClusterMonitoringConfiguration](#clustermonitoringconfiguration)
 | nodeSelector | map[string]string | Defines the nodes on which the pods are scheduled. |
 | resources | *v1.ResourceRequirements | Defines resource requests and limits for the Thanos Querier container. |
 | tolerations | []v1.Toleration | Defines tolerations for the pods. |
-| topologySpreadConstraints | []v1.TopologySpreadConstraint | Defines the pod’s topology spread constraints. |
+| topologySpreadConstraints | []v1.TopologySpreadConstraint | Defines the pod's topology spread constraints. |
 
 ## ThanosRulerConfig {id="_thanosrulerconfig"}
 
-### Description {id="_description"}
+### Description {id="_description_28"}
 
 The `ThanosRulerConfig` resource defines configuration for the Thanos Ruler instance for user-defined projects.
 
@@ -539,12 +539,12 @@ Appears in: [UserWorkloadConfiguration](#userworkloadconfiguration)
 | resources | *v1.ResourceRequirements | Defines resource requests and limits for the Alertmanager container. |
 | retention | string | Defines the duration for which Prometheus retains data. This definition must be specified using the following regular expression pattern: `[0-9]+(ms\|s\|m\|h\|d\|w\|y)` (ms = milliseconds, s= seconds,m = minutes, h = hours, d = days, w = weeks, y = years). The default value is `24h`. |
 | tolerations | []v1.Toleration | Defines tolerations for the pods. |
-| topologySpreadConstraints | []v1.TopologySpreadConstraint | Defines the pod’s topology spread constraints. |
+| topologySpreadConstraints | []v1.TopologySpreadConstraint | Defines the pod's topology spread constraints. |
 | volumeClaimTemplate | *monv1.EmbeddedPersistentVolumeClaim | Defines persistent storage for Thanos Ruler. Use this setting to configure the storage class and size of a volume. |
 
 ## UserWorkloadConfig {id="_userworkloadconfig"}
 
-### Description {id="_description"}
+### Description {id="_description_29"}
 
 The `UserWorkloadConfig` resource defines settings for the monitoring of user-defined projects.
 
@@ -556,7 +556,7 @@ Appears in: [ClusterMonitoringConfiguration](#clustermonitoringconfiguration)
 
 ## UserWorkloadConfiguration {id="_userworkloadconfiguration"}
 
-### Description {id="_description"}
+### Description {id="_description_30"}
 
 The `UserWorkloadConfiguration` resource defines the settings responsible for user-defined projects in the `user-workload-monitoring-config` config map  in the `openshift-user-workload-monitoring` namespace. You can only enable `UserWorkloadConfiguration` after you have set `enableUserWorkload` to `true` in the `cluster-monitoring-config` config map under the `openshift-monitoring` namespace.
 

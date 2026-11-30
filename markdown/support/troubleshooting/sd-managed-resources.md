@@ -18,7 +18,7 @@ The following list displays the {{ product_title }} resources managed by OpenShi
 ## List of Hive managed resources {id="_list_of_hive_managed_resources"}
 {% endif %}
 {% if openshift_rosa_hcp %}
-## Red&#160;Hat managed resources {id="_red160hat_managed_resources"}
+## Red&#160;Hat managed resources {id="_redhat_managed_resources"}
 
 The following resources are created and managed by the management cluster, which is managed by Red&#160;Hat.
 

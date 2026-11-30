@@ -34,7 +34,7 @@ You can create the custom domain Ingress Controller by using the {{ oc_first }} 
 
     :::note
 
-    It takes a few minutes for this certificate to be issued by Let’s Encrypt. If it takes longer than 5 minutes, run `oc -n openshift-ingress describe certificate.cert-manager.io/custom-domain-ingress-cert` to see any issues reported by cert-manager.
+    It takes a few minutes for this certificate to be issued by Let's Encrypt. If it takes longer than 5 minutes, run `oc -n openshift-ingress describe certificate.cert-manager.io/custom-domain-ingress-cert` to see any issues reported by cert-manager.
     
     :::
 

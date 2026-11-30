@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `status` | `object` | SelfSubjectReviewStatus is filled by the kube-apiserver and sent back to a user. |
 
 ### .status {id="_status"}
@@ -37,7 +37,7 @@ Type
 | --- | --- | --- |
 | `userInfo` | `object` | UserInfo holds the information about the user needed to implement the user.Info interface. |
 
-### .status.userInfo {id="_statususerinfo"}
+### .status.userInfo {id="_status_userinfo"}
 
 Description
 :   UserInfo holds the information about the user needed to implement the user.Info interface.
@@ -54,7 +54,7 @@ Type
 | `uid` | `string` | A unique value that identifies this user across time. If this user is deleted and another user by the same name is added, they will have different UIDs. |
 | `username` | `string` | The name that uniquely identifies this user among all active users. |
 
-### .status.userInfo.extra {id="_statususerinfoextra"}
+### .status.userInfo.extra {id="_status_userinfo_extra"}
 
 Description
 :   Any additional information provided by the authenticator.
@@ -70,7 +70,7 @@ The following API endpoints are available:
 *   `/apis/authentication.k8s.io/v1/selfsubjectreviews`
     *   `POST`: create a SelfSubjectReview
 
-### /apis/authentication.k8s.io/v1/selfsubjectreviews {id="_apisauthenticationk8siov1selfsubjectreviews"}
+### /apis/authentication.k8s.io/v1/selfsubjectreviews {id="_apisauthentication_k8s_iov1selfsubjectreviews"}
 
 **Global query parameters**
 

@@ -7,7 +7,7 @@ A mirror registry has the following benefits:
 
 *   Avoids public registry outages 
 *   Speeds up node and pod creation
-*   Pulls images from behind your organization’s firewall
+*   Pulls images from behind your organization's firewall
 
 A mirror registry can also be used with a {{ product_title }} cluster in a disconnected, or air-gapped, network. A _disconnected network_ is a restricted network without direct internet connectivity. Because the cluster does not have access to the internet, any external container images cannot be referenced.
 

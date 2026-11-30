@@ -11,7 +11,7 @@ Upgrades occur on a weekly cadence. Based on upstream changes, there might be ti
 1.  From {{ cluster_manager_url }}, select your cluster from the clusters list.
 1.  Click the **Upgrade settings** tab to access the upgrade operator.
 1.  To schedule recurring upgrades, select **Recurring updates**.
-1.  Provide an administrator’s acknowledgment and click **Approve and continue**. {{ cluster_manager }} does not start scheduled y-stream updates for minor versions without receiving an administrator’s acknowledgment.
+1.  Provide an administrator's acknowledgment and click **Approve and continue**. {{ cluster_manager }} does not start scheduled y-stream updates for minor versions without receiving an administrator's acknowledgment.
 
     :::important
 

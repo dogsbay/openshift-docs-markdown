@@ -5,7 +5,7 @@
 
 ## Errata updates {id="errata-updates-1-8-3_{{ context }}"}
 
-### RHBA-2023:3206 and RHSA-2023:3229 - {{ gitops_title }} 1.8.3 security update advisory {id="_rhba-20233206_and_rhsa-20233229_-_gitops_title_183_security_update_advisory"}
+### RHBA-2023:3206 and RHSA-2023:3229 - {{ gitops_title }} 1.8.3 security update advisory {asciidoc-title="RHBA-2023:3206 and RHSA-2023:3229 - {{ gitops_title }} 1.8.3 security update advisory"}
 
 Issued: 2023-05-18
 

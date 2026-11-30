@@ -6,7 +6,7 @@ You can delete a virtual machine (VM) by using the {{ oc_first }}. The command d
 
 **Prerequisites**
 
-*   You have disabled the VM’s delete protection setting.
+*   You have disabled the VM's delete protection setting.
 *   You have stopped the VM. 
 *   You have installed the {{ oc_first }}.
 

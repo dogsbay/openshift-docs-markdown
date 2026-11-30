@@ -26,7 +26,7 @@ Required
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `driverName` | `string` | Name of the CSI driver This field is immutable. |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `parameters` | `object (string)` | parameters hold volume attributes defined by the CSI driver. These values are opaque to the Kubernetes and are passed directly to the CSI driver. The underlying storage provider supports changing these attributes on an existing volume, however the parameters field itself is immutable. To invoke a volume update, a new VolumeAttributesClass should be created with new parameters, and the PersistentVolumeClaim should be updated to reference the new VolumeAttributesClass.<br>This field is required and must contain at least one key/value pair. The keys cannot be empty, and the maximum number of parameters is 512, with a cumulative max size of 256K. If the CSI driver rejects invalid parameters, the target PersistentVolumeClaim will be set to an "Infeasible" state in the modifyVolumeStatus field. |
 
 ## API endpoints {id="_api_endpoints"}
@@ -47,7 +47,7 @@ The following API endpoints are available:
 *   `/apis/storage.k8s.io/v1/watch/volumeattributesclasses/{{ name }}`{minja}
     *   `GET`: watch changes to an object of kind VolumeAttributesClass. deprecated: use the &#x27;watch&#x27; parameter with a list operation instead, filtered to a single item with the &#x27;fieldSelector&#x27; parameter.
 
-### /apis/storage.k8s.io/v1/volumeattributesclasses {id="_apisstoragek8siov1volumeattributesclasses"}
+### /apis/storage.k8s.io/v1/volumeattributesclasses {id="_apisstorage_k8s_iov1volumeattributesclasses"}
 
 
 HTTP method
@@ -115,7 +115,7 @@ Description
 | 202 - Accepted | [`VolumeAttributesClass`](/rest_api/storage_apis/volumeattributesclass-storage-k8s-io-v1#volumeattributesclass-storage-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/watch/volumeattributesclasses {id="_apisstoragek8siov1watchvolumeattributesclasses"}
+### /apis/storage.k8s.io/v1/watch/volumeattributesclasses {id="_apisstorage_k8s_iov1watchvolumeattributesclasses"}
 
 
 HTTP method
@@ -132,7 +132,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/volumeattributesclasses/{{ name }} {id="_apisstoragek8siov1volumeattributesclasses_name"}
+### /apis/storage.k8s.io/v1/volumeattributesclasses/{{ name }} {asciidoc-title="/apis/storage.k8s.io/v1/volumeattributesclasses/{{ name }}"}
 
 **Global path parameters**
 
@@ -229,7 +229,7 @@ Description
 | 201 - Created | [`VolumeAttributesClass`](/rest_api/storage_apis/volumeattributesclass-storage-k8s-io-v1#volumeattributesclass-storage-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/watch/volumeattributesclasses/{{ name }} {id="_apisstoragek8siov1watchvolumeattributesclasses_name"}
+### /apis/storage.k8s.io/v1/watch/volumeattributesclasses/{{ name }} {asciidoc-title="/apis/storage.k8s.io/v1/watch/volumeattributesclasses/{{ name }}"}
 
 **Global path parameters**
 

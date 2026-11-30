@@ -25,11 +25,11 @@ After you create a private hosted cluster, you need to take additional steps to 
         ```bash
         $ KUBECONFIG=${CLUSTER_NAME}-kubeconfig oc get nodes
         ```
-*   If you have a virtual machine (VM) in an {{ azure_short }} Virtual Network (VNet) that is peered with the hosted cluster’s VNet, you can access the API server, but you must first link the private DNS zones to the peered VNet.
+*   If you have a virtual machine (VM) in an {{ azure_short }} Virtual Network (VNet) that is peered with the hosted cluster's VNet, you can access the API server, but you must first link the private DNS zones to the peered VNet.
 
     :::note
 
-    The Control Plane Operator links private DNS zones only to the hosted cluster’s VNet. If you want to resolve the API server hostname from a peered VNet, you must manually link the private DNS zones to that VNet as shown in the following steps. Otherwise, DNS resolution fails from the peered VNet.
+    The Control Plane Operator links private DNS zones only to the hosted cluster's VNet. If you want to resolve the API server hostname from a peered VNet, you must manually link the private DNS zones to that VNet as shown in the following steps. Otherwise, DNS resolution fails from the peered VNet.
     
     :::
 

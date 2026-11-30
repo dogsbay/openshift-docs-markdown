@@ -48,7 +48,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | OperatorPKISpec is the PKI configuration. |
 | `status` | `object` | OperatorPKIStatus is not implemented. |
 
@@ -69,7 +69,7 @@ Required
 | --- | --- | --- |
 | `targetCert` | `object` | targetCert configures the certificate signed by the CA. It will have both ClientAuth and ServerAuth enabled |
 
-### .spec.targetCert {id="_spectargetcert"}
+### .spec.targetCert {id="_spec_targetcert"}
 
 Description
 :   targetCert configures the certificate signed by the CA. It will have
@@ -85,7 +85,7 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `commonName` | `string` | commonName is the value in the certificate’s CN |
+| `commonName` | `string` | commonName is the value in the certificate's CN |
 
 ### .status {id="_status"}
 
@@ -112,7 +112,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update the specified OperatorPKI
     *   `PUT`: replace the specified OperatorPKI
 
-### /apis/network.operator.openshift.io/v1/operatorpkis {id="_apisnetworkoperatoropenshiftiov1operatorpkis"}
+### /apis/network.operator.openshift.io/v1/operatorpkis {id="_apisnetwork_operator_openshift_iov1operatorpkis"}
 
 
 HTTP method
@@ -129,7 +129,7 @@ Description
 | 200 - OK | [`OperatorPKIList`](/rest_api/objects/index#io-openshift-operator-network-v1-OperatorPKIList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/network.operator.openshift.io/v1/namespaces/{{ namespace }}/operatorpkis {id="_apisnetworkoperatoropenshiftiov1namespaces_namespace_operatorpkis"}
+### /apis/network.operator.openshift.io/v1/namespaces/{{ namespace }}/operatorpkis {asciidoc-title="/apis/network.operator.openshift.io/v1/namespaces/{{ namespace }}/operatorpkis"}
 
 
 HTTP method
@@ -191,7 +191,7 @@ Description
 | 202 - Accepted | [`OperatorPKI`](/rest_api/operator_apis/operatorpki-network-operator-openshift-io-v1#operatorpki-network-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/network.operator.openshift.io/v1/namespaces/{{ namespace }}/operatorpkis/{{ name }} {id="_apisnetworkoperatoropenshiftiov1namespaces_namespace_operatorpkis_name"}
+### /apis/network.operator.openshift.io/v1/namespaces/{{ namespace }}/operatorpkis/{{ name }} {asciidoc-title="/apis/network.operator.openshift.io/v1/namespaces/{{ namespace }}/operatorpkis/{{ name }}"}
 
 **Global path parameters**
 

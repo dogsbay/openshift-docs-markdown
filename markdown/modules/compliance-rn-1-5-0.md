@@ -10,7 +10,7 @@ The following Red Hat Bug Fix Advisory (RHBA) is available for the OpenShift Com
 ## New features and enhancements {id="compliance-operator-1-5-0-new-features-and-enhancements_{{ context }}"}
 
 *   With this update, the Compliance Operator provides a unique profile ID for easier programmatic use.  ([**CMP-2450**](https://issues.redhat.com/browse/CMP-2450))
-*   With this release, the Compliance Operator is now tested and supported on the ROSA HCP environment. The Compliance Operator loads only Node profiles when running on ROSA HCP. This is because a Red&#160;Hat managed platform restricts access to the control plane, which makes Platform profiles irrelevant to the operator’s function.([**CMP-2581**](https://issues.redhat.com/browse/CMP-2581))
+*   With this release, the Compliance Operator is now tested and supported on the ROSA HCP environment. The Compliance Operator loads only Node profiles when running on ROSA HCP. This is because a Red&#160;Hat managed platform restricts access to the control plane, which makes Platform profiles irrelevant to the operator's function.([**CMP-2581**](https://issues.redhat.com/browse/CMP-2581))
 
 ## Bug fixes {id="compliance-operator-1-5-0-bug-fixes_{{ context }}"}
 

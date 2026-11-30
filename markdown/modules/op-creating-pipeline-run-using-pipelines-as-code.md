@@ -24,9 +24,9 @@ You can specify the parameters of your commit and URL by using dynamic, expandab
 *   `{{{ revision }}}`: Full SHA revision of a commit.
 *   `{{{ sender }}}`: The username or account id of the sender of the commit.
 *   `{{{ source_branch }}}`: The branch name where the event originated.
-*   `{{{ target_branch }}}`: The branch name that the event targets. For push events, it’s the same as the `source_branch`.
+*   `{{{ target_branch }}}`: The branch name that the event targets. For push events, it's the same as the `source_branch`.
 *   `{{{ pull_request_number }}}`: The pull or merge request number, defined only for a `pull_request` event type.
-*   `{{{ git_auth_secret }}}`: The secret name that is generated automatically with Git provider’s token for checking out private repos.
+*   `{{{ git_auth_secret }}}`: The secret name that is generated automatically with Git provider's token for checking out private repos.
 
 **Matching an event to a pipeline run**
 

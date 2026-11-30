@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Managing the default storage class using the web console {id="persistent-storage-csi-sc-managing_{{ context }}"}
 
-Manage storage class behavior using the web console by configuring the `ClusterCSIDriver` object’s `storageClassState` field. Set the state to Managed for operator control, Unmanaged for manual control, or Removed to delete the storage class, determining how default storage classes are handled. {._abstract}
+Manage storage class behavior using the web console by configuring the `ClusterCSIDriver` object's `storageClassState` field. Set the state to Managed for operator control, Unmanaged for manual control, or Removed to delete the storage class, determining how default storage classes are handled. {._abstract}
 
 **Prerequisites**
 

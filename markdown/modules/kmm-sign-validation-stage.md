@@ -8,6 +8,6 @@ If the `pushBuiltImage` flag is defined in the `PreflightValidation` resource, s
 
 :::note
 
-If a `build` section exists, the `sign` section input image is the `build` section’s output image. Therefore, in order for the input image to be available for the `sign` section, the `pushBuiltImage` flag must be defined in the `PreflightValidation` resource.
+If a `build` section exists, the `sign` section input image is the `build` section's output image. Therefore, in order for the input image to be available for the `sign` section, the `pushBuiltImage` flag must be defined in the `PreflightValidation` resource.
 
 :::

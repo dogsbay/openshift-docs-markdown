@@ -402,7 +402,7 @@
 | --- | --- |
 | `HCP-ROSA-Worker-Role` | An IAM role used by the compute instances. |
 | [ROSAWorkerInstancePolicy](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/ROSAWorkerInstancePolicy.html) | An IAM policy that provides the {{ product_title }} compute instances with the permissions required to manage their components. |
-| `HCP-ROSA-Worker-Role` trust policy | Allows essential software on your worker nodes to securely connect and talk to the cluster’s control plane, which is managed remotely by Red&#160;Hat. |
+| `HCP-ROSA-Worker-Role` trust policy | Allows essential software on your worker nodes to securely connect and talk to the cluster's control plane, which is managed remotely by Red&#160;Hat. |
 
 ```json title="Example sts_hcp_worker_instance_permission_policy.json"
 {

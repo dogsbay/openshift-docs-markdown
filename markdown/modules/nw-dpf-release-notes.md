@@ -110,7 +110,7 @@ Workload pods do not recover after an IPMI reset reboot
 
 
 The SR-IOV device plugin can report fewer virtual functions than configured
-:   After a node reboot or DPU redeployment, the SR-IOV device plugin might publish the node’s virtual function (VF) resource count before all VFs are created. The init container unblocks when the first VF appears instead of waiting for all configured VFs, so the reported `openshift.io/bf3_vfs` capacity can be lower than expected. As a workaround, restart the SR-IOV device plugin pod on the affected node, after which the full count is reported.
+:   After a node reboot or DPU redeployment, the SR-IOV device plugin might publish the node's virtual function (VF) resource count before all VFs are created. The init container unblocks when the first VF appears instead of waiting for all configured VFs, so the reported `openshift.io/bf3_vfs` capacity can be lower than expected. As a workaround, restart the SR-IOV device plugin pod on the affected node, after which the full count is reported.
 
 **OVN-Kubernetes feature support**
 
@@ -182,4 +182,4 @@ DTS metrics are not appearing in Prometheus or Grafana
     ```
 
     Check Prometheus targets to ensure that DTS endpoints are being scraped.
-    Access the Prometheus web console and go to **Status** → **Targets** to verify that DTS endpoints are listed and healthy.
+    Access the Prometheus web console and go to **Status** -> **Targets** to verify that DTS endpoints are listed and healthy.

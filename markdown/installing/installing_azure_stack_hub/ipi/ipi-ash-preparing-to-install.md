@@ -11,7 +11,7 @@ Prepare to install an {{ product_title }} cluster on Azure Stack Hub by verifyin
 
 *   Verifying internet connectivity for your cluster.
 *   Configuring an Azure Stack Hub account. See "Configuring an Azure Stack Hub account".
-*   Generating an SSH key pair. You can use this key pair to authenticate into the {{ product_title }} cluster’s nodes after it is deployed.
+*   Generating an SSH key pair. You can use this key pair to authenticate into the {{ product_title }} cluster's nodes after it is deployed.
 *   Downloading the installation program.
 *   Installing the {{ oc_first }}.
 *   The Cloud Credential Operator (CCO) only supports your cloud provider in manual mode. As a result, you must manually manage cloud credentials by specifying the identity and access management (IAM) secrets for your cloud provider. See "Manually manage cloud credentials".

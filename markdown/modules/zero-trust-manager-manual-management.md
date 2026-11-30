@@ -54,7 +54,7 @@ You can use SPIRE federation with custom certificate management by using cert-ma
     All cert-manager pods should be in `Running` status.
 1.  Create an Issuer for certificate provisioning.
 
-    For Let’s Encrypt with HTTP-01 challenge:
+    For Let's Encrypt with HTTP-01 challenge:
     ```yaml
     apiVersion: cert-manager.io/v1
     kind: Issuer
@@ -89,7 +89,7 @@ You can use SPIRE federation with custom certificate management by using cert-ma
     ```
 1.  Determine the federation endpoint domain name.
 
-    The federation route follows a predictable naming pattern if `managedRoute` is set to `true`. Get your cluster’s application domain by running the following command:
+    The federation route follows a predictable naming pattern if `managedRoute` is set to `true`. Get your cluster's application domain by running the following command:
     ```terminal
     $ CLUSTER_DOMAIN=$(oc get ingresses.config/cluster -o jsonpath='{.spec.domain}')
     $ FEDERATION_DOMAIN="federation.${CLUSTER_DOMAIN}"
@@ -325,7 +325,7 @@ You can use SPIRE federation with custom certificate management by using cert-ma
     *   Each cluster has its own certificate created and ready before applying the `SpireServer` configuration
     *   Each cluster has the RBAC for the ingress router configured
     *   Each cluster has `ClusterFederatedTrustDomain` resources for every other cluster it federates with
-    *   Each cluster’s `SpireServer` has the complete `federatesWith` list
+    *   Each cluster's `SpireServer` has the complete `federatesWith` list
 
 **Verification**
 
@@ -396,7 +396,7 @@ You can use SPIRE federation with custom certificate management by using cert-ma
         -o jsonpath='{.spec.host}')
     ```
 
-    In the output, verify that the certificate presented is issued by your configured CA (Let’s Encrypt or internal CA).
+    In the output, verify that the certificate presented is issued by your configured CA (Let's Encrypt or internal CA).
 1.  Check the SPIRE Server logs to confirm that by running the following command:
     *   Federation is active with remote trust domains
     *   Trust bundles are being synchronized

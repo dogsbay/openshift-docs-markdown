@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "CONCEPT" %}
 # Operator group membership {id="olm-operatorgroups-membership_{{ context }}"}
 
-An Operator becomes a member of an Operator group when its cluster service version (CSV) is in the same namespace and its install modes support the group’s target namespaces. {._abstract}
+An Operator becomes a member of an Operator group when its cluster service version (CSV) is in the same namespace and its install modes support the group's target namespaces. {._abstract}
 
 An install mode in a CSV consists of an `InstallModeType` field and a boolean `Supported` field. The spec of a CSV can contain a set of install modes of four distinct `InstallModeTypes`:
 

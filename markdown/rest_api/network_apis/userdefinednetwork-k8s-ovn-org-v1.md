@@ -25,7 +25,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | UserDefinedNetworkSpec defines the desired state of UserDefinedNetworkSpec. |
 | `status` | `object` | UserDefinedNetworkStatus contains the observed status of the UserDefinedNetwork. |
 
@@ -48,7 +48,7 @@ Required
 | `layer3` | `object` | Layer3 is the Layer3 topology configuration. |
 | `topology` | `string` | Topology describes network configuration.<br>Allowed values are "Layer3", "Layer2". Layer3 topology creates a layer 2 segment per node, each with a different subnet. Layer 3 routing is used to interconnect node subnets. Layer2 topology creates one logical switch shared by all nodes. |
 
-### .spec.layer2 {id="_speclayer2"}
+### .spec.layer2 {id="_spec_layer2"}
 
 Description
 :   Layer2 is the Layer2 topology configuration.
@@ -72,7 +72,7 @@ Required
 | `role` | `string` | Role describes the network role in the pod.<br>Allowed value is "Secondary". Secondary network is only assigned to pods that use `k8s.v1.cni.cncf.io/networks` annotation to select given network. |
 | `subnets` | `array (string)` | Subnets are used for the pod network across the cluster. Dual-stack clusters may set 2 subnets (one for each IP family), otherwise only 1 subnet is allowed.<br>The format should match standard CIDR notation (for example, "10.128.0.0/16"). This field must be omitted if `ipam.mode` is `Disabled`. |
 
-### .spec.layer2.ipam {id="_speclayer2ipam"}
+### .spec.layer2.ipam {id="_spec_layer2_ipam"}
 
 Description
 :   IPAM section contains IPAM-related configuration for the network.
@@ -86,7 +86,7 @@ Type
 | `lifecycle` | `string` | Lifecycle controls IP addresses management lifecycle.<br>The only allowed value is Persistent. When set, OVN Kubernetes assigned IP addresses will be persisted in an `ipamclaims.k8s.cni.cncf.io` object. These IP addresses will be reused by other pods if requested. Only supported when mode is `Enabled`. |
 | `mode` | `string` | Mode controls how much of the IP configuration will be managed by OVN. `Enabled` means OVN-Kubernetes will apply IP configuration to the SDN infrastructure and it will also assign IPs from the selected subnet to the individual pods. `Disabled` means OVN-Kubernetes will only assign MAC addresses and provide layer 2 communication, letting users configure IP addresses for the pods. `Disabled` is only available for Secondary networks. By disabling IPAM, any Kubernetes features that rely on selecting pods by IP will no longer function (such as network policy, services, etc). Additionally, IP port security will also be disabled for interfaces attached to this network. Defaults to `Enabled`. |
 
-### .spec.layer3 {id="_speclayer3"}
+### .spec.layer3 {id="_spec_layer3"}
 
 Description
 :   Layer3 is the Layer3 topology configuration.
@@ -108,7 +108,7 @@ Required
 | `subnets` | `array` | Subnets are used for the pod network across the cluster.<br>Dual-stack clusters may set 2 subnets (one for each IP family), otherwise only 1 subnet is allowed. Given subnet is split into smaller subnets for every node. |
 | `subnets[]` | `object` |  |
 
-### .spec.layer3.subnets {id="_speclayer3subnets"}
+### .spec.layer3.subnets {id="_spec_layer3_subnets"}
 
 Description
 :   Subnets are used for the pod network across the cluster.
@@ -121,7 +121,7 @@ Description
 Type
 :     `array`
 
-### .spec.layer3.subnets[] {id="_speclayer3subnets"}
+### .spec.layer3.subnets[] {id="_spec_layer3_subnets_2"}
 
 Description
 
@@ -152,7 +152,7 @@ Type
 | `conditions` | `array` |  |
 | `conditions[]` | `object` | Condition contains details for one aspect of the current state of this API Resource. |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 
@@ -160,7 +160,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   Condition contains details for one aspect of the current state of this API Resource.
@@ -182,7 +182,7 @@ Required
 | `lastTransitionTime` | `string` | lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable. |
 | `message` | `string` | message is a human readable message indicating details about the transition. This may be an empty string. |
 | `observedGeneration` | `integer` | observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. |
-| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition’s last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
+| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
@@ -206,7 +206,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified UserDefinedNetwork
     *   `PUT`: replace status of the specified UserDefinedNetwork
 
-### /apis/k8s.ovn.org/v1/userdefinednetworks {id="_apisk8sovnorgv1userdefinednetworks"}
+### /apis/k8s.ovn.org/v1/userdefinednetworks {id="_apisk8s_ovn_orgv1userdefinednetworks"}
 
 
 HTTP method
@@ -223,7 +223,7 @@ Description
 | 200 - OK | [`UserDefinedNetworkList`](/rest_api/objects/index#org-ovn-k8s-v1-UserDefinedNetworkList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.ovn.org/v1/namespaces/{{ namespace }}/userdefinednetworks {id="_apisk8sovnorgv1namespaces_namespace_userdefinednetworks"}
+### /apis/k8s.ovn.org/v1/namespaces/{{ namespace }}/userdefinednetworks {asciidoc-title="/apis/k8s.ovn.org/v1/namespaces/{{ namespace }}/userdefinednetworks"}
 
 
 HTTP method
@@ -285,7 +285,7 @@ Description
 | 202 - Accepted | [`UserDefinedNetwork`](/rest_api/network_apis/userdefinednetwork-k8s-ovn-org-v1#userdefinednetwork-k8s-ovn-org-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.ovn.org/v1/namespaces/{{ namespace }}/userdefinednetworks/{{ name }} {id="_apisk8sovnorgv1namespaces_namespace_userdefinednetworks_name"}
+### /apis/k8s.ovn.org/v1/namespaces/{{ namespace }}/userdefinednetworks/{{ name }} {asciidoc-title="/apis/k8s.ovn.org/v1/namespaces/{{ namespace }}/userdefinednetworks/{{ name }}"}
 
 **Global path parameters**
 
@@ -381,7 +381,7 @@ Description
 | 201 - Created | [`UserDefinedNetwork`](/rest_api/network_apis/userdefinednetwork-k8s-ovn-org-v1#userdefinednetwork-k8s-ovn-org-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.ovn.org/v1/namespaces/{{ namespace }}/userdefinednetworks/{{ name }}/status {id="_apisk8sovnorgv1namespaces_namespace_userdefinednetworks_name_status"}
+### /apis/k8s.ovn.org/v1/namespaces/{{ namespace }}/userdefinednetworks/{{ name }}/status {asciidoc-title="/apis/k8s.ovn.org/v1/namespaces/{{ namespace }}/userdefinednetworks/{{ name }}/status"}
 
 **Global path parameters**
 

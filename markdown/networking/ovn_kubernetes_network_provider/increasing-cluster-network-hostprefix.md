@@ -7,7 +7,7 @@ title: Increase the cluster network hostPrefix
 # Increase the cluster network hostPrefix {id="increasing-cluster-network-hostprefix"}
 {%- set context = "increase-cluster-network-hostprefix" %}
 
-You can increase the number of pod IP addresses available on each node by enlarging each node’s OVN-Kubernetes pod subnet after installation. This workflow updates the `k8s.ovn.org/node-subnets` node annotation while the Cluster Version Operator and Cluster Network Operator are scaled down. {._abstract}
+You can increase the number of pod IP addresses available on each node by enlarging each node's OVN-Kubernetes pod subnet after installation. This workflow updates the `k8s.ovn.org/node-subnets` node annotation while the Cluster Version Operator and Cluster Network Operator are scaled down. {._abstract}
 
 
 :::important

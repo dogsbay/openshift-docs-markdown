@@ -3,7 +3,7 @@
 
 After creating the `ClusterPodPlacementConfig` object, you can configure pod placement at the namespace level by creating namespace-scoped `PodPlacementConfig` objects. {._abstract}
 
-`PodPlacementConfig` objects modify the pod placement controller’s behavior at the namespace level, and take precedence over the `ClusterPodPlacementConfig` object.
+`PodPlacementConfig` objects modify the pod placement controller's behavior at the namespace level, and take precedence over the `ClusterPodPlacementConfig` object.
 
 The `PodPlacementConfig` object supports the `nodeAffinityScoring` plugin and the `celArchitecturePlacement` plugin. The `celArchitecturePlacement` plugin uses Common Expression Language (CEL) expressions to place workloads on specific architectures based on pod metadata such as labels and annotations, instead of relying on image inspection.
 

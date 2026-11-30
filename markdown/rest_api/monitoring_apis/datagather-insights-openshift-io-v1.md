@@ -28,7 +28,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec holds user settable values for configuration |
 | `status` | `object` | status holds observed values from the cluster. They may not be overridden. |
 
@@ -51,7 +51,7 @@ Required
 | `gatherers` | `object` | gatherers is a required field that specifies the configuration of the gatherers. |
 | `storage` | `object` | storage is an optional field that allows user to define persistent storage for gathering jobs to store the Insights data archive. If omitted, the gathering job will use ephemeral storage. |
 
-### .spec.gatherers {id="_specgatherers"}
+### .spec.gatherers {id="_spec_gatherers"}
 
 Description
 :   gatherers is a required field that specifies the configuration of the gatherers.
@@ -69,7 +69,7 @@ Required
 | `custom` | `object` | custom provides gathering configuration. It is required when mode is Custom, and forbidden otherwise. Custom configuration allows user to disable only a subset of gatherers. Gatherers that are not explicitly disabled in custom configuration will run. |
 | `mode` | `string` | mode is a required field that specifies the mode for gatherers. Allowed values are All and Custom. When set to All, all gatherers will run and gather data. When set to Custom, the custom configuration from the custom field will be applied. |
 
-### .spec.gatherers.custom {id="_specgathererscustom"}
+### .spec.gatherers.custom {id="_spec_gatherers_custom"}
 
 Description
 :   custom provides gathering configuration.
@@ -90,7 +90,7 @@ Required
 | `configs` | `array` | configs is a required list of gatherers configurations that can be used to enable or disable specific gatherers. It may not exceed 100 items and each gatherer can be present only once. It is possible to disable an entire set of gatherers while allowing a specific function within that set. The particular gatherers IDs can be found at https://github.com/openshift/insights-operator/blob/master/docs/gathered-data.md. Run the following command to get the names of last active gatherers: "oc get insightsoperators.operator.openshift.io cluster -o json \| jq '.status.gatherStatus.gatherers[].name'" |
 | `configs[]` | `object` | GathererConfig allows to configure specific gatherers |
 
-### .spec.gatherers.custom.configs {id="_specgathererscustomconfigs"}
+### .spec.gatherers.custom.configs {id="_spec_gatherers_custom_configs"}
 
 Description
 :   configs is a required list of gatherers configurations that can be used to enable or disable specific gatherers.
@@ -104,7 +104,7 @@ Description
 Type
 :     `array`
 
-### .spec.gatherers.custom.configs[] {id="_specgathererscustomconfigs"}
+### .spec.gatherers.custom.configs[] {id="_spec_gatherers_custom_configs_2"}
 
 Description
 :   GathererConfig allows to configure specific gatherers
@@ -123,7 +123,7 @@ Required
 | `name` | `string` | name is the required name of a specific gatherer. It may not exceed 256 characters. The format for a gatherer name is: {{ gatherer }}/{{ function }} where the function is optional. Gatherer consists of a lowercase letters only that may include underscores (_). Function consists of a lowercase letters only that may include underscores (_) and is separated from the gatherer by a forward slash (/). The particular gatherers can be found at https://github.com/openshift/insights-operator/blob/master/docs/gathered-data.md. Run the following command to get the names of last active gatherers: "oc get insightsoperators.operator.openshift.io cluster -o json \| jq '.status.gatherStatus.gatherers[].name'" |
 | `state` | `string` | state is a required field that allows you to configure specific gatherer. Valid values are "Enabled" and "Disabled". When set to Enabled the gatherer will run. When set to Disabled the gatherer will not run. |
 
-### .spec.storage {id="_specstorage"}
+### .spec.storage {id="_spec_storage"}
 
 Description
 :   storage is an optional field that allows user to define persistent storage for gathering jobs to store the Insights data archive.
@@ -142,7 +142,7 @@ Required
 | `persistentVolume` | `object` | persistentVolume is an optional field that specifies the PersistentVolume that will be used to store the Insights data archive. The PersistentVolume must be created in the openshift-insights namespace. |
 | `type` | `string` | type is a required field that specifies the type of storage that will be used to store the Insights data archive. Valid values are "PersistentVolume" and "Ephemeral". When set to Ephemeral, the Insights data archive is stored in the ephemeral storage of the gathering job. When set to PersistentVolume, the Insights data archive is stored in the PersistentVolume that is defined by the PersistentVolume field. |
 
-### .spec.storage.persistentVolume {id="_specstoragepersistentvolume"}
+### .spec.storage.persistentVolume {id="_spec_storage_persistentvolume"}
 
 Description
 :   persistentVolume is an optional field that specifies the PersistentVolume that will be used to store the Insights data archive.
@@ -161,7 +161,7 @@ Required
 | `claim` | `object` | claim is a required field that specifies the configuration of the PersistentVolumeClaim that will be used to store the Insights data archive. The PersistentVolumeClaim must be created in the openshift-insights namespace. |
 | `mountPath` | `string` | mountPath is an optional field specifying the directory where the PVC will be mounted inside the Insights data gathering Pod. When omitted, this means no opinion and the platform is left to choose a reasonable default, which is subject to change over time. The current default mount path is /var/lib/insights-operator The path may not exceed 1024 characters and must not contain a colon. |
 
-### .spec.storage.persistentVolume.claim {id="_specstoragepersistentvolumeclaim"}
+### .spec.storage.persistentVolume.claim {id="_spec_storage_persistentvolume_claim"}
 
 Description
 :   claim is a required field that specifies the configuration of the PersistentVolumeClaim that will be used to store the Insights data archive.
@@ -201,7 +201,7 @@ Type
 | `relatedObjects[]` | `object` | ObjectReference contains enough information to let you inspect or modify the referred object. |
 | `startTime` | `string` | startTime is the time when Insights data gathering started. |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   conditions is an optional field that provides details on the status of the gatherer job.
@@ -252,7 +252,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   Condition contains details for one aspect of the current state of this API Resource.
@@ -274,11 +274,11 @@ Required
 | `lastTransitionTime` | `string` | lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable. |
 | `message` | `string` | message is a human readable message indicating details about the transition. This may be an empty string. |
 | `observedGeneration` | `integer` | observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. |
-| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition’s last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
+| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.gatherers {id="_statusgatherers"}
+### .status.gatherers {id="_status_gatherers"}
 
 Description
 :   gatherers is a list of active gatherers (and their statuses) in the last gathering.
@@ -287,7 +287,7 @@ Description
 Type
 :     `array`
 
-### .status.gatherers[] {id="_statusgatherers"}
+### .status.gatherers[] {id="_status_gatherers_2"}
 
 Description
 :   GathererStatus represents information about a particular
@@ -309,7 +309,7 @@ Required
 | `lastGatherSeconds` | `integer` | lastGatherSeconds is required field that represents the time spent gathering in seconds |
 | `name` | `string` | name is the required name of the gatherer. It must contain at least 5 characters and may not exceed 256 characters. |
 
-### .status.gatherers[].conditions {id="_statusgatherersconditions"}
+### .status.gatherers[].conditions {id="_status_gatherers_conditions"}
 
 Description
 :   conditions provide details on the status of each gatherer.
@@ -329,7 +329,7 @@ Description
 Type
 :     `array`
 
-### .status.gatherers[].conditions[] {id="_statusgatherersconditions"}
+### .status.gatherers[].conditions[] {id="_status_gatherers_conditions_2"}
 
 Description
 :   Condition contains details for one aspect of the current state of this API Resource.
@@ -351,11 +351,11 @@ Required
 | `lastTransitionTime` | `string` | lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable. |
 | `message` | `string` | message is a human readable message indicating details about the transition. This may be an empty string. |
 | `observedGeneration` | `integer` | observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. |
-| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition’s last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
+| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.insightsReport {id="_statusinsightsreport"}
+### .status.insightsReport {id="_status_insightsreport"}
 
 Description
 :   insightsReport provides general Insights analysis results.
@@ -378,7 +378,7 @@ Required
 | `healthChecks[]` | `object` | HealthCheck represents an Insights health check attributes. |
 | `uri` | `string` | uri is a required field that provides the URL link from which the report was downloaded. The link must be a valid HTTPS URL and the maximum length is 2048 characters. |
 
-### .status.insightsReport.healthChecks {id="_statusinsightsreporthealthchecks"}
+### .status.insightsReport.healthChecks {id="_status_insightsreport_healthchecks"}
 
 Description
 :   healthChecks is an optional field that provides basic information about active Insights
@@ -389,7 +389,7 @@ Description
 Type
 :     `array`
 
-### .status.insightsReport.healthChecks[] {id="_statusinsightsreporthealthchecks"}
+### .status.insightsReport.healthChecks[] {id="_status_insightsreport_healthchecks_2"}
 
 Description
 :   HealthCheck represents an Insights health check attributes.
@@ -410,7 +410,7 @@ Required
 | `description` | `string` | description is required field that provides basic description of the healthcheck. It must contain at least 10 characters and may not exceed 2048 characters. |
 | `totalRisk` | `string` | totalRisk is the required field of the healthcheck. It is indicator of the total risk posed by the detected issue; combination of impact and likelihood. Allowed values are Low, Moderate, Important and Critical. The value represents the severity of the issue. |
 
-### .status.relatedObjects {id="_statusrelatedobjects"}
+### .status.relatedObjects {id="_status_relatedobjects"}
 
 Description
 :   relatedObjects is an optional list of resources which are useful when debugging or inspecting the data gathering Pod
@@ -420,7 +420,7 @@ Description
 Type
 :     `array`
 
-### .status.relatedObjects[] {id="_statusrelatedobjects"}
+### .status.relatedObjects[] {id="_status_relatedobjects_2"}
 
 Description
 :   ObjectReference contains enough information to let you inspect or modify the referred object.
@@ -461,7 +461,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified DataGather
     *   `PUT`: replace status of the specified DataGather
 
-### /apis/insights.openshift.io/v1/datagathers {id="_apisinsightsopenshiftiov1datagathers"}
+### /apis/insights.openshift.io/v1/datagathers {id="_apisinsights_openshift_iov1datagathers"}
 
 
 HTTP method
@@ -523,7 +523,7 @@ Description
 | 202 - Accepted | [`DataGather`](/rest_api/monitoring_apis/datagather-insights-openshift-io-v1#datagather-insights-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/insights.openshift.io/v1/datagathers/{{ name }} {id="_apisinsightsopenshiftiov1datagathers_name"}
+### /apis/insights.openshift.io/v1/datagathers/{{ name }} {asciidoc-title="/apis/insights.openshift.io/v1/datagathers/{{ name }}"}
 
 **Global path parameters**
 
@@ -619,7 +619,7 @@ Description
 | 201 - Created | [`DataGather`](/rest_api/monitoring_apis/datagather-insights-openshift-io-v1#datagather-insights-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/insights.openshift.io/v1/datagathers/{{ name }}/status {id="_apisinsightsopenshiftiov1datagathers_name_status"}
+### /apis/insights.openshift.io/v1/datagathers/{{ name }}/status {asciidoc-title="/apis/insights.openshift.io/v1/datagathers/{{ name }}/status"}
 
 **Global path parameters**
 

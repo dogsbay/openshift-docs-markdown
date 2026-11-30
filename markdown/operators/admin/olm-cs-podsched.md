@@ -20,7 +20,7 @@ As an administrator, you can override these defaults by configuring fields in th
 
 :::important
 
-The Marketplace Operator, `openshift-marketplace`, manages the default `OperatorHub` custom resource’s (CR). This CR manages `CatalogSource` objects. If you attempt to modify fields in the `CatalogSource` object’s `spec.grpcPodConfig` section, the Marketplace Operator automatically reverts these modifications. By default, if you modify fields in the `spec.grpcPodConfig` section of the   `CatalogSource` object, the Marketplace Operator automatically reverts these changes.
+The Marketplace Operator, `openshift-marketplace`, manages the default `OperatorHub` custom resource's (CR). This CR manages `CatalogSource` objects. If you attempt to modify fields in the `CatalogSource` object's `spec.grpcPodConfig` section, the Marketplace Operator automatically reverts these modifications. By default, if you modify fields in the `spec.grpcPodConfig` section of the   `CatalogSource` object, the Marketplace Operator automatically reverts these changes.
 
 To apply persistent changes to `CatalogSource` object, you must first disable a default `CatalogSource` object.
 
@@ -30,7 +30,7 @@ To apply persistent changes to `CatalogSource` object, you must first disable a 
 **Additional resources**
 {._additional-resources}
 
-*   [OLM concepts and resources → Catalog source](/operators/understanding/olm/olm-understanding-olm#olm-catalogsource_olm-understanding-olm)
+*   [OLM concepts and resources -> Catalog source](/operators/understanding/olm/olm-understanding-olm#olm-catalogsource_olm-understanding-olm)
 
 {% leveloffset +1 %}{% include "./modules/disabling-catalogsource-objects.md" %}{% endleveloffset %}
 

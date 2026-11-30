@@ -18,7 +18,7 @@ You can install the web terminal by using the {{ web_terminal_op }} listed in th
 
 ## Procedure {id="installing-web-terminal-procedure"}
 
-1.  In the **Administrator** perspective of the web console, navigate to **Ecosystem** → **Software Catalog**.
+1.  In the **Administrator** perspective of the web console, navigate to **Ecosystem** -> **Software Catalog**.
 1.  Use the **Filter by keyword** box to search for the {{ web_terminal_op }} in the catalog, and then click the **Web Terminal** tile.
 1.  Read the brief description about the Operator on the **Web Terminal**  page, and then click **Install**.
 1.  On the **Install Operator** page, retain the default values for all fields.

@@ -7,7 +7,7 @@ title: Understanding ephemeral storage
 # Understanding ephemeral storage {id="understanding-ephemeral-storage"}
 {%- set context = "understanding-ephemeral-storage" %}
 
-Ephemeral storage provides temporary per-pod storage for scratch data, caches, and logs that do not persist beyond the pod’s lifetime. Understanding different ephemeral storage types and resource management helps you choose options for stateless workloads while preventing node storage exhaustion. {._abstract}
+Ephemeral storage provides temporary per-pod storage for scratch data, caches, and logs that do not persist beyond the pod's lifetime. Understanding different ephemeral storage types and resource management helps you choose options for stateless workloads while preventing node storage exhaustion. {._abstract}
 
 {% leveloffset +1 %}{% include "./modules/storage-ephemeral-storage-overview.md" %}{% endleveloffset %}
 

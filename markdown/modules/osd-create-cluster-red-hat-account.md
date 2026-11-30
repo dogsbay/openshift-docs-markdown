@@ -131,8 +131,8 @@ If you want to create an {{ product_title }} cluster on {{ GCP }} with the {{ cl
             :::
 
     1.  Provide administrator approval based on your cluster update method:
-        *   Individual updates: If you select an update version that requires approval, provide an administrator’s acknowledgment and click **Approve and continue**.
-        *   Recurring updates: If you selected recurring updates for your cluster, provide an administrator’s acknowledgment and click **Approve and continue**. {{ cluster_manager }} does not start scheduled y-stream updates for minor versions without receiving an administrator’s acknowledgment.
+        *   Individual updates: If you select an update version that requires approval, provide an administrator's acknowledgment and click **Approve and continue**.
+        *   Recurring updates: If you selected recurring updates for your cluster, provide an administrator's acknowledgment and click **Approve and continue**. {{ cluster_manager }} does not start scheduled y-stream updates for minor versions without receiving an administrator's acknowledgment.
     1.  If you opted for recurring updates, select a preferred day of the week and upgrade start time in UTC from the drop-down menus.
     1.  Optional: You can set a grace period for **Node draining** during cluster upgrades. A **1 hour** grace period is set by default.
     1.  Click **Next**.

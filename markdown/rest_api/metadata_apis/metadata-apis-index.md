@@ -7,7 +7,7 @@ title: Metadata APIs
 {%- set toc = "macro" -%}
 {%- set toc_title = true %}
 
-## APIRequestCount [apiserver.openshift.io/v1] {id="_apirequestcount_apiserveropenshiftiov1"}
+## APIRequestCount [apiserver.openshift.io/v1] {id="_apirequestcount_apiserver_openshift_iov1"}
 
 
 Description
@@ -58,7 +58,7 @@ Description
 Type
 :     `object`
 
-## Event [events.k8s.io/v1] {id="_event_eventsk8siov1"}
+## Event [events.k8s.io/v1] {id="_event_events_k8s_iov1"}
 
 
 Description
@@ -78,7 +78,7 @@ Description
 Type
 :     `object`
 
-## Lease [coordination.k8s.io/v1] {id="_lease_coordinationk8siov1"}
+## Lease [coordination.k8s.io/v1] {id="_lease_coordination_k8s_iov1"}
 
 
 Description

@@ -5,7 +5,7 @@ This glossary defines common terms that are used in the _node_ content. {._abstr
 
 
 Container
-:   It is a lightweight and executable image that comprises software and all its dependencies. Containers virtualize the operating system, as a result, you can run containers anywhere from a data center to a public or private cloud to even a developer’s laptop.
+:   It is a lightweight and executable image that comprises software and all its dependencies. Containers virtualize the operating system, as a result, you can run containers anywhere from a data center to a public or private cloud to even a developer's laptop.
 
 
 Daemon set

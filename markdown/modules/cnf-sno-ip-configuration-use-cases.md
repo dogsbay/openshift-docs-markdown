@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "CONCEPT" %}
 # Use cases for {{ sno }} network reconfiguration {id="cnf-sno-ip-configuration-use-cases_{{ context }}"}
 
-At the network far edge, changing a {{ sno }} cluster’s core networking is an essential operation in many scenarios.  {._abstract}
+At the network far edge, changing a {{ sno }} cluster's core networking is an essential operation in many scenarios.  {._abstract}
 
 For example, during disaster recovery, mobile deployments, or network migrations, you might need to change node IP addresses, gateways, DNS servers, or VLAN settings. However, these operations are high-risk because a misconfiguration can make the cluster unreachable and require a full redeployment.
 

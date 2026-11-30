@@ -82,11 +82,11 @@ The following queries can identify virtual machines that are saturating the netw
 
 
 `kubevirt_vmi_network_receive_bytes_total`
-:   Returns the total amount of traffic received (in bytes) on the virtual machine’s network. Type: Counter.
+:   Returns the total amount of traffic received (in bytes) on the virtual machine's network. Type: Counter.
 
 
 `kubevirt_vmi_network_transmit_bytes_total`
-:   Returns the total amount of traffic transmitted (in bytes) on the virtual machine’s network. Type: Counter.
+:   Returns the total amount of traffic transmitted (in bytes) on the virtual machine's network. Type: Counter.
 
 Example network traffic query:
 
@@ -103,11 +103,11 @@ You can monitor virtual machine storage traffic and identify high-traffic VMs by
 The following queries can identify VMs that are writing large amounts of data:
 
 `kubevirt_vmi_storage_read_traffic_bytes_total`
-:   Returns the total amount (in bytes) of the virtual machine’s storage-related traffic. Type: Counter.
+:   Returns the total amount (in bytes) of the virtual machine's storage-related traffic. Type: Counter.
 
 
 `kubevirt_vmi_storage_write_traffic_bytes_total`
-:   Returns the total amount of storage writes (in bytes) of the virtual machine’s storage-related traffic. Type: Counter.
+:   Returns the total amount of storage writes (in bytes) of the virtual machine's storage-related traffic. Type: Counter.
 
 Example storage-related traffic queries:
 

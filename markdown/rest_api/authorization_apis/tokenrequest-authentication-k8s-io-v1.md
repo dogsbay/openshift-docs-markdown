@@ -25,7 +25,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | TokenRequestSpec contains client provided parameters of a token request. |
 | `status` | `object` | TokenRequestStatus is the result of a token request. |
 
@@ -48,7 +48,7 @@ Required
 | `boundObjectRef` | `object` | BoundObjectReference is a reference to an object that a token is bound to. |
 | `expirationSeconds` | `integer` | ExpirationSeconds is the requested duration of validity of the request. The token issuer may return a token with a different validity duration so a client needs to check the 'expiration' field in a response. |
 
-### .spec.boundObjectRef {id="_specboundobjectref"}
+### .spec.boundObjectRef {id="_spec_boundobjectref"}
 
 Description
 :   BoundObjectReference is a reference to an object that a token is bound to.
@@ -90,7 +90,7 @@ The following API endpoints are available:
 *   `/api/v1/namespaces/{{ namespace }}/serviceaccounts/{{ name }}/token`{minja}
     *   `POST`: create token of a ServiceAccount
 
-### /api/v1/namespaces/{{ namespace }}/serviceaccounts/{{ name }}/token {id="_apiv1namespaces_namespace_serviceaccounts_name_token"}
+### /api/v1/namespaces/{{ namespace }}/serviceaccounts/{{ name }}/token {asciidoc-title="/api/v1/namespaces/{{ namespace }}/serviceaccounts/{{ name }}/token"}
 
 **Global path parameters**
 

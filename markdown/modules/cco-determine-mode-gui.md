@@ -11,7 +11,7 @@
 
 You can determine what mode the Cloud Credential Operator (CCO) is configured to use by using the web console. {._abstract}
 
-Before you perform upgrades or troubleshoot, ensure you understand your cluster’s credential management configuration.
+Before you perform upgrades or troubleshoot, ensure you understand your cluster's credential management configuration.
 
 
 :::note
@@ -28,7 +28,7 @@ Only Amazon Web Services (AWS), global Microsoft Azure, and {{ gcp_first }} clus
 **Procedure**
 
 1.  Log in to the {{ product_title }} web console as a user with the `cluster-admin` role.
-1.  Navigate to **Administration** → **Cluster Settings**.
+1.  Navigate to **Administration** -> **Cluster Settings**.
 1.  On the **Cluster Settings** page, select the **Configuration** tab.
 1.  Under **Configuration resource**, select **CloudCredential**.
 1.  On the **CloudCredential details** page, select the **YAML** tab.
@@ -54,7 +54,7 @@ Only Amazon Web Services (AWS), global Microsoft Azure, and {{ gcp_first }} clus
 
 {% if about_cco %}
 1.  AWS or {{ gcp_short }} clusters that use the default (`''`) only: To determine whether the cluster is operating in mint or passthrough mode, inspect the annotations on the cluster root secret:
-    1.  Navigate to **Workloads** → **Secrets** and look for the root secret for your cloud provider.
+    1.  Navigate to **Workloads** -> **Secrets** and look for the root secret for your cloud provider.
 
         :::note
 
@@ -72,7 +72,7 @@ Only Amazon Web Services (AWS), global Microsoft Azure, and {{ gcp_first }} clus
 
         If your cluster uses mint mode, you can also determine whether the cluster is operating without the root secret.
 {% endif %}
-1.  AWS or {{ gcp_short }} clusters that use mint mode only: To determine whether the cluster is operating without the root secret, navigate to **Workloads** → **Secrets** and look for the root secret for your cloud provider.
+1.  AWS or {{ gcp_short }} clusters that use mint mode only: To determine whether the cluster is operating without the root secret, navigate to **Workloads** -> **Secrets** and look for the root secret for your cloud provider.
 
     :::note
 
@@ -88,7 +88,7 @@ Only Amazon Web Services (AWS), global Microsoft Azure, and {{ gcp_first }} clus
     *   If you see one of these values, your cluster is using mint or passthrough mode with the root secret present.
     *   If you do not see these values, your cluster is using the CCO in mint mode with the root secret removed.
 1.  AWS, {{ gcp_short }}, or global Microsoft Azure clusters that use manual mode only: To determine whether the cluster is configured to create and manage cloud credentials from outside of the cluster, you must check the cluster `Authentication` object YAML values.
-    1.  Navigate to **Administration** → **Cluster Settings**.
+    1.  Navigate to **Administration** -> **Cluster Settings**.
     1.  On the **Cluster Settings** page, select the **Configuration** tab.
     1.  Under **Configuration resource**, select **Authentication**.
     1.  On the **Authentication details** page, select the **YAML** tab.

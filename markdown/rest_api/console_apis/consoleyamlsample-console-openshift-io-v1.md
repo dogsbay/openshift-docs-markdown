@@ -29,7 +29,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | ConsoleYAMLSampleSpec is the desired YAML sample configuration. Samples will appear with their descriptions in a samples sidebar when creating a resources in the web console. |
 
 ### .spec {id="_spec"}
@@ -53,12 +53,12 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `description` | `string` | description of the YAML sample. |
-| `snippet` | `boolean` | snippet indicates that the YAML sample is not the full YAML resource definition, but a fragment that can be inserted into the existing YAML document at the user’s cursor. |
+| `snippet` | `boolean` | snippet indicates that the YAML sample is not the full YAML resource definition, but a fragment that can be inserted into the existing YAML document at the user's cursor. |
 | `targetResource` | `object` | targetResource contains apiVersion and kind of the resource YAML sample is representating. |
 | `title` | `string` | title of the YAML sample. |
 | `yaml` | `string` | yaml is the YAML sample to display. |
 
-### .spec.targetResource {id="_spectargetresource"}
+### .spec.targetResource {id="_spec_targetresource"}
 
 Description
 :   targetResource contains apiVersion and kind of the resource
@@ -87,7 +87,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update the specified ConsoleYAMLSample
     *   `PUT`: replace the specified ConsoleYAMLSample
 
-### /apis/console.openshift.io/v1/consoleyamlsamples {id="_apisconsoleopenshiftiov1consoleyamlsamples"}
+### /apis/console.openshift.io/v1/consoleyamlsamples {id="_apisconsole_openshift_iov1consoleyamlsamples"}
 
 
 HTTP method
@@ -149,7 +149,7 @@ Description
 | 202 - Accepted | [`ConsoleYAMLSample`](/rest_api/console_apis/consoleyamlsample-console-openshift-io-v1#consoleyamlsample-console-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/console.openshift.io/v1/consoleyamlsamples/{{ name }} {id="_apisconsoleopenshiftiov1consoleyamlsamples_name"}
+### /apis/console.openshift.io/v1/consoleyamlsamples/{{ name }} {asciidoc-title="/apis/console.openshift.io/v1/consoleyamlsamples/{{ name }}"}
 
 **Global path parameters**
 

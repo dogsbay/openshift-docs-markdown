@@ -6,15 +6,15 @@ While a **Multinamespace** install mode does exist, it is supported by very few 
 Use the following workflow to install multiple instances of the same Operator:
 
 {%- if not (openshift_dedicated or openshift_rosa or openshift_rosa_hcp) %}
-1.  Create a namespace for the tenant Operator that is separate from the tenant’s namespace.
+1.  Create a namespace for the tenant Operator that is separate from the tenant's namespace.
 {%- endif %}
 {%- if openshift_dedicated or openshift_rosa or openshift_rosa_hcp %}
-1.  Create a namespace for the tenant Operator that is separate from the tenant’s namespace. You can do this by creating a project.
+1.  Create a namespace for the tenant Operator that is separate from the tenant's namespace. You can do this by creating a project.
 {%- endif %}
-1.  Create an Operator group for the tenant Operator scoped only to the tenant’s namespace.
+1.  Create an Operator group for the tenant Operator scoped only to the tenant's namespace.
 1.  Install the Operator in the tenant Operator namespace.
 
-As a result, the Operator resides in the tenant Operator namespace and watches the tenant namespace, but neither the Operator’s pod nor its service account are visible or usable by the tenant.
+As a result, the Operator resides in the tenant Operator namespace and watches the tenant namespace, but neither the Operator's pod nor its service account are visible or usable by the tenant.
 
 This solution provides better tenant separation, least privilege principle at the cost of resource usage, and additional orchestration to ensure the constraints are met. For a detailed procedure, see "Preparing for multiple instances of an Operator for multitenant clusters".
 

@@ -6,7 +6,7 @@ To keep HTTP header name capitalization for applications that require it in {{ p
 
 :::important
 
-{{ product_title }} includes HAProxy 2.8. If you want to update to this version of the web-based load balancer, ensure that you add the `spec.httpHeaders.headerNameCaseAdjustments` section to your cluster’s configuration file.
+{{ product_title }} includes HAProxy 2.8. If you want to update to this version of the web-based load balancer, ensure that you add the `spec.httpHeaders.headerNameCaseAdjustments` section to your cluster's configuration file.
 
 :::
 

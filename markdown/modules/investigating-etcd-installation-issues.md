@@ -31,7 +31,7 @@ If you experience etcd issues during installation, you can check etcd pod status
         ```terminal
         $ oc describe pod/<pod_name> -n <namespace>
         ```
-    1.  Inspect the pod’s logs:
+    1.  Inspect the pod's logs:
         ```terminal
         $ oc logs pod/<pod_name> -n <namespace>
         ```
@@ -44,7 +44,7 @@ If you experience etcd issues during installation, you can check etcd pod status
         ```terminal
         $ ssh core@<master-node>.<cluster_name>.<base_domain> sudo crictl pods --name=etcd-
         ```
-    1.  For any pods not showing `Ready` status, inspect pod status in detail. Replace `<pod_id>` with the pod’s ID listed in the output of the preceding command:
+    1.  For any pods not showing `Ready` status, inspect pod status in detail. Replace `<pod_id>` with the pod's ID listed in the output of the preceding command:
         ```terminal
         $ ssh core@<master-node>.<cluster_name>.<base_domain> sudo crictl inspectp <pod_id>
         ```

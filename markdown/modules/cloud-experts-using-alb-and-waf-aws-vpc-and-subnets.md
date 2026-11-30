@@ -30,7 +30,7 @@ These steps only apply to clusters that were deployed into existing VPCs. If you
 
     `PRIVATE_SUBNET_IDS=(<space-separated-list-of-ids>)`
     :   Replace with a space-separated list of the private subnet IDs of the cluster, making sure to preserve the `()`. For example: `export PRIVATE_SUBNET_IDS=(subnet-0b933d72a8d72c36a subnet-0817eb72070f1d3c2 subnet-0806e64159b66665a)`.
-1.  Add a tag to your cluster’s VPC with the cluster identifier:
+1.  Add a tag to your cluster's VPC with the cluster identifier:
     ```terminal
     $ aws ec2 create-tags --resources ${VPC_ID} \
       --tags Key=kubernetes.io/cluster/${CLUSTER},Value=shared --region ${REGION}

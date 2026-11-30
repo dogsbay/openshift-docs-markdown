@@ -7,7 +7,7 @@ title: Image APIs
 {%- set toc = "macro" -%}
 {%- set toc_title = true %}
 
-## Image [image.openshift.io/v1] {id="_image_imageopenshiftiov1"}
+## Image [image.openshift.io/v1] {id="_image_image_openshift_iov1"}
 
 
 Description
@@ -20,11 +20,11 @@ Description
 Type
 :     `object`
 
-## ImageSignature [image.openshift.io/v1] {id="_imagesignature_imageopenshiftiov1"}
+## ImageSignature [image.openshift.io/v1] {id="_imagesignature_image_openshift_iov1"}
 
 
 Description
-:   ImageSignature holds a signature of an image. It allows to verify image identity and possibly other claims as long as the signature is trusted. Based on this information it is possible to restrict runnable images to those matching cluster-wide policy. Mandatory fields should be parsed by clients doing image verification. The others are parsed from signature’s content by the server. They serve just an informative purpose.
+:   ImageSignature holds a signature of an image. It allows to verify image identity and possibly other claims as long as the signature is trusted. Based on this information it is possible to restrict runnable images to those matching cluster-wide policy. Mandatory fields should be parsed by clients doing image verification. The others are parsed from signature's content by the server. They serve just an informative purpose.
 
 
     Compatibility level 1: Stable within a major release for a minimum of 12 months or 3 minor releases (whichever is longer).
@@ -33,7 +33,7 @@ Description
 Type
 :     `object`
 
-## ImageStreamImage [image.openshift.io/v1] {id="_imagestreamimage_imageopenshiftiov1"}
+## ImageStreamImage [image.openshift.io/v1] {id="_imagestreamimage_image_openshift_iov1"}
 
 
 Description
@@ -46,7 +46,7 @@ Description
 Type
 :     `object`
 
-## ImageStreamImport [image.openshift.io/v1] {id="_imagestreamimport_imageopenshiftiov1"}
+## ImageStreamImport [image.openshift.io/v1] {id="_imagestreamimport_image_openshift_iov1"}
 
 
 Description
@@ -62,7 +62,7 @@ Description
 Type
 :     `object`
 
-## ImageStreamLayers [image.openshift.io/v1] {id="_imagestreamlayers_imageopenshiftiov1"}
+## ImageStreamLayers [image.openshift.io/v1] {id="_imagestreamlayers_image_openshift_iov1"}
 
 
 Description
@@ -75,7 +75,7 @@ Description
 Type
 :     `object`
 
-## ImageStreamMapping [image.openshift.io/v1] {id="_imagestreammapping_imageopenshiftiov1"}
+## ImageStreamMapping [image.openshift.io/v1] {id="_imagestreammapping_image_openshift_iov1"}
 
 
 Description
@@ -88,7 +88,7 @@ Description
 Type
 :     `object`
 
-## ImageStream [image.openshift.io/v1] {id="_imagestream_imageopenshiftiov1"}
+## ImageStream [image.openshift.io/v1] {id="_imagestream_image_openshift_iov1"}
 
 
 Description
@@ -101,7 +101,7 @@ Description
 Type
 :     `object`
 
-## ImageStreamTag [image.openshift.io/v1] {id="_imagestreamtag_imageopenshiftiov1"}
+## ImageStreamTag [image.openshift.io/v1] {id="_imagestreamtag_image_openshift_iov1"}
 
 
 Description
@@ -114,7 +114,7 @@ Description
 Type
 :     `object`
 
-## ImageTag [image.openshift.io/v1] {id="_imagetag_imageopenshiftiov1"}
+## ImageTag [image.openshift.io/v1] {id="_imagetag_image_openshift_iov1"}
 
 
 Description
@@ -127,7 +127,7 @@ Description
 Type
 :     `object`
 
-## SecretList [image.openshift.io/v1] {id="_secretlist_imageopenshiftiov1"}
+## SecretList [image.openshift.io/v1] {id="_secretlist_image_openshift_iov1"}
 
 
 Description

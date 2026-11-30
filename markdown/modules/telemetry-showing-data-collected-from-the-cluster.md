@@ -23,7 +23,7 @@ CLI (`oc`).
 **Procedure**
 
 1.  Log in to a cluster.
-1.  Run the following command, which queries a cluster’s Prometheus service and returns the full set of time series data captured by Telemetry:
+1.  Run the following command, which queries a cluster's Prometheus service and returns the full set of time series data captured by Telemetry:
 
     :::note
 

@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | NodeSlicePoolSpec defines the desired state of NodeSlicePool |
 | `status` | `object` | NodeSlicePoolStatus defines the desired state of NodeSlicePool |
 
@@ -62,7 +62,7 @@ Required
 | `allocations` | `array` | Allocations holds the allocations of nodes to slices |
 | `allocations[]` | `object` |  |
 
-### .status.allocations {id="_statusallocations"}
+### .status.allocations {id="_status_allocations"}
 
 Description
 :   Allocations holds the allocations of nodes to slices
@@ -71,7 +71,7 @@ Description
 Type
 :     `array`
 
-### .status.allocations[] {id="_statusallocations"}
+### .status.allocations[] {id="_status_allocations_2"}
 
 Description
 
@@ -105,7 +105,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update the specified NodeSlicePool
     *   `PUT`: replace the specified NodeSlicePool
 
-### /apis/whereabouts.cni.cncf.io/v1alpha1/nodeslicepools {id="_apiswhereaboutscnicncfiov1alpha1nodeslicepools"}
+### /apis/whereabouts.cni.cncf.io/v1alpha1/nodeslicepools {id="_apiswhereabouts_cni_cncf_iov1alpha1nodeslicepools"}
 
 
 HTTP method
@@ -122,7 +122,7 @@ Description
 | 200 - OK | [`NodeSlicePoolList`](/rest_api/objects/index#io-cncf-cni-whereabouts-v1alpha1-NodeSlicePoolList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/whereabouts.cni.cncf.io/v1alpha1/namespaces/{{ namespace }}/nodeslicepools {id="_apiswhereaboutscnicncfiov1alpha1namespaces_namespace_nodeslicepools"}
+### /apis/whereabouts.cni.cncf.io/v1alpha1/namespaces/{{ namespace }}/nodeslicepools {asciidoc-title="/apis/whereabouts.cni.cncf.io/v1alpha1/namespaces/{{ namespace }}/nodeslicepools"}
 
 
 HTTP method
@@ -184,7 +184,7 @@ Description
 | 202 - Accepted | [`NodeSlicePool`](/rest_api/network_apis/nodeslicepool-whereabouts-cni-cncf-io-v1alpha1#nodeslicepool-whereabouts-cni-cncf-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/whereabouts.cni.cncf.io/v1alpha1/namespaces/{{ namespace }}/nodeslicepools/{{ name }} {id="_apiswhereaboutscnicncfiov1alpha1namespaces_namespace_nodeslicepools_name"}
+### /apis/whereabouts.cni.cncf.io/v1alpha1/namespaces/{{ namespace }}/nodeslicepools/{{ name }} {asciidoc-title="/apis/whereabouts.cni.cncf.io/v1alpha1/namespaces/{{ namespace }}/nodeslicepools/{{ name }}"}
 
 **Global path parameters**
 

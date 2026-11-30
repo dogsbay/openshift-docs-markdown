@@ -47,7 +47,7 @@ To configure OTLP ingestion and enable the OpenTelemetry data model, follow thes
     ```terminal
     $ oc create sa collector -n openshift-logging
     ```
-1.  Allow the collector’s service account to write data to the `LokiStack` CR:
+1.  Allow the collector's service account to write data to the `LokiStack` CR:
     ```terminal
     $ oc adm policy add-cluster-role-to-user logging-collector-logs-writer -z collector -n openshift-logging
     ```
@@ -136,5 +136,5 @@ To configure OTLP ingestion and enable the OpenTelemetry data model, follow thes
 **Verification**
 
 *   To verify that OTLP is functioning correctly, complete the following steps:
-    1.  In the OpenShift web console, click **Observe** → **OpenShift Logging** → **LokiStack** → **Writes**.
+    1.  In the OpenShift web console, click **Observe** -> **OpenShift Logging** -> **LokiStack** -> **Writes**.
     1.  Check the **Distributor - Structured Metadata** section.

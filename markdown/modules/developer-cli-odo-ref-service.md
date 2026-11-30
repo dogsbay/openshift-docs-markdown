@@ -151,7 +151,7 @@ components:
 
 Without specific customization, the service will be created with a default configuration. You can use either command-line arguments or a file to specify your own configuration.
 
-#### Using command-line arguments {id="_using_command-line_arguments"}
+#### Using command-line arguments {id="_using_command_line_arguments"}
 
 Use the `--parameters` (or `-p`) flag to specify your own configuration.
 

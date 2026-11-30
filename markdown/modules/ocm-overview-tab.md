@@ -4,7 +4,7 @@
 The **Overview** tab provides information about how the cluster was configured: {._abstract}
 
 *   **Cluster ID** is the unique identification for the created cluster. This ID can be used when issuing commands to the cluster from the command line.
-*   **Domain prefix** is the prefix that is used throughout the cluster. The default value is the cluster’s name.
+*   **Domain prefix** is the prefix that is used throughout the cluster. The default value is the cluster's name.
 *   **Type** shows the type of cluster, for example {{ rosa_classic_title }}, {{ rosa_title }}, or {{ dedicated }}.
 {%- if not openshift_rosa %}
 *   **Control plane type** is the architecture type of the cluster. The field only displays if the cluster uses a hosted control plane architecture.
@@ -22,7 +22,7 @@ The **Overview** tab provides information about how the cluster was configured: 
 *   **Version** is the OpenShift version that is installed on the cluster. If there is an update available, you can update from this field.
 *   **Created at** shows the date and time that the cluster was created.
 *   **Owner** identifies who created the cluster and has owner rights.
-*   **Delete Protection: &lt;status>** shows whether or not the cluster’s delete protection is enabled.
+*   **Delete Protection: &lt;status>** shows whether or not the cluster's delete protection is enabled.
 {%- if openshift_rosa_hcp %}
 *   **Status** displays the current status of the control plane and machine pools of the cluster.
 {%- endif %}

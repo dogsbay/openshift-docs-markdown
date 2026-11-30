@@ -22,7 +22,7 @@ If you are using an OSA network device in Processor Resource/Systems Manager (PR
 
     :::note
 
-    The `override` parameter overrides the host’s network configuration settings.
+    The `override` parameter overrides the host's network configuration settings.
     
     :::
 

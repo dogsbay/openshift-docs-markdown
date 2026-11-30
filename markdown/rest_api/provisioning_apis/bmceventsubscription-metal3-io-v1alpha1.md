@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` |  |
 | `status` | `object` |  |
 
@@ -40,7 +40,7 @@ Type
 | `hostName` | `string` | A reference to a BareMetalHost |
 | `httpHeadersRef` | `object` | A secret containing HTTP headers which should be passed along to the Destination when making a request |
 
-### .spec.httpHeadersRef {id="_spechttpheadersref"}
+### .spec.httpHeadersRef {id="_spec_httpheadersref"}
 
 Description
 :   A secret containing HTTP headers which should be passed along to the Destination
@@ -88,7 +88,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified BMCEventSubscription
     *   `PUT`: replace status of the specified BMCEventSubscription
 
-### /apis/metal3.io/v1alpha1/bmceventsubscriptions {id="_apismetal3iov1alpha1bmceventsubscriptions"}
+### /apis/metal3.io/v1alpha1/bmceventsubscriptions {id="_apismetal3_iov1alpha1bmceventsubscriptions"}
 
 
 HTTP method
@@ -105,7 +105,7 @@ Description
 | 200 - OK | [`BMCEventSubscriptionList`](/rest_api/objects/index#io-metal3-v1alpha1-BMCEventSubscriptionList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/bmceventsubscriptions {id="_apismetal3iov1alpha1namespaces_namespace_bmceventsubscriptions"}
+### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/bmceventsubscriptions {asciidoc-title="/apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/bmceventsubscriptions"}
 
 
 HTTP method
@@ -167,7 +167,7 @@ Description
 | 202 - Accepted | [`BMCEventSubscription`](/rest_api/provisioning_apis/bmceventsubscription-metal3-io-v1alpha1#bmceventsubscription-metal3-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/bmceventsubscriptions/{{ name }} {id="_apismetal3iov1alpha1namespaces_namespace_bmceventsubscriptions_name"}
+### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/bmceventsubscriptions/{{ name }} {asciidoc-title="/apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/bmceventsubscriptions/{{ name }}"}
 
 **Global path parameters**
 
@@ -263,7 +263,7 @@ Description
 | 201 - Created | [`BMCEventSubscription`](/rest_api/provisioning_apis/bmceventsubscription-metal3-io-v1alpha1#bmceventsubscription-metal3-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/bmceventsubscriptions/{{ name }}/status {id="_apismetal3iov1alpha1namespaces_namespace_bmceventsubscriptions_name_status"}
+### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/bmceventsubscriptions/{{ name }}/status {asciidoc-title="/apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/bmceventsubscriptions/{{ name }}/status"}
 
 **Global path parameters**
 

@@ -28,7 +28,7 @@ Update the annotations on a resource
   oc annotate pods foo description-
 ```
 
-## oc api-resources {id="_oc_api-resources"}
+## oc api-resources {id="_oc_api_resources"}
 Print the supported API resources on the server
 
 ```bash title="Example usage"
@@ -51,7 +51,7 @@ Print the supported API resources on the server
   oc api-resources --api-group=rbac.authorization.k8s.io
 ```
 
-## oc api-versions {id="_oc_api-versions"}
+## oc api-versions {id="_oc_api_versions"}
 Print the supported API versions on the server, in the form of "group/version"
 
 ```bash title="Example usage"
@@ -83,7 +83,7 @@ Apply a configuration to a resource by file name or stdin
   oc apply --prune -f manifest.yaml --all --prune-allowlist=core/v1/ConfigMap
 ```
 
-## oc apply edit-last-applied {id="_oc_apply_edit-last-applied"}
+## oc apply edit-last-applied {id="_oc_apply_edit_last_applied"}
 Edit latest last-applied-configuration annotations of a resource/object
 
 ```bash title="Example usage"
@@ -94,7 +94,7 @@ Edit latest last-applied-configuration annotations of a resource/object
   oc apply edit-last-applied -f deploy.yaml -o json
 ```
 
-## oc apply set-last-applied {id="_oc_apply_set-last-applied"}
+## oc apply set-last-applied {id="_oc_apply_set_last_applied"}
 Set the last-applied-configuration annotation on a live object to match the contents of a file
 
 ```bash title="Example usage"
@@ -108,7 +108,7 @@ Set the last-applied-configuration annotation on a live object to match the cont
   oc apply set-last-applied -f deploy.yaml --create-annotation=true
 ```
 
-## oc apply view-last-applied {id="_oc_apply_view-last-applied"}
+## oc apply view-last-applied {id="_oc_apply_view_last_applied"}
 View the latest last-applied-configuration annotations of a resource/object
 
 ```bash title="Example usage"
@@ -138,7 +138,7 @@ Attach to a running container
   oc attach rs/nginx
 ```
 
-## oc auth can-i {id="_oc_auth_can-i"}
+## oc auth can-i {id="_oc_auth_can_i"}
 Check whether an action is allowed
 
 ```bash title="Example usage"
@@ -207,7 +207,7 @@ Autoscale a deployment config, deployment, replica set, stateful set, or replica
   oc autoscale deployment bar --min=3 --max=6 --cpu=60% --memory=70%
 ```
 
-## oc cancel-build {id="_oc_cancel-build"}
+## oc cancel-build {id="_oc_cancel_build"}
 Cancel running, pending, or new builds
 
 ```bash title="Example usage"
@@ -227,7 +227,7 @@ Cancel running, pending, or new builds
   oc cancel-build bc/ruby-build --state=new
 ```
 
-## oc cluster-info {id="_oc_cluster-info"}
+## oc cluster-info {id="_oc_cluster_info"}
 Display cluster information
 
 ```bash title="Example usage"
@@ -235,7 +235,7 @@ Display cluster information
   oc cluster-info
 ```
 
-## oc cluster-info dump {id="_oc_cluster-info_dump"}
+## oc cluster-info dump {id="_oc_cluster_info_dump"}
 Dump relevant information for debugging and diagnosis
 
 ```bash title="Example usage"
@@ -304,7 +304,7 @@ Output shell completion code for the specified shell (bash, zsh, fish, or powers
   oc completion powershell >> $PROFILE
 ```
 
-## oc config current-context {id="_oc_config_current-context"}
+## oc config current-context {id="_oc_config_current_context"}
 Display the current-context
 
 ```bash title="Example usage"
@@ -312,7 +312,7 @@ Display the current-context
   oc config current-context
 ```
 
-## oc config delete-cluster {id="_oc_config_delete-cluster"}
+## oc config delete-cluster {id="_oc_config_delete_cluster"}
 Delete the specified cluster from the kubeconfig
 
 ```bash title="Example usage"
@@ -320,7 +320,7 @@ Delete the specified cluster from the kubeconfig
   oc config delete-cluster minikube
 ```
 
-## oc config delete-context {id="_oc_config_delete-context"}
+## oc config delete-context {id="_oc_config_delete_context"}
 Delete the specified context from the kubeconfig
 
 ```bash title="Example usage"
@@ -328,7 +328,7 @@ Delete the specified context from the kubeconfig
   oc config delete-context minikube
 ```
 
-## oc config delete-user {id="_oc_config_delete-user"}
+## oc config delete-user {id="_oc_config_delete_user"}
 Delete the specified user from the kubeconfig
 
 ```bash title="Example usage"
@@ -336,7 +336,7 @@ Delete the specified user from the kubeconfig
   oc config delete-user minikube
 ```
 
-## oc config get-clusters {id="_oc_config_get-clusters"}
+## oc config get-clusters {id="_oc_config_get_clusters"}
 Display clusters defined in the kubeconfig
 
 ```bash title="Example usage"
@@ -344,7 +344,7 @@ Display clusters defined in the kubeconfig
   oc config get-clusters
 ```
 
-## oc config get-contexts {id="_oc_config_get-contexts"}
+## oc config get-contexts {id="_oc_config_get_contexts"}
 Describe one or many contexts
 
 ```bash title="Example usage"
@@ -355,7 +355,7 @@ Describe one or many contexts
   oc config get-contexts my-context
 ```
 
-## oc config get-users {id="_oc_config_get-users"}
+## oc config get-users {id="_oc_config_get_users"}
 Display users defined in the kubeconfig
 
 ```bash title="Example usage"
@@ -363,7 +363,7 @@ Display users defined in the kubeconfig
   oc config get-users
 ```
 
-## oc config new-admin-kubeconfig {id="_oc_config_new-admin-kubeconfig"}
+## oc config new-admin-kubeconfig {id="_oc_config_new_admin_kubeconfig"}
 Generate, make the server trust, and display a new admin.kubeconfig
 
 ```bash title="Example usage"
@@ -371,7 +371,7 @@ Generate, make the server trust, and display a new admin.kubeconfig
   oc config new-admin-kubeconfig
 ```
 
-## oc config new-kubelet-bootstrap-kubeconfig {id="_oc_config_new-kubelet-bootstrap-kubeconfig"}
+## oc config new-kubelet-bootstrap-kubeconfig {id="_oc_config_new_kubelet_bootstrap_kubeconfig"}
 Generate, make the server trust, and display a new kubelet /etc/kubernetes/kubeconfig
 
 ```bash title="Example usage"
@@ -379,7 +379,7 @@ Generate, make the server trust, and display a new kubelet /etc/kubernetes/kubec
   oc config new-kubelet-bootstrap-kubeconfig
 ```
 
-## oc config refresh-ca-bundle {id="_oc_config_refresh-ca-bundle"}
+## oc config refresh-ca-bundle {id="_oc_config_refresh_ca_bundle"}
 Update the OpenShift CA bundle by contacting the API server
 
 ```bash title="Example usage"
@@ -393,7 +393,7 @@ Update the OpenShift CA bundle by contacting the API server
   oc config refresh-ca-bundle --dry-run
 ```
 
-## oc config rename-context {id="_oc_config_rename-context"}
+## oc config rename-context {id="_oc_config_rename_context"}
 Rename a context from the kubeconfig file
 
 ```bash title="Example usage"
@@ -418,7 +418,7 @@ Set an individual value in a kubeconfig file
   oc config set users.cluster-admin.client-key-data cert_data_here --set-raw-bytes=true
 ```
 
-## oc config set-cluster {id="_oc_config_set-cluster"}
+## oc config set-cluster {id="_oc_config_set_cluster"}
 Set a cluster entry in kubeconfig
 
 ```bash title="Example usage"
@@ -438,7 +438,7 @@ Set a cluster entry in kubeconfig
   oc config set-cluster e2e --proxy-url=https://1.2.3.4
 ```
 
-## oc config set-context {id="_oc_config_set-context"}
+## oc config set-context {id="_oc_config_set_context"}
 Set a context entry in kubeconfig
 
 ```bash title="Example usage"
@@ -446,7 +446,7 @@ Set a context entry in kubeconfig
   oc config set-context gce --user=cluster-admin
 ```
 
-## oc config set-credentials {id="_oc_config_set-credentials"}
+## oc config set-credentials {id="_oc_config_set_credentials"}
 Set a user entry in kubeconfig
 
 ```bash title="Example usage"
@@ -496,7 +496,7 @@ Unset an individual value in a kubeconfig file
   oc config unset contexts.foo.namespace
 ```
 
-## oc config use-context {id="_oc_config_use-context"}
+## oc config use-context {id="_oc_config_use_context"}
 Set the current-context in a kubeconfig file
 
 ```bash title="Example usage"
@@ -858,7 +858,7 @@ Create a route that uses reencrypt TLS termination
   oc create route reencrypt --service=frontend
 ```
 
-## oc create secret docker-registry {id="_oc_create_secret_docker-registry"}
+## oc create secret docker-registry {id="_oc_create_secret_docker_registry"}
 Create a secret for use with a Docker registry
 
 ```bash title="Example usage"
@@ -1261,7 +1261,7 @@ Display one or many resources
   oc get pods --all-namespaces
 ```
 
-## oc get-token {id="_oc_get-token"}
+## oc get-token {id="_oc_get_token"}
 Experimental: Get token from external OIDC issuer as credentials exec plugin
 
 ```bash title="Example usage"
@@ -1435,7 +1435,7 @@ Mirror images from one repository to another
   --keep-manifest-list=true
 ```
 
-## oc import-image {id="_oc_import-image"}
+## oc import-image {id="_oc_import_image"}
 Import images from a container image registry
 
 ```bash title="Example usage"
@@ -1552,7 +1552,7 @@ Print the logs for a container in a pod
   oc logs -f pod/backend -c ruby-container
 ```
 
-## oc new-app {id="_oc_new-app"}
+## oc new-app {id="_oc_new_app"}
 Create a new application
 
 ```bash title="Example usage"
@@ -1603,7 +1603,7 @@ Create a new application
   oc new-app --search --template=ruby --output=yaml
 ```
 
-## oc new-build {id="_oc_new-build"}
+## oc new-build {id="_oc_new_build"}
 Create a new build configuration
 
 ```bash title="Example usage"
@@ -1639,7 +1639,7 @@ Create a new build configuration
   oc new-build https://github.com/openshift/ruby-hello-world --source-image=openshift/jenkins-1-centos7 --source-image-path=/var/lib/jenkins:tmp
 ```
 
-## oc new-project {id="_oc_new-project"}
+## oc new-project {id="_oc_new_project"}
 Request a new project
 
 ```bash title="Example usage"
@@ -1699,7 +1699,7 @@ Provides utilities for interacting with plugins
 ```
 
 ## oc plugin list {id="_oc_plugin_list"}
-List all visible plugin executables on a user’s PATH
+List all visible plugin executables on a user's PATH
 
 ```bash title="Example usage"
   # List all available plugins
@@ -1709,7 +1709,7 @@ List all visible plugin executables on a user’s PATH
   oc plugin list --name-only
 ```
 
-## oc policy add-role-to-user {id="_oc_policy_add-role-to-user"}
+## oc policy add-role-to-user {id="_oc_policy_add_role_to_user"}
 Add a role to users or service accounts for the current project
 
 ```bash title="Example usage"
@@ -1720,7 +1720,7 @@ Add a role to users or service accounts for the current project
   oc policy add-role-to-user edit -z serviceaccount1
 ```
 
-## oc policy scc-review {id="_oc_policy_scc-review"}
+## oc policy scc-review {id="_oc_policy_scc_review"}
 Check which service account can create a pod
 
 ```bash title="Example usage"
@@ -1738,7 +1738,7 @@ Check which service account can create a pod
   oc policy scc-review -f myresource_with_no_sa.yaml
 ```
 
-## oc policy scc-subject-review {id="_oc_policy_scc-subject-review"}
+## oc policy scc-subject-review {id="_oc_policy_scc_subject_review"}
 Check whether a user or a service account can create a pod
 
 ```bash title="Example usage"
@@ -1752,7 +1752,7 @@ Check whether a user or a service account can create a pod
   oc policy scc-subject-review -f myresourcewithsa.yaml
 ```
 
-## oc port-forward {id="_oc_port-forward"}
+## oc port-forward {id="_oc_port_forward"}
 Forward one or more local ports to a pod
 
 ```bash title="Example usage"
@@ -2114,7 +2114,7 @@ Detach secrets from a service account
   oc secrets unlink serviceaccount-name secret-name another-secret-name ...
 ```
 
-## oc set build-hook {id="_oc_set_build-hook"}
+## oc set build-hook {id="_oc_set_build_hook"}
 Update a build hook on a build config
 
 ```bash title="Example usage"
@@ -2128,7 +2128,7 @@ Update a build hook on a build config
   oc set build-hook bc/mybuild --post-commit --script="/var/lib/test-image.sh param1 param2 && /var/lib/done.sh"
 ```
 
-## oc set build-secret {id="_oc_set_build-secret"}
+## oc set build-secret {id="_oc_set_build_secret"}
 Update a build secret on a build config
 
 ```bash title="Example usage"
@@ -2162,7 +2162,7 @@ Update the data within a config map or secret
   oc set data secret/foo --from-file=secret-dir
 ```
 
-## oc set deployment-hook {id="_oc_set_deployment-hook"}
+## oc set deployment-hook {id="_oc_set_deployment_hook"}
 Update a deployment hook on a deployment config
 
 ```bash title="Example usage"
@@ -2233,7 +2233,7 @@ Update the image of a pod template
   oc set image -f path/to/file.yaml nginx=nginx:1.9.1 --local -o yaml
 ```
 
-## oc set image-lookup {id="_oc_set_image-lookup"}
+## oc set image-lookup {id="_oc_set_image_lookup"}
 Change how images are resolved when deploying applications
 
 ```bash title="Example usage"
@@ -2299,7 +2299,7 @@ Update resource requests/limits on objects with pod templates
   oc set resources -f path/to/file.yaml --limits=cpu=200m,memory=512Mi --local -o yaml
 ```
 
-## oc set route-backends {id="_oc_set_route-backends"}
+## oc set route-backends {id="_oc_set_route_backends"}
 Update the backends for a route
 
 ```bash title="Example usage"
@@ -2418,7 +2418,7 @@ Update volumes on a pod template
   oc set volume dc/myapp --add -m /data --source=<json-string>
 ```
 
-## oc start-build {id="_oc_start-build"}
+## oc start-build {id="_oc_start_build"}
 Start a new build
 
 ```bash title="Example usage"

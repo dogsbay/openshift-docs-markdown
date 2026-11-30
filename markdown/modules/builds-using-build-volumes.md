@@ -80,7 +80,7 @@ The mount points of build volumes, from which the running build reads data, are 
 
     `volumeAttributes`
     :   (Optional) Specifies the volume attributes of the ephemeral CSI volume.
-        Consult the CSI driver’s documentation for supported attribute keys and values.
+        Consult the CSI driver's documentation for supported attribute keys and values.
 
 {% endif %}
 
@@ -144,7 +144,7 @@ The mount points of build volumes, from which the running build reads data, are 
 
     `volumeAttributes`
     :   (Optional) Specifies the volume attributes of the ephemeral CSI volume.
-        Consult the CSI driver’s documentation for supported attribute keys and values.
+        Consult the CSI driver's documentation for supported attribute keys and values.
 {%- endif %}
 
 {% endif %}

@@ -31,7 +31,7 @@ Required
 | `deletionPolicy` | `string` | deletionPolicy determines whether a VolumeSnapshotContent created through the VolumeSnapshotClass should be deleted when its bound VolumeSnapshot is deleted. Supported values are "Retain" and "Delete". "Retain" means that the VolumeSnapshotContent and its physical snapshot on underlying storage system are kept. "Delete" means that the VolumeSnapshotContent and its physical snapshot on underlying storage system are deleted. Required. |
 | `driver` | `string` | driver is the name of the storage driver that handles this VolumeSnapshotClass. Required. |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `parameters` | `object (string)` | parameters is a key-value map with storage driver specific parameters for creating snapshots. These values are opaque to Kubernetes. |
 
 ## API endpoints {id="_api_endpoints"}
@@ -48,7 +48,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update the specified VolumeSnapshotClass
     *   `PUT`: replace the specified VolumeSnapshotClass
 
-### /apis/snapshot.storage.k8s.io/v1/volumesnapshotclasses {id="_apissnapshotstoragek8siov1volumesnapshotclasses"}
+### /apis/snapshot.storage.k8s.io/v1/volumesnapshotclasses {id="_apissnapshot_storage_k8s_iov1volumesnapshotclasses"}
 
 
 HTTP method
@@ -110,7 +110,7 @@ Description
 | 202 - Accepted | [`VolumeSnapshotClass`](/rest_api/storage_apis/volumesnapshotclass-snapshot-storage-k8s-io-v1#volumesnapshotclass-snapshot-storage-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/snapshot.storage.k8s.io/v1/volumesnapshotclasses/{{ name }} {id="_apissnapshotstoragek8siov1volumesnapshotclasses_name"}
+### /apis/snapshot.storage.k8s.io/v1/volumesnapshotclasses/{{ name }} {asciidoc-title="/apis/snapshot.storage.k8s.io/v1/volumesnapshotclasses/{{ name }}"}
 
 **Global path parameters**
 

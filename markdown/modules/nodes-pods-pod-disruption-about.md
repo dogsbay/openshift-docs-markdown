@@ -8,7 +8,7 @@ percentage of replicas that must be up at a time. Setting these in projects can
 be helpful during node maintenance (such as scaling a cluster down or a cluster
 upgrade) and is only honored on voluntary evictions (not on node failures).
 
-A `PodDisruptionBudget` object’s configuration consists of the following key
+A `PodDisruptionBudget` object's configuration consists of the following key
 parts:
 
 *   A label selector, which is a label query over a set of pods.

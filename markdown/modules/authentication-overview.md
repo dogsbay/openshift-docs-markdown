@@ -28,7 +28,7 @@ An administrator can configure authentication by configuring an identity provide
 An administrator can configure authentication through the following tasks:
 
 *   Configuring an identity provider: You can define any [supported identity provider in {{ product_title }}](/authentication/understanding-identity-provider#supported-identity-providers_understanding-identity-provider) and add it to your cluster.
-*   [Configuring the internal OAuth server](/authentication/configuring-internal-oauth#configuring-internal-oauth): The {{ product_title }} control plane includes a built-in OAuth server that determines the user’s identity from the configured identity provider and creates an access token. You can configure the token duration and inactivity timeout, and customize the internal OAuth server URL.
+*   [Configuring the internal OAuth server](/authentication/configuring-internal-oauth#configuring-internal-oauth): The {{ product_title }} control plane includes a built-in OAuth server that determines the user's identity from the configured identity provider and creates an access token. You can configure the token duration and inactivity timeout, and customize the internal OAuth server URL.
 
     :::note
 

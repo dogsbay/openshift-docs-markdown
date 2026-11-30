@@ -5,15 +5,15 @@ To reduce subscription costs, you can use labels to configure compute nodes as i
 
 After you create the infrastructure nodes, you can move appropriate workloads to those nodes by using taints and tolerations.
 
-You can optionally create a default cluster-wide node selector. The default node selector is applied to pods created in all namespaces and creates an intersection with any existing node selectors on a pod, which additionally constrains the pod’s selector.
+You can optionally create a default cluster-wide node selector. The default node selector is applied to pods created in all namespaces and creates an intersection with any existing node selectors on a pod, which additionally constrains the pod's selector.
 
 
 :::important
 
 *   See "Creating infrastructure machine sets" for installer-provisioned infrastructure environments or for any cluster where the control plane nodes are managed by the Machine API.
-*   If the default node selector key conflicts with the key of a pod’s label, then the default node selector is not applied.
+*   If the default node selector key conflicts with the key of a pod's label, then the default node selector is not applied.
 
-    However, do not set a default node selector that might cause a pod to become unschedulable. For example, setting the default node selector to a specific node role, such as `node-role.kubernetes.io/infra=""`, when a pod’s label is set to a different node role, such as `node-role.kubernetes.io/master=""`, can cause the pod to become unschedulable. For this reason, use caution when setting the default node selector to specific node roles.
+    However, do not set a default node selector that might cause a pod to become unschedulable. For example, setting the default node selector to a specific node role, such as `node-role.kubernetes.io/infra=""`, when a pod's label is set to a different node role, such as `node-role.kubernetes.io/master=""`, can cause the pod to become unschedulable. For this reason, use caution when setting the default node selector to specific node roles.
 
     You can alternatively use a project node selector to avoid cluster-wide node selector key conflicts.
 

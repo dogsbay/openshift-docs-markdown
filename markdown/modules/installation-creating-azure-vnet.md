@@ -30,7 +30,7 @@ support with your installation logs.
 **Procedure**
 
 1.  Copy the template from the **ARM template for the VNet** section of this topic
-and save it as `01_vnet.json` in your cluster’s installation directory. This template describes the
+and save it as `01_vnet.json` in your cluster's installation directory. This template describes the
 VNet that your cluster requires.
 1.  Create the deployment by using the `az` CLI:
     ```terminal
@@ -39,7 +39,7 @@ VNet that your cluster requires.
       --parameters baseName="${INFRA_ID}"
     ```
 
-    `baseName` specifies the base name to be used in resource names; this is usually the cluster’s infrastructure ID.
+    `baseName` specifies the base name to be used in resource names; this is usually the cluster's infrastructure ID.
 
 {% if not ash %}
 1.  Link the VNet template to the private DNS zone:

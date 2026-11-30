@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "CONCEPT" %}
 # Session affinity {id="nw-ovn-kubernetes-session-affinity_{{ context }}"}
 
-You can use _session affinity_ if you want to ensure that each time you connect to a &lt;service_VIP>:&lt;Port>, the traffic is always load balanced to the same back end. For more information, including how to set session affinity based on a client’s IP address, see "Session affinity in Kubernetes". {._abstract}
+You can use _session affinity_ if you want to ensure that each time you connect to a &lt;service_VIP>:&lt;Port>, the traffic is always load balanced to the same back end. For more information, including how to set session affinity based on a client's IP address, see "Session affinity in Kubernetes". {._abstract}
 
 ## Stickiness timeout for session affinity {id="nw-ovn-kubernetes-session-affinity-stickyness-timeout_{{ context }}"}
 

@@ -12,7 +12,7 @@
 # Installing {{ op_system }} by using PXE or iPXE booting {id="installation-user-infra-machines-pxe_{{ context }}"}
 {% endif %}
 {% if only_pxe %}
-# Installing {{ op_system }} by using PXE booting {id="_installing_op_system_by_using_pxe_booting"}
+# Installing {{ op_system }} by using PXE booting {asciidoc-title="Installing {{ op_system }} by using PXE booting"}
 {% endif %}
 
 {% if not only_pxe %}

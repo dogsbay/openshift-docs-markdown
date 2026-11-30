@@ -25,7 +25,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | TokenReviewSpec is a description of the token authentication request. |
 | `status` | `object` | TokenReviewStatus is the result of the token authentication request. |
 
@@ -54,12 +54,12 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `audiences` | `array (string)` | Audiences are audience identifiers chosen by the authenticator that are compatible with both the TokenReview and token. An identifier is any identifier in the intersection of the TokenReviewSpec audiences and the token’s audiences. A client of the TokenReview API that sets the spec.audiences field should validate that a compatible audience identifier is returned in the status.audiences field to ensure that the TokenReview server is audience aware. If a TokenReview returns an empty status.audience field where status.authenticated is "true", the token is valid against the audience of the Kubernetes API server. |
+| `audiences` | `array (string)` | Audiences are audience identifiers chosen by the authenticator that are compatible with both the TokenReview and token. An identifier is any identifier in the intersection of the TokenReviewSpec audiences and the token's audiences. A client of the TokenReview API that sets the spec.audiences field should validate that a compatible audience identifier is returned in the status.audiences field to ensure that the TokenReview server is audience aware. If a TokenReview returns an empty status.audience field where status.authenticated is "true", the token is valid against the audience of the Kubernetes API server. |
 | `authenticated` | `boolean` | Authenticated indicates that the token was associated with a known user. |
-| `error` | `string` | Error indicates that the token couldn’t be checked |
+| `error` | `string` | Error indicates that the token couldn't be checked |
 | `user` | `object` | UserInfo holds the information about the user needed to implement the user.Info interface. |
 
-### .status.user {id="_statususer"}
+### .status.user {id="_status_user"}
 
 Description
 :   UserInfo holds the information about the user needed to implement the user.Info interface.
@@ -76,7 +76,7 @@ Type
 | `uid` | `string` | A unique value that identifies this user across time. If this user is deleted and another user by the same name is added, they will have different UIDs. |
 | `username` | `string` | The name that uniquely identifies this user among all active users. |
 
-### .status.user.extra {id="_statususerextra"}
+### .status.user.extra {id="_status_user_extra"}
 
 Description
 :   Any additional information provided by the authenticator.
@@ -94,7 +94,7 @@ The following API endpoints are available:
 *   `/apis/authentication.k8s.io/v1/tokenreviews`
     *   `POST`: create a TokenReview
 
-### /apis/oauth.openshift.io/v1/tokenreviews {id="_apisoauthopenshiftiov1tokenreviews"}
+### /apis/oauth.openshift.io/v1/tokenreviews {id="_apisoauth_openshift_iov1tokenreviews"}
 
 **Global query parameters**
 
@@ -126,7 +126,7 @@ Description
 | 202 - Accepted | [`TokenReview`](/rest_api/authorization_apis/tokenreview-authentication-k8s-io-v1#tokenreview-authentication-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/authentication.k8s.io/v1/tokenreviews {id="_apisauthenticationk8siov1tokenreviews"}
+### /apis/authentication.k8s.io/v1/tokenreviews {id="_apisauthentication_k8s_iov1tokenreviews"}
 
 **Global query parameters**
 

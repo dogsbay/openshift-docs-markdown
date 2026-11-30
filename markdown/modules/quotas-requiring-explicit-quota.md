@@ -86,10 +86,10 @@ Configure explicit resource quotas in a project request template to apply specif
             $ oc edit template <project_request_template> -n openshift-config
             ```
         1.  Add a resource quota definition, such as the preceding `storage-consumption` example, into the existing template. The definition must be added before the `parameters:` section in the template.
-1.  If you created a project request template, reference it in the cluster’s project configuration resource:
+1.  If you created a project request template, reference it in the cluster's project configuration resource:
     1.  Access the project configuration resource for editing:
         *   By using the web console:
-            1.  Navigate to the **Administration** → **Cluster Settings** page.
+            1.  Navigate to the **Administration** -> **Cluster Settings** page.
             1.  Click **Configuration** to view all configuration resources.
             1.  Find the entry for **Project** and click **Edit YAML**.
         *   By using the CLI:
@@ -112,7 +112,7 @@ Configure explicit resource quotas in a project request template to apply specif
         ```terminal
         $ oc new-project <project_name>
         ```
-    1.  List the project’s resource quotas:
+    1.  List the project's resource quotas:
         ```terminal
         $ oc get resourcequotas
         ```

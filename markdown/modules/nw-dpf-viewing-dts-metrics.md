@@ -34,7 +34,7 @@ The object name carries a generated suffix, so select it by its stable label:
     :::
 
 
-    To run an ad hoc query, go to **Observe** → **Metrics** in the web console, enter a DTS `PromQL` query, and click **Run queries**.
+    To run an ad hoc query, go to **Observe** -> **Metrics** in the web console, enter a DTS `PromQL` query, and click **Run queries**.
 
     Example query to validate DTS metrics:
     ```text
@@ -52,7 +52,7 @@ The object name carries a generated suffix, so select it by its stable label:
     | `rate(ch_poll{job=~"doca-telemetry-service.*"}[5m])` | Calculates the NIC channel polling activity rate over a 5-minute window. |
 
 
-    To view the console dashboard, go to **Observe** → **Dashboards**, then in the **Dashboard** dropdown menu, select **DOCA DPU Telemetry (DTS)**.
+    To view the console dashboard, go to **Observe** -> **Dashboards**, then in the **Dashboard** dropdown menu, select **DOCA DPU Telemetry (DTS)**.
     The dashboard displays PCIe link speed and width, uplink throughput, packets per second, errors and drops per second, and NIC channel activity, with each DPU as its own line.
 1.  Optional: View metrics in Grafana.
 

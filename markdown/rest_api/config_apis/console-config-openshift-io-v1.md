@@ -30,7 +30,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec holds user settable values for configuration |
 | `status` | `object` | status holds observed values from the cluster. They may not be overridden. |
 
@@ -47,7 +47,7 @@ Type
 | --- | --- | --- |
 | `authentication` | `object` | ConsoleAuthentication defines a list of optional configuration for console authentication. |
 
-### .spec.authentication {id="_specauthentication"}
+### .spec.authentication {id="_spec_authentication"}
 
 Description
 :   ConsoleAuthentication defines a list of optional configuration for console authentication.
@@ -58,7 +58,7 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `logoutRedirect` | `string` | An optional, absolute URL to redirect web browsers to after logging out of the console. If not specified, it will redirect to the default login page. This is required when using an identity provider that supports single sign-on (SSO) such as: - OpenID (Keycloak, Azure) - RequestHeader (GSSAPI, SSPI, SAML) - OAuth (GitHub, GitLab, Google) Logging out of the console will destroy the user’s token. The logoutRedirect provides the user the option to perform single logout (SLO) through the identity provider to destroy their single sign-on session. |
+| `logoutRedirect` | `string` | An optional, absolute URL to redirect web browsers to after logging out of the console. If not specified, it will redirect to the default login page. This is required when using an identity provider that supports single sign-on (SSO) such as: - OpenID (Keycloak, Azure) - RequestHeader (GSSAPI, SSPI, SAML) - OAuth (GitHub, GitLab, Google) Logging out of the console will destroy the user's token. The logoutRedirect provides the user the option to perform single logout (SLO) through the identity provider to destroy their single sign-on session. |
 
 ### .status {id="_status"}
 
@@ -91,7 +91,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified Console
     *   `PUT`: replace status of the specified Console
 
-### /apis/config.openshift.io/v1/consoles {id="_apisconfigopenshiftiov1consoles"}
+### /apis/config.openshift.io/v1/consoles {id="_apisconfig_openshift_iov1consoles"}
 
 
 HTTP method
@@ -153,7 +153,7 @@ Description
 | 202 - Accepted | [`Console`](/rest_api/config_apis/console-config-openshift-io-v1#console-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/consoles/{{ name }} {id="_apisconfigopenshiftiov1consoles_name"}
+### /apis/config.openshift.io/v1/consoles/{{ name }} {asciidoc-title="/apis/config.openshift.io/v1/consoles/{{ name }}"}
 
 **Global path parameters**
 
@@ -249,7 +249,7 @@ Description
 | 201 - Created | [`Console`](/rest_api/config_apis/console-config-openshift-io-v1#console-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/consoles/{{ name }}/status {id="_apisconfigopenshiftiov1consoles_name_status"}
+### /apis/config.openshift.io/v1/consoles/{{ name }}/status {asciidoc-title="/apis/config.openshift.io/v1/consoles/{{ name }}/status"}
 
 **Global path parameters**
 

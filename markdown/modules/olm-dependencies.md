@@ -8,7 +8,7 @@
 
 {% endif %}
 
-Operator dependencies define relationships between Operators that Operator Lifecycle Manager (OLM) must resolve during installation on {{ product_title }}. You can list these dependencies in the optional `dependencies.yaml` file in a bundle’s `metadata/` folder. {._abstract}
+Operator dependencies define relationships between Operators that Operator Lifecycle Manager (OLM) must resolve during installation on {{ product_title }}. You can list these dependencies in the optional `dependencies.yaml` file in a bundle's `metadata/` folder. {._abstract}
 
 The dependency list contains a `type` field for each item to specify what kind of dependency this is. The following types of Operator dependencies are supported:
 

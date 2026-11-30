@@ -97,7 +97,7 @@ For the `baremetal` network, a network administrator must reserve several IP add
 
 Reserving IP addresses so they become static IP addresses example:
 
-Some administrators prefer to use static IP addresses so that each node’s IP address remains constant in the absence of a DHCP server. To configure static IP addresses with NMState, see "(Optional) Configuring node network interfaces" in the "Setting up the environment for an OpenShift installation" section.
+Some administrators prefer to use static IP addresses so that each node's IP address remains constant in the absence of a DHCP server. To configure static IP addresses with NMState, see "(Optional) Configuring node network interfaces" in the "Setting up the environment for an OpenShift installation" section.
 
 :::
 
@@ -155,7 +155,7 @@ Each {{ product_title }} node in the cluster must have access to an NTP server. 
 
 :::important
 
-Define a consistent clock date and time format in each cluster node’s BIOS settings, or installation might fail.
+Define a consistent clock date and time format in each cluster node's BIOS settings, or installation might fail.
 
 :::
 

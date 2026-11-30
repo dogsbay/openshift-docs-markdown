@@ -105,7 +105,7 @@ To diagnose and resolve BGP configuration issues, run commands directly within t
     :   This tells the router: "If the IP matches the prefix-list above, permit it to be sent out to the neighbor."
 
     `ip nht resolve-via-default`
-    :   (Next hop tracking) This is a common setting in MetalLB/FRR to ensure that the BGP next-hop can be resolved using the default route if a more specific route isn’t available.
+    :   (Next hop tracking) This is a common setting in MetalLB/FRR to ensure that the BGP next-hop can be resolved using the default route if a more specific route isn't available.
     If BFD is enabled for the BGP peer, the output includes additional `bfd` lines under the neighbor configuration and a `bfd` section at the end. The following example shows the relevant differences:
     ```text title="Example output with BFD enabled"
     router bgp 64501

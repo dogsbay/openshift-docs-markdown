@@ -80,7 +80,7 @@ an {{ product_title }} cluster
 {%- if openshift_rosa %}
 a ROSA cluster
 {%- endif %}
-named `mycluster`. The following command returns the cluster’s `infrastructureName`, which you will use to compose `aws` commands later on:
+named `mycluster`. The following command returns the cluster's `infrastructureName`, which you will use to compose `aws` commands later on:
 
 ```terminal
 $ oc get Infrastructure/cluster -ojson | jq .status.infrastructureName

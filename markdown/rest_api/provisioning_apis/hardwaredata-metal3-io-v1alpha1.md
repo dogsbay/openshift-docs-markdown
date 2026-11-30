@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | HardwareDataSpec defines the desired state of HardwareData. |
 
 ### .spec {id="_spec"}
@@ -37,7 +37,7 @@ Type
 | --- | --- | --- |
 | `hardware` | `object` | The hardware discovered on the host during its inspection. |
 
-### .spec.hardware {id="_spechardware"}
+### .spec.hardware {id="_spec_hardware"}
 
 Description
 :   The hardware discovered on the host during its inspection.
@@ -53,12 +53,12 @@ Type
 | `hostname` | `string` | Name of the host at the inspection time. |
 | `nics` | `array` | List of network interfaces for the host. |
 | `nics[]` | `object` | NIC describes one network interface on the host. |
-| `ramMebibytes` | `integer` | The host’s amount of memory in Mebibytes. |
+| `ramMebibytes` | `integer` | The host's amount of memory in Mebibytes. |
 | `storage` | `array` | List of storage (disk, SSD, etc.) available to the host. |
 | `storage[]` | `object` | Storage describes one storage device (disk, SSD, etc.) on the host. |
 | `systemVendor` | `object` | System vendor information. |
 
-### .spec.hardware.cpu {id="_spechardwarecpu"}
+### .spec.hardware.cpu {id="_spec_hardware_cpu"}
 
 Description
 :   Details of the CPU(s) in the system.
@@ -75,7 +75,7 @@ Type
 | `flags` | `array (string)` |  |
 | `model` | `string` |  |
 
-### .spec.hardware.firmware {id="_spechardwarefirmware"}
+### .spec.hardware.firmware {id="_spec_hardware_firmware"}
 
 Description
 :   System firmware information.
@@ -88,7 +88,7 @@ Type
 | --- | --- | --- |
 | `bios` | `object` | The BIOS for this firmware |
 
-### .spec.hardware.firmware.bios {id="_spechardwarefirmwarebios"}
+### .spec.hardware.firmware.bios {id="_spec_hardware_firmware_bios"}
 
 Description
 :   The BIOS for this firmware
@@ -103,7 +103,7 @@ Type
 | `vendor` | `string` | The vendor name for this BIOS |
 | `version` | `string` | The version of the BIOS |
 
-### .spec.hardware.nics {id="_spechardwarenics"}
+### .spec.hardware.nics {id="_spec_hardware_nics"}
 
 Description
 :   List of network interfaces for the host.
@@ -112,7 +112,7 @@ Description
 Type
 :     `array`
 
-### .spec.hardware.nics[] {id="_spechardwarenics"}
+### .spec.hardware.nics[] {id="_spec_hardware_nics_2"}
 
 Description
 :   NIC describes one network interface on the host.
@@ -135,7 +135,7 @@ Type
 | `vlans` | `array` | The VLANs available |
 | `vlans[]` | `object` | VLAN represents the name and ID of a VLAN. |
 
-### .spec.hardware.nics[].lldp {id="_spechardwarenicslldp"}
+### .spec.hardware.nics[].lldp {id="_spec_hardware_nics_lldp"}
 
 Description
 :   LLDP data for this interface
@@ -150,7 +150,7 @@ Type
 | `switchID` | `string` | The switch chassis ID from LLDP |
 | `switchSystemName` | `string` | The switch system name from LLDP |
 
-### .spec.hardware.nics[].vlans {id="_spechardwarenicsvlans"}
+### .spec.hardware.nics[].vlans {id="_spec_hardware_nics_vlans"}
 
 Description
 :   The VLANs available
@@ -159,7 +159,7 @@ Description
 Type
 :     `array`
 
-### .spec.hardware.nics[].vlans[] {id="_spechardwarenicsvlans"}
+### .spec.hardware.nics[].vlans[] {id="_spec_hardware_nics_vlans_2"}
 
 Description
 :   VLAN represents the name and ID of a VLAN.
@@ -173,7 +173,7 @@ Type
 | `id` | `integer` | VLANID is a 12-bit 802.1Q VLAN identifier |
 | `name` | `string` |  |
 
-### .spec.hardware.storage {id="_spechardwarestorage"}
+### .spec.hardware.storage {id="_spec_hardware_storage"}
 
 Description
 :   List of storage (disk, SSD, etc.) available to the host.
@@ -182,7 +182,7 @@ Description
 Type
 :     `array`
 
-### .spec.hardware.storage[] {id="_spechardwarestorage"}
+### .spec.hardware.storage[] {id="_spec_hardware_storage_2"}
 
 Description
 :   Storage describes one storage device (disk, SSD, etc.) on the host.
@@ -206,7 +206,7 @@ Type
 | `wwnVendorExtension` | `string` | The WWN Vendor extension of the device |
 | `wwnWithExtension` | `string` | The WWN with the extension |
 
-### .spec.hardware.systemVendor {id="_spechardwaresystemvendor"}
+### .spec.hardware.systemVendor {id="_spec_hardware_systemvendor"}
 
 Description
 :   System vendor information.
@@ -237,7 +237,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update the specified HardwareData
     *   `PUT`: replace the specified HardwareData
 
-### /apis/metal3.io/v1alpha1/hardwaredata {id="_apismetal3iov1alpha1hardwaredata"}
+### /apis/metal3.io/v1alpha1/hardwaredata {id="_apismetal3_iov1alpha1hardwaredata"}
 
 
 HTTP method
@@ -254,7 +254,7 @@ Description
 | 200 - OK | [`HardwareDataList`](/rest_api/objects/index#io-metal3-v1alpha1-HardwareDataList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/hardwaredata {id="_apismetal3iov1alpha1namespaces_namespace_hardwaredata"}
+### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/hardwaredata {asciidoc-title="/apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/hardwaredata"}
 
 
 HTTP method
@@ -316,7 +316,7 @@ Description
 | 202 - Accepted | [`HardwareData`](/rest_api/provisioning_apis/hardwaredata-metal3-io-v1alpha1#hardwaredata-metal3-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/hardwaredata/{{ name }} {id="_apismetal3iov1alpha1namespaces_namespace_hardwaredata_name"}
+### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/hardwaredata/{{ name }} {asciidoc-title="/apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/hardwaredata/{{ name }}"}
 
 **Global path parameters**
 

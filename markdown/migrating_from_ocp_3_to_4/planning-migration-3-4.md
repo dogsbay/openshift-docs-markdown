@@ -107,7 +107,7 @@ If you used one of these in {{ product_title }} 3.11, you must choose a differen
 
 For more information, see [Understanding persistent storage](/storage/understanding-persistent-storage#understanding-persistent-storage).
 
-#### Migration of in-tree volumes to CSI drivers {id="_migration_of_in-tree_volumes_to_csi_drivers"}
+#### Migration of in-tree volumes to CSI drivers {id="_migration_of_in_tree_volumes_to_csi_drivers"}
 
 {{ product_title }} 4 is migrating in-tree volume plugins to their Container Storage Interface (CSI) counterparts. In {{ product_title }} {{ product_version }}, CSI drivers are the new default for the following in-tree volume types:
 
@@ -141,7 +141,7 @@ If your {{ product_title }} 3.11 cluster used the `ovs-subnet` or `ovs-multitena
 
 For more information, see [About network policy](/networking/network_security/network_policy/about-network-policy#about-network-policy).
 
-#### OVN-Kubernetes as the default networking plugin in Red Hat OpenShift Networking {id="_ovn-kubernetes_as_the_default_networking_plugin_in_red_hat_openshift_networking"}
+#### OVN-Kubernetes as the default networking plugin in Red Hat OpenShift Networking {id="_ovn_kubernetes_as_the_default_networking_plugin_in_red_hat_openshift_networking"}
 
 In {{ product_title }} 3.11, OpenShift SDN was the default networking plugin in Red Hat OpenShift Networking. In {{ product_title }} {{ product_version }}, OVN-Kubernetes is now the default networking plugin.
 
@@ -192,7 +192,7 @@ In {{ product_title }} 3.11, an unauthenticated user could access the discovery 
 Configuration for identity providers has changed for {{ product_title }} 4, including the following notable changes:
 
 *   The request header identity provider in {{ product_title }} {{ product_version }} requires mutual TLS, where in {{ product_title }} 3.11 it did not.
-*   The configuration of the OpenID Connect identity provider was simplified in {{ product_title }} {{ product_version }}. It now obtains data, which previously had to specified in {{ product_title }} 3.11, from the provider’s `/.well-known/openid-configuration` endpoint.
+*   The configuration of the OpenID Connect identity provider was simplified in {{ product_title }} {{ product_version }}. It now obtains data, which previously had to specified in {{ product_title }} 3.11, from the provider's `/.well-known/openid-configuration` endpoint.
 
 For more information, see [Understanding identity provider configuration](/authentication/understanding-identity-provider#understanding-identity-provider).
 

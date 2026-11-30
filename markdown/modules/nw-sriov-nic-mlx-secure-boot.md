@@ -59,7 +59,7 @@ The number of virtual functions in the firmware is the maximum number of virtual
         vendor: 15b3
     ```
     *   The `totalvfs` value is the same number used in the `mstconfig` command earlier in the procedure.
-1.  Enable secure boot to prevent unauthorized operating systems and malicious software from loading during the device’s boot process. 
+1.  Enable secure boot to prevent unauthorized operating systems and malicious software from loading during the device's boot process. 
     1.  Enable secure boot by using the BIOS (Basic Input/Output System) to set values for the following parameters:
         *   `Secure Boot: Enabled`
         *   `Secure Boot Policy: Standard`

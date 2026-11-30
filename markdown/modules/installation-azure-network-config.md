@@ -16,5 +16,5 @@ existing domain and registrar or obtain a new one through {{ azure_short }} or a
 
     Use an appropriate root domain, such as `openshiftcorp.com`, or subdomain,
     such as `clusters.openshiftcorp.com`.
-1.  If you use a subdomain, follow your organization’s procedures to add its delegation
+1.  If you use a subdomain, follow your organization's procedures to add its delegation
 records to the parent domain.

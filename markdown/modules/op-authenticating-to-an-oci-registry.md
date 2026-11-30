@@ -35,7 +35,7 @@ Before pushing signatures to an OCI registry, cluster administrators must config
     ```
 
     If you patch the default `pipeline` service account that {{ pipelines_title }} assigns to all task runs, the {{ pipelines_title }} Operator will override the service account. As a best practice, you can perform the following steps:
-    1.  Create a separate service account to assign to user’s task runs.
+    1.  Create a separate service account to assign to user's task runs.
         ```terminal
         $ oc create serviceaccount <service_account_name>
         ```

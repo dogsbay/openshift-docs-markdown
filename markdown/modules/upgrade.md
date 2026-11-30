@@ -37,7 +37,7 @@ When following a scheduled upgrade policy, there might be a delay of an hour or 
 
 Upgrades can be scheduled to occur automatically on a day and time specified by the cluster owner or administrator. Upgrades occur on a weekly basis, unless an upgrade is unavailable for that week.
 
-If you select recurring updates for your cluster, you must provide an administrator’s acknowledgment. {{ cluster_manager }} does not start scheduled y-stream updates for minor versions without receiving an administrator’s acknowledgment.
+If you select recurring updates for your cluster, you must provide an administrator's acknowledgment. {{ cluster_manager }} does not start scheduled y-stream updates for minor versions without receiving an administrator's acknowledgment.
 
 
 :::note
@@ -49,13 +49,13 @@ Recurring upgrade policies are optional and if they are not set, the upgrade pol
 
 ## Individual upgrades {id="upgrade-manual_upgrades_{{ context }}"}
 
-If you opt for individual upgrades, you are responsible for updating your cluster. If you select an update version that requires approval, you must provide an administrator’s acknowledgment.
+If you opt for individual upgrades, you are responsible for updating your cluster. If you select an update version that requires approval, you must provide an administrator's acknowledgment.
 
 If your cluster version becomes outdated, it changes to a limited support status.
 
 ## Upgrade notifications {id="upgrade-notifications_{{ context }}"}
 
-From {{ cluster_manager }} console you can view your cluster’s history from the **Overview** tab. The Upgrade states can be viewed in the service log under the **Cluster history** heading.
+From {{ cluster_manager }} console you can view your cluster's history from the **Overview** tab. The Upgrade states can be viewed in the service log under the **Cluster history** heading.
 
 Every change of state also triggers an email notification to the cluster owner and subscribed users. You will receive email notifications for the following events:
 

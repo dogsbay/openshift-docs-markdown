@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "CONCEPT" %}
 # ROSA cluster creation with AWS STS using default auto mode {id="rosa-quickstart-creating-a-cluster_{{ context }}"}
 
-{{ cluster_manager_first }} is a managed service on the {{ hybrid_console_url }} where you can install, change, operate, and upgrade your Red&#160;Hat OpenShift clusters. This service allows you to work with all of your organization’s clusters from a single dashboard. {._abstract}
+{{ cluster_manager_first }} is a managed service on the {{ hybrid_console_url }} where you can install, change, operate, and upgrade your Red&#160;Hat OpenShift clusters. This service allows you to work with all of your organization's clusters from a single dashboard. {._abstract}
 
 The procedures in this document use the `auto` modes in {{ cluster_manager }} to immediately create the required Identity and Access Management (IAM) resources by using the current AWS account. The required resources include the account-wide IAM roles and policies, cluster-specific Operator roles and policies, and OpenID Connect (OIDC) identity provider.
 

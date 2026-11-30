@@ -7,7 +7,7 @@ title: OAuth APIs
 {%- set toc = "macro" -%}
 {%- set toc_title = true %}
 
-## OAuthAccessToken [oauth.openshift.io/v1] {id="_oauthaccesstoken_oauthopenshiftiov1"}
+## OAuthAccessToken [oauth.openshift.io/v1] {id="_oauthaccesstoken_oauth_openshift_iov1"}
 
 
 Description
@@ -23,7 +23,7 @@ Description
 Type
 :     `object`
 
-## OAuthAuthorizeToken [oauth.openshift.io/v1] {id="_oauthauthorizetoken_oauthopenshiftiov1"}
+## OAuthAuthorizeToken [oauth.openshift.io/v1] {id="_oauthauthorizetoken_oauth_openshift_iov1"}
 
 
 Description
@@ -36,7 +36,7 @@ Description
 Type
 :     `object`
 
-## OAuthClientAuthorization [oauth.openshift.io/v1] {id="_oauthclientauthorization_oauthopenshiftiov1"}
+## OAuthClientAuthorization [oauth.openshift.io/v1] {id="_oauthclientauthorization_oauth_openshift_iov1"}
 
 
 Description
@@ -49,7 +49,7 @@ Description
 Type
 :     `object`
 
-## OAuthClient [oauth.openshift.io/v1] {id="_oauthclient_oauthopenshiftiov1"}
+## OAuthClient [oauth.openshift.io/v1] {id="_oauthclient_oauth_openshift_iov1"}
 
 
 Description
@@ -62,7 +62,7 @@ Description
 Type
 :     `object`
 
-## UserOAuthAccessToken [oauth.openshift.io/v1] {id="_useroauthaccesstoken_oauthopenshiftiov1"}
+## UserOAuthAccessToken [oauth.openshift.io/v1] {id="_useroauthaccesstoken_oauth_openshift_iov1"}
 
 
 Description

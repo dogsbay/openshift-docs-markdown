@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Adding a plugin to the {{ cli_manager }} {id="cli-manager-adding-plugin-yamls_{{ context }}"}
 
-You can add a CLI plugin to the {{ cli_manager }} by creating a new plugin resource in the {{ product_title }} web console’s YAML view. {._abstract}
+You can add a CLI plugin to the {{ cli_manager }} by creating a new plugin resource in the {{ product_title }} web console's YAML view. {._abstract}
 
 **Prerequisites**
 
@@ -11,7 +11,7 @@ You can add a CLI plugin to the {{ cli_manager }} by creating a new plugin resou
 **Procedure**
 
 1.  Log in to the {{ product_title }} web console.
-1.  Navigate to **Ecosystem** → **Installed Operators**.
+1.  Navigate to **Ecosystem** -> **Installed Operators**.
 1.  From the list, select **{{ cli_manager }}**.
 1.  Select the **CLI Plugin** tab.
 1.  Click **Create Plugin**.

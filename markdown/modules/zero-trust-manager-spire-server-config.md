@@ -64,7 +64,7 @@ Deploy the SPIRE Server by configuring the `SpireServer` custom resource (CR). T
 
 
 `spec.caValidity`
-:   Specifies the validity period (Time to Live (TTL)) for the SPIRE Server’s CA certificate. This determines how long the server’s root or intermediate certificate is valid. The format is a duration string (for example, `24h`, `168h`).
+:   Specifies the validity period (Time to Live (TTL)) for the SPIRE Server's CA certificate. This determines how long the server's root or intermediate certificate is valid. The format is a duration string (for example, `24h`, `168h`).
 
 
 `spec.defaultX509Validity`

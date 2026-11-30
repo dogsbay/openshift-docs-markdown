@@ -45,7 +45,7 @@ To use low latency with {{ microshift_short }} workloads, configure a TuneD prof
 
         The Kubernetes CPU manager can use any CPU to run the workload except the reserved CPUs defined in the kubelet configuration. For this reason it is best that:
 
-        *   The sum of the kubelet’s reserved CPUs and isolated cores include all online CPUs.
+        *   The sum of the kubelet's reserved CPUs and isolated cores include all online CPUs.
         *   Isolated cores are complementary to the reserved CPUs defined in the kubelet configuration.
         
         :::

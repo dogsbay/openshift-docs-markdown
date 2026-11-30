@@ -20,7 +20,7 @@ You can use disaster recovery (DR) solutions that combine Red&#160;Hat Advanced 
     :::
 
 
-For more information about using the Metro-DR solution for {{ rh_storage }} with {{ VirtProductName }}, see IBM’s {{ rh_storage }} Metro-DR documentation.
+For more information about using the Metro-DR solution for {{ rh_storage }} with {{ VirtProductName }}, see IBM's {{ rh_storage }} Metro-DR documentation.
 
 ## Regional-DR for Red Hat OpenShift Data Foundation {id="regional-dr-odf_{{ context }}"}
 
@@ -32,4 +32,4 @@ For more information about using the Metro-DR solution for {{ rh_storage }} with
 *   Regional-DR uses RBD snapshots to replicate data asynchronously. Currently, your applications must be resilient to small variances between VM disks. You can prevent these variances by using single disk VMs.
 *   Using the import method when selecting a population source for your VM disk is recommended. However, you can protect VMs that use cloned PVCs if you select a `VolumeReplicationClass` that enables image flattening. For more information, see the {{ rh_storage }} documentation.
 
-For more information about using the Regional-DR solution for {{ rh_storage }} with {{ VirtProductName }}, see IBM’s {{ rh_storage }} Regional-DR documentation.
+For more information about using the Regional-DR solution for {{ rh_storage }} with {{ VirtProductName }}, see IBM's {{ rh_storage }} Regional-DR documentation.

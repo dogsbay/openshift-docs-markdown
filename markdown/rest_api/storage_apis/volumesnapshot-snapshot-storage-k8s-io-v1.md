@@ -9,7 +9,7 @@ title: "VolumeSnapshot [snapshot.storage.k8s.io/v1]"
 
 
 Description
-:   VolumeSnapshot is a user’s request for either creating a point-in-time
+:   VolumeSnapshot is a user's request for either creating a point-in-time
     snapshot of a persistent volume, or binding to a pre-existing snapshot.
 
 
@@ -26,7 +26,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec defines the desired characteristics of a snapshot requested by a user. More info: https://kubernetes.io/docs/concepts/storage/volume-snapshots#volumesnapshots Required. |
 | `status` | `object` | status represents the current information of a snapshot. Consumers must verify binding between VolumeSnapshot and VolumeSnapshotContent objects is successful (by validating that both VolumeSnapshot and VolumeSnapshotContent point at each other) before using this object. |
 
@@ -50,7 +50,7 @@ Required
 | `source` | `object` | source specifies where a snapshot will be created from. This field is immutable after creation. Required. |
 | `volumeSnapshotClassName` | `string` | VolumeSnapshotClassName is the name of the VolumeSnapshotClass requested by the VolumeSnapshot. VolumeSnapshotClassName may be left nil to indicate that the default SnapshotClass should be used. A given cluster may have multiple default Volume SnapshotClasses: one default per CSI Driver. If a VolumeSnapshot does not specify a SnapshotClass, VolumeSnapshotSource will be checked to figure out what the associated CSI Driver is, and the default VolumeSnapshotClass associated with that CSI Driver will be used. If more than one VolumeSnapshotClass exist for a given CSI Driver and more than one have been marked as default, CreateSnapshot will fail and generate an event. Empty string is not allowed for this field. |
 
-### .spec.source {id="_specsource"}
+### .spec.source {id="_spec_source"}
 
 Description
 :   source specifies where a snapshot will be created from.
@@ -88,7 +88,7 @@ Type
 | `restoreSize` | `integer-or-string` | restoreSize represents the minimum size of volume required to create a volume from this snapshot. In dynamic snapshot creation case, this field will be filled in by the snapshot controller with the "size_bytes" value returned from CSI "CreateSnapshot" gRPC call. For a pre-existing snapshot, this field will be filled with the "size_bytes" value returned from the CSI "ListSnapshots" gRPC call if the driver supports it. When restoring a volume from this snapshot, the size of the volume MUST NOT be smaller than the restoreSize if it is specified, otherwise the restoration will fail. If not specified, it indicates that the size is unknown. |
 | `volumeGroupSnapshotName` | `string` | VolumeGroupSnapshotName is the name of the VolumeGroupSnapshot of which this VolumeSnapshot is a part of. |
 
-### .status.error {id="_statuserror"}
+### .status.error {id="_status_error"}
 
 Description
 :   error is the last observed error during snapshot creation, if any.
@@ -127,7 +127,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified VolumeSnapshot
     *   `PUT`: replace status of the specified VolumeSnapshot
 
-### /apis/snapshot.storage.k8s.io/v1/volumesnapshots {id="_apissnapshotstoragek8siov1volumesnapshots"}
+### /apis/snapshot.storage.k8s.io/v1/volumesnapshots {id="_apissnapshot_storage_k8s_iov1volumesnapshots"}
 
 
 HTTP method
@@ -144,7 +144,7 @@ Description
 | 200 - OK | [`VolumeSnapshotList`](/rest_api/objects/index#io-k8s-storage-snapshot-v1-VolumeSnapshotList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/snapshot.storage.k8s.io/v1/namespaces/{{ namespace }}/volumesnapshots {id="_apissnapshotstoragek8siov1namespaces_namespace_volumesnapshots"}
+### /apis/snapshot.storage.k8s.io/v1/namespaces/{{ namespace }}/volumesnapshots {asciidoc-title="/apis/snapshot.storage.k8s.io/v1/namespaces/{{ namespace }}/volumesnapshots"}
 
 
 HTTP method
@@ -206,7 +206,7 @@ Description
 | 202 - Accepted | [`VolumeSnapshot`](/rest_api/storage_apis/volumesnapshot-snapshot-storage-k8s-io-v1#volumesnapshot-snapshot-storage-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/snapshot.storage.k8s.io/v1/namespaces/{{ namespace }}/volumesnapshots/{{ name }} {id="_apissnapshotstoragek8siov1namespaces_namespace_volumesnapshots_name"}
+### /apis/snapshot.storage.k8s.io/v1/namespaces/{{ namespace }}/volumesnapshots/{{ name }} {asciidoc-title="/apis/snapshot.storage.k8s.io/v1/namespaces/{{ namespace }}/volumesnapshots/{{ name }}"}
 
 **Global path parameters**
 
@@ -302,7 +302,7 @@ Description
 | 201 - Created | [`VolumeSnapshot`](/rest_api/storage_apis/volumesnapshot-snapshot-storage-k8s-io-v1#volumesnapshot-snapshot-storage-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/snapshot.storage.k8s.io/v1/namespaces/{{ namespace }}/volumesnapshots/{{ name }}/status {id="_apissnapshotstoragek8siov1namespaces_namespace_volumesnapshots_name_status"}
+### /apis/snapshot.storage.k8s.io/v1/namespaces/{{ namespace }}/volumesnapshots/{{ name }}/status {asciidoc-title="/apis/snapshot.storage.k8s.io/v1/namespaces/{{ namespace }}/volumesnapshots/{{ name }}/status"}
 
 **Global path parameters**
 

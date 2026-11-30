@@ -26,7 +26,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec is the specification of the desired behavior of the Insights. |
 | `status` | `object` | status is the most recently observed status of the Insights operator. |
 
@@ -64,11 +64,11 @@ Type
 | `generations` | `array` | generations are used to determine when an item needs to be reconciled or has changed in a way that needs a reaction. |
 | `generations[]` | `object` | GenerationStatus keeps track of the generation for a given resource so that decisions about forced updates can be made. |
 | `insightsReport` | `object` | insightsReport provides general Insights analysis results. When omitted, this means no data gathering has taken place yet. |
-| `observedGeneration` | `integer` | observedGeneration is the last generation change you’ve dealt with |
+| `observedGeneration` | `integer` | observedGeneration is the last generation change you've dealt with |
 | `readyReplicas` | `integer` | readyReplicas indicates how many replicas are ready and at the desired state |
 | `version` | `string` | version is the level this availability applies to |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   conditions is a list of conditions and their status
@@ -77,7 +77,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   OperatorCondition is just the standard condition fields.
@@ -94,7 +94,7 @@ Type
 | `status` | `string` |  |
 | `type` | `string` |  |
 
-### .status.gatherStatus {id="_statusgatherstatus"}
+### .status.gatherStatus {id="_status_gatherstatus"}
 
 Description
 :   gatherStatus provides basic information about the last Insights data gathering. When omitted, this means no data gathering has taken place yet.
@@ -110,7 +110,7 @@ Type
 | `lastGatherDuration` | `string` | lastGatherDuration is the total time taken to process all gatherers during the last gather event. |
 | `lastGatherTime` | `string` | lastGatherTime is the last time when Insights data gathering finished. An empty value means that no data has been gathered yet. |
 
-### .status.gatherStatus.gatherers {id="_statusgatherstatusgatherers"}
+### .status.gatherStatus.gatherers {id="_status_gatherstatus_gatherers"}
 
 Description
 :   gatherers is a list of active gatherers (and their statuses) in the last gathering.
@@ -119,7 +119,7 @@ Description
 Type
 :     `array`
 
-### .status.gatherStatus.gatherers[] {id="_statusgatherstatusgatherers"}
+### .status.gatherStatus.gatherers[] {id="_status_gatherstatus_gatherers_2"}
 
 Description
 :   gathererStatus represents information about a particular data gatherer.
@@ -137,11 +137,11 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `conditions` | `array` | conditions provide details on the status of each gatherer. |
-| `conditions[]` | `object` | Condition contains details for one aspect of the current state of this API Resource. --- This struct is intended for direct use as an array at the field path .status.conditions.  For example, type FooStatus struct{     // Represents the observations of a foo’s current state.     // Known .status.conditions.type are: "Available", "Progressing", and "Degraded"     // +patchMergeKey=type     // +patchStrategy=merge     // +listType=map     // +listMapKey=type     Conditions []metav1.Condition `json:"conditions,omitempty" patchStrategy:"merge" patchMergeKey:"type" protobuf:"bytes,1,rep,name=conditions"`      // other fields } |
+| `conditions[]` | `object` | Condition contains details for one aspect of the current state of this API Resource. --- This struct is intended for direct use as an array at the field path .status.conditions.  For example, type FooStatus struct{     // Represents the observations of a foo's current state.     // Known .status.conditions.type are: "Available", "Progressing", and "Degraded"     // +patchMergeKey=type     // +patchStrategy=merge     // +listType=map     // +listMapKey=type     Conditions []metav1.Condition `json:"conditions,omitempty" patchStrategy:"merge" patchMergeKey:"type" protobuf:"bytes,1,rep,name=conditions"`      // other fields } |
 | `lastGatherDuration` | `string` | lastGatherDuration represents the time spent gathering. |
 | `name` | `string` | name is the name of the gatherer. |
 
-### .status.gatherStatus.gatherers[].conditions {id="_statusgatherstatusgatherersconditions"}
+### .status.gatherStatus.gatherers[].conditions {id="_status_gatherstatus_gatherers_conditions"}
 
 Description
 :   conditions provide details on the status of each gatherer.
@@ -150,10 +150,10 @@ Description
 Type
 :     `array`
 
-### .status.gatherStatus.gatherers[].conditions[] {id="_statusgatherstatusgatherersconditions"}
+### .status.gatherStatus.gatherers[].conditions[] {id="_status_gatherstatus_gatherers_conditions_2"}
 
 Description
-:   Condition contains details for one aspect of the current state of this API Resource. --- This struct is intended for direct use as an array at the field path .status.conditions.  For example, type FooStatus struct{     // Represents the observations of a foo’s current state.     // Known .status.conditions.type are: "Available", "Progressing", and "Degraded"     // +patchMergeKey=type     // +patchStrategy=merge     // +listType=map     // +listMapKey=type     Conditions []metav1.Condition `json:"conditions,omitempty" patchStrategy:"merge" patchMergeKey:"type" protobuf:"bytes,1,rep,name=conditions"` 
+:   Condition contains details for one aspect of the current state of this API Resource. --- This struct is intended for direct use as an array at the field path .status.conditions.  For example, type FooStatus struct{     // Represents the observations of a foo's current state.     // Known .status.conditions.type are: "Available", "Progressing", and "Degraded"     // +patchMergeKey=type     // +patchStrategy=merge     // +listType=map     // +listMapKey=type     Conditions []metav1.Condition `json:"conditions,omitempty" patchStrategy:"merge" patchMergeKey:"type" protobuf:"bytes,1,rep,name=conditions"` 
          // other fields }
 
 
@@ -173,11 +173,11 @@ Required
 | `lastTransitionTime` | `string` | lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable. |
 | `message` | `string` | message is a human readable message indicating details about the transition. This may be an empty string. |
 | `observedGeneration` | `integer` | observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. |
-| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition’s last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
+| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. --- Many .condition.type values are consistent across resources like Available, but because arbitrary conditions can be useful (see .node.status.conditions), the ability to deconflict is important. The regex it matches is (dns1123SubdomainFmt/)?(qualifiedNameFmt) |
 
-### .status.generations {id="_statusgenerations"}
+### .status.generations {id="_status_generations"}
 
 Description
 :   generations are used to determine when an item needs to be reconciled or has changed in a way that needs a reaction.
@@ -186,7 +186,7 @@ Description
 Type
 :     `array`
 
-### .status.generations[] {id="_statusgenerations"}
+### .status.generations[] {id="_status_generations_2"}
 
 Description
 :   GenerationStatus keeps track of the generation for a given resource so that decisions about forced updates can be made.
@@ -197,14 +197,14 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `group` | `string` | group is the group of the thing you’re tracking |
+| `group` | `string` | group is the group of the thing you're tracking |
 | `hash` | `string` | hash is an optional field set for resources without generation that are content sensitive like secrets and configmaps |
 | `lastGeneration` | `integer` | lastGeneration is the last generation of the workload controller involved |
-| `name` | `string` | name is the name of the thing you’re tracking |
-| `namespace` | `string` | namespace is where the thing you’re tracking is |
-| `resource` | `string` | resource is the resource type of the thing you’re tracking |
+| `name` | `string` | name is the name of the thing you're tracking |
+| `namespace` | `string` | namespace is where the thing you're tracking is |
+| `resource` | `string` | resource is the resource type of the thing you're tracking |
 
-### .status.insightsReport {id="_statusinsightsreport"}
+### .status.insightsReport {id="_status_insightsreport"}
 
 Description
 :   insightsReport provides general Insights analysis results. When omitted, this means no data gathering has taken place yet.
@@ -219,7 +219,7 @@ Type
 | `healthChecks` | `array` | healthChecks provides basic information about active Insights health checks in a cluster. |
 | `healthChecks[]` | `object` | healthCheck represents an Insights health check attributes. |
 
-### .status.insightsReport.healthChecks {id="_statusinsightsreporthealthchecks"}
+### .status.insightsReport.healthChecks {id="_status_insightsreport_healthchecks"}
 
 Description
 :   healthChecks provides basic information about active Insights health checks in a cluster.
@@ -228,7 +228,7 @@ Description
 Type
 :     `array`
 
-### .status.insightsReport.healthChecks[] {id="_statusinsightsreporthealthchecks"}
+### .status.insightsReport.healthChecks[] {id="_status_insightsreport_healthchecks_2"}
 
 Description
 :   healthCheck represents an Insights health check attributes.
@@ -273,7 +273,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified InsightsOperator
     *   `PUT`: replace status of the specified InsightsOperator
 
-### /apis/operator.openshift.io/v1/insightsoperators {id="_apisoperatoropenshiftiov1insightsoperators"}
+### /apis/operator.openshift.io/v1/insightsoperators {id="_apisoperator_openshift_iov1insightsoperators"}
 
 
 HTTP method
@@ -335,7 +335,7 @@ Description
 | 202 - Accepted | [`InsightsOperator`](/rest_api/operator_apis/insightsoperator-operator-openshift-io-v1#insightsoperator-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1/insightsoperators/{{ name }} {id="_apisoperatoropenshiftiov1insightsoperators_name"}
+### /apis/operator.openshift.io/v1/insightsoperators/{{ name }} {asciidoc-title="/apis/operator.openshift.io/v1/insightsoperators/{{ name }}"}
 
 **Global path parameters**
 
@@ -431,7 +431,7 @@ Description
 | 201 - Created | [`InsightsOperator`](/rest_api/operator_apis/insightsoperator-operator-openshift-io-v1#insightsoperator-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1/insightsoperators/{{ name }}/scale {id="_apisoperatoropenshiftiov1insightsoperators_name_scale"}
+### /apis/operator.openshift.io/v1/insightsoperators/{{ name }}/scale {asciidoc-title="/apis/operator.openshift.io/v1/insightsoperators/{{ name }}/scale"}
 
 **Global path parameters**
 
@@ -505,7 +505,7 @@ Description
 | 201 - Created | [`Scale`](/rest_api/autoscale_apis/scale-autoscaling-v1#scale-autoscaling-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1/insightsoperators/{{ name }}/status {id="_apisoperatoropenshiftiov1insightsoperators_name_status"}
+### /apis/operator.openshift.io/v1/insightsoperators/{{ name }}/status {asciidoc-title="/apis/operator.openshift.io/v1/insightsoperators/{{ name }}/status"}
 
 **Global path parameters**
 

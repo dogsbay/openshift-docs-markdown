@@ -28,7 +28,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec holds user settable values for configuration |
 | `status` | `object` | status holds observed values from the cluster. They may not be overridden. |
 
@@ -48,7 +48,7 @@ Type
 | `privateZone` | `object` | privateZone is the location where all the DNS records that are only available internally to the cluster exist.<br>If this field is nil, no private records should be created.<br>Once set, this field cannot be changed. |
 | `publicZone` | `object` | publicZone is the location where all the DNS records that are publicly accessible to the internet exist.<br>If this field is nil, no public records should be created.<br>Once set, this field cannot be changed. |
 
-### .spec.platform {id="_specplatform"}
+### .spec.platform {id="_spec_platform"}
 
 Description
 :   platform holds configuration specific to the underlying
@@ -69,7 +69,7 @@ Required
 | `aws` | `object` | aws contains DNS configuration specific to the Amazon Web Services cloud provider. |
 | `type` | `string` | type is the underlying infrastructure provider for the cluster. Allowed values: "", "AWS".<br>Individual components may not support all platforms, and must handle unrecognized platforms with best-effort defaults. |
 
-### .spec.platform.aws {id="_specplatformaws"}
+### .spec.platform.aws {id="_spec_platform_aws"}
 
 Description
 :   aws contains DNS configuration specific to the Amazon Web Services cloud provider.
@@ -80,9 +80,9 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `privateZoneIAMRole` | `string` | privateZoneIAMRole contains the ARN of an IAM role that should be assumed when performing operations on the cluster’s private hosted zone specified in the cluster DNS config. When left empty, no role should be assumed.<br>The ARN must follow the format: arn:&lt;partition>:iam::&lt;account-id>:role/&lt;role-name>, where: &lt;partition> is the AWS partition (aws, aws-cn, aws-us-gov, or aws-eusc), &lt;account-id> is a 12-digit numeric identifier for the AWS account, &lt;role-name> is the IAM role name. |
+| `privateZoneIAMRole` | `string` | privateZoneIAMRole contains the ARN of an IAM role that should be assumed when performing operations on the cluster's private hosted zone specified in the cluster DNS config. When left empty, no role should be assumed.<br>The ARN must follow the format: arn:&lt;partition>:iam::&lt;account-id>:role/&lt;role-name>, where: &lt;partition> is the AWS partition (aws, aws-cn, aws-us-gov, or aws-eusc), &lt;account-id> is a 12-digit numeric identifier for the AWS account, &lt;role-name> is the IAM role name. |
 
-### .spec.privateZone {id="_specprivatezone"}
+### .spec.privateZone {id="_spec_privatezone"}
 
 Description
 :   privateZone is the location where all the DNS records that are only available internally
@@ -103,7 +103,7 @@ Type
 | `id` | `string` | id is the identifier that can be used to find the DNS hosted zone.<br>on AWS zone can be fetched using `ID` as id in [1] on Azure zone can be fetched using `ID` as a pre-determined name in [2], on GCP zone can be fetched using `ID` as a pre-determined name in [3].<br>[1]: https://docs.aws.amazon.com/cli/latest/reference/route53/get-hosted-zone.html#options [2]: https://docs.microsoft.com/en-us/cli/azure/network/dns/zone?view=azure-cli-latest#az-network-dns-zone-show [3]: https://cloud.google.com/dns/docs/reference/v1/managedZones/get |
 | `tags` | `object (string)` | tags can be used to query the DNS hosted zone.<br>on AWS, resourcegroupstaggingapi [1] can be used to fetch a zone using `Tags` as tag-filters,<br>[1]: https://docs.aws.amazon.com/cli/latest/reference/resourcegroupstaggingapi/get-resources.html#options |
 
-### .spec.publicZone {id="_specpubliczone"}
+### .spec.publicZone {id="_spec_publiczone"}
 
 Description
 :   publicZone is the location where all the DNS records that are publicly accessible to
@@ -151,7 +151,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified DNS
     *   `PUT`: replace status of the specified DNS
 
-### /apis/config.openshift.io/v1/dnses {id="_apisconfigopenshiftiov1dnses"}
+### /apis/config.openshift.io/v1/dnses {id="_apisconfig_openshift_iov1dnses"}
 
 
 HTTP method
@@ -213,7 +213,7 @@ Description
 | 202 - Accepted | [`DNS`](/rest_api/config_apis/dns-config-openshift-io-v1#dns-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/dnses/{{ name }} {id="_apisconfigopenshiftiov1dnses_name"}
+### /apis/config.openshift.io/v1/dnses/{{ name }} {asciidoc-title="/apis/config.openshift.io/v1/dnses/{{ name }}"}
 
 **Global path parameters**
 
@@ -309,7 +309,7 @@ Description
 | 201 - Created | [`DNS`](/rest_api/config_apis/dns-config-openshift-io-v1#dns-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/dnses/{{ name }}/status {id="_apisconfigopenshiftiov1dnses_name_status"}
+### /apis/config.openshift.io/v1/dnses/{{ name }}/status {asciidoc-title="/apis/config.openshift.io/v1/dnses/{{ name }}/status"}
 
 **Global path parameters**
 

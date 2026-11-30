@@ -129,7 +129,7 @@ Ensure that the `kubeconfig` file of the destination management cluster is place
 
 Delete the OVN pods in the hosted cluster so that you can connect to the new OVN control plane that runs in the new management cluster:
 
-1.  Load the `KUBECONFIG` environment variable with the hosted cluster’s `kubeconfig` path.
+1.  Load the `KUBECONFIG` environment variable with the hosted cluster's `kubeconfig` path.
 1.  Enter this command:
     ```terminal
     $ oc delete pod -n openshift-ovn-kubernetes --all

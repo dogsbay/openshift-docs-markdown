@@ -247,7 +247,7 @@ After installing {{ product_title }}, you can verify if boot disk encryption or 
         1: sss '{"t":1,"pins":{"tang":[{"url":"http://tang.example.com:7500"}]}}'
         ```
 
-        In the example output, the Tang plugin is used by the Shamir’s Secret Sharing (SSS) Clevis plugin for the `/dev/sda4` device.
+        In the example output, the Tang plugin is used by the Shamir's Secret Sharing (SSS) Clevis plugin for the `/dev/sda4` device.
 1.  If you configured mirroring, verify if it is enabled:
     1.  From the debug shell, list the software RAID devices on the node:
         ```terminal

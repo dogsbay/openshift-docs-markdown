@@ -66,7 +66,7 @@ You can configure {{ microshift_short }} Observability to collect performance an
                     endpoint: http://${env:OTEL_BACKEND}:4318
     ```
 
-    Replace the variable `${env:OTEL_BACKEND}` with the IP address or hostname of the remote back end. This IP address resolves to the local node’s hostname. Any unreachable endpoint is reported in the `microshift-observability` service logs.
+    Replace the variable `${env:OTEL_BACKEND}` with the IP address or hostname of the remote back end. This IP address resolves to the local node's hostname. Any unreachable endpoint is reported in the `microshift-observability` service logs.
 1.  Restart {{ microshift_short }} Observability to complete the configuration selection by entering the following command:
     ```terminal
     $ sudo systemctl restart microshift-observability

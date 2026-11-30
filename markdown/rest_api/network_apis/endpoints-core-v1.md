@@ -30,7 +30,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta meta/v1`](/rest_api/objects/index#objectmeta-meta-v1) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta meta/v1`](/rest_api/objects/index#objectmeta-meta-v1) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `subsets` | [`array (EndpointSubset core/v1)`](/rest_api/objects/index#endpointsubset-core-v1) | The set of all endpoints is the union of all subsets. Addresses are placed into subsets according to the IPs they share. A single address with multiple ports, some of which are ready and some of which are not (because they come from different containers) will result in the address being displayed in different subsets for the different ports. No address will appear in both Addresses and NotReadyAddresses in the same subset. Sets of addresses and ports that comprise a service. |
 
 ## API endpoints {id="_api_endpoints"}
@@ -80,7 +80,7 @@ Description
 | --- | --- |
 | 200 - OK | [`EndpointsList core/v1`](/rest_api/objects/index#endpointslist-core-v1) |
 
-### /api/v1/namespaces/{{ namespace }}/endpoints {id="_apiv1namespaces_namespace_endpoints"}
+### /api/v1/namespaces/{{ namespace }}/endpoints {asciidoc-title="/api/v1/namespaces/{{ namespace }}/endpoints"}
 
 **Global path parameters**
 
@@ -185,7 +185,7 @@ Description
 | --- | --- |
 | 200 - OK | [`Endpoints core/v1`](/rest_api/network_apis/endpoints-core-v1#endpoints-core-v1) |
 
-### /api/v1/namespaces/{{ namespace }}/endpoints/{{ name }} {id="_apiv1namespaces_namespace_endpoints_name"}
+### /api/v1/namespaces/{{ namespace }}/endpoints/{{ name }} {asciidoc-title="/api/v1/namespaces/{{ namespace }}/endpoints/{{ name }}"}
 
 **Global path parameters**
 

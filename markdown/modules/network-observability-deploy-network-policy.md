@@ -12,7 +12,7 @@ You can configure the `FlowCollector` custom resource (CR) to deploy network pol
 
 **Procedure**
 
-1.  In the web console, go to **Ecosystem** → **Installed Operators** page.
+1.  In the web console, go to **Ecosystem** -> **Installed Operators** page.
 1.  Under the **Provided APIs** heading for **Network Observability**, select **Flow Collector**.
 1.  Select **cluster** then select the **YAML** tab.
 1.  Configure the `FlowCollector` CR. A sample configuration is as follows:

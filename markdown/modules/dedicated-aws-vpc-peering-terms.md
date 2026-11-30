@@ -19,7 +19,7 @@ Customer VPC
 :   The VPC in your AWS Account that you want to peer with.
 
 Customer VPC Region
-:   The region where the customer’s VPC resides.
+:   The region where the customer's VPC resides.
 
 
 :::note

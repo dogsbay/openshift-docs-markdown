@@ -165,6 +165,6 @@ To use `vfio-pci` for PCI passthrough of RoCE virtual function devices, you must
 
     :::note
 
-    Inside the VM, the RoCE device is managed by the guest kernel’s own `mlx5_core` driver. The host uses `vfio-pci` to pass the device through. The guest uses its native driver to operate it.
+    Inside the VM, the RoCE device is managed by the guest kernel's own `mlx5_core` driver. The host uses `vfio-pci` to pass the device through. The guest uses its native driver to operate it.
     
     :::

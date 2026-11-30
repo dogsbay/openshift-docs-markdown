@@ -6,7 +6,7 @@ Configure an {{ AWS }} Virtual Private Cloud (VPC) peering connection to route t
 
 :::important
 
-Before you attempt to uninstall a cluster, you must remove any VPC peering connections from the cluster’s VPC. Failure to do so might result in a cluster not completing the uninstall process.
+Before you attempt to uninstall a cluster, you must remove any VPC peering connections from the cluster's VPC. Failure to do so might result in a cluster not completing the uninstall process.
 
 :::
 

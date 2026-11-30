@@ -26,7 +26,7 @@ Ephemeral storage requests and limits example
     *   Each container requests 2GiB of local ephemeral storage.
     *   Each container has a limit of 4GiB of local ephemeral storage.
     *   At the pod level, kubelet works out an overall pod storage limit by adding up the limits of all the containers in that pod.
-        *   In this case, the total storage usage at the pod level is the sum of the disk usage from all containers plus the pod’s `emptyDir` volumes.
+        *   In this case, the total storage usage at the pod level is the sum of the disk usage from all containers plus the pod's `emptyDir` volumes.
         *   Therefore, the pod has a request of 4GiB of local ephemeral storage, and a limit of 8GiB of local ephemeral storage.
     <a name="storage-ephemeral-storage-requests-limits-example_{{ context }}"></a>
         ```yaml title="Example ephemeral storage configuration with quotas and limits"
@@ -67,7 +67,7 @@ Ephemeral storage requests and limits example
 
 Ephemeral storage configuration effects pod scheduling and eviction
 :   The settings in the pod spec affect both how the scheduler makes a decision about scheduling pods and when kubelet evicts pods.
-    *   First, the scheduler ensures that the sum of the resource requests of the scheduled containers is less than the capacity of the node. In this case, the pod can be assigned to a node only if the node’s available ephemeral storage (allocatable resource) is more than 4GiB.
+    *   First, the scheduler ensures that the sum of the resource requests of the scheduled containers is less than the capacity of the node. In this case, the pod can be assigned to a node only if the node's available ephemeral storage (allocatable resource) is more than 4GiB.
     *   Second, at the container level, because the first container sets a resource limit, kubelet eviction manager measures the disk usage of this container and evicts the pod if the storage usage of the container exceeds its limit (4GiB). The kubelet eviction manager also marks the pod for eviction if the total usage exceeds the overall pod storage limit (8GiB).
 {% endif %}
 

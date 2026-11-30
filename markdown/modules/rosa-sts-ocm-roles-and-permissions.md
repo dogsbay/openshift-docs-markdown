@@ -5,7 +5,7 @@ If you create {{ product_title }} clusters by using {{ cluster_manager_url }}, y
 
 These AWS IAM roles are as follows:
 
-*   The {{ product_title }} user role (`user-role`) is an AWS role used by Red&#160;Hat to verify the customer’s AWS identity. This role has no additional permissions, and the role has a trust relationship with the Red&#160;Hat installer account.
+*   The {{ product_title }} user role (`user-role`) is an AWS role used by Red&#160;Hat to verify the customer's AWS identity. This role has no additional permissions, and the role has a trust relationship with the Red&#160;Hat installer account.
 *   An `ocm-role` resource grants the required permissions for installation of {{ product_title }} clusters in {{ cluster_manager }}. You can apply basic or administrative permissions to the `ocm-role` resource. If you create an administrative `ocm-role` resource, {{ cluster_manager }} can create the needed AWS Operator roles and OpenID Connect (OIDC) provider. This IAM role also creates a trust relationship with the Red&#160;Hat installer account.
 
     :::note

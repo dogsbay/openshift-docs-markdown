@@ -19,7 +19,7 @@ AWS PrivateLink is supported on existing VPCs only.
 
 **Procedure**
 
-1.  With AWS PrivateLink, you can create a cluster with a single availability zone (Single-AZ) or multiple availability zones (Multi-AZ). In either case, your machine’s classless inter-domain routing (CIDR) must match your virtual private cloud’s CIDR. See [About using a custom VPC](https://docs.redhat.com/en/documentation/openshift_container_platform/latest/html/installing_on_aws/installer-provisioned-infrastructure#installation-custom-aws-vpc_installing-aws-vpc) and [VPC validation](https://docs.redhat.com/en/documentation/openshift_container_platform/latest/html/installing_on_aws/installer-provisioned-infrastructure#installation-custom-aws-vpc-validation_installing-aws-vpc) for more information.
+1.  With AWS PrivateLink, you can create a cluster with a single availability zone (Single-AZ) or multiple availability zones (Multi-AZ). In either case, your machine's classless inter-domain routing (CIDR) must match your virtual private cloud's CIDR. See [About using a custom VPC](https://docs.redhat.com/en/documentation/openshift_container_platform/latest/html/installing_on_aws/installer-provisioned-infrastructure#installation-custom-aws-vpc_installing-aws-vpc) and [VPC validation](https://docs.redhat.com/en/documentation/openshift_container_platform/latest/html/installing_on_aws/installer-provisioned-infrastructure#installation-custom-aws-vpc-validation_installing-aws-vpc) for more information.
 
     :::important
 

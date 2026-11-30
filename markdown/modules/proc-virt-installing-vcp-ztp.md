@@ -27,7 +27,7 @@ Use {{ ztp_first }} to deploy virtualized control plane clusters at scale.
       password: <base64_encoded_password>
     ```
 
-    Create similar `Secret` CRs for each node, for example `master-1-bmc-secret`, `worker-0-bmc-secret` and so on. For virtualized control plane nodes, use the KubeVirt Redfish credentials. For baremetal worker nodes, use the physical server’s BMC credentials.
+    Create similar `Secret` CRs for each node, for example `master-1-bmc-secret`, `worker-0-bmc-secret` and so on. For virtualized control plane nodes, use the KubeVirt Redfish credentials. For baremetal worker nodes, use the physical server's BMC credentials.
 1.  Create a `ClusterInstance` custom resource (CR) that defines the cluster. Specify BMC addresses pointing to KubeVirt Redfish for the virtualized control plane nodes and real Redfish endpoints for the baremetal worker nodes:
     ```yaml
     apiVersion: siteconfig.open-cluster-management.io/v1alpha1

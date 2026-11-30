@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "CONCEPT" %}
 # About integrating Service Mesh with cert-manager and istio-csr {id="ossm-cert-manager-integration-istio_{{ context }}"}
 
-The cert-manager tool is a solution for X.509 certificate management on Kubernetes. It delivers a unified API to integrate applications with private or public key infrastructure (PKI), such as Vault, {{ gcp_full }} Certificate Authority Service, Let’s Encrypt, and other providers.
+The cert-manager tool is a solution for X.509 certificate management on Kubernetes. It delivers a unified API to integrate applications with private or public key infrastructure (PKI), such as Vault, {{ gcp_full }} Certificate Authority Service, Let's Encrypt, and other providers.
 
 The cert-manager tool ensures the certificates are valid and up-to-date by attempting to renew certificates at a configured time before they expire.
 

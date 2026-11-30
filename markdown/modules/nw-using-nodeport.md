@@ -3,7 +3,7 @@
 
 Use a `NodePort`-type `Service` resource to expose a service on a specific port on all nodes in the cluster.  {._abstract}
 
-The port is specified in the `Service` resource’s `.spec.ports[*].nodePort` parameter
+The port is specified in the `Service` resource's `.spec.ports[*].nodePort` parameter
 
 
 :::important

@@ -29,7 +29,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | ConsoleQuickStartSpec is the desired quick start configuration. |
 
 ### .spec {id="_spec"}
@@ -51,7 +51,7 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `accessReviewResources` | `array` | accessReviewResources contains a list of resources that the user’s access will be reviewed against in order for the user to complete the Quick Start. The Quick Start will be hidden if any of the access reviews fail. |
+| `accessReviewResources` | `array` | accessReviewResources contains a list of resources that the user's access will be reviewed against in order for the user to complete the Quick Start. The Quick Start will be hidden if any of the access reviews fail. |
 | `accessReviewResources[]` | `object` | ResourceAttributes includes the authorization attributes available for resource requests to the Authorizer interface |
 | `conclusion` | `string` | conclusion sums up the Quick Start and suggests the possible next steps. (includes markdown) |
 | `description` | `string` | description is the description of the Quick Start. (includes markdown) |
@@ -65,10 +65,10 @@ Required
 | `tasks` | `array` | tasks is the list of steps the user has to perform to complete the Quick Start. |
 | `tasks[]` | `object` | ConsoleQuickStartTask is a single step in a Quick Start. |
 
-### .spec.accessReviewResources {id="_specaccessreviewresources"}
+### .spec.accessReviewResources {id="_spec_accessreviewresources"}
 
 Description
-:   accessReviewResources contains a list of resources that the user’s access
+:   accessReviewResources contains a list of resources that the user's access
     will be reviewed against in order for the user to complete the Quick Start.
     The Quick Start will be hidden if any of the access reviews fail.
 
@@ -76,7 +76,7 @@ Description
 Type
 :     `array`
 
-### .spec.accessReviewResources[] {id="_specaccessreviewresources"}
+### .spec.accessReviewResources[] {id="_spec_accessreviewresources_2"}
 
 Description
 :   ResourceAttributes includes the authorization attributes available for resource requests to the Authorizer interface
@@ -97,7 +97,7 @@ Type
 | `verb` | `string` | Verb is a kubernetes resource API verb, like: get, list, watch, create, update, delete, proxy.  "*" means all. |
 | `version` | `string` | Version is the API Version of the Resource.  "*" means all. |
 
-### .spec.accessReviewResources[].fieldSelector {id="_specaccessreviewresourcesfieldselector"}
+### .spec.accessReviewResources[].fieldSelector {id="_spec_accessreviewresources_fieldselector"}
 
 Description
 :   fieldSelector describes the limitation on access based on field.  It can only limit access, not broaden it.
@@ -108,11 +108,11 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `rawSelector` | `string` | rawSelector is the serialization of a field selector that would be included in a query parameter. Webhook implementations are encouraged to ignore rawSelector. The kube-apiserver’s *SubjectAccessReview will parse the rawSelector as long as the requirements are not present. |
+| `rawSelector` | `string` | rawSelector is the serialization of a field selector that would be included in a query parameter. Webhook implementations are encouraged to ignore rawSelector. The kube-apiserver's *SubjectAccessReview will parse the rawSelector as long as the requirements are not present. |
 | `requirements` | `array` | requirements is the parsed interpretation of a field selector. All requirements must be met for a resource instance to match the selector. Webhook implementations should handle requirements, but how to handle them is up to the webhook. Since requirements can only limit the request, it is safe to authorize as unlimited request if the requirements are not understood. |
 | `requirements[]` | `object` | FieldSelectorRequirement is a selector that contains values, a key, and an operator that relates the key and values. |
 
-### .spec.accessReviewResources[].fieldSelector.requirements {id="_specaccessreviewresourcesfieldselectorrequirements"}
+### .spec.accessReviewResources[].fieldSelector.requirements {id="_spec_accessreviewresources_fieldselector_requirements"}
 
 Description
 :   requirements is the parsed interpretation of a field selector.
@@ -125,7 +125,7 @@ Description
 Type
 :     `array`
 
-### .spec.accessReviewResources[].fieldSelector.requirements[] {id="_specaccessreviewresourcesfieldselectorrequirements"}
+### .spec.accessReviewResources[].fieldSelector.requirements[] {id="_spec_accessreviewresources_fieldselector_requirements_2"}
 
 Description
 :   FieldSelectorRequirement is a selector that contains values, a key, and an operator that
@@ -143,10 +143,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the field selector key that the requirement applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. The list of operators may grow in the future. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. The list of operators may grow in the future. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. |
 
-### .spec.accessReviewResources[].labelSelector {id="_specaccessreviewresourceslabelselector"}
+### .spec.accessReviewResources[].labelSelector {id="_spec_accessreviewresources_labelselector"}
 
 Description
 :   labelSelector describes the limitation on access based on labels.  It can only limit access, not broaden it.
@@ -157,11 +157,11 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `rawSelector` | `string` | rawSelector is the serialization of a field selector that would be included in a query parameter. Webhook implementations are encouraged to ignore rawSelector. The kube-apiserver’s *SubjectAccessReview will parse the rawSelector as long as the requirements are not present. |
+| `rawSelector` | `string` | rawSelector is the serialization of a field selector that would be included in a query parameter. Webhook implementations are encouraged to ignore rawSelector. The kube-apiserver's *SubjectAccessReview will parse the rawSelector as long as the requirements are not present. |
 | `requirements` | `array` | requirements is the parsed interpretation of a label selector. All requirements must be met for a resource instance to match the selector. Webhook implementations should handle requirements, but how to handle them is up to the webhook. Since requirements can only limit the request, it is safe to authorize as unlimited request if the requirements are not understood. |
 | `requirements[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 
-### .spec.accessReviewResources[].labelSelector.requirements {id="_specaccessreviewresourceslabelselectorrequirements"}
+### .spec.accessReviewResources[].labelSelector.requirements {id="_spec_accessreviewresources_labelselector_requirements"}
 
 Description
 :   requirements is the parsed interpretation of a label selector.
@@ -174,7 +174,7 @@ Description
 Type
 :     `array`
 
-### .spec.accessReviewResources[].labelSelector.requirements[] {id="_specaccessreviewresourceslabelselectorrequirements"}
+### .spec.accessReviewResources[].labelSelector.requirements[] {id="_spec_accessreviewresources_labelselector_requirements_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -192,10 +192,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.tasks {id="_spectasks"}
+### .spec.tasks {id="_spec_tasks"}
 
 Description
 :   tasks is the list of steps the user has to perform to complete the Quick Start.
@@ -204,7 +204,7 @@ Description
 Type
 :     `array`
 
-### .spec.tasks[] {id="_spectasks"}
+### .spec.tasks[] {id="_spec_tasks_2"}
 
 Description
 :   ConsoleQuickStartTask is a single step in a Quick Start.
@@ -225,7 +225,7 @@ Required
 | `summary` | `object` | summary contains information about the passed step. |
 | `title` | `string` | title describes the task and is displayed as a step heading. |
 
-### .spec.tasks[].review {id="_spectasksreview"}
+### .spec.tasks[].review {id="_spec_tasks_review"}
 
 Description
 :   review contains instructions to validate the task is complete. The user will select 'Yes' or 'No'.
@@ -245,7 +245,7 @@ Required
 | `failedTaskHelp` | `string` | failedTaskHelp contains suggestions for a failed task review and is shown at the end of task. (includes markdown) |
 | `instructions` | `string` | instructions contains steps that user needs to take in order to validate his work after going through a task. (includes markdown) |
 
-### .spec.tasks[].summary {id="_spectaskssummary"}
+### .spec.tasks[].summary {id="_spec_tasks_summary"}
 
 Description
 :   summary contains information about the passed step.
@@ -278,7 +278,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update the specified ConsoleQuickStart
     *   `PUT`: replace the specified ConsoleQuickStart
 
-### /apis/console.openshift.io/v1/consolequickstarts {id="_apisconsoleopenshiftiov1consolequickstarts"}
+### /apis/console.openshift.io/v1/consolequickstarts {id="_apisconsole_openshift_iov1consolequickstarts"}
 
 
 HTTP method
@@ -340,7 +340,7 @@ Description
 | 202 - Accepted | [`ConsoleQuickStart`](/rest_api/console_apis/consolequickstart-console-openshift-io-v1#consolequickstart-console-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/console.openshift.io/v1/consolequickstarts/{{ name }} {id="_apisconsoleopenshiftiov1consolequickstarts_name"}
+### /apis/console.openshift.io/v1/consolequickstarts/{{ name }} {asciidoc-title="/apis/console.openshift.io/v1/consolequickstarts/{{ name }}"}
 
 **Global path parameters**
 

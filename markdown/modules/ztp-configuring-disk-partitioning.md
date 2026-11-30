@@ -142,7 +142,7 @@ You must complete this procedure at installation time.
         ```terminal
         $ oc debug node/my-sno-node
         ```
-    1.  Set `/host` as the root directory within the debug shell by running the following command. The debug pod mounts the host’s root file system in `/host` within the pod. By changing the root directory to `/host`, you can run binaries contained in the host’s executable paths:
+    1.  Set `/host` as the root directory within the debug shell by running the following command. The debug pod mounts the host's root file system in `/host` within the pod. By changing the root directory to `/host`, you can run binaries contained in the host's executable paths:
         ```terminal
         # chroot /host
         ```

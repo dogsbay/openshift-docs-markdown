@@ -18,7 +18,7 @@ Be sure to take an etcd backup before you update your cluster. Taking a backup b
 
 :::important
 
-Back up your cluster’s etcd data by performing a single invocation of the backup script on a control plane host. Do not take a backup for each control plane host.
+Back up your cluster's etcd data by performing a single invocation of the backup script on a control plane host. Do not take a backup for each control plane host.
 
 :::
 

@@ -98,7 +98,7 @@ Data type
 
 ## service {id="_service"}
 
-The name of the service associated with the logging entity, if available. For example, syslog’s `APP-NAME` and rsyslog’s `programname` properties are mapped to the service field.
+The name of the service associated with the logging entity, if available. For example, syslog's `APP-NAME` and rsyslog's `programname` properties are mapped to the service field.
 
 
 Data type

@@ -17,24 +17,24 @@ When checking intersection rules, an Operator group namespace is always included
 
 Each time an active member CSV synchronizes, OLM queries the cluster for the set of intersecting provided APIs between the Operator group of the CSV and all others. OLM then checks if that set is an empty set:
 
-*   If `true` and the CSV’s provided APIs are a subset of the Operator group’s:
+*   If `true` and the CSV's provided APIs are a subset of the Operator group's:
     *   Continue transitioning.
-*   If `true` and the CSV’s provided APIs are _not_ a subset of the Operator group’s:
+*   If `true` and the CSV's provided APIs are _not_ a subset of the Operator group's:
     *   If the Operator group is static:
         *   Clean up any deployments that belong to the CSV.
         *   Transition the CSV to a failed state with status reason
         `CannotModifyStaticOperatorGroupProvidedAPIs`.
     *   If the Operator group is _not_ static:
-        *   Replace the Operator group’s `olm.providedAPIs` annotation with the union of itself and the CSV’s provided APIs.
-*   If `false` and the CSV’s provided APIs are _not_ a subset of the Operator group’s:
+        *   Replace the Operator group's `olm.providedAPIs` annotation with the union of itself and the CSV's provided APIs.
+*   If `false` and the CSV's provided APIs are _not_ a subset of the Operator group's:
     *   Clean up any deployments that belong to the CSV.
     *   Transition the CSV to a failed state with status reason `InterOperatorGroupOwnerConflict`.
-*   If `false` and the CSV’s provided APIs are a subset of the Operator group’s:
+*   If `false` and the CSV's provided APIs are a subset of the Operator group's:
     *   If the Operator group is static:
         *   Clean up any deployments that belong to the CSV.
         *   Transition the CSV to a failed state with status reason `CannotModifyStaticOperatorGroupProvidedAPIs`.
     *   If the Operator group is _not_ static:
-        *   Replace the Operator group’s `olm.providedAPIs` annotation with the difference between itself and the CSV’s provided APIs.
+        *   Replace the Operator group's `olm.providedAPIs` annotation with the difference between itself and the CSV's provided APIs.
 
 
         :::note

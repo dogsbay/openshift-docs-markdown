@@ -14,7 +14,7 @@ To query metrics in the **Developer** perspective, you must specify a project na
 
 **Procedure**
 
-1.  In the {{ product_title }} web console, click **Observe** → **Metrics**.
+1.  In the {{ product_title }} web console, click **Observe** -> **Metrics**.
 1.  To add one or more queries, perform any of the following actions:
     | Option | Description |
     | --- | --- |

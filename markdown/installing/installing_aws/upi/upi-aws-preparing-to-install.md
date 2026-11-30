@@ -29,7 +29,7 @@ You prepare to install an {{ product_title }} cluster on AWS by completing the f
     
     :::
 
-*   Generating an SSH key pair. You can use this key pair to authenticate into the {{ product_title }} cluster’s nodes after it is deployed.
+*   Generating an SSH key pair. You can use this key pair to authenticate into the {{ product_title }} cluster's nodes after it is deployed.
 *   Preparing the user-provisioned infrastructure. For more information, see "Installation requirements for user-provisioned infrastructure on AWS".
 *   If the cloud identity and access management (IAM) APIs are not accessible in your environment, or if you do not want to store an administrator-level credential secret in the `kube-system` namespace, manually creating long-term credentials for {{ aws_short }} or configuring an {{ aws_short }} cluster to use short-term credentials with ({{ aws_short }} STS).
 For more information, see "Manually creating long-term credentials" and "Configuring an {{ aws_short }} cluster to use short-term credentials".

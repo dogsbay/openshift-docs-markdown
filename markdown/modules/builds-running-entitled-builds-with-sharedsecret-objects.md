@@ -31,7 +31,7 @@ The Shared Resource CSI Driver feature is now generally available in [{{ builds_
 
 **Procedure**
 
-1.  Use `oc apply` to create a `SharedSecret` object instance with the cluster’s entitlement secret.
+1.  Use `oc apply` to create a `SharedSecret` object instance with the cluster's entitlement secret.
 
     :::important
 

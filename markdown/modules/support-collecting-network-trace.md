@@ -33,7 +33,7 @@ When investigating potential network-related {{ product_title }} issues, Red Hat
     ```terminal
     $ oc debug node/my-cluster-node
     ```
-1.  Set `/host` as the root directory within the debug shell. The debug pod mounts the host’s root file system in `/host` within the pod. By changing the root directory to `/host`, you can run binaries contained in the host’s executable paths:
+1.  Set `/host` as the root directory within the debug shell. The debug pod mounts the host's root file system in `/host` within the pod. By changing the root directory to `/host`, you can run binaries contained in the host's executable paths:
     ```terminal
     # chroot /host
     ```
@@ -46,7 +46,7 @@ When investigating potential network-related {{ product_title }} issues, Red Hat
     :::
 
 {% endif %}
-1.  From within the `chroot` environment console, obtain the node’s interface names:
+1.  From within the `chroot` environment console, obtain the node's interface names:
     ```terminal
     # ip ad
     ```
@@ -69,18 +69,18 @@ When investigating potential network-related {{ product_title }} issues, Red Hat
     where:
 
     `/host/var/tmp/my-cluster-node_$(date +%d_%m_%Y-%H_%M_%S-%Z).pcap`
-    :   The `tcpdump` capture file’s path is outside of the `chroot` environment because the toolbox container mounts the host’s root directory at `/host`.
+    :   The `tcpdump` capture file's path is outside of the `chroot` environment because the toolbox container mounts the host's root directory at `/host`.
 
 1.  If a `tcpdump` capture is required for a specific container on the node, follow these steps.
-    1.  Determine the target container ID. The `chroot host` command precedes the `crictl` command in this step because the toolbox container mounts the host’s root directory at `/host`:
+    1.  Determine the target container ID. The `chroot host` command precedes the `crictl` command in this step because the toolbox container mounts the host's root directory at `/host`:
         ```terminal
         # chroot /host crictl ps
         ```
-    1.  Determine the container’s process ID. In this example, the container ID is `a7fe32346b120`:
+    1.  Determine the container's process ID. In this example, the container ID is `a7fe32346b120`:
         ```terminal
         # chroot /host crictl inspect --output yaml a7fe32346b120 | grep 'pid' | awk '{print $2}'
         ```
-    1.  Initiate a `tcpdump` session on the container and redirect output to a capture file. This example uses `49628` as the container’s process ID and `ens5` as the interface name. The `nsenter` command enters the namespace of a target process and runs a command in its namespace. because the target process in this example is a container’s process ID, the `tcpdump` command is run in the container’s namespace from the host:
+    1.  Initiate a `tcpdump` session on the container and redirect output to a capture file. This example uses `49628` as the container's process ID and `ens5` as the interface name. The `nsenter` command enters the namespace of a target process and runs a command in its namespace. because the target process in this example is a container's process ID, the `tcpdump` command is run in the container's namespace from the host:
         ```terminal
         # nsenter -n -t 49628 -- tcpdump -nn -i ens5 -w /host/var/tmp/my-cluster-node-my-container_$(date +%d_%m_%Y-%H_%M_%S-%Z).pcap
         ```
@@ -88,7 +88,7 @@ When investigating potential network-related {{ product_title }} issues, Red Hat
         where:
 
         `/host/var/tmp/my-cluster-node-my-container_$(date +%d_%m_%Y-%H_%M_%S-%Z).pcap`
-        :   The `tcpdump` capture file’s path is outside of the `chroot` environment because the toolbox container mounts the host’s root directory at `/host`.
+        :   The `tcpdump` capture file's path is outside of the `chroot` environment because the toolbox container mounts the host's root directory at `/host`.
 
 1.  Provide the `tcpdump` capture file to Red Hat Support for analysis, using one of the following methods.
     *   Upload the file to an existing Red Hat support case.
@@ -100,7 +100,7 @@ When investigating potential network-related {{ product_title }} issues, Red Hat
             where:
 
             `/host/var/tmp/my-tcpdump-capture-file.pcap`
-            :   The debug container mounts the host’s root directory at `/host`. Reference the absolute path from the debug container’s root directory, including `/host`, when specifying target files for concatenation.
+            :   The debug container mounts the host's root directory at `/host`. Reference the absolute path from the debug container's root directory, including `/host`, when specifying target files for concatenation.
 {%- if not (openshift_rosa or openshift_rosa_hcp or openshift_dedicated) %}
 
             :::note

@@ -4,7 +4,7 @@
 As a cluster administrator, you can install the Kernel Module Management (KMM) Operator by using the OpenShift CLI. {._abstract}
 
 The KMM Operator is supported on {{ product_title }} 4.12 and later.
-For version 4.10 and earlier, you must create a new `SecurityContextConstraint` object and bind it to the Operator’s `ServiceAccount`.
+For version 4.10 and earlier, you must create a new `SecurityContextConstraint` object and bind it to the Operator's `ServiceAccount`.
 
 **Prerequisites**
 
@@ -62,7 +62,7 @@ For version 4.10 and earlier, you must create a new `SecurityContextConstraint` 
           - projected
           - secret
         ```
-    1.  Bind the `SecurityContextConstraint` object to the Operator’s `ServiceAccount` by running the following commands:
+    1.  Bind the `SecurityContextConstraint` object to the Operator's `ServiceAccount` by running the following commands:
         ```terminal
         $ oc apply -f kmm-security-constraint.yaml
         ```

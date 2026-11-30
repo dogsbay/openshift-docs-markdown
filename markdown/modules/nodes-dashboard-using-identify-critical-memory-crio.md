@@ -3,7 +3,7 @@
 
 You can identify the nodes where the percentage of used memory reserved for the CRI-O system is greater than or equal to 50% by using the **Nodes with CRI-O system reserved memory utilization > 50%** query in the node metrics dashboard.  {._abstract}
 
-In this case, memory usage is defined by the resident set size (RSS), which is the portion of the CRI-O system’s memory held in RAM.
+In this case, memory usage is defined by the resident set size (RSS), which is the portion of the CRI-O system's memory held in RAM.
 
 ```text title="Example default query"
 sum by (node) (container_memory_rss{id="/system.slice/crio.service"}) / sum by (node) (kube_node_status_capacity{resource="memory"} - kube_node_status_allocatable{resource="memory"}) * 100 >= 50

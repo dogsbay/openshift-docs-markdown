@@ -54,7 +54,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | Spec defines the desired state of GRPCRoute. |
 | `status` | `object` | Status defines the current state of GRPCRoute. |
 
@@ -75,7 +75,7 @@ Type
 | `rules` | `array` | Rules are a list of GRPC matchers, filters and actions. |
 | `rules[]` | `object` | GRPCRouteRule defines the semantics for matching a gRPC request based on conditions (matches), processing it (filters), and forwarding the request to an API object (backendRefs). |
 
-### .spec.parentRefs {id="_specparentrefs"}
+### .spec.parentRefs {id="_spec_parentrefs"}
 
 Description
 :   ParentRefs references the resources (usually Gateways) that a Route wants
@@ -139,7 +139,7 @@ Description
 Type
 :     `array`
 
-### .spec.parentRefs[] {id="_specparentrefs"}
+### .spec.parentRefs[] {id="_spec_parentrefs_2"}
 
 Description
 :   ParentReference identifies an API object (usually a Gateway) that can be considered
@@ -171,10 +171,10 @@ Required
 | `kind` | `string` | Kind is kind of the referent.<br>There are two kinds of parent resources with "Core" support:<br>* Gateway (Gateway conformance profile) * Service (Mesh conformance profile, ClusterIP Services only)<br>Support for other resources is Implementation-Specific. |
 | `name` | `string` | Name is the name of the referent.<br>Support: Core |
 | `namespace` | `string` | Namespace is the namespace of the referent. When unspecified, this refers to the local namespace of the Route.<br>Note that there are specific rules for ParentRefs which cross namespace boundaries. Cross-namespace references are only valid if they are explicitly allowed by something in the namespace they are referring to. For example: Gateway has the AllowedRoutes field, and ReferenceGrant provides a generic way to enable any other kind of cross-namespace reference.<br>Support: Core |
-| `port` | `integer` | Port is the network port this Route targets. It can be interpreted differently based on the type of parent resource.<br>When the parent resource is a Gateway, this targets all listeners listening on the specified port that also support this kind of Route(and select this Route). It’s not recommended to set `Port` unless the networking behaviors specified in a Route must apply to a specific port as opposed to a listener(s) whose port(s) may be changed. When both Port and SectionName are specified, the name and port of the selected listener must match both specified values.<br>Implementations MAY choose to support other parent resources. Implementations supporting other types of parent resources MUST clearly document how/if Port is interpreted.<br>For the purpose of status, an attachment is considered successful as long as the parent resource accepts it partially. For example, Gateway listeners can restrict which Routes can attach to them by Route kind, namespace, or hostname. If 1 of 2 Gateway listeners accept attachment from the referencing Route, the Route MUST be considered successfully attached. If no Gateway listeners accept attachment from this Route, the Route MUST be considered detached from the Gateway.<br>Support: Extended |
+| `port` | `integer` | Port is the network port this Route targets. It can be interpreted differently based on the type of parent resource.<br>When the parent resource is a Gateway, this targets all listeners listening on the specified port that also support this kind of Route(and select this Route). It's not recommended to set `Port` unless the networking behaviors specified in a Route must apply to a specific port as opposed to a listener(s) whose port(s) may be changed. When both Port and SectionName are specified, the name and port of the selected listener must match both specified values.<br>Implementations MAY choose to support other parent resources. Implementations supporting other types of parent resources MUST clearly document how/if Port is interpreted.<br>For the purpose of status, an attachment is considered successful as long as the parent resource accepts it partially. For example, Gateway listeners can restrict which Routes can attach to them by Route kind, namespace, or hostname. If 1 of 2 Gateway listeners accept attachment from the referencing Route, the Route MUST be considered successfully attached. If no Gateway listeners accept attachment from this Route, the Route MUST be considered detached from the Gateway.<br>Support: Extended |
 | `sectionName` | `string` | SectionName is the name of a section within the target resource. In the following resources, SectionName is interpreted as the following:<br>* Gateway: Listener name. When both Port (experimental) and SectionName are specified, the name and port of the selected listener must match both specified values. * Service: Port name. When both Port (experimental) and SectionName are specified, the name and port of the selected listener must match both specified values.<br>Implementations MAY choose to support attaching Routes to other resources. If that is the case, they MUST clearly document how SectionName is interpreted.<br>When unspecified (empty string), this will reference the entire resource. For the purpose of status, an attachment is considered successful if at least one section in the parent resource accepts it. For example, Gateway listeners can restrict which Routes can attach to them by Route kind, namespace, or hostname. If 1 of 2 Gateway listeners accept attachment from the referencing Route, the Route MUST be considered successfully attached. If no Gateway listeners accept attachment from this Route, the Route MUST be considered detached from the Gateway.<br>Support: Core |
 
-### .spec.rules {id="_specrules"}
+### .spec.rules {id="_spec_rules"}
 
 Description
 :   Rules are a list of GRPC matchers, filters and actions.
@@ -183,7 +183,7 @@ Description
 Type
 :     `array`
 
-### .spec.rules[] {id="_specrules"}
+### .spec.rules[] {id="_spec_rules_2"}
 
 Description
 :   GRPCRouteRule defines the semantics for matching a gRPC request based on
@@ -197,14 +197,14 @@ Type
 | Property | Type | Description |
 | --- | --- | --- |
 | `backendRefs` | `array` | BackendRefs defines the backend(s) where matching requests should be sent.<br>Failure behavior here depends on how many BackendRefs are specified and how many are invalid.<br>If **all** entries in BackendRefs are invalid, and there are also no filters specified in this route rule, **all** traffic which matches this rule MUST receive an `UNAVAILABLE` status.<br>See the GRPCBackendRef definition for the rules about what makes a single GRPCBackendRef invalid.<br>When a GRPCBackendRef is invalid, `UNAVAILABLE` statuses MUST be returned for requests that would have otherwise been routed to an invalid backend. If multiple backends are specified, and some are invalid, the proportion of requests that would otherwise have been routed to an invalid backend MUST receive an `UNAVAILABLE` status.<br>For example, if two backends are specified with equal weights, and one is invalid, 50 percent of traffic MUST receive an `UNAVAILABLE` status. Implementations may choose how that 50 percent is determined.<br>Support: Core for Kubernetes Service<br>Support: Implementation-specific for any other resource<br>Support for weight: Core |
-| `backendRefs[]` | `object` | GRPCBackendRef defines how a GRPCRoute forwards a gRPC request.<br>Note that when a namespace different than the local namespace is specified, a ReferenceGrant object is required in the referent namespace to allow that namespace’s owner to accept the reference. See the ReferenceGrant documentation for details. |
+| `backendRefs[]` | `object` | GRPCBackendRef defines how a GRPCRoute forwards a gRPC request.<br>Note that when a namespace different than the local namespace is specified, a ReferenceGrant object is required in the referent namespace to allow that namespace's owner to accept the reference. See the ReferenceGrant documentation for details. |
 | `filters` | `array` | Filters define the filters that are applied to requests that match this rule.<br>The effects of ordering of multiple behaviors are currently unspecified. This can change in the future based on feedback during the alpha stage.<br>Conformance-levels at this level are defined based on the type of filter:<br>- ALL core filters MUST be supported by all implementations that support   GRPCRoute. - Implementers are encouraged to support extended filters. - Implementation-specific custom filters have no API guarantees across   implementations.<br>Specifying the same filter multiple times is not supported unless explicitly indicated in the filter.<br>If an implementation cannot support a combination of filters, it must clearly document that limitation. In cases where incompatible or unsupported filters are specified and cause the `Accepted` condition to be set to status `False`, implementations may use the `IncompatibleFilters` reason to specify this configuration error.<br>Support: Core |
 | `filters[]` | `object` | GRPCRouteFilter defines processing steps that must be completed during the request or response lifecycle. GRPCRouteFilters are meant as an extension point to express processing that may be done in Gateway implementations. Some examples include request or response modification, implementing authentication strategies, rate-limiting, and traffic shaping. API guarantee/conformance is defined based on the type of the filter. |
 | `matches` | `array` | Matches define conditions used for matching the rule against incoming gRPC requests. Each match is independent, i.e. this rule will be matched if **any** one of the matches is satisfied.<br>For example, take the following matches configuration:<br>matches: - method:     service: foo.bar   headers:     values:       version: 2 - method:     service: foo.bar.v2<br>For a request to match against this rule, it MUST satisfy EITHER of the two conditions:<br>- service of foo.bar AND contains the header `version: 2` - service of foo.bar.v2<br>See the documentation for GRPCRouteMatch on how to specify multiple match conditions to be ANDed together.<br>If no matches are specified, the implementation MUST match every gRPC request.<br>Proxy or Load Balancer routing configuration generated from GRPCRoutes MUST prioritize rules based on the following criteria, continuing on ties. Merging MUST not be done between GRPCRoutes and HTTPRoutes. Precedence MUST be given to the rule with the largest number of:<br>* Characters in a matching non-wildcard hostname. * Characters in a matching hostname. * Characters in a matching service. * Characters in a matching method. * Header matches.<br>If ties still exist across multiple Routes, matching precedence MUST be determined in order of the following criteria, continuing on ties:<br>* The oldest Route based on creation timestamp. * The Route appearing first in alphabetical order by   "{{ namespace }}/{{ name }}".<br>If ties still exist within the Route that has been given precedence, matching precedence MUST be granted to the first matching rule meeting the above criteria. |
 | `matches[]` | `object` | GRPCRouteMatch defines the predicate used to match requests to a given action. Multiple match types are ANDed together, i.e. the match will evaluate to true only if all conditions are satisfied.<br>For example, the match below will match a gRPC request only if its service is `foo` AND it contains the `version: v1` header:<br>matches:   - method:     type: Exact     service: "foo"     headers:   - name: "version"     value "v1" |
 | `name` | `string` | Name is the name of the route rule. This name MUST be unique within a Route if it is set.<br>Support: Extended |
 
-### .spec.rules[].backendRefs {id="_specrulesbackendrefs"}
+### .spec.rules[].backendRefs {id="_spec_rules_backendrefs"}
 
 Description
 :   BackendRefs defines the backend(s) where matching requests should be
@@ -248,7 +248,7 @@ Description
 Type
 :     `array`
 
-### .spec.rules[].backendRefs[] {id="_specrulesbackendrefs"}
+### .spec.rules[].backendRefs[] {id="_spec_rules_backendrefs_2"}
 
 Description
 :   GRPCBackendRef defines how a GRPCRoute forwards a gRPC request.
@@ -256,7 +256,7 @@ Description
 
     Note that when a namespace different than the local namespace is specified, a
     ReferenceGrant object is required in the referent namespace to allow that
-    namespace’s owner to accept the reference. See the ReferenceGrant
+    namespace's owner to accept the reference. See the ReferenceGrant
     documentation for details.
 
 
@@ -274,11 +274,11 @@ Required
 | `group` | `string` | Group is the group of the referent. For example, "gateway.networking.k8s.io". When unspecified or empty string, core API group is inferred. |
 | `kind` | `string` | Kind is the Kubernetes resource kind of the referent. For example "Service".<br>Defaults to "Service" when not specified.<br>ExternalName services can refer to CNAME DNS records that may live outside of the cluster and as such are difficult to reason about in terms of conformance. They also may not be safe to forward to (see CVE-2021-25740 for more information). Implementations SHOULD NOT support ExternalName Services.<br>Support: Core (Services with a type other than ExternalName)<br>Support: Implementation-specific (Services with type ExternalName) |
 | `name` | `string` | Name is the name of the referent. |
-| `namespace` | `string` | Namespace is the namespace of the backend. When unspecified, the local namespace is inferred.<br>Note that when a namespace different than the local namespace is specified, a ReferenceGrant object is required in the referent namespace to allow that namespace’s owner to accept the reference. See the ReferenceGrant documentation for details.<br>Support: Core |
+| `namespace` | `string` | Namespace is the namespace of the backend. When unspecified, the local namespace is inferred.<br>Note that when a namespace different than the local namespace is specified, a ReferenceGrant object is required in the referent namespace to allow that namespace's owner to accept the reference. See the ReferenceGrant documentation for details.<br>Support: Core |
 | `port` | `integer` | Port specifies the destination port number to use for this resource. Port is required when the referent is a Kubernetes Service. In this case, the port number is the service port number, not the target port. For other resources, destination port might be derived from the referent resource or this field. |
 | `weight` | `integer` | Weight specifies the proportion of requests forwarded to the referenced backend. This is computed as weight/(sum of all weights in this BackendRefs list). For non-zero values, there may be some epsilon from the exact proportion defined here depending on the precision an implementation supports. Weight is not a percentage and the sum of weights does not need to equal 100.<br>If only one backend is specified and it has a weight greater than 0, 100% of the traffic is forwarded to that backend. If weight is set to 0, no traffic should be forwarded for this entry. If unspecified, weight defaults to 1.<br>Support for this field varies based on the context where used. |
 
-### .spec.rules[].backendRefs[].filters {id="_specrulesbackendrefsfilters"}
+### .spec.rules[].backendRefs[].filters {id="_spec_rules_backendrefs_filters"}
 
 Description
 :   Filters defined at this level MUST be executed if and only if the
@@ -292,7 +292,7 @@ Description
 Type
 :     `array`
 
-### .spec.rules[].backendRefs[].filters[] {id="_specrulesbackendrefsfilters"}
+### .spec.rules[].backendRefs[].filters[] {id="_spec_rules_backendrefs_filters_2"}
 
 Description
 :   GRPCRouteFilter defines processing steps that must be completed during the
@@ -318,7 +318,7 @@ Required
 | `responseHeaderModifier` | `object` | ResponseHeaderModifier defines a schema for a filter that modifies response headers.<br>Support: Extended |
 | `type` | `string` | Type identifies the type of filter to apply. As with other API fields, types are classified into three conformance levels:<br>- Core: Filter types and their corresponding configuration defined by   "Support: Core" in this package, e.g. "RequestHeaderModifier". All   implementations supporting GRPCRoute MUST support core filters.<br>- Extended: Filter types and their corresponding configuration defined by   "Support: Extended" in this package, e.g. "RequestMirror". Implementers   are encouraged to support extended filters.<br>- Implementation-specific: Filters that are defined and supported by specific vendors.   In the future, filters showing convergence in behavior across multiple   implementations will be considered for inclusion in extended or core   conformance levels. Filter-specific configuration for such filters   is specified using the ExtensionRef field. `Type` MUST be set to   "ExtensionRef" for custom filters.<br>Implementers are encouraged to define custom implementation types to extend the core API with implementation-specific behavior.<br>If a reference to a custom filter type cannot be resolved, the filter MUST NOT be skipped. Instead, requests that would have been processed by that filter MUST receive a HTTP error response. |
 
-### .spec.rules[].backendRefs[].filters[].extensionRef {id="_specrulesbackendrefsfiltersextensionref"}
+### .spec.rules[].backendRefs[].filters[].extensionRef {id="_spec_rules_backendrefs_filters_extensionref"}
 
 Description
 :   ExtensionRef is an optional, implementation-specific extension to the
@@ -348,7 +348,7 @@ Required
 | `kind` | `string` | Kind is kind of the referent. For example "HTTPRoute" or "Service". |
 | `name` | `string` | Name is the name of the referent. |
 
-### .spec.rules[].backendRefs[].filters[].requestHeaderModifier {id="_specrulesbackendrefsfiltersrequestheadermodifier"}
+### .spec.rules[].backendRefs[].filters[].requestHeaderModifier {id="_spec_rules_backendrefs_filters_requestheadermodifier"}
 
 Description
 :   RequestHeaderModifier defines a schema for a filter that modifies request
@@ -369,7 +369,7 @@ Type
 | `set` | `array` | Set overwrites the request with the given header (name, value) before the action.<br>Input:   GET /foo HTTP/1.1   my-header: foo<br>Config:   set:   - name: "my-header"     value: "bar"<br>Output:   GET /foo HTTP/1.1   my-header: bar |
 | `set[]` | `object` | HTTPHeader represents an HTTP Header name and value as defined by RFC 7230. |
 
-### .spec.rules[].backendRefs[].filters[].requestHeaderModifier.add {id="_specrulesbackendrefsfiltersrequestheadermodifieradd"}
+### .spec.rules[].backendRefs[].filters[].requestHeaderModifier.add {id="_spec_rules_backendrefs_filters_requestheadermodifier_add"}
 
 Description
 :   Add adds the given header(s) (name, value) to the request
@@ -396,7 +396,7 @@ Description
 Type
 :     `array`
 
-### .spec.rules[].backendRefs[].filters[].requestHeaderModifier.add[] {id="_specrulesbackendrefsfiltersrequestheadermodifieradd"}
+### .spec.rules[].backendRefs[].filters[].requestHeaderModifier.add[] {id="_spec_rules_backendrefs_filters_requestheadermodifier_add_2"}
 
 Description
 :   HTTPHeader represents an HTTP Header name and value as defined by RFC 7230.
@@ -415,7 +415,7 @@ Required
 | `name` | `string` | Name is the name of the HTTP Header to be matched. Name matching MUST be case-insensitive. (See https://tools.ietf.org/html/rfc7230#section-3.2).<br>If multiple entries specify equivalent header names, the first entry with an equivalent name MUST be considered for a match. Subsequent entries with an equivalent header name MUST be ignored. Due to the case-insensitivity of header names, "foo" and "Foo" are considered equivalent. |
 | `value` | `string` | Value is the value of HTTP Header to be matched. |
 
-### .spec.rules[].backendRefs[].filters[].requestHeaderModifier.set {id="_specrulesbackendrefsfiltersrequestheadermodifierset"}
+### .spec.rules[].backendRefs[].filters[].requestHeaderModifier.set {id="_spec_rules_backendrefs_filters_requestheadermodifier_set"}
 
 Description
 :   Set overwrites the request with the given header (name, value)
@@ -441,7 +441,7 @@ Description
 Type
 :     `array`
 
-### .spec.rules[].backendRefs[].filters[].requestHeaderModifier.set[] {id="_specrulesbackendrefsfiltersrequestheadermodifierset"}
+### .spec.rules[].backendRefs[].filters[].requestHeaderModifier.set[] {id="_spec_rules_backendrefs_filters_requestheadermodifier_set_2"}
 
 Description
 :   HTTPHeader represents an HTTP Header name and value as defined by RFC 7230.
@@ -460,7 +460,7 @@ Required
 | `name` | `string` | Name is the name of the HTTP Header to be matched. Name matching MUST be case-insensitive. (See https://tools.ietf.org/html/rfc7230#section-3.2).<br>If multiple entries specify equivalent header names, the first entry with an equivalent name MUST be considered for a match. Subsequent entries with an equivalent header name MUST be ignored. Due to the case-insensitivity of header names, "foo" and "Foo" are considered equivalent. |
 | `value` | `string` | Value is the value of HTTP Header to be matched. |
 
-### .spec.rules[].backendRefs[].filters[].requestMirror {id="_specrulesbackendrefsfiltersrequestmirror"}
+### .spec.rules[].backendRefs[].filters[].requestMirror {id="_spec_rules_backendrefs_filters_requestmirror"}
 
 Description
 :   RequestMirror defines a schema for a filter that mirrors requests.
@@ -489,7 +489,7 @@ Required
 | `fraction` | `object` | Fraction represents the fraction of requests that should be mirrored to BackendRef.<br>Only one of Fraction or Percent may be specified. If neither field is specified, 100% of requests will be mirrored. |
 | `percent` | `integer` | Percent represents the percentage of requests that should be mirrored to BackendRef. Its minimum value is 0 (indicating 0% of requests) and its maximum value is 100 (indicating 100% of requests).<br>Only one of Fraction or Percent may be specified. If neither field is specified, 100% of requests will be mirrored. |
 
-### .spec.rules[].backendRefs[].filters[].requestMirror.backendRef {id="_specrulesbackendrefsfiltersrequestmirrorbackendref"}
+### .spec.rules[].backendRefs[].filters[].requestMirror.backendRef {id="_spec_rules_backendrefs_filters_requestmirror_backendref"}
 
 Description
 :   BackendRef references a resource where mirrored requests are sent.
@@ -535,10 +535,10 @@ Required
 | `group` | `string` | Group is the group of the referent. For example, "gateway.networking.k8s.io". When unspecified or empty string, core API group is inferred. |
 | `kind` | `string` | Kind is the Kubernetes resource kind of the referent. For example "Service".<br>Defaults to "Service" when not specified.<br>ExternalName services can refer to CNAME DNS records that may live outside of the cluster and as such are difficult to reason about in terms of conformance. They also may not be safe to forward to (see CVE-2021-25740 for more information). Implementations SHOULD NOT support ExternalName Services.<br>Support: Core (Services with a type other than ExternalName)<br>Support: Implementation-specific (Services with type ExternalName) |
 | `name` | `string` | Name is the name of the referent. |
-| `namespace` | `string` | Namespace is the namespace of the backend. When unspecified, the local namespace is inferred.<br>Note that when a namespace different than the local namespace is specified, a ReferenceGrant object is required in the referent namespace to allow that namespace’s owner to accept the reference. See the ReferenceGrant documentation for details.<br>Support: Core |
+| `namespace` | `string` | Namespace is the namespace of the backend. When unspecified, the local namespace is inferred.<br>Note that when a namespace different than the local namespace is specified, a ReferenceGrant object is required in the referent namespace to allow that namespace's owner to accept the reference. See the ReferenceGrant documentation for details.<br>Support: Core |
 | `port` | `integer` | Port specifies the destination port number to use for this resource. Port is required when the referent is a Kubernetes Service. In this case, the port number is the service port number, not the target port. For other resources, destination port might be derived from the referent resource or this field. |
 
-### .spec.rules[].backendRefs[].filters[].requestMirror.fraction {id="_specrulesbackendrefsfiltersrequestmirrorfraction"}
+### .spec.rules[].backendRefs[].filters[].requestMirror.fraction {id="_spec_rules_backendrefs_filters_requestmirror_fraction"}
 
 Description
 :   Fraction represents the fraction of requests that should be
@@ -561,7 +561,7 @@ Required
 | `denominator` | `integer` |  |
 | `numerator` | `integer` |  |
 
-### .spec.rules[].backendRefs[].filters[].responseHeaderModifier {id="_specrulesbackendrefsfiltersresponseheadermodifier"}
+### .spec.rules[].backendRefs[].filters[].responseHeaderModifier {id="_spec_rules_backendrefs_filters_responseheadermodifier"}
 
 Description
 :   ResponseHeaderModifier defines a schema for a filter that modifies response
@@ -582,7 +582,7 @@ Type
 | `set` | `array` | Set overwrites the request with the given header (name, value) before the action.<br>Input:   GET /foo HTTP/1.1   my-header: foo<br>Config:   set:   - name: "my-header"     value: "bar"<br>Output:   GET /foo HTTP/1.1   my-header: bar |
 | `set[]` | `object` | HTTPHeader represents an HTTP Header name and value as defined by RFC 7230. |
 
-### .spec.rules[].backendRefs[].filters[].responseHeaderModifier.add {id="_specrulesbackendrefsfiltersresponseheadermodifieradd"}
+### .spec.rules[].backendRefs[].filters[].responseHeaderModifier.add {id="_spec_rules_backendrefs_filters_responseheadermodifier_add"}
 
 Description
 :   Add adds the given header(s) (name, value) to the request
@@ -609,7 +609,7 @@ Description
 Type
 :     `array`
 
-### .spec.rules[].backendRefs[].filters[].responseHeaderModifier.add[] {id="_specrulesbackendrefsfiltersresponseheadermodifieradd"}
+### .spec.rules[].backendRefs[].filters[].responseHeaderModifier.add[] {id="_spec_rules_backendrefs_filters_responseheadermodifier_add_2"}
 
 Description
 :   HTTPHeader represents an HTTP Header name and value as defined by RFC 7230.
@@ -628,7 +628,7 @@ Required
 | `name` | `string` | Name is the name of the HTTP Header to be matched. Name matching MUST be case-insensitive. (See https://tools.ietf.org/html/rfc7230#section-3.2).<br>If multiple entries specify equivalent header names, the first entry with an equivalent name MUST be considered for a match. Subsequent entries with an equivalent header name MUST be ignored. Due to the case-insensitivity of header names, "foo" and "Foo" are considered equivalent. |
 | `value` | `string` | Value is the value of HTTP Header to be matched. |
 
-### .spec.rules[].backendRefs[].filters[].responseHeaderModifier.set {id="_specrulesbackendrefsfiltersresponseheadermodifierset"}
+### .spec.rules[].backendRefs[].filters[].responseHeaderModifier.set {id="_spec_rules_backendrefs_filters_responseheadermodifier_set"}
 
 Description
 :   Set overwrites the request with the given header (name, value)
@@ -654,7 +654,7 @@ Description
 Type
 :     `array`
 
-### .spec.rules[].backendRefs[].filters[].responseHeaderModifier.set[] {id="_specrulesbackendrefsfiltersresponseheadermodifierset"}
+### .spec.rules[].backendRefs[].filters[].responseHeaderModifier.set[] {id="_spec_rules_backendrefs_filters_responseheadermodifier_set_2"}
 
 Description
 :   HTTPHeader represents an HTTP Header name and value as defined by RFC 7230.
@@ -673,7 +673,7 @@ Required
 | `name` | `string` | Name is the name of the HTTP Header to be matched. Name matching MUST be case-insensitive. (See https://tools.ietf.org/html/rfc7230#section-3.2).<br>If multiple entries specify equivalent header names, the first entry with an equivalent name MUST be considered for a match. Subsequent entries with an equivalent header name MUST be ignored. Due to the case-insensitivity of header names, "foo" and "Foo" are considered equivalent. |
 | `value` | `string` | Value is the value of HTTP Header to be matched. |
 
-### .spec.rules[].filters {id="_specrulesfilters"}
+### .spec.rules[].filters {id="_spec_rules_filters"}
 
 Description
 :   Filters define the filters that are applied to requests that match
@@ -710,7 +710,7 @@ Description
 Type
 :     `array`
 
-### .spec.rules[].filters[] {id="_specrulesfilters"}
+### .spec.rules[].filters[] {id="_spec_rules_filters_2"}
 
 Description
 :   GRPCRouteFilter defines processing steps that must be completed during the
@@ -736,7 +736,7 @@ Required
 | `responseHeaderModifier` | `object` | ResponseHeaderModifier defines a schema for a filter that modifies response headers.<br>Support: Extended |
 | `type` | `string` | Type identifies the type of filter to apply. As with other API fields, types are classified into three conformance levels:<br>- Core: Filter types and their corresponding configuration defined by   "Support: Core" in this package, e.g. "RequestHeaderModifier". All   implementations supporting GRPCRoute MUST support core filters.<br>- Extended: Filter types and their corresponding configuration defined by   "Support: Extended" in this package, e.g. "RequestMirror". Implementers   are encouraged to support extended filters.<br>- Implementation-specific: Filters that are defined and supported by specific vendors.   In the future, filters showing convergence in behavior across multiple   implementations will be considered for inclusion in extended or core   conformance levels. Filter-specific configuration for such filters   is specified using the ExtensionRef field. `Type` MUST be set to   "ExtensionRef" for custom filters.<br>Implementers are encouraged to define custom implementation types to extend the core API with implementation-specific behavior.<br>If a reference to a custom filter type cannot be resolved, the filter MUST NOT be skipped. Instead, requests that would have been processed by that filter MUST receive a HTTP error response. |
 
-### .spec.rules[].filters[].extensionRef {id="_specrulesfiltersextensionref"}
+### .spec.rules[].filters[].extensionRef {id="_spec_rules_filters_extensionref"}
 
 Description
 :   ExtensionRef is an optional, implementation-specific extension to the
@@ -766,7 +766,7 @@ Required
 | `kind` | `string` | Kind is kind of the referent. For example "HTTPRoute" or "Service". |
 | `name` | `string` | Name is the name of the referent. |
 
-### .spec.rules[].filters[].requestHeaderModifier {id="_specrulesfiltersrequestheadermodifier"}
+### .spec.rules[].filters[].requestHeaderModifier {id="_spec_rules_filters_requestheadermodifier"}
 
 Description
 :   RequestHeaderModifier defines a schema for a filter that modifies request
@@ -787,7 +787,7 @@ Type
 | `set` | `array` | Set overwrites the request with the given header (name, value) before the action.<br>Input:   GET /foo HTTP/1.1   my-header: foo<br>Config:   set:   - name: "my-header"     value: "bar"<br>Output:   GET /foo HTTP/1.1   my-header: bar |
 | `set[]` | `object` | HTTPHeader represents an HTTP Header name and value as defined by RFC 7230. |
 
-### .spec.rules[].filters[].requestHeaderModifier.add {id="_specrulesfiltersrequestheadermodifieradd"}
+### .spec.rules[].filters[].requestHeaderModifier.add {id="_spec_rules_filters_requestheadermodifier_add"}
 
 Description
 :   Add adds the given header(s) (name, value) to the request
@@ -814,7 +814,7 @@ Description
 Type
 :     `array`
 
-### .spec.rules[].filters[].requestHeaderModifier.add[] {id="_specrulesfiltersrequestheadermodifieradd"}
+### .spec.rules[].filters[].requestHeaderModifier.add[] {id="_spec_rules_filters_requestheadermodifier_add_2"}
 
 Description
 :   HTTPHeader represents an HTTP Header name and value as defined by RFC 7230.
@@ -833,7 +833,7 @@ Required
 | `name` | `string` | Name is the name of the HTTP Header to be matched. Name matching MUST be case-insensitive. (See https://tools.ietf.org/html/rfc7230#section-3.2).<br>If multiple entries specify equivalent header names, the first entry with an equivalent name MUST be considered for a match. Subsequent entries with an equivalent header name MUST be ignored. Due to the case-insensitivity of header names, "foo" and "Foo" are considered equivalent. |
 | `value` | `string` | Value is the value of HTTP Header to be matched. |
 
-### .spec.rules[].filters[].requestHeaderModifier.set {id="_specrulesfiltersrequestheadermodifierset"}
+### .spec.rules[].filters[].requestHeaderModifier.set {id="_spec_rules_filters_requestheadermodifier_set"}
 
 Description
 :   Set overwrites the request with the given header (name, value)
@@ -859,7 +859,7 @@ Description
 Type
 :     `array`
 
-### .spec.rules[].filters[].requestHeaderModifier.set[] {id="_specrulesfiltersrequestheadermodifierset"}
+### .spec.rules[].filters[].requestHeaderModifier.set[] {id="_spec_rules_filters_requestheadermodifier_set_2"}
 
 Description
 :   HTTPHeader represents an HTTP Header name and value as defined by RFC 7230.
@@ -878,7 +878,7 @@ Required
 | `name` | `string` | Name is the name of the HTTP Header to be matched. Name matching MUST be case-insensitive. (See https://tools.ietf.org/html/rfc7230#section-3.2).<br>If multiple entries specify equivalent header names, the first entry with an equivalent name MUST be considered for a match. Subsequent entries with an equivalent header name MUST be ignored. Due to the case-insensitivity of header names, "foo" and "Foo" are considered equivalent. |
 | `value` | `string` | Value is the value of HTTP Header to be matched. |
 
-### .spec.rules[].filters[].requestMirror {id="_specrulesfiltersrequestmirror"}
+### .spec.rules[].filters[].requestMirror {id="_spec_rules_filters_requestmirror"}
 
 Description
 :   RequestMirror defines a schema for a filter that mirrors requests.
@@ -907,7 +907,7 @@ Required
 | `fraction` | `object` | Fraction represents the fraction of requests that should be mirrored to BackendRef.<br>Only one of Fraction or Percent may be specified. If neither field is specified, 100% of requests will be mirrored. |
 | `percent` | `integer` | Percent represents the percentage of requests that should be mirrored to BackendRef. Its minimum value is 0 (indicating 0% of requests) and its maximum value is 100 (indicating 100% of requests).<br>Only one of Fraction or Percent may be specified. If neither field is specified, 100% of requests will be mirrored. |
 
-### .spec.rules[].filters[].requestMirror.backendRef {id="_specrulesfiltersrequestmirrorbackendref"}
+### .spec.rules[].filters[].requestMirror.backendRef {id="_spec_rules_filters_requestmirror_backendref"}
 
 Description
 :   BackendRef references a resource where mirrored requests are sent.
@@ -953,10 +953,10 @@ Required
 | `group` | `string` | Group is the group of the referent. For example, "gateway.networking.k8s.io". When unspecified or empty string, core API group is inferred. |
 | `kind` | `string` | Kind is the Kubernetes resource kind of the referent. For example "Service".<br>Defaults to "Service" when not specified.<br>ExternalName services can refer to CNAME DNS records that may live outside of the cluster and as such are difficult to reason about in terms of conformance. They also may not be safe to forward to (see CVE-2021-25740 for more information). Implementations SHOULD NOT support ExternalName Services.<br>Support: Core (Services with a type other than ExternalName)<br>Support: Implementation-specific (Services with type ExternalName) |
 | `name` | `string` | Name is the name of the referent. |
-| `namespace` | `string` | Namespace is the namespace of the backend. When unspecified, the local namespace is inferred.<br>Note that when a namespace different than the local namespace is specified, a ReferenceGrant object is required in the referent namespace to allow that namespace’s owner to accept the reference. See the ReferenceGrant documentation for details.<br>Support: Core |
+| `namespace` | `string` | Namespace is the namespace of the backend. When unspecified, the local namespace is inferred.<br>Note that when a namespace different than the local namespace is specified, a ReferenceGrant object is required in the referent namespace to allow that namespace's owner to accept the reference. See the ReferenceGrant documentation for details.<br>Support: Core |
 | `port` | `integer` | Port specifies the destination port number to use for this resource. Port is required when the referent is a Kubernetes Service. In this case, the port number is the service port number, not the target port. For other resources, destination port might be derived from the referent resource or this field. |
 
-### .spec.rules[].filters[].requestMirror.fraction {id="_specrulesfiltersrequestmirrorfraction"}
+### .spec.rules[].filters[].requestMirror.fraction {id="_spec_rules_filters_requestmirror_fraction"}
 
 Description
 :   Fraction represents the fraction of requests that should be
@@ -979,7 +979,7 @@ Required
 | `denominator` | `integer` |  |
 | `numerator` | `integer` |  |
 
-### .spec.rules[].filters[].responseHeaderModifier {id="_specrulesfiltersresponseheadermodifier"}
+### .spec.rules[].filters[].responseHeaderModifier {id="_spec_rules_filters_responseheadermodifier"}
 
 Description
 :   ResponseHeaderModifier defines a schema for a filter that modifies response
@@ -1000,7 +1000,7 @@ Type
 | `set` | `array` | Set overwrites the request with the given header (name, value) before the action.<br>Input:   GET /foo HTTP/1.1   my-header: foo<br>Config:   set:   - name: "my-header"     value: "bar"<br>Output:   GET /foo HTTP/1.1   my-header: bar |
 | `set[]` | `object` | HTTPHeader represents an HTTP Header name and value as defined by RFC 7230. |
 
-### .spec.rules[].filters[].responseHeaderModifier.add {id="_specrulesfiltersresponseheadermodifieradd"}
+### .spec.rules[].filters[].responseHeaderModifier.add {id="_spec_rules_filters_responseheadermodifier_add"}
 
 Description
 :   Add adds the given header(s) (name, value) to the request
@@ -1027,7 +1027,7 @@ Description
 Type
 :     `array`
 
-### .spec.rules[].filters[].responseHeaderModifier.add[] {id="_specrulesfiltersresponseheadermodifieradd"}
+### .spec.rules[].filters[].responseHeaderModifier.add[] {id="_spec_rules_filters_responseheadermodifier_add_2"}
 
 Description
 :   HTTPHeader represents an HTTP Header name and value as defined by RFC 7230.
@@ -1046,7 +1046,7 @@ Required
 | `name` | `string` | Name is the name of the HTTP Header to be matched. Name matching MUST be case-insensitive. (See https://tools.ietf.org/html/rfc7230#section-3.2).<br>If multiple entries specify equivalent header names, the first entry with an equivalent name MUST be considered for a match. Subsequent entries with an equivalent header name MUST be ignored. Due to the case-insensitivity of header names, "foo" and "Foo" are considered equivalent. |
 | `value` | `string` | Value is the value of HTTP Header to be matched. |
 
-### .spec.rules[].filters[].responseHeaderModifier.set {id="_specrulesfiltersresponseheadermodifierset"}
+### .spec.rules[].filters[].responseHeaderModifier.set {id="_spec_rules_filters_responseheadermodifier_set"}
 
 Description
 :   Set overwrites the request with the given header (name, value)
@@ -1072,7 +1072,7 @@ Description
 Type
 :     `array`
 
-### .spec.rules[].filters[].responseHeaderModifier.set[] {id="_specrulesfiltersresponseheadermodifierset"}
+### .spec.rules[].filters[].responseHeaderModifier.set[] {id="_spec_rules_filters_responseheadermodifier_set_2"}
 
 Description
 :   HTTPHeader represents an HTTP Header name and value as defined by RFC 7230.
@@ -1091,7 +1091,7 @@ Required
 | `name` | `string` | Name is the name of the HTTP Header to be matched. Name matching MUST be case-insensitive. (See https://tools.ietf.org/html/rfc7230#section-3.2).<br>If multiple entries specify equivalent header names, the first entry with an equivalent name MUST be considered for a match. Subsequent entries with an equivalent header name MUST be ignored. Due to the case-insensitivity of header names, "foo" and "Foo" are considered equivalent. |
 | `value` | `string` | Value is the value of HTTP Header to be matched. |
 
-### .spec.rules[].matches {id="_specrulesmatches"}
+### .spec.rules[].matches {id="_spec_rules_matches"}
 
 Description
 :   Matches define conditions used for matching the rule against incoming
@@ -1154,7 +1154,7 @@ Description
 Type
 :     `array`
 
-### .spec.rules[].matches[] {id="_specrulesmatches"}
+### .spec.rules[].matches[] {id="_spec_rules_matches_2"}
 
 Description
 :   GRPCRouteMatch defines the predicate used to match requests to a given
@@ -1184,7 +1184,7 @@ Type
 | `headers[]` | `object` | GRPCHeaderMatch describes how to select a gRPC route by matching gRPC request headers. |
 | `method` | `object` | Method specifies a gRPC request service/method matcher. If this field is not specified, all services and methods will match. |
 
-### .spec.rules[].matches[].headers {id="_specrulesmatchesheaders"}
+### .spec.rules[].matches[].headers {id="_spec_rules_matches_headers"}
 
 Description
 :   Headers specifies gRPC request header matchers. Multiple match values are
@@ -1195,7 +1195,7 @@ Description
 Type
 :     `array`
 
-### .spec.rules[].matches[].headers[] {id="_specrulesmatchesheaders"}
+### .spec.rules[].matches[].headers[] {id="_spec_rules_matches_headers_2"}
 
 Description
 :   GRPCHeaderMatch describes how to select a gRPC route by matching gRPC request
@@ -1216,7 +1216,7 @@ Required
 | `type` | `string` | Type specifies how to match against the value of the header. |
 | `value` | `string` | Value is the value of the gRPC Header to be matched. |
 
-### .spec.rules[].matches[].method {id="_specrulesmatchesmethod"}
+### .spec.rules[].matches[].method {id="_spec_rules_matches_method"}
 
 Description
 :   Method specifies a gRPC request service/method matcher. If this field is
@@ -1250,7 +1250,7 @@ Required
 | `parents` | `array` | Parents is a list of parent resources (usually Gateways) that are associated with the route, and the status of the route with respect to each parent. When this route attaches to a parent, the controller that manages the parent must add an entry to this list when the controller first sees the route and should update the entry as appropriate when the route or gateway is modified.<br>Note that parent references that cannot be resolved by an implementation of this API will not be added to this list. Implementations of this API can only populate Route status for the Gateways/parent resources they are responsible for.<br>A maximum of 32 Gateways will be represented in this list. An empty list means the route has not been attached to any Gateway. |
 | `parents[]` | `object` | RouteParentStatus describes the status of a route with respect to an associated Parent. |
 
-### .status.parents {id="_statusparents"}
+### .status.parents {id="_status_parents"}
 
 Description
 :   Parents is a list of parent resources (usually Gateways) that are
@@ -1274,7 +1274,7 @@ Description
 Type
 :     `array`
 
-### .status.parents[] {id="_statusparents"}
+### .status.parents[] {id="_status_parents_2"}
 
 Description
 :   RouteParentStatus describes the status of a route with respect to an
@@ -1292,27 +1292,27 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `conditions` | `array` | Conditions describes the status of the route with respect to the Gateway. Note that the route’s availability is also subject to the Gateway’s own status conditions and listener status.<br>If the Route’s ParentRef specifies an existing Gateway that supports Routes of this kind AND that Gateway’s controller has sufficient access, then that Gateway’s controller MUST set the "Accepted" condition on the Route, to indicate whether the route has been accepted or rejected by the Gateway, and why.<br>A Route MUST be considered "Accepted" if at least one of the Route’s rules is implemented by the Gateway.<br>There are a number of cases where the "Accepted" condition may not be set due to lack of controller visibility, that includes when:<br>* The Route refers to a nonexistent parent. * The Route is of a type that the controller does not support. * The Route is in a namespace the controller does not have access to. |
+| `conditions` | `array` | Conditions describes the status of the route with respect to the Gateway. Note that the route's availability is also subject to the Gateway's own status conditions and listener status.<br>If the Route's ParentRef specifies an existing Gateway that supports Routes of this kind AND that Gateway's controller has sufficient access, then that Gateway's controller MUST set the "Accepted" condition on the Route, to indicate whether the route has been accepted or rejected by the Gateway, and why.<br>A Route MUST be considered "Accepted" if at least one of the Route's rules is implemented by the Gateway.<br>There are a number of cases where the "Accepted" condition may not be set due to lack of controller visibility, that includes when:<br>* The Route refers to a nonexistent parent. * The Route is of a type that the controller does not support. * The Route is in a namespace the controller does not have access to. |
 | `conditions[]` | `object` | Condition contains details for one aspect of the current state of this API Resource. |
 | `controllerName` | `string` | ControllerName is a domain/path string that indicates the name of the controller that wrote this status. This corresponds with the controllerName field on GatewayClass.<br>Example: "example.net/gateway-controller".<br>The format of this field is DOMAIN "/" PATH, where DOMAIN and PATH are valid Kubernetes names (https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names).<br>Controllers MUST populate this field when writing status. Controllers should ensure that entries to status populated with their ControllerName are cleaned up when they are no longer necessary. |
 | `parentRef` | `object` | ParentRef corresponds with a ParentRef in the spec that this RouteParentStatus struct describes the status of. |
 
-### .status.parents[].conditions {id="_statusparentsconditions"}
+### .status.parents[].conditions {id="_status_parents_conditions"}
 
 Description
 :   Conditions describes the status of the route with respect to the Gateway.
-    Note that the route’s availability is also subject to the Gateway’s own
+    Note that the route's availability is also subject to the Gateway's own
     status conditions and listener status.
 
 
-    If the Route’s ParentRef specifies an existing Gateway that supports
-    Routes of this kind AND that Gateway’s controller has sufficient access,
-    then that Gateway’s controller MUST set the "Accepted" condition on the
+    If the Route's ParentRef specifies an existing Gateway that supports
+    Routes of this kind AND that Gateway's controller has sufficient access,
+    then that Gateway's controller MUST set the "Accepted" condition on the
     Route, to indicate whether the route has been accepted or rejected by the
     Gateway, and why.
 
 
-    A Route MUST be considered "Accepted" if at least one of the Route’s
+    A Route MUST be considered "Accepted" if at least one of the Route's
     rules is implemented by the Gateway.
 
 
@@ -1327,7 +1327,7 @@ Description
 Type
 :     `array`
 
-### .status.parents[].conditions[] {id="_statusparentsconditions"}
+### .status.parents[].conditions[] {id="_status_parents_conditions_2"}
 
 Description
 :   Condition contains details for one aspect of the current state of this API Resource.
@@ -1349,11 +1349,11 @@ Required
 | `lastTransitionTime` | `string` | lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable. |
 | `message` | `string` | message is a human readable message indicating details about the transition. This may be an empty string. |
 | `observedGeneration` | `integer` | observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. |
-| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition’s last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
+| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.parents[].parentRef {id="_statusparentsparentref"}
+### .status.parents[].parentRef {id="_status_parents_parentref"}
 
 Description
 :   ParentRef corresponds with a ParentRef in the spec that this
@@ -1373,7 +1373,7 @@ Required
 | `kind` | `string` | Kind is kind of the referent.<br>There are two kinds of parent resources with "Core" support:<br>* Gateway (Gateway conformance profile) * Service (Mesh conformance profile, ClusterIP Services only)<br>Support for other resources is Implementation-Specific. |
 | `name` | `string` | Name is the name of the referent.<br>Support: Core |
 | `namespace` | `string` | Namespace is the namespace of the referent. When unspecified, this refers to the local namespace of the Route.<br>Note that there are specific rules for ParentRefs which cross namespace boundaries. Cross-namespace references are only valid if they are explicitly allowed by something in the namespace they are referring to. For example: Gateway has the AllowedRoutes field, and ReferenceGrant provides a generic way to enable any other kind of cross-namespace reference.<br>Support: Core |
-| `port` | `integer` | Port is the network port this Route targets. It can be interpreted differently based on the type of parent resource.<br>When the parent resource is a Gateway, this targets all listeners listening on the specified port that also support this kind of Route(and select this Route). It’s not recommended to set `Port` unless the networking behaviors specified in a Route must apply to a specific port as opposed to a listener(s) whose port(s) may be changed. When both Port and SectionName are specified, the name and port of the selected listener must match both specified values.<br>Implementations MAY choose to support other parent resources. Implementations supporting other types of parent resources MUST clearly document how/if Port is interpreted.<br>For the purpose of status, an attachment is considered successful as long as the parent resource accepts it partially. For example, Gateway listeners can restrict which Routes can attach to them by Route kind, namespace, or hostname. If 1 of 2 Gateway listeners accept attachment from the referencing Route, the Route MUST be considered successfully attached. If no Gateway listeners accept attachment from this Route, the Route MUST be considered detached from the Gateway.<br>Support: Extended |
+| `port` | `integer` | Port is the network port this Route targets. It can be interpreted differently based on the type of parent resource.<br>When the parent resource is a Gateway, this targets all listeners listening on the specified port that also support this kind of Route(and select this Route). It's not recommended to set `Port` unless the networking behaviors specified in a Route must apply to a specific port as opposed to a listener(s) whose port(s) may be changed. When both Port and SectionName are specified, the name and port of the selected listener must match both specified values.<br>Implementations MAY choose to support other parent resources. Implementations supporting other types of parent resources MUST clearly document how/if Port is interpreted.<br>For the purpose of status, an attachment is considered successful as long as the parent resource accepts it partially. For example, Gateway listeners can restrict which Routes can attach to them by Route kind, namespace, or hostname. If 1 of 2 Gateway listeners accept attachment from the referencing Route, the Route MUST be considered successfully attached. If no Gateway listeners accept attachment from this Route, the Route MUST be considered detached from the Gateway.<br>Support: Extended |
 | `sectionName` | `string` | SectionName is the name of a section within the target resource. In the following resources, SectionName is interpreted as the following:<br>* Gateway: Listener name. When both Port (experimental) and SectionName are specified, the name and port of the selected listener must match both specified values. * Service: Port name. When both Port (experimental) and SectionName are specified, the name and port of the selected listener must match both specified values.<br>Implementations MAY choose to support attaching Routes to other resources. If that is the case, they MUST clearly document how SectionName is interpreted.<br>When unspecified (empty string), this will reference the entire resource. For the purpose of status, an attachment is considered successful if at least one section in the parent resource accepts it. For example, Gateway listeners can restrict which Routes can attach to them by Route kind, namespace, or hostname. If 1 of 2 Gateway listeners accept attachment from the referencing Route, the Route MUST be considered successfully attached. If no Gateway listeners accept attachment from this Route, the Route MUST be considered detached from the Gateway.<br>Support: Core |
 
 ## API endpoints {id="_api_endpoints"}
@@ -1396,7 +1396,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified GRPCRoute
     *   `PUT`: replace status of the specified GRPCRoute
 
-### /apis/gateway.networking.k8s.io/v1/grpcroutes {id="_apisgatewaynetworkingk8siov1grpcroutes"}
+### /apis/gateway.networking.k8s.io/v1/grpcroutes {id="_apisgateway_networking_k8s_iov1grpcroutes"}
 
 
 HTTP method
@@ -1413,7 +1413,7 @@ Description
 | 200 - OK | [`GRPCRouteList`](/rest_api/objects/index#io-k8s-networking-gateway-v1-GRPCRouteList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/gateway.networking.k8s.io/v1/namespaces/{{ namespace }}/grpcroutes {id="_apisgatewaynetworkingk8siov1namespaces_namespace_grpcroutes"}
+### /apis/gateway.networking.k8s.io/v1/namespaces/{{ namespace }}/grpcroutes {asciidoc-title="/apis/gateway.networking.k8s.io/v1/namespaces/{{ namespace }}/grpcroutes"}
 
 
 HTTP method
@@ -1475,7 +1475,7 @@ Description
 | 202 - Accepted | [`GRPCRoute`](/rest_api/network_apis/grpcroute-gateway-networking-k8s-io-v1#grpcroute-gateway-networking-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/gateway.networking.k8s.io/v1/namespaces/{{ namespace }}/grpcroutes/{{ name }} {id="_apisgatewaynetworkingk8siov1namespaces_namespace_grpcroutes_name"}
+### /apis/gateway.networking.k8s.io/v1/namespaces/{{ namespace }}/grpcroutes/{{ name }} {asciidoc-title="/apis/gateway.networking.k8s.io/v1/namespaces/{{ namespace }}/grpcroutes/{{ name }}"}
 
 **Global path parameters**
 
@@ -1571,7 +1571,7 @@ Description
 | 201 - Created | [`GRPCRoute`](/rest_api/network_apis/grpcroute-gateway-networking-k8s-io-v1#grpcroute-gateway-networking-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/gateway.networking.k8s.io/v1/namespaces/{{ namespace }}/grpcroutes/{{ name }}/status {id="_apisgatewaynetworkingk8siov1namespaces_namespace_grpcroutes_name_status"}
+### /apis/gateway.networking.k8s.io/v1/namespaces/{{ namespace }}/grpcroutes/{{ name }}/status {asciidoc-title="/apis/gateway.networking.k8s.io/v1/namespaces/{{ namespace }}/grpcroutes/{{ name }}/status"}
 
 **Global path parameters**
 

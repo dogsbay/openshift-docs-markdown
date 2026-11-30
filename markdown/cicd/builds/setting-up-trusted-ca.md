@@ -20,7 +20,7 @@ The procedure requires a cluster administrator to create a `ConfigMap` and add a
 *   The `ConfigMap` must be created in the `openshift-config` namespace.
 *   `domain` is the key in the `ConfigMap` and `value` is the PEM-encoded certificate.
     *   Each CA must be associated with a domain. The domain format is `hostname[..port]`.
-*   The `ConfigMap` name must be set in the `image.config.openshift.io/cluster` cluster scoped configuration resource’s `spec.additionalTrustedCA` field.
+*   The `ConfigMap` name must be set in the `image.config.openshift.io/cluster` cluster scoped configuration resource's `spec.additionalTrustedCA` field.
 
 {% leveloffset +1 %}{% include "./modules/configmap-adding-ca.md" %}{% endleveloffset %}
 

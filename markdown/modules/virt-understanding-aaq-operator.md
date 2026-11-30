@@ -7,7 +7,7 @@ AAQ provides quota enforcement designed for virtualization workloads:
 
 
 Kubernetes ResourceQuota
-:   Measures and enforces resource limits at the pod level. When applied to VMs, it measures the entire VM pod’s resource consumption, including the resources consumed by the hypervisor and the pod infrastructure, which does not reflect actual VM resource allocation.
+:   Measures and enforces resource limits at the pod level. When applied to VMs, it measures the entire VM pod's resource consumption, including the resources consumed by the hypervisor and the pod infrastructure, which does not reflect actual VM resource allocation.
 
 
 Application Aware Quota (AAQ)

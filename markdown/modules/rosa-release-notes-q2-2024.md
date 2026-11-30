@@ -6,7 +6,7 @@ The following items were added during the second quarter of 2024. {._abstract}
 {% if openshift_rosa_hcp %}
 
 Approve additional principals for {{ product_title }} clusters
-:   You can approve additional user-roles to connect to your cluster’s private API server endpoint. For more information, see [Additional principals on your {{ product_title }} cluster](https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/4/html-single/install_clusters/index#rosa-additional-principals-overview_rosa-hcp-aws-private-creating-cluster).
+:   You can approve additional user-roles to connect to your cluster's private API server endpoint. For more information, see [Additional principals on your {{ product_title }} cluster](https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/4/html-single/install_clusters/index#rosa-additional-principals-overview_rosa-hcp-aws-private-creating-cluster).
 {% endif %}
 
 

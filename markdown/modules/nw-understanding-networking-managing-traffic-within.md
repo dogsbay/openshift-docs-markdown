@@ -13,4 +13,4 @@ Service discovery with DNS
 
 :   Pods need a reliable way to find each other because pod IP addresses are ephemeral. {{ product_title }} uses `CoreDNS`, a built-in DNS server, to provide this service discovery.
 
-    Every service you create automatically receives a stable DNS name. A pod can use this DNS name to connect to the service. The DNS system resolves the name to the service’s stable `ClusterIP` address. This process ensures reliable communication even when individual pod IPs change.
+    Every service you create automatically receives a stable DNS name. A pod can use this DNS name to connect to the service. The DNS system resolves the name to the service's stable `ClusterIP` address. This process ensures reliable communication even when individual pod IPs change.

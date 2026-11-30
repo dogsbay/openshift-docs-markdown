@@ -12,8 +12,8 @@ You can create a hosted cluster on non-bare-metal agent machines by using the {{
 
 1.  Open the {{ product_title }} web console and log in by entering your administrator credentials.
 1.  In the console header, select **All Clusters**.
-1.  Click **Infrastructure → Clusters**.
-1.  Click **Create cluster  Host inventory → Hosted control plane**.
+1.  Click **Infrastructure -> Clusters**.
+1.  Click **Create cluster  Host inventory -> Hosted control plane**.
 
     The **Create cluster** page is displayed.
 1.  On the **Create cluster** page, follow the prompts to enter details about the cluster, node pools, networking, and automation.

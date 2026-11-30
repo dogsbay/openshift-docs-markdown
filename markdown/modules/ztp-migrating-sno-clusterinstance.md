@@ -68,7 +68,7 @@ Migrate a {{ sno }} cluster from using a `SiteConfig` CR to a `ClusterInstance` 
 
     :::note
 
-    After you commit the changes, the original Argo CD application reports an `OutOfSync` sync status because the Argo CD application still attempts to monitor the status of the taget cluster’s resources. However, because the sync policy is set to `prune=false`, the Argo CD application does not delete any resources.
+    After you commit the changes, the original Argo CD application reports an `OutOfSync` sync status because the Argo CD application still attempts to monitor the status of the taget cluster's resources. However, because the sync policy is set to `prune=false`, the Argo CD application does not delete any resources.
     
     :::
 
@@ -140,7 +140,7 @@ Migrate a {{ sno }} cluster from using a `SiteConfig` CR to a `ClusterInstance` 
 
             The `ClusterInstance` CR requires the extra manifests to be defined in a `ConfigMap` resource. 
 
-            To meet this requirement, the `siteconfig-converter` tool generates a `kustomization.yaml` snippet. The generated snippet uses Kustomize’s `configMapGenerator` to automatically package your manifest files into the required `ConfigMap` resource. You must merge this snippet into your original `kustomization.yaml` file to ensure that the `ConfigMap` resource is created and managed alongside your other cluster resources.
+            To meet this requirement, the `siteconfig-converter` tool generates a `kustomization.yaml` snippet. The generated snippet uses Kustomize's `configMapGenerator` to automatically package your manifest files into the required `ConfigMap` resource. You must merge this snippet into your original `kustomization.yaml` file to ensure that the `ConfigMap` resource is created and managed alongside your other cluster resources.
             
             :::
 

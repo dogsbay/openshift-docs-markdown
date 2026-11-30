@@ -13,12 +13,12 @@ Starting with {{ OCP }} 4.14, the Custom Domain Operator is deprecated. To manag
 :::
 
 
-To use a custom hostname for a route, you must update your DNS provider by creating a canonical name (CNAME) record. Your CNAME record should map the {{ OCP_short }} canonical router hostname to your custom domain. The {{ OCP_short }} canonical router hostname is shown on the _Route Details_ page after a route is created. Alternatively, a wildcard CNAME record can be created once to route all subdomains for a given hostname to the cluster’s router.
+To use a custom hostname for a route, you must update your DNS provider by creating a canonical name (CNAME) record. Your CNAME record should map the {{ OCP_short }} canonical router hostname to your custom domain. The {{ OCP_short }} canonical router hostname is shown on the _Route Details_ page after a route is created. Alternatively, a wildcard CNAME record can be created once to route all subdomains for a given hostname to the cluster's router.
 
 ## Domain validated certificates {id="rosa-sdpolicy-validated-certificates_{{ context }}"}
 {{ product_title }} includes Transport Layer Security (TLS) certificates needed for both internal and external services on the cluster. For external routes, there are two separate TLS wildcard certificates that are provided and installed on each cluster: one is for the web console and route default hostnames, and the other is for the Application Programming Interface (API) endpoint.
 
-Let’s Encrypt is the certificate authority used for certificates. Routes within the cluster, such as the internal API endpoint, use TLS certificates signed by the cluster’s built-in certificate authority and require the CA bundle available in every pod for trusting the TLS certificate. For more information, see "Accessing the Kubernetes API from a Pod" in the _Additional resources_.
+Let's Encrypt is the certificate authority used for certificates. Routes within the cluster, such as the internal API endpoint, use TLS certificates signed by the cluster's built-in certificate authority and require the CA bundle available in every pod for trusting the TLS certificate. For more information, see "Accessing the Kubernetes API from a Pod" in the _Additional resources_.
 
 ## Custom certificate authorities for builds {id="rosa-sdpolicy-custom-certificates_{{ context }}"}
 {{ product_title }} supports the use of custom certificate authorities to be trusted by builds when pulling images from an image registry.

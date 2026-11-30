@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | HostUpdatePolicySpec defines the desired state of HostUpdatePolicy. |
 | `status` | `object` | HostUpdatePolicyStatus defines the observed state of HostUpdatePolicy. |
 
@@ -64,7 +64,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update the specified HostUpdatePolicy
     *   `PUT`: replace the specified HostUpdatePolicy
 
-### /apis/metal3.io/v1alpha1/hostupdatepolicies {id="_apismetal3iov1alpha1hostupdatepolicies"}
+### /apis/metal3.io/v1alpha1/hostupdatepolicies {id="_apismetal3_iov1alpha1hostupdatepolicies"}
 
 
 HTTP method
@@ -81,7 +81,7 @@ Description
 | 200 - OK | [`HostUpdatePolicyList`](/rest_api/objects/index#io-metal3-v1alpha1-HostUpdatePolicyList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/hostupdatepolicies {id="_apismetal3iov1alpha1namespaces_namespace_hostupdatepolicies"}
+### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/hostupdatepolicies {asciidoc-title="/apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/hostupdatepolicies"}
 
 
 HTTP method
@@ -143,7 +143,7 @@ Description
 | 202 - Accepted | [`HostUpdatePolicy`](/rest_api/provisioning_apis/hostupdatepolicy-metal3-io-v1alpha1#hostupdatepolicy-metal3-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/hostupdatepolicies/{{ name }} {id="_apismetal3iov1alpha1namespaces_namespace_hostupdatepolicies_name"}
+### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/hostupdatepolicies/{{ name }} {asciidoc-title="/apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/hostupdatepolicies/{{ name }}"}
 
 **Global path parameters**
 

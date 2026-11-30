@@ -22,7 +22,7 @@ You can encrypt the etcd database in either AES-GCM or AES-CBC encryption.
 
 :::note
 
-To migrate your etcd database from one encryption type to the other, you can modify the API server’s `spec.encryption.type` field. Migration of the etcd data to the new encryption type occurs automatically.
+To migrate your etcd database from one encryption type to the other, you can modify the API server's `spec.encryption.type` field. Migration of the etcd data to the new encryption type occurs automatically.
 
 :::
 

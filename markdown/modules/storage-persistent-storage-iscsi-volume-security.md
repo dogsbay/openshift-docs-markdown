@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "REFERENCE" %}
 # iSCSI volume security {id="volume-security-iscsi_{{ context }}"}
 
-For security purposes, when you can request storage with a `PersistentVolumeClaim` object, the claim lives in the user’s namespace only and can only be referenced by a pod within that same namespace. Any attempt to access a persistent volume claim across a namespace causes the pod to fail. {._abstract}
+For security purposes, when you can request storage with a `PersistentVolumeClaim` object, the claim lives in the user's namespace only and can only be referenced by a pod within that same namespace. Any attempt to access a persistent volume claim across a namespace causes the pod to fail. {._abstract}
 
 Each iSCSI LUN must be accessible by all nodes in the cluster.
 

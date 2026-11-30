@@ -9,7 +9,7 @@ You can dynamically add YAML examples to any Kubernetes resources at any time. {
 
 **Procedure**
 
-1.  From **Administration** → **Custom Resource Definitions**, click **ConsoleYAMLSample**.
+1.  From **Administration** -> **Custom Resource Definitions**, click **ConsoleYAMLSample**.
 1.  Click **YAML** and edit the file:
     ```yaml
     apiVersion: console.openshift.io/v1
@@ -42,5 +42,5 @@ You can dynamically add YAML examples to any Kubernetes resources at any time. {
               restartPolicy: Never
     ```
 
-    Use `spec.snippet` to indicate that the YAML sample is not the full YAML resource definition, but a fragment that can be inserted into the existing YAML document at the user’s cursor.
+    Use `spec.snippet` to indicate that the YAML sample is not the full YAML resource definition, but a fragment that can be inserted into the existing YAML document at the user's cursor.
 1.  Click **Save**.

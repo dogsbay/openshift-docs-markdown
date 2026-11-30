@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Set tuning parameters for etcd {id="etcd-tuning-parameters_{{ context }}"}
 
-Configure the control plane hardware speed setting for etcd to match your environment’s latency. {._abstract}
+Configure the control plane hardware speed setting for etcd to match your environment's latency. {._abstract}
 
 You can set the control plane hardware speed to `"Standard"` or `"Slower"`, or use the default, which is `""`.
 

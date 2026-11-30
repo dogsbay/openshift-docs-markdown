@@ -28,7 +28,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec holds user-settable values for the proxy configuration |
 | `status` | `object` | status holds observed values from the cluster. They may not be overridden. |
 
@@ -49,7 +49,7 @@ Type
 | `readinessEndpoints` | `array (string)` | readinessEndpoints is a list of endpoints used to verify readiness of the proxy. |
 | `trustedCA` | `object` | trustedCA is a reference to a ConfigMap containing a CA certificate bundle. The trustedCA field should only be consumed by a proxy validator. The validator is responsible for reading the certificate bundle from the required key "ca-bundle.crt", merging it with the system default trust bundle, and writing the merged trust bundle to a ConfigMap named "trusted-ca-bundle" in the "openshift-config-managed" namespace. Clients that expect to make proxy connections must use the trusted-ca-bundle for all HTTPS requests to the proxy, and may use the trusted-ca-bundle for non-proxy HTTPS requests as well.<br>The namespace for the ConfigMap referenced by trustedCA is "openshift-config". Here is an example ConfigMap (in yaml):<br>apiVersion: v1 kind: ConfigMap metadata:  name: user-ca-bundle  namespace: openshift-config  data:    ca-bundle.crt: \|      -----BEGIN CERTIFICATE-----      Custom CA certificate bundle.      -----END CERTIFICATE----- |
 
-### .spec.trustedCA {id="_spectrustedca"}
+### .spec.trustedCA {id="_spec_trustedca"}
 
 Description
 :   trustedCA is a reference to a ConfigMap containing a CA certificate bundle.
@@ -123,7 +123,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified Proxy
     *   `PUT`: replace status of the specified Proxy
 
-### /apis/config.openshift.io/v1/proxies {id="_apisconfigopenshiftiov1proxies"}
+### /apis/config.openshift.io/v1/proxies {id="_apisconfig_openshift_iov1proxies"}
 
 
 HTTP method
@@ -185,7 +185,7 @@ Description
 | 202 - Accepted | [`Proxy`](/rest_api/config_apis/proxy-config-openshift-io-v1#proxy-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/proxies/{{ name }} {id="_apisconfigopenshiftiov1proxies_name"}
+### /apis/config.openshift.io/v1/proxies/{{ name }} {asciidoc-title="/apis/config.openshift.io/v1/proxies/{{ name }}"}
 
 **Global path parameters**
 
@@ -281,7 +281,7 @@ Description
 | 201 - Created | [`Proxy`](/rest_api/config_apis/proxy-config-openshift-io-v1#proxy-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/proxies/{{ name }}/status {id="_apisconfigopenshiftiov1proxies_name_status"}
+### /apis/config.openshift.io/v1/proxies/{{ name }}/status {asciidoc-title="/apis/config.openshift.io/v1/proxies/{{ name }}/status"}
 
 **Global path parameters**
 

@@ -21,7 +21,7 @@ Resource Manager (ARM) template. {._abstract}
 
 :::note
 
-By default, Microsoft {{ cp }} places control plane machines and compute machines in a pre-set availability zone. You can manually set an availability zone for a compute node or control plane node. To do this, modify a vendor’s Azure Resource Manager (ARM) template by specifying each of your availability zones in the `zones` parameter of the virtual machine resource.
+By default, Microsoft {{ cp }} places control plane machines and compute machines in a pre-set availability zone. You can manually set an availability zone for a compute node or control plane node. To do this, modify a vendor's Azure Resource Manager (ARM) template by specifying each of your availability zones in the `zones` parameter of the virtual machine resource.
 
 :::
 
@@ -36,7 +36,7 @@ If you do not use the provided ARM template to create your control plane machine
 **Procedure**
 
 1.  Copy the template from the **ARM template for control plane machines**
-section of this topic and save it as `05_masters.json` in your cluster’s installation directory.
+section of this topic and save it as `05_masters.json` in your cluster's installation directory.
 This template describes the control plane machines that your cluster requires.
 1.  Export the following variable needed by the control plane machine deployment:
     ```terminal
@@ -58,7 +58,7 @@ This template describes the control plane machines that your cluster requires.
     :   Specifies the Ignition content for the control plane nodes.
 
     `baseName`
-    :   Specifies the base name to be used in resource names; this is usually the cluster’s infrastructure ID.
+    :   Specifies the base name to be used in resource names; this is usually the cluster's infrastructure ID.
 
     `masterVMSize`
     :   Specifies the size of the Control Plane VM. Use a VM size compatible with your specified architecture. If this value is not defined, the default value from the template is set. This parameter is optional.
@@ -78,7 +78,7 @@ This template describes the control plane machines that your cluster requires.
     :   Specifies the Ignition content for the control plane nodes (also known as the master nodes).
 
     `baseName`
-    :   Specifies the base name to be used in resource names; this is usually the cluster’s infrastructure ID.
+    :   Specifies the base name to be used in resource names; this is usually the cluster's infrastructure ID.
 
     `diagnosticsStorageAccountName`
     :   Specifies the name of the storage account for your cluster.

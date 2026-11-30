@@ -20,12 +20,12 @@ When deploying your cluster using {{ cluster_manager }}, you must select the cor
     ![rosa-deploy-ui-hcp-20](/images/rosa-deploy-ui-hcp-20.png)
 1.  In the next step **Accounts and roles**, specify the infrastructure AWS account, into which the {{ product_title }} cluster is deployed and where the resources are consumed and managed.
     ![rosa-ui-account-21](/images/rosa-ui-account-21.png)
-    *   Click the **How to associate a new AWS account**, if you don’t see the account into which you want to deploy the {{ product_title }} cluster for detailed information on how to create or link account roles for this association.
+    *   Click the **How to associate a new AWS account**, if you don't see the account into which you want to deploy the {{ product_title }} cluster for detailed information on how to create or link account roles for this association.
     *   The {{ rosa_cli }} is used for this.
     *   If you are using multiple AWS accounts and have their profiles configured for the AWS CLI, you can use the `--profile` selector to specify the AWS profile when working with the {{ rosa_cli }} commands.
 1.  Select the AWS billing account.
     ![rosa-ui-billing-22](/images/rosa-ui-billing-22.png)
-    *   Only AWS accounts that are linked to the user’s logged in Red&#160;Hat account are shown.
+    *   Only AWS accounts that are linked to the user's logged in Red&#160;Hat account are shown.
     *   The specified AWS account is charged for using the {{ product_title }} service.
     *   An indicator shows if the {{ product_title }} contract is enabled or not enabled for a given AWS billing account.
         *   If you select an AWS billing account that shows the _Contract enabled_ label, on-demand consumption rates are charged only after the capacity of your pre-paid contract is consumed.

@@ -159,6 +159,6 @@ Special case headers
 | `proxy` | No | The `proxy` HTTP request header can be used to exploit vulnerable CGI applications by injecting the header value into the `HTTP_PROXY` environment variable. The `proxy` HTTP request header is also non-standard and prone to error during configuration. | No |
 | `host` | Yes | When the `host` HTTP request header is set using the `IngressController` CR, HAProxy can fail when looking up the correct route. | No |
 | `strict-transport-security` | No | The `strict-transport-security` HTTP response header is already handled using route annotations and does not need a separate implementation. | Yes: the `haproxy.router.openshift.io/hsts_header` route annotation |
-| `cookie` and `set-cookie` | No | The cookies that HAProxy sets are used for session tracking to map client connections to particular back-end servers. Allowing these headers to be set could interfere with HAProxy’s session affinity and restrict HAProxy’s ownership of a cookie. | Yes:<br>* the `haproxy.router.openshift.io/disable_cookie` route annotation * the `haproxy.router.openshift.io/cookie_name` route annotation |
+| `cookie` and `set-cookie` | No | The cookies that HAProxy sets are used for session tracking to map client connections to particular back-end servers. Allowing these headers to be set could interfere with HAProxy's session affinity and restrict HAProxy's ownership of a cookie. | Yes:<br>* the `haproxy.router.openshift.io/disable_cookie` route annotation * the `haproxy.router.openshift.io/cookie_name` route annotation |
 
 {% endif %}

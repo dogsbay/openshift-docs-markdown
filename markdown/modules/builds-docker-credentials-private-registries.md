@@ -68,7 +68,7 @@ Kubernetes provides `Secret` objects, which can be used to store configuration a
     $ oc set build-secret --push bc/sample-build dockerhub
     ```
 
-    You can also link the push secret to the service account used by the build instead of specifying the `pushSecret` field. By default, builds use the `builder` service account. The push secret is automatically added to the build if the secret contains a credential that matches the repository hosting the build’s output image.
+    You can also link the push secret to the service account used by the build instead of specifying the `pushSecret` field. By default, builds use the `builder` service account. The push secret is automatically added to the build if the secret contains a credential that matches the repository hosting the build's output image.
     ```terminal
     $ oc secrets link builder dockerhub
     ```
@@ -95,7 +95,7 @@ Kubernetes provides `Secret` objects, which can be used to store configuration a
     :::
 
 
-    You can also link the pull secret to the service account used by the build instead of specifying the `pullSecret` field. By default, builds use the `builder` service account. The pull secret is automatically added to the build if the secret contains a credential that matches the repository hosting the build’s input image. To link the pull secret to the service account used by the build instead of specifying the `pullSecret` field, enter the following command:
+    You can also link the pull secret to the service account used by the build instead of specifying the `pullSecret` field. By default, builds use the `builder` service account. The pull secret is automatically added to the build if the secret contains a credential that matches the repository hosting the build's input image. To link the pull secret to the service account used by the build instead of specifying the `pullSecret` field, enter the following command:
     ```terminal
     $ oc secrets link builder dockerhub
     ```

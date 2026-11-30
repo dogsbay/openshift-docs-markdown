@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "CONCEPT" %}
 # Tips for optimizing alerting rules for core platform monitoring {id="tips-for-optimizing-alerting-rules-for-core-platform-monitoring_{{ context }}"}
 
-If you customize core platform alerting rules to meet your organization’s specific needs, follow these guidelines to help ensure that the customized rules are efficient and effective.
+If you customize core platform alerting rules to meet your organization's specific needs, follow these guidelines to help ensure that the customized rules are efficient and effective.
 
 *   **Minimize the number of new rules**.
 Create only rules that are essential to your specific requirements.

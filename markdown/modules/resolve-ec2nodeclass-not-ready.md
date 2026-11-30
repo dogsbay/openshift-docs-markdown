@@ -33,7 +33,7 @@ The same resolution process applies for both subnets and security groups.
       --query 'Subnets[?MapPublicIpOnLaunch==`false`].[SubnetId,Tags]' --output table
     ```
 
-    Replace `<vpc_id>` with your cluster’s VPC ID.
+    Replace `<vpc_id>` with your cluster's VPC ID.
 1.  For each private subnet, verify whether the Karpenter discovery tag is present:
     ```terminal
     $ aws ec2 describe-subnets --subnet-ids <subnet_id> \
@@ -55,7 +55,7 @@ The same resolution process applies for both subnets and security groups.
       --query 'SecurityGroups[0].Tags[?Key==`karpenter.sh/discovery`].Value' --output text
     ```
 
-    Replace `<default_sg_id>` with your cluster’s default security group ID.
+    Replace `<default_sg_id>` with your cluster's default security group ID.
 1.  If the discovery tag is missing from the security group, add it:
     ```terminal
     $ aws ec2 create-tags --resources <default_sg_id> \

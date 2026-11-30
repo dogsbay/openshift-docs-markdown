@@ -9,7 +9,7 @@ Note the following information about memory requests and memory limits:
 
 *   **Memory request**
     *   The memory request value, if specified, influences the {{ product_title }} scheduler. The scheduler considers the memory request when scheduling a container to a node, then fences off the requested memory on the chosen node for the use of the container.
-    *   If a node’s memory is exhausted, {{ product_title }} prioritizes evicting its containers whose memory usage most exceeds their memory request. In serious cases of memory exhaustion, the node OOM killer might select and kill a process in a container based on a similar metric.
+    *   If a node's memory is exhausted, {{ product_title }} prioritizes evicting its containers whose memory usage most exceeds their memory request. In serious cases of memory exhaustion, the node OOM killer might select and kill a process in a container based on a similar metric.
     *   The cluster administrator can assign quota or assign default values for the memory request value.
     *   The cluster administrator can override the memory request values that a developer specifies, to manage cluster overcommit.
 *   **Memory limit**

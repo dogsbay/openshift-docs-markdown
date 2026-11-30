@@ -24,7 +24,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | MachineConfigSpec is the spec for MachineConfig |
 
 ### .spec {id="_spec"}
@@ -60,7 +60,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update the specified MachineConfig
     *   `PUT`: replace the specified MachineConfig
 
-### /apis/machineconfiguration.openshift.io/v1/machineconfigs {id="_apismachineconfigurationopenshiftiov1machineconfigs"}
+### /apis/machineconfiguration.openshift.io/v1/machineconfigs {id="_apismachineconfiguration_openshift_iov1machineconfigs"}
 
 
 HTTP method
@@ -122,7 +122,7 @@ Description
 | 202 - Accepted | [`MachineConfig`](/rest_api/machine_apis/machineconfig-machineconfiguration-openshift-io-v1#machineconfig-machineconfiguration-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machineconfiguration.openshift.io/v1/machineconfigs/{{ name }} {id="_apismachineconfigurationopenshiftiov1machineconfigs_name"}
+### /apis/machineconfiguration.openshift.io/v1/machineconfigs/{{ name }} {asciidoc-title="/apis/machineconfiguration.openshift.io/v1/machineconfigs/{{ name }}"}
 
 **Global path parameters**
 

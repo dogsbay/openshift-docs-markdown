@@ -14,10 +14,10 @@ Description
     Kubernetes node which the IP should be assigned to. This CRD is intended to
     be used by the network plugin which manages the cluster network. The spec
     side represents the desired state requested by the network plugin, and the
-    status side represents the current state that this CRD’s controller has
+    status side represents the current state that this CRD's controller has
     executed. No users will have permission to modify it, and if a cluster-admin
     decides to edit it for some reason, their changes will be overwritten the
-    next time the network plugin reconciles the object. Note: the CR’s name
+    next time the network plugin reconciles the object. Note: the CR's name
     must specify the requested private IP address (can be IPv4 or IPv6).
 
 
@@ -37,7 +37,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec is the definition of the desired private IP request. |
 | `status` | `object` | status is the observed status of the desired private IP request. Read-only. |
 
@@ -73,7 +73,7 @@ Required
 | `conditions[]` | `object` | Condition contains details for one aspect of the current state of this API Resource. |
 | `node` | `string` | node is the node name, as specified by the Kubernetes field: node.metadata.name |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   condition is the assignment condition of the private IP and its status
@@ -82,7 +82,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   Condition contains details for one aspect of the current state of this API Resource.
@@ -104,7 +104,7 @@ Required
 | `lastTransitionTime` | `string` | lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable. |
 | `message` | `string` | message is a human readable message indicating details about the transition. This may be an empty string. |
 | `observedGeneration` | `integer` | observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. |
-| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition’s last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
+| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
@@ -126,7 +126,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified CloudPrivateIPConfig
     *   `PUT`: replace status of the specified CloudPrivateIPConfig
 
-### /apis/cloud.network.openshift.io/v1/cloudprivateipconfigs {id="_apiscloudnetworkopenshiftiov1cloudprivateipconfigs"}
+### /apis/cloud.network.openshift.io/v1/cloudprivateipconfigs {id="_apiscloud_network_openshift_iov1cloudprivateipconfigs"}
 
 
 HTTP method
@@ -188,7 +188,7 @@ Description
 | 202 - Accepted | [`CloudPrivateIPConfig`](/rest_api/network_apis/cloudprivateipconfig-cloud-network-openshift-io-v1#cloudprivateipconfig-cloud-network-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/cloud.network.openshift.io/v1/cloudprivateipconfigs/{{ name }} {id="_apiscloudnetworkopenshiftiov1cloudprivateipconfigs_name"}
+### /apis/cloud.network.openshift.io/v1/cloudprivateipconfigs/{{ name }} {asciidoc-title="/apis/cloud.network.openshift.io/v1/cloudprivateipconfigs/{{ name }}"}
 
 **Global path parameters**
 
@@ -284,7 +284,7 @@ Description
 | 201 - Created | [`CloudPrivateIPConfig`](/rest_api/network_apis/cloudprivateipconfig-cloud-network-openshift-io-v1#cloudprivateipconfig-cloud-network-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/cloud.network.openshift.io/v1/cloudprivateipconfigs/{{ name }}/status {id="_apiscloudnetworkopenshiftiov1cloudprivateipconfigs_name_status"}
+### /apis/cloud.network.openshift.io/v1/cloudprivateipconfigs/{{ name }}/status {asciidoc-title="/apis/cloud.network.openshift.io/v1/cloudprivateipconfigs/{{ name }}/status"}
 
 **Global path parameters**
 

@@ -45,7 +45,7 @@ Images not being pruned
     the same `istag`, or by tagging other image. This is not always
     desirable for old release tags.
 
-    Tags having a date or time of a particular image’s build in their names should
+    Tags having a date or time of a particular image's build in their names should
     be avoided, unless the image must be preserved for an undefined amount of time.
     Such tags tend to have just one image in their history, which prevents
     them from ever being pruned.
@@ -73,7 +73,7 @@ Insecure connection to a secured registry
     error: error communicating with registry: [Get https://172.30.30.30:5000/healthz: x509: certificate signed by unknown authority, Get http://172.30.30.30:5000/healthz: malformed HTTP response "\x15\x03\x01\x00\x02\x02"]
     ```
 
-    By default, the certificate authority data stored in the user’s configuration files is used; the same is true for communication with the control plane API.
+    By default, the certificate authority data stored in the user's configuration files is used; the same is true for communication with the control plane API.
 
     Use the `--certificate-authority` option to provide the right certificate authority for the container image registry server.
 

@@ -116,7 +116,7 @@ For more information about the oc-mirror plugin and this use case, see the "Keep
         schema: olm.bundle
         ---
         ```
-    *   To add or update deprecation messages for an Operator, ensure there is a `deprecations.yaml` file in the same directory as the package’s `index.yaml` file. For information on the `deprecations.yaml` file format, see "olm.deprecations schema".
+    *   To add or update deprecation messages for an Operator, ensure there is a `deprecations.yaml` file in the same directory as the package's `index.yaml` file. For information on the `deprecations.yaml` file format, see "olm.deprecations schema".
 1.  Save your changes.
 1.  Validate the catalog:
     ```terminal
@@ -135,8 +135,8 @@ For more information about the oc-mirror plugin and this use case, see the "Keep
 
 **Verification**
 
-1.  In the web console, navigate to the OperatorHub configuration resource in the **Administration** → **Cluster Settings** → **Configuration** page.
+1.  In the web console, navigate to the OperatorHub configuration resource in the **Administration** -> **Cluster Settings** -> **Configuration** page.
 1.  Add the catalog source or update the existing catalog source to use the pull spec for your updated catalog image.
 
     For more information, see "Adding a catalog source to a cluster".
-1.  After the catalog source is in a **READY** state, navigate to the **Ecosystem** → **Software Catalog** page. Select **Operators** under the **Type** heading and check that the changes you made are reflected in the list of Operators.
+1.  After the catalog source is in a **READY** state, navigate to the **Ecosystem** -> **Software Catalog** page. Select **Operators** under the **Type** heading and check that the changes you made are reflected in the list of Operators.

@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "CONCEPT" %}
 # Workload Identity Federation {id="workload-identity-federation-overview_{{ context }}"}
 
-Workload Identity Federation (WIF) is a {{ GCP }} Identity and Access Management (IAM) feature that provides third parties a secure method to access resources on a customer’s cloud account. {._abstract}
+Workload Identity Federation (WIF) is a {{ GCP }} Identity and Access Management (IAM) feature that provides third parties a secure method to access resources on a customer's cloud account. {._abstract}
 
 WIF eliminates the need for service account keys, and is {{ gcp_full }}'s preferred method of credential authentication.
 
@@ -9,9 +9,9 @@ While service account keys can provide powerful access to your {{ gcp_full }} re
 
 The following bulleted items provide a basic overview of the Workload Identity Federation process:
 
-*   The owner of the {{ GCP }} project configures a workload identity pool with an identity provider, allowing {{ product_title }} to  access the project’s associated service accounts using short-lived credentials.
+*   The owner of the {{ GCP }} project configures a workload identity pool with an identity provider, allowing {{ product_title }} to  access the project's associated service accounts using short-lived credentials.
 *   This workload identity pool is configured to authenticate requests using an Identity Provider (IdP) that the user defines.
-*   For applications to get access to cloud resources, they first pass credentials to Google’s Security Token Service (STS). STS uses the specified identity provider to verify the credentials.
+*   For applications to get access to cloud resources, they first pass credentials to Google's Security Token Service (STS). STS uses the specified identity provider to verify the credentials.
 *   Once the credentials are verified, STS returns a temporary access token to the caller, giving the application the ability to impersonate the service account bound to that identity.
 
 Operators also need access to cloud resources. By using WIF instead of service account keys to grant this access, cluster security is further strengthened, as service account keys are no longer stored in the cluster. Instead, operators are given temporary access tokens that impersonate the service accounts. These tokens are short-lived and regularly rotated.

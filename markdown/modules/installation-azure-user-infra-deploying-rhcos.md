@@ -25,7 +25,7 @@ To provision cluster nodes on Microsoft {{ cp }}, you must use a valid {{ op_sys
 **Procedure**
 
 1.  Copy the template from the **ARM template for image storage** section of
-this topic and save it as `02_storage.json` in your cluster’s installation directory. This template
+this topic and save it as `02_storage.json` in your cluster's installation directory. This template
 describes the image storage that your cluster requires.
 1.  Export the {{ op_system }} VHD blob URL as a variable:
     ```terminal
@@ -47,7 +47,7 @@ describes the image storage that your cluster requires.
     :   Specifies the blob URL of the {{ op_system }} VHD to be used to create master and worker machines.
 
     `baseName`
-    :   Specifies the base name to be used in resource names; this is usually the cluster’s infrastructure ID.
+    :   Specifies the base name to be used in resource names; this is usually the cluster's infrastructure ID.
 
     `storageAccount`
     :   Specifies the name of your Azure storage account.

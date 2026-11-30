@@ -28,8 +28,8 @@ Type
 | `env` | [`array (EnvVar)`](/rest_api/objects/index#io-k8s-api-core-v1-EnvVar) | env contains additional environment variables you want to pass into a builder container. |
 | `from` | [`ObjectReference`](/rest_api/objects/index#io-k8s-api-core-v1-ObjectReference) | from is the reference to the ImageStreamTag that triggered the build. |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `lastVersion` | `integer` | lastVersion (optional) is the LastVersion of the BuildConfig that was used to generate the build. If the BuildConfig in the generator doesn’t match, a build will not be generated. |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `lastVersion` | `integer` | lastVersion (optional) is the LastVersion of the BuildConfig that was used to generate the build. If the BuildConfig in the generator doesn't match, a build will not be generated. |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `revision` | `object` | SourceRevision is the revision or commit information from the source for the build |
 | `sourceStrategyOptions` | `object` | SourceStrategyOptions contains extra strategy options for Source builds |
 | `triggeredBy` | `array` | triggeredBy describes which triggers started the most recent update to the build configuration and contains information about those triggers. |
@@ -81,7 +81,7 @@ Required
 | `git` | `object` | GitSourceRevision is the commit information from a git source for a build |
 | `type` | `string` | type of the build source, may be one of 'Source', 'Dockerfile', 'Binary', or 'Images' |
 
-### .revision.git {id="_revisiongit"}
+### .revision.git {id="_revision_git"}
 
 Description
 :   GitSourceRevision is the commit information from a git source for a build
@@ -97,7 +97,7 @@ Type
 | `committer` | `object` | SourceControlUser defines the identity of a user of source control |
 | `message` | `string` | message is the description of a specific commit |
 
-### .revision.git.author {id="_revisiongitauthor"}
+### .revision.git.author {id="_revision_git_author"}
 
 Description
 :   SourceControlUser defines the identity of a user of source control
@@ -111,7 +111,7 @@ Type
 | `email` | `string` | email of the source control user |
 | `name` | `string` | name of the source control user |
 
-### .revision.git.committer {id="_revisiongitcommitter"}
+### .revision.git.committer {id="_revision_git_committer"}
 
 Description
 :   SourceControlUser defines the identity of a user of source control
@@ -147,7 +147,7 @@ Description
 Type
 :     `array`
 
-### .triggeredBy[] {id="_triggeredby"}
+### .triggeredBy[] {id="_triggeredby_2"}
 
 Description
 :   BuildTriggerCause holds information about a triggered build. It is used for displaying build trigger data for each build and build configuration in oc describe. It is also used to describe which triggers led to the most recent update in the build configuration.
@@ -165,7 +165,7 @@ Type
 | `imageChangeBuild` | `object` | ImageChangeCause contains information about the image that triggered a build |
 | `message` | `string` | message is used to store a human readable message for why the build was triggered. E.g.: "Manually triggered by user", "Configuration change",etc. |
 
-### .triggeredBy[].bitbucketWebHook {id="_triggeredbybitbucketwebhook"}
+### .triggeredBy[].bitbucketWebHook {id="_triggeredby_bitbucketwebhook"}
 
 Description
 :   BitbucketWebHookCause has information about a Bitbucket webhook that triggered a build.
@@ -179,7 +179,7 @@ Type
 | `revision` | `object` | SourceRevision is the revision or commit information from the source for the build |
 | `secret` | `string` | secret is the obfuscated webhook secret that triggered a build. |
 
-### .triggeredBy[].bitbucketWebHook.revision {id="_triggeredbybitbucketwebhookrevision"}
+### .triggeredBy[].bitbucketWebHook.revision {id="_triggeredby_bitbucketwebhook_revision"}
 
 Description
 :   SourceRevision is the revision or commit information from the source for the build
@@ -197,7 +197,7 @@ Required
 | `git` | `object` | GitSourceRevision is the commit information from a git source for a build |
 | `type` | `string` | type of the build source, may be one of 'Source', 'Dockerfile', 'Binary', or 'Images' |
 
-### .triggeredBy[].bitbucketWebHook.revision.git {id="_triggeredbybitbucketwebhookrevisiongit"}
+### .triggeredBy[].bitbucketWebHook.revision.git {id="_triggeredby_bitbucketwebhook_revision_git"}
 
 Description
 :   GitSourceRevision is the commit information from a git source for a build
@@ -213,7 +213,7 @@ Type
 | `committer` | `object` | SourceControlUser defines the identity of a user of source control |
 | `message` | `string` | message is the description of a specific commit |
 
-### .triggeredBy[].bitbucketWebHook.revision.git.author {id="_triggeredbybitbucketwebhookrevisiongitauthor"}
+### .triggeredBy[].bitbucketWebHook.revision.git.author {id="_triggeredby_bitbucketwebhook_revision_git_author"}
 
 Description
 :   SourceControlUser defines the identity of a user of source control
@@ -227,7 +227,7 @@ Type
 | `email` | `string` | email of the source control user |
 | `name` | `string` | name of the source control user |
 
-### .triggeredBy[].bitbucketWebHook.revision.git.committer {id="_triggeredbybitbucketwebhookrevisiongitcommitter"}
+### .triggeredBy[].bitbucketWebHook.revision.git.committer {id="_triggeredby_bitbucketwebhook_revision_git_committer"}
 
 Description
 :   SourceControlUser defines the identity of a user of source control
@@ -241,7 +241,7 @@ Type
 | `email` | `string` | email of the source control user |
 | `name` | `string` | name of the source control user |
 
-### .triggeredBy[].genericWebHook {id="_triggeredbygenericwebhook"}
+### .triggeredBy[].genericWebHook {id="_triggeredby_genericwebhook"}
 
 Description
 :   GenericWebHookCause holds information about a generic WebHook that triggered a build.
@@ -255,7 +255,7 @@ Type
 | `revision` | `object` | SourceRevision is the revision or commit information from the source for the build |
 | `secret` | `string` | secret is the obfuscated webhook secret that triggered a build. |
 
-### .triggeredBy[].genericWebHook.revision {id="_triggeredbygenericwebhookrevision"}
+### .triggeredBy[].genericWebHook.revision {id="_triggeredby_genericwebhook_revision"}
 
 Description
 :   SourceRevision is the revision or commit information from the source for the build
@@ -273,7 +273,7 @@ Required
 | `git` | `object` | GitSourceRevision is the commit information from a git source for a build |
 | `type` | `string` | type of the build source, may be one of 'Source', 'Dockerfile', 'Binary', or 'Images' |
 
-### .triggeredBy[].genericWebHook.revision.git {id="_triggeredbygenericwebhookrevisiongit"}
+### .triggeredBy[].genericWebHook.revision.git {id="_triggeredby_genericwebhook_revision_git"}
 
 Description
 :   GitSourceRevision is the commit information from a git source for a build
@@ -289,7 +289,7 @@ Type
 | `committer` | `object` | SourceControlUser defines the identity of a user of source control |
 | `message` | `string` | message is the description of a specific commit |
 
-### .triggeredBy[].genericWebHook.revision.git.author {id="_triggeredbygenericwebhookrevisiongitauthor"}
+### .triggeredBy[].genericWebHook.revision.git.author {id="_triggeredby_genericwebhook_revision_git_author"}
 
 Description
 :   SourceControlUser defines the identity of a user of source control
@@ -303,7 +303,7 @@ Type
 | `email` | `string` | email of the source control user |
 | `name` | `string` | name of the source control user |
 
-### .triggeredBy[].genericWebHook.revision.git.committer {id="_triggeredbygenericwebhookrevisiongitcommitter"}
+### .triggeredBy[].genericWebHook.revision.git.committer {id="_triggeredby_genericwebhook_revision_git_committer"}
 
 Description
 :   SourceControlUser defines the identity of a user of source control
@@ -317,7 +317,7 @@ Type
 | `email` | `string` | email of the source control user |
 | `name` | `string` | name of the source control user |
 
-### .triggeredBy[].githubWebHook {id="_triggeredbygithubwebhook"}
+### .triggeredBy[].githubWebHook {id="_triggeredby_githubwebhook"}
 
 Description
 :   GitHubWebHookCause has information about a GitHub webhook that triggered a build.
@@ -331,7 +331,7 @@ Type
 | `revision` | `object` | SourceRevision is the revision or commit information from the source for the build |
 | `secret` | `string` | secret is the obfuscated webhook secret that triggered a build. |
 
-### .triggeredBy[].githubWebHook.revision {id="_triggeredbygithubwebhookrevision"}
+### .triggeredBy[].githubWebHook.revision {id="_triggeredby_githubwebhook_revision"}
 
 Description
 :   SourceRevision is the revision or commit information from the source for the build
@@ -349,7 +349,7 @@ Required
 | `git` | `object` | GitSourceRevision is the commit information from a git source for a build |
 | `type` | `string` | type of the build source, may be one of 'Source', 'Dockerfile', 'Binary', or 'Images' |
 
-### .triggeredBy[].githubWebHook.revision.git {id="_triggeredbygithubwebhookrevisiongit"}
+### .triggeredBy[].githubWebHook.revision.git {id="_triggeredby_githubwebhook_revision_git"}
 
 Description
 :   GitSourceRevision is the commit information from a git source for a build
@@ -365,7 +365,7 @@ Type
 | `committer` | `object` | SourceControlUser defines the identity of a user of source control |
 | `message` | `string` | message is the description of a specific commit |
 
-### .triggeredBy[].githubWebHook.revision.git.author {id="_triggeredbygithubwebhookrevisiongitauthor"}
+### .triggeredBy[].githubWebHook.revision.git.author {id="_triggeredby_githubwebhook_revision_git_author"}
 
 Description
 :   SourceControlUser defines the identity of a user of source control
@@ -379,7 +379,7 @@ Type
 | `email` | `string` | email of the source control user |
 | `name` | `string` | name of the source control user |
 
-### .triggeredBy[].githubWebHook.revision.git.committer {id="_triggeredbygithubwebhookrevisiongitcommitter"}
+### .triggeredBy[].githubWebHook.revision.git.committer {id="_triggeredby_githubwebhook_revision_git_committer"}
 
 Description
 :   SourceControlUser defines the identity of a user of source control
@@ -393,7 +393,7 @@ Type
 | `email` | `string` | email of the source control user |
 | `name` | `string` | name of the source control user |
 
-### .triggeredBy[].gitlabWebHook {id="_triggeredbygitlabwebhook"}
+### .triggeredBy[].gitlabWebHook {id="_triggeredby_gitlabwebhook"}
 
 Description
 :   GitLabWebHookCause has information about a GitLab webhook that triggered a build.
@@ -407,7 +407,7 @@ Type
 | `revision` | `object` | SourceRevision is the revision or commit information from the source for the build |
 | `secret` | `string` | secret is the obfuscated webhook secret that triggered a build. |
 
-### .triggeredBy[].gitlabWebHook.revision {id="_triggeredbygitlabwebhookrevision"}
+### .triggeredBy[].gitlabWebHook.revision {id="_triggeredby_gitlabwebhook_revision"}
 
 Description
 :   SourceRevision is the revision or commit information from the source for the build
@@ -425,7 +425,7 @@ Required
 | `git` | `object` | GitSourceRevision is the commit information from a git source for a build |
 | `type` | `string` | type of the build source, may be one of 'Source', 'Dockerfile', 'Binary', or 'Images' |
 
-### .triggeredBy[].gitlabWebHook.revision.git {id="_triggeredbygitlabwebhookrevisiongit"}
+### .triggeredBy[].gitlabWebHook.revision.git {id="_triggeredby_gitlabwebhook_revision_git"}
 
 Description
 :   GitSourceRevision is the commit information from a git source for a build
@@ -441,7 +441,7 @@ Type
 | `committer` | `object` | SourceControlUser defines the identity of a user of source control |
 | `message` | `string` | message is the description of a specific commit |
 
-### .triggeredBy[].gitlabWebHook.revision.git.author {id="_triggeredbygitlabwebhookrevisiongitauthor"}
+### .triggeredBy[].gitlabWebHook.revision.git.author {id="_triggeredby_gitlabwebhook_revision_git_author"}
 
 Description
 :   SourceControlUser defines the identity of a user of source control
@@ -455,7 +455,7 @@ Type
 | `email` | `string` | email of the source control user |
 | `name` | `string` | name of the source control user |
 
-### .triggeredBy[].gitlabWebHook.revision.git.committer {id="_triggeredbygitlabwebhookrevisiongitcommitter"}
+### .triggeredBy[].gitlabWebHook.revision.git.committer {id="_triggeredby_gitlabwebhook_revision_git_committer"}
 
 Description
 :   SourceControlUser defines the identity of a user of source control
@@ -469,7 +469,7 @@ Type
 | `email` | `string` | email of the source control user |
 | `name` | `string` | name of the source control user |
 
-### .triggeredBy[].imageChangeBuild {id="_triggeredbyimagechangebuild"}
+### .triggeredBy[].imageChangeBuild {id="_triggeredby_imagechangebuild"}
 
 Description
 :   ImageChangeCause contains information about the image that triggered a build
@@ -492,7 +492,7 @@ The following API endpoints are available:
 *   `/apis/build.openshift.io/v1/namespaces/{{ namespace }}/buildconfigs/{{ name }}/instantiate`{minja}
     *   `POST`: create instantiate of a BuildConfig
 
-### /apis/build.openshift.io/v1/namespaces/{{ namespace }}/builds/{{ name }}/clone {id="_apisbuildopenshiftiov1namespaces_namespace_builds_name_clone"}
+### /apis/build.openshift.io/v1/namespaces/{{ namespace }}/builds/{{ name }}/clone {asciidoc-title="/apis/build.openshift.io/v1/namespaces/{{ namespace }}/builds/{{ name }}/clone"}
 
 **Global path parameters**
 
@@ -530,7 +530,7 @@ Description
 | 202 - Accepted | [`BuildRequest`](/rest_api/workloads_apis/buildrequest-build-openshift-io-v1#buildrequest-build-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/build.openshift.io/v1/namespaces/{{ namespace }}/buildconfigs/{{ name }}/instantiate {id="_apisbuildopenshiftiov1namespaces_namespace_buildconfigs_name_instantiate"}
+### /apis/build.openshift.io/v1/namespaces/{{ namespace }}/buildconfigs/{{ name }}/instantiate {asciidoc-title="/apis/build.openshift.io/v1/namespaces/{{ namespace }}/buildconfigs/{{ name }}/instantiate"}
 
 **Global path parameters**
 

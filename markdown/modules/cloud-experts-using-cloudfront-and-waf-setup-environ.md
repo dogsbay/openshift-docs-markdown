@@ -26,7 +26,7 @@ You can use environment variables to ensure consistency across the commands with
 
     :::note
 
-    The "Cluster" output from the previous command might be the name of your cluster, the internal ID of your cluster, or the cluster’s domain prefix. If you prefer to use another identifier, you can manually set this value by running the following command:
+    The "Cluster" output from the previous command might be the name of your cluster, the internal ID of your cluster, or the cluster's domain prefix. If you prefer to use another identifier, you can manually set this value by running the following command:
     ```terminal
     $ export CLUSTER=my-custom-value
     ```

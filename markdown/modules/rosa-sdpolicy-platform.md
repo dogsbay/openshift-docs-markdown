@@ -22,7 +22,7 @@ spec:
 ## Multiple availability zone {id="rosa-sdpolicy-multiple-availability-zone_{{ context }}"}
 
 {% if openshift_rosa_hcp %}
-Control plane components are always deployed across multiple availability zones, regardless of a customer’s worker node configuration.
+Control plane components are always deployed across multiple availability zones, regardless of a customer's worker node configuration.
 {% endif %}
 {% if not openshift_rosa_hcp %}
 In a multiple availability zone cluster, control plane nodes are distributed across availability zones and at least one worker node is required in each availability zone.

@@ -47,11 +47,11 @@ It is recommended that you configure three failure domains to ensure high-availa
     :   Specifies the UUID of the Prism Element.
 
     `<network_uuid`>
-    :   Specifies the one or more UUIDs of the Prism Element subnet objects. Among them, one of the subnet’s IP address prefixes (CIDRs) must contain the virtual IP addresses that the {{ product_title }} cluster uses. A maximum of 32 subnets for each failure domain (Prism Element) in an {{ product_title }} cluster is supported. All `subnetUUID` values must be unique.
+    :   Specifies the one or more UUIDs of the Prism Element subnet objects. Among them, one of the subnet's IP address prefixes (CIDRs) must contain the virtual IP addresses that the {{ product_title }} cluster uses. A maximum of 32 subnets for each failure domain (Prism Element) in an {{ product_title }} cluster is supported. All `subnetUUID` values must be unique.
 
 1.  As required, configure additional failure domains.
 1.  To distribute control plane and compute machines across the failure domains, do one of the following:
-    *   If compute and control plane machines can share the same set of failure domains, add the failure domain names under the cluster’s default machine configuration.
+    *   If compute and control plane machines can share the same set of failure domains, add the failure domain names under the cluster's default machine configuration.
         ```yaml title="Example of control plane and compute machines sharing a set of failure domains"
         apiVersion: v1
         baseDomain: example.com

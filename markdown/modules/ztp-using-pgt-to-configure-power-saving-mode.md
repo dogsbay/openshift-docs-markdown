@@ -32,7 +32,7 @@ The power saving mode balances reduced power consumption with increased latency.
     ```
 
     Replace `<node-name>` with the name of the node you want to verify the power state on.
-1.  Set `/host` as the root directory within the debug shell. The debug pod mounts the host’s root file system in `/host` within the pod. By changing the root directory to `/host`, you can run binaries contained in the host’s executable paths as shown in the following example:
+1.  Set `/host` as the root directory within the debug shell. The debug pod mounts the host's root file system in `/host` within the pod. By changing the root directory to `/host`, you can run binaries contained in the host's executable paths as shown in the following example:
     ```terminal
     # chroot /host
     ```

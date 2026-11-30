@@ -7,7 +7,7 @@ title: RBAC APIs
 {%- set toc = "macro" -%}
 {%- set toc_title = true %}
 
-## ClusterRoleBinding [rbac.authorization.k8s.io/v1] {id="_clusterrolebinding_rbacauthorizationk8siov1"}
+## ClusterRoleBinding [rbac.authorization.k8s.io/v1] {id="_clusterrolebinding_rbac_authorization_k8s_iov1"}
 
 
 Description
@@ -17,7 +17,7 @@ Description
 Type
 :     `object`
 
-## ClusterRole [rbac.authorization.k8s.io/v1] {id="_clusterrole_rbacauthorizationk8siov1"}
+## ClusterRole [rbac.authorization.k8s.io/v1] {id="_clusterrole_rbac_authorization_k8s_iov1"}
 
 
 Description
@@ -27,7 +27,7 @@ Description
 Type
 :     `object`
 
-## RoleBinding [rbac.authorization.k8s.io/v1] {id="_rolebinding_rbacauthorizationk8siov1"}
+## RoleBinding [rbac.authorization.k8s.io/v1] {id="_rolebinding_rbac_authorization_k8s_iov1"}
 
 
 Description
@@ -37,7 +37,7 @@ Description
 Type
 :     `object`
 
-## Role [rbac.authorization.k8s.io/v1] {id="_role_rbacauthorizationk8siov1"}
+## Role [rbac.authorization.k8s.io/v1] {id="_role_rbac_authorization_k8s_iov1"}
 
 
 Description

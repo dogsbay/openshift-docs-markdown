@@ -27,7 +27,7 @@ Required
 | `description` | `string` | description is an arbitrary string that usually provides guidelines on when this priority class should be used. |
 | `globalDefault` | `boolean` | globalDefault specifies whether this PriorityClass should be considered as the default priority for pods that do not have any priority class. Only one PriorityClass can be marked as `globalDefault`. However, if more than one PriorityClasses exists with their `globalDefault` field set to true, the smallest value of such global default PriorityClasses will be used as the default priority. |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `preemptionPolicy` | `string` | preemptionPolicy is the Policy for preempting pods with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset.<br>Possible enum values:  - `"Never"` means that pod never preempts other pods with lower priority.  - `"PreemptLowerPriority"` means that pod can preempt other pods with lower priority. |
 | `value` | `integer` | value represents the integer value of this priority class. This is the actual priority that pods receive when they have the name of this class in their pod spec. |
 
@@ -49,7 +49,7 @@ The following API endpoints are available:
 *   `/apis/scheduling.k8s.io/v1/watch/priorityclasses/{{ name }}`{minja}
     *   `GET`: watch changes to an object of kind PriorityClass. deprecated: use the &#x27;watch&#x27; parameter with a list operation instead, filtered to a single item with the &#x27;fieldSelector&#x27; parameter.
 
-### /apis/scheduling.k8s.io/v1/priorityclasses {id="_apisschedulingk8siov1priorityclasses"}
+### /apis/scheduling.k8s.io/v1/priorityclasses {id="_apisscheduling_k8s_iov1priorityclasses"}
 
 
 HTTP method
@@ -117,7 +117,7 @@ Description
 | 202 - Accepted | [`PriorityClass`](/rest_api/schedule_and_quota_apis/priorityclass-scheduling-k8s-io-v1#priorityclass-scheduling-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/scheduling.k8s.io/v1/watch/priorityclasses {id="_apisschedulingk8siov1watchpriorityclasses"}
+### /apis/scheduling.k8s.io/v1/watch/priorityclasses {id="_apisscheduling_k8s_iov1watchpriorityclasses"}
 
 
 HTTP method
@@ -134,7 +134,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/scheduling.k8s.io/v1/priorityclasses/{{ name }} {id="_apisschedulingk8siov1priorityclasses_name"}
+### /apis/scheduling.k8s.io/v1/priorityclasses/{{ name }} {asciidoc-title="/apis/scheduling.k8s.io/v1/priorityclasses/{{ name }}"}
 
 **Global path parameters**
 
@@ -231,7 +231,7 @@ Description
 | 201 - Created | [`PriorityClass`](/rest_api/schedule_and_quota_apis/priorityclass-scheduling-k8s-io-v1#priorityclass-scheduling-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/scheduling.k8s.io/v1/watch/priorityclasses/{{ name }} {id="_apisschedulingk8siov1watchpriorityclasses_name"}
+### /apis/scheduling.k8s.io/v1/watch/priorityclasses/{{ name }} {asciidoc-title="/apis/scheduling.k8s.io/v1/watch/priorityclasses/{{ name }}"}
 
 **Global path parameters**
 

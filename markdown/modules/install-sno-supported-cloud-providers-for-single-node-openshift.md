@@ -4,7 +4,7 @@
 
 {% endif %}
 {% if openshift_origin %}
-# Supported cloud providers for {{ sno_okd }} {id="_supported_cloud_providers_for_sno_okd"}
+# Supported cloud providers for {{ sno_okd }} {asciidoc-title="Supported cloud providers for {{ sno_okd }}"}
 
 {% endif %}
 

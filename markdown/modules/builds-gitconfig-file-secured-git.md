@@ -36,7 +36,7 @@ Add the certificate files to your source build and add references to the certifi
     --from-file=cacert.crt=/var/run/secrets/openshift.io/source/cacert.crt \
     --from-file=client.key=/var/run/secrets/openshift.io/source/client.key
     ```
-    1.  The user’s Git user name.
+    1.  The user's Git user name.
     1.  The password for this user.
 
 

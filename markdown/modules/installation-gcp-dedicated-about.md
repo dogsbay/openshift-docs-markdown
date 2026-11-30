@@ -15,7 +15,7 @@ You cannot select a GCD sovereign cloud region by using the guided terminal prom
 
 ## Sovereign cloud framework {id="gcp-dedicated-sovereign-cloud-framework_{{ context }}"}
 
-GCD is part of Google’s sovereign cloud strategy, which addresses data residency, administrative access control, and operational sovereignty. Google’s sovereign cloud portfolio includes the following tiers:
+GCD is part of Google's sovereign cloud strategy, which addresses data residency, administrative access control, and operational sovereignty. Google's sovereign cloud portfolio includes the following tiers:
 
 *   Assured Workloads provides data residency controls within the public cloud.
 *   Sovereign Controls by Partners adds partner-managed key management and audits.

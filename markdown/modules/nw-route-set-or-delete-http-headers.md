@@ -53,7 +53,7 @@ The following procedure creates a route that sets the Content-Location HTTP requ
     :   Specifies the type of action being taken on the header. This field can have the value `Set` or `Delete`.
 
     `set.value`
-    :   When setting HTTP headers, you must provide a `value`. The value can be a string from a list of available directives for that header, for example `DENY`, or it can be a dynamic value that will be interpreted using HAProxy’s dynamic value syntax. In this case, the value is set to the relative location of the content.
+    :   When setting HTTP headers, you must provide a `value`. The value can be a string from a list of available directives for that header, for example `DENY`, or it can be a dynamic value that will be interpreted using HAProxy's dynamic value syntax. In this case, the value is set to the relative location of the content.
 
 1.  Create a route to your existing web application using the newly created route definition:
     ```terminal

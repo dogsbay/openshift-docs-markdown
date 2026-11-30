@@ -16,7 +16,7 @@ Red&#160;Hat does not provide direct guidance on sizing your {{ product_title }}
 | Maximum type | 4.x tested maximum | Notes |
 | --- | --- | --- |
 | Number of nodes | 2,000 | Pause pods were deployed to stress the control plane components of {{ product_title }} at 2000 node scale. The ability to scale to similar numbers will vary depending upon specific deployment and workload parameters. |
-| Number of pods | 150,000 | The pod count displayed here is the number of test pods. The actual number of pods depends on the application’s memory, CPU, and storage requirements. |
+| Number of pods | 150,000 | The pod count displayed here is the number of test pods. The actual number of pods depends on the application's memory, CPU, and storage requirements. |
 | Number of pods per node | 500 | The default `maxPods` value is 250. To run 500 pods per node, configure a custom kubelet config with `maxPods` set to `500`. |
 | Number of namespaces | 10,000 | When there are a large number of active projects, etcd might suffer from poor performance if the keyspace grows excessively large and exceeds the space quota. Periodic maintenance of etcd, including defragmentation, is highly recommended to free etcd storage. |
 | Number of builds | 10,000 (Default pod RAM 512 Mi) - Source-to-Image (S2I) build strategy | - |

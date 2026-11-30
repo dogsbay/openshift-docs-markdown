@@ -28,7 +28,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | PodSecurityPolicySubjectReviewSpec defines specification for PodSecurityPolicySubjectReview |
 | `status` | `object` | PodSecurityPolicySubjectReviewStatus contains information/status for PodSecurityPolicySubjectReview. |
 
@@ -47,9 +47,9 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `groups` | `array (string)` | groups is the groups you’re testing for. |
+| `groups` | `array (string)` | groups is the groups you're testing for. |
 | `template` | [`PodTemplateSpec`](/rest_api/objects/index#io-k8s-api-core-v1-PodTemplateSpec) | template is the PodTemplateSpec to check. If template.spec.serviceAccountName is empty it will not be defaulted. If its non-empty, it will be checked. |
-| `user` | `string` | user is the user you’re testing for. If you specify "user" but not "group", then is it interpreted as "What if user were not a member of any groups. If user and groups are empty, then the check is performed using **only** the serviceAccountName in the template. |
+| `user` | `string` | user is the user you're testing for. If you specify "user" but not "group", then is it interpreted as "What if user were not a member of any groups. If user and groups are empty, then the check is performed using **only** the serviceAccountName in the template. |
 
 ### .status {id="_status"}
 
@@ -73,7 +73,7 @@ The following API endpoints are available:
 *   `/apis/security.openshift.io/v1/namespaces/{{ namespace }}/podsecuritypolicysubjectreviews`{minja}
     *   `POST`: create a PodSecurityPolicySubjectReview
 
-### /apis/security.openshift.io/v1/namespaces/{{ namespace }}/podsecuritypolicysubjectreviews {id="_apissecurityopenshiftiov1namespaces_namespace_podsecuritypolicysubjectreviews"}
+### /apis/security.openshift.io/v1/namespaces/{{ namespace }}/podsecuritypolicysubjectreviews {asciidoc-title="/apis/security.openshift.io/v1/namespaces/{{ namespace }}/podsecuritypolicysubjectreviews"}
 
 **Global query parameters**
 

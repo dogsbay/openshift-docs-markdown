@@ -58,7 +58,7 @@ However, creation of several smaller secrets could also exhaust memory.
     :   Specifies decoded string and data.
 
     Use either the `data` or `stringdata` fields, not both.
-1.  Update the pod’s service account to reference the secret:
+1.  Update the pod's service account to reference the secret:
     ```yaml title="YAML of a service account that uses a secret"
     apiVersion: v1
     kind: ServiceAccount

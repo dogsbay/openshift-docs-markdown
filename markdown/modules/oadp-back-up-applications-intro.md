@@ -8,7 +8,7 @@ Frequent backups might consume storage on the backup storage location. Check the
 Review the following information regarding backing up applications by using {{ oadp_short }}:
 
 *   The `Backup` CR creates backup files for Kubernetes resources and internal images on S3 object storage.
-*   If you use Velero’s snapshot feature to back up data stored on the persistent volume, only snapshot related information is stored in the S3 bucket along with the OpenShift object data.
+*   If you use Velero's snapshot feature to back up data stored on the persistent volume, only snapshot related information is stored in the S3 bucket along with the OpenShift object data.
 *   If your cloud provider has a native snapshot API or supports CSI snapshots, the `Backup` CR backs up persistent volumes (PVs) by creating snapshots.
 *   If the underlying storage or the backup bucket are part of the same cluster, then the data might be lost in case of disaster. Ensure you configure your backup storage off-cluster.
 *   If your cloud provider does not support snapshots or if your applications are on NFS data volumes, you can create backups by using Kopia or Restic.

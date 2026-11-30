@@ -11,7 +11,7 @@ If a node does not reflect the expected subnet allocation after you annotate it 
 *   Confirm that the Cluster Version Operator and network operator deployments are still scaled to `0` replicas while you make the change.
 *   Verify the OVN northbound logical switch for the node with `ovn-nbctl find logical_switch name=<node_name>`.
 *   Verify node readiness and that the `ovnkube-node` pod on the node is `Running`.
-*   If the enlarged subnet overlaps another node’s allocation, choose a non-overlapping block from the cluster network CIDR and update the annotation again.
+*   If the enlarged subnet overlaps another node's allocation, choose a non-overlapping block from the cluster network CIDR and update the annotation again.
 
 ## Pods do not reschedule after node drain {id="nw-hostprefix-pods-do-not-reschedule-after-node-drain_{{ context }}"}
 

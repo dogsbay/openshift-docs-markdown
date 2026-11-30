@@ -11,7 +11,7 @@ You can manage your cloud credentials instead of the Cloud Credential Operator (
 
 You can use manual mode with your {{ aws_first }}, global {{ azure_first }}, {{ azure_first }} Stack Hub, {{ gcp_first }}, {{ ibm_cloud_name }}, or Nutanix cluster.
 
-To use manual mode, you must examine the `CredentialsRequest` CRs in the release image for the version of {{ product_title }} that you are running or installing, create corresponding credentials in the underlying cloud provider, and create Kubernetes Secrets in the correct namespaces to satisfy all `CredentialsRequest` CRs for the cluster’s cloud provider. Some platforms use the CCO utility (`ccoctl`) to facilitate this process during installation and updates.
+To use manual mode, you must examine the `CredentialsRequest` CRs in the release image for the version of {{ product_title }} that you are running or installing, create corresponding credentials in the underlying cloud provider, and create Kubernetes Secrets in the correct namespaces to satisfy all `CredentialsRequest` CRs for the cluster's cloud provider. Some platforms use the CCO utility (`ccoctl`) to facilitate this process during installation and updates.
 
 Using manual mode with long-term credentials allows each cluster component to have only the permissions it requires, without storing an administrator-level credential in the cluster. This mode also does not require connectivity to services such as the AWS public IAM endpoint. However, you must manually reconcile permissions with new release images for every upgrade.
 

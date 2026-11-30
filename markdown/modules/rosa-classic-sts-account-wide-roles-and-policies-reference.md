@@ -652,7 +652,7 @@ The account number present in the `sts_installer_trust_policy.json` and `sts_sup
 
 | Resource | Description |
 | --- | --- |
-| `ManagedOpenShift-User-<OCM_user>-Role` | An IAM role used by Red&#160;Hat to verify the customer’s AWS identity. |
+| `ManagedOpenShift-User-<OCM_user>-Role` | An IAM role used by Red&#160;Hat to verify the customer's AWS identity. |
 
 ```json title="Example sts_user_role_trust_policy.json"
 {

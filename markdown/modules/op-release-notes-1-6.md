@@ -61,7 +61,7 @@ In addition to the fixes and stability improvements, the following sections high
     *   Tasks can now accept more parameters than are actually used. When the alpha feature flag is enabled, the parameters can implicitly propagate to inlined specs. For example, an inlined task can access parameters of its parent pipeline run, without explicitly defining each parameter for the task.
     *   If you enable the flag for the alpha features, the conditions under `When` expressions will only apply to the task with which it is directly associated, and not the dependents of the task. To apply the `When` expressions to the associated task and its dependents, you must associate the expression with each dependent task separately. Note that, going forward, this will be the default behavior of the `When` expressions in any new API versions of Tekton. The existing default behavior will be deprecated in favor of this update.
 *   The current release enables you to configure node selection by specifying the `nodeSelector` and `tolerations` values in the `TektonConfig` custom resource (CR). The Operator adds these values to all the deployments that it creates.
-    *   To configure node selection for the Operator’s controller and webhook deployment, you edit the `config.nodeSelector` and `config.tolerations` fields in the specification for the `Subscription` CR, after installing the Operator.
+    *   To configure node selection for the Operator's controller and webhook deployment, you edit the `config.nodeSelector` and `config.tolerations` fields in the specification for the `Subscription` CR, after installing the Operator.
     *   To deploy the rest of the control plane pods of {{ pipelines_shortname }} on an infrastructure node, update the `TektonConfig` CR with the `nodeSelector` and `tolerations` fields. The modifications are then applied to all the pods created by Operator.
 
 ## Deprecated features {id="deprecated-features-1-6_{{ context }}"}
@@ -214,7 +214,7 @@ In addition to the fixes and stability improvements, the following sections high
 
 *   After upgrading from {{ pipelines_title }} 1.5.2 to 1.6.4, accessing the event listener routes returns a `503` error.
 
-    Workaround: Modify the target port in the YAML file for the event listener’s route.
+    Workaround: Modify the target port in the YAML file for the event listener's route.
     1.  Extract the route name for the relevant namespace.
         ```terminal
         $ oc get route -n <namespace>

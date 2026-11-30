@@ -16,7 +16,7 @@ If the tunnel connection is still **Down**, there are several things you can ver
 
 ## Tunnel does not stay connected {id="_tunnel_does_not_stay_connected"}
 
-If the tunnel connection doesn’t remain **Up**, check that all AWS tunnel connections must be initiated from your gateway. AWS tunnels [do not initiate tunneling](https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html#CustomerGateway).
+If the tunnel connection doesn't remain **Up**, check that all AWS tunnel connections must be initiated from your gateway. AWS tunnels [do not initiate tunneling](https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html#CustomerGateway).
 
 Red Hat recommends setting up an SLA Monitor (Cisco ASA) or some device on your side of the tunnel that constantly sends "interesting" traffic, for example `ping`, `nc`, or `telnet`, at any IP address configured within the VPC CIDR range. It does not matter whether the connection is successful, just that the traffic is being directed at the tunnel.
 

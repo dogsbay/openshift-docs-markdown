@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Viewing pending workloads in ClusterQueue {id="viewing-pending-workloads-clusterqueue_{{ context }}"}
 
-To view all pending workloads at the cluster level, administrators can use the `ClusterQueue` object visibility endpoint of Kueue’s visibility API. This endpoint returns a list of all workloads currently waiting for admission by that `ClusterQueue` resource. {._abstract}
+To view all pending workloads at the cluster level, administrators can use the `ClusterQueue` object visibility endpoint of Kueue's visibility API. This endpoint returns a list of all workloads currently waiting for admission by that `ClusterQueue` resource. {._abstract}
 
 **Procedure**
 

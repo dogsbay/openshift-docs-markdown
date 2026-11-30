@@ -6,7 +6,7 @@ The following examples demonstrate different SPIRE federation configurations. Us
 
 Example 1: Using ACME for automatic certificate management
 
-:   The following example shows how to configure federation using Let’s Encrypt for automatic certificate provisioning and renewal:
+:   The following example shows how to configure federation using Let's Encrypt for automatic certificate provisioning and renewal:
     ```yaml
     apiVersion: operator.openshift.io/v1alpha1
     kind: SpireServer

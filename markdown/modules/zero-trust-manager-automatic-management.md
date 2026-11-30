@@ -1,14 +1,14 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Use SPIRE federation with Automatic Certificate Management Environment protocol {id="zero-trust-manager-automatic-management_{{ context }}"}
 
-Using SPIRE federation with Automatic Certificate Management Environment (ACME) protocol provides automatic certificate provisioning from Let’s Encrypt. ACME also enables automatic certificate renewal before expiration, eliminating manual certificate management overhead. {._abstract}
+Using SPIRE federation with Automatic Certificate Management Environment (ACME) protocol provides automatic certificate provisioning from Let's Encrypt. ACME also enables automatic certificate renewal before expiration, eliminating manual certificate management overhead. {._abstract}
 
 **Prerequisites**
 
 *   You have installed the {{ zero_trust_full }} on all clusters that will participate in the federation.
 *   You have installed the OpenShift CLI (`oc`).
 *   You have `cluster-admin` privileges on all participating clusters.
-*   Your federation endpoints must be publicly accessible for Let’s Encrypt HTTP-01 challenge validation.
+*   Your federation endpoints must be publicly accessible for Let's Encrypt HTTP-01 challenge validation.
 *   You have network connectivity between all federated clusters.
 
 **Procedure**
@@ -37,10 +37,10 @@ Using SPIRE federation with Automatic Certificate Management Environment (ACME) 
     ```
     *   The `spec.trustDomain` field sets a unique trust domain for each cluster (for example, `cluster1.example.com`, `cluster2.example.com`).
     *   The `spec.federation.bundleEndpoint.profile` field uses the `https_web` profile for ACME-based certificate management.
-    *   The `spec.federation.bundleEndpoint.httpsWeb.acme.directoryUrl` field contains the Let’s Encrypt production directory URL. For testing, use: `https://acme-staging-v02.api.letsencrypt.org/directory`.
+    *   The `spec.federation.bundleEndpoint.httpsWeb.acme.directoryUrl` field contains the Let's Encrypt production directory URL. For testing, use: `https://acme-staging-v02.api.letsencrypt.org/directory`.
     *   The `spec.federation.bundleEndpoint.httpsWeb.acme.domainName` field is the domain name where your federation endpoint is accessible. This automatically sets to `federation.<cluster-apps-domain>` if `managedRoute` is set to "true".
     *   The `spec.federation.bundleEndpoint.httpsWeb.acme.email` field is your email address for ACME account registration and certificate expiration notifications.
-    *   The `spec.federation.bundleEndpoint.httpsWeb.acme.tosAccepted` field accepts the Let’s Encrypt Terms of Service.
+    *   The `spec.federation.bundleEndpoint.httpsWeb.acme.tosAccepted` field accepts the Let's Encrypt Terms of Service.
     *   The `spec.federation.managedRoute` field enables an automatic route creation by the operator for the federation bundle endpoint.
 1.  Apply the configuration to each cluster by running the following command:
     ```terminal

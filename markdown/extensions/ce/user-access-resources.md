@@ -22,7 +22,7 @@ The RBAC permissions described for user access to extension resources are differ
 **Additional resources**
 {._additional-resources}
 
-*   ["Managing extensions" → "Cluster extension permissions"](/extensions/ce/managing-ce#olmv1-cluster-extension-permissions_managing-ce)
+*   ["Managing extensions" -> "Cluster extension permissions"](/extensions/ce/managing-ce#olmv1-cluster-extension-permissions_managing-ce)
 
 {% leveloffset +1 %}{% include "./modules/olmv1-default-cluster-roles-users.md" %}{% endleveloffset %}
 

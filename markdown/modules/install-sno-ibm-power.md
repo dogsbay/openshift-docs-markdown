@@ -28,7 +28,7 @@ There are two steps for the {{ sno }} cluster installation. First the {{ sno }} 
     :   Specifies the IP address of bastion (PXE server).
 
     gateway
-    :   Specifies the Network’s gateway IP.
+    :   Specifies the Network's gateway IP.
 
     lpar_name
     :   Specifies the {{ sno }} lpar name in HMC.

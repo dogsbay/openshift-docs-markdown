@@ -12,7 +12,7 @@ The ArgoCD pipeline uses `{{ policy_gen_cr }}`{minja} CRs in Git to generate the
 
 1.  The {{ cgu_operator_first }} applies the configuration policies that are bound to the cluster.
 
-    After the cluster installation is complete and the cluster becomes `Ready`, a `ClusterGroupUpgrade` CR corresponding to this cluster, with a list of ordered policies defined by the `ran.openshift.io/ztp-deploy-wave annotations`, is automatically created by the {{ cgu_operator }}. The cluster’s policies are applied in the order listed in `ClusterGroupUpgrade` CR.
+    After the cluster installation is complete and the cluster becomes `Ready`, a `ClusterGroupUpgrade` CR corresponding to this cluster, with a list of ordered policies defined by the `ran.openshift.io/ztp-deploy-wave annotations`, is automatically created by the {{ cgu_operator }}. The cluster's policies are applied in the order listed in `ClusterGroupUpgrade` CR.
 
     You can monitor the high-level progress of configuration policy reconciliation by using the following commands:
     ```terminal
@@ -47,7 +47,7 @@ The ArgoCD pipeline uses `{{ policy_gen_cr }}`{minja} CRs in Git to generate the
         ztp-site.example1-perf-policy                            inform               NonCompliant       3h42m
         ```
     1.  To check policy status from the {{ rh_rhacm }} web console, perform the following actions:
-        1.  Click **Governance** → **Find policies**.
+        1.  Click **Governance** -> **Find policies**.
         1.  Click on a cluster policy to check its status.
 
             :::note

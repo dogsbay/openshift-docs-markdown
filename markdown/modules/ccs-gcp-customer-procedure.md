@@ -23,11 +23,11 @@ For additional requirements that apply to the service account authentication typ
 Before using {{ product_title }} in your {{ gcp_short }} project, confirm that the following organizational policy constraints are configured correctly where applicable:
 
 *   `constraints/iam.allowedPolicyMemberDomains`
-    *   This policy constraint is supported only if Red&#160;Hat’s Directory Customer ID’s `C02k0l5e8` and `C04j7mbwl` are included in the allowlist.
+    *   This policy constraint is supported only if Red&#160;Hat's Directory Customer ID's `C02k0l5e8` and `C04j7mbwl` are included in the allowlist.
 *   `constraints/compute.restrictLoadBalancerCreationForTypes`
     *   This organization policy constraint restricts the types of {{ GCP }} load balancer types that can be created within a project. Certain load balancer types are required depending on the type of {{ product_title }} cluster you are creating.
-        *   For private Workload Identity Federation (WIF)-enabled {{ product_title }} clusters with {{ gcp_short }} Private Service Connect (PSC), you must ensure the `INTERNAL_TCP_UDP` load balancer type is included in your organization’s allowlist or excluded from the denylist.
-        *   For public WIF-enabled {{ product_title }} clusters, you must ensure the `INTERNAL_TCP_UDP`, `EXTERNAL_TCP_PROXY`, and `EXTERNAL_NETWORK_TCP_UDP` load balancer types are permitted in your organization’s allowlist or excluded from the denylist.
+        *   For private Workload Identity Federation (WIF)-enabled {{ product_title }} clusters with {{ gcp_short }} Private Service Connect (PSC), you must ensure the `INTERNAL_TCP_UDP` load balancer type is included in your organization's allowlist or excluded from the denylist.
+        *   For public WIF-enabled {{ product_title }} clusters, you must ensure the `INTERNAL_TCP_UDP`, `EXTERNAL_TCP_PROXY`, and `EXTERNAL_NETWORK_TCP_UDP` load balancer types are permitted in your organization's allowlist or excluded from the denylist.
 
             :::important
 

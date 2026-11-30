@@ -280,7 +280,7 @@ Interval: 10
     
     :::
 
-1.  For your {{ product_title }} cluster to use the user-managed load balancer, you must specify the following configuration in your cluster’s `install-config.yaml` file:
+1.  For your {{ product_title }} cluster to use the user-managed load balancer, you must specify the following configuration in your cluster's `install-config.yaml` file:
     ```yaml {minja}
     # ...
     platform:
@@ -311,10 +311,10 @@ Interval: 10
     :   Specifies the load balancer type. Set to `UserManaged` to specify a user-managed load balancer for your cluster. The parameter defaults to `OpenShiftManagedDefault`, which denotes the default internal load balancer. For services defined in an `openshift-kni-infra` namespace, a user-managed load balancer can deploy the `coredns` service to pods in your cluster but ignores `keepalived` and `haproxy` services.
 
     `<api_ip>`
-    :   Specifies the user-managed load balancer’s public IP address for the Kubernetes API. Mandatory parameter.
+    :   Specifies the user-managed load balancer's public IP address for the Kubernetes API. Mandatory parameter.
 
     `<ingress_ip>`
-    :   Specifies the user-managed load balancer’s public IP address for ingress traffic. Mandatory parameter.
+    :   Specifies the user-managed load balancer's public IP address for ingress traffic. Mandatory parameter.
 
 **Verification**
 

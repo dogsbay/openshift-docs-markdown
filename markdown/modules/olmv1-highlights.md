@@ -15,7 +15,7 @@ Fully declarative model that supports GitOps workflows
 
     Earlier Technology Preview phases of {{ olmv1 }} introduced a new `Operator` API; this API is renamed `ClusterExtension` in {{ product_title }} 4.16 to address the following improvements:
 
-    *   More accurately reflects the simplified functionality of extending a cluster’s capabilities
+    *   More accurately reflects the simplified functionality of extending a cluster's capabilities
     *   Better represents a more flexible packaging format
     *   `Cluster` prefix clearly indicates that `ClusterExtension` objects are cluster-scoped, a change from {{ olmv0 }} where Operators could be either namespace-scoped or cluster-scoped
     

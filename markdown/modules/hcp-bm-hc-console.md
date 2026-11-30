@@ -7,8 +7,8 @@ Instead of using the command-line interface to create a hosted cluster on bare m
 
 1.  Open the {{ product_title }} web console and log in by entering your administrator credentials. For instructions to open the console, see "Accessing the web console".
 1.  In the console header, ensure that **All Clusters** is selected.
-1.  Click **Infrastructure → Clusters**.
-1.  Click **Create cluster → Host inventory → Hosted control plane**.
+1.  Click **Infrastructure -> Clusters**.
+1.  Click **Create cluster -> Host inventory -> Hosted control plane**.
 
 
     The **Create cluster** page is displayed.

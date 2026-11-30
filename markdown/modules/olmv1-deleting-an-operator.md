@@ -29,7 +29,7 @@ You can delete an Operator and its custom resource definitions (CRDs) by deletin
         ```text title="Example output"
         No resources found
         ```
-    *   Verify that the Operator’s system namespace is deleted by running the following command:
+    *   Verify that the Operator's system namespace is deleted by running the following command:
         ```terminal
         $ oc get ns <operator_name>-system
         ```

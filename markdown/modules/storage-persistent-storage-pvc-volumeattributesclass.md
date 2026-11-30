@@ -9,7 +9,7 @@ Volume Attributes Classes have the following limitations:
 *   Only supported with AWS Elastic Block Storage (EBS) and Google Cloud Platform (GCP) persistent disk (PD) Container Storage Interface (CSI).
 *   With GCP PD, volume modification using Volume Attributes Classes is only possible for hyperdisk-balanced disk types.
 *   No more than 512 parameters can be defined for a `VolumeAttributesClass`. 
-*   The total length of the parameter’s object, including its keys and values, cannot exceed 256 KiB.
+*   The total length of the parameter's object, including its keys and values, cannot exceed 256 KiB.
 *   If you apply a Volume Attributes Class to a PVC, you can change the applied Volume Attributes Class for that PVC, but you cannot delete it from the PVC. To delete the Volume Attributes Class from the PVC, you must delete the PVC, and then re-create the PVC.
 *   Volume Attributes Class parameters cannot be edited. If you need to change Volume Attributes Class parameters, create a new Volume Attributes Class with the desired parameters, and then apply it to a PVC.
 
@@ -23,7 +23,7 @@ For example, if you have:
 *   Volume Attributes Class A defines throughput `125` and iops `300`.
 *   Volume Attributes Class B only defines iops to `400`.
 
-If a persistent volume claim (PVC) changes its Volume Attributes Class from A to B, the resulting volume’s parameters are changed to throughput `125` and iops `400`.
+If a persistent volume claim (PVC) changes its Volume Attributes Class from A to B, the resulting volume's parameters are changed to throughput `125` and iops `400`.
 
 The metric, `openshift_cluster_storage_vac_mismatch_parameters`, helps identify mismatched parameters that might lead to the persistence issues:
 

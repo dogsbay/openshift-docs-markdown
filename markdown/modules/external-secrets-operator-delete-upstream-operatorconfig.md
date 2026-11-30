@@ -10,7 +10,7 @@ Delete the configuration resource for the community Operator so that the legacy 
 
 **Procedure**
 
-1.  Find your community Operator’s `namespace` by running the following command:
+1.  Find your community Operator's `namespace` by running the following command:
     ```terminal
     $ oc get operatorconfigs.operator.external-secrets.io -A
     ```

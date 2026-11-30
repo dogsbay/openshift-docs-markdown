@@ -28,7 +28,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec is the specification of the desired behavior of the Kubernetes API Server |
 | `status` | `object` | status is the most recently observed status of the Kubernetes API Server |
 
@@ -72,13 +72,13 @@ Type
 | `latestAvailableRevisionReason` | `string` | latestAvailableRevisionReason describe the detailed reason for the most recent deployment |
 | `nodeStatuses` | `array` | nodeStatuses track the deployment values and errors across individual nodes |
 | `nodeStatuses[]` | `object` | NodeStatus provides information about the current state of a particular node managed by this operator. |
-| `observedGeneration` | `integer` | observedGeneration is the last generation change you’ve dealt with |
+| `observedGeneration` | `integer` | observedGeneration is the last generation change you've dealt with |
 | `readyReplicas` | `integer` | readyReplicas indicates how many replicas are ready and at the desired state |
 | `serviceAccountIssuers` | `array` | serviceAccountIssuers tracks history of used service account issuers. The item without expiration time represents the currently used service account issuer. The other items represents service account issuers that were used previously and are still being trusted. The default expiration for the items is set by the platform and it defaults to 24h. see: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/#service-account-token-volume-projection |
 | `serviceAccountIssuers[]` | `object` |  |
 | `version` | `string` | version is the level this availability applies to |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   conditions is a list of conditions and their status
@@ -87,7 +87,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   OperatorCondition is just the standard condition fields.
@@ -110,7 +110,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.generations {id="_statusgenerations"}
+### .status.generations {id="_status_generations"}
 
 Description
 :   generations are used to determine when an item needs to be reconciled or has changed in a way that needs a reaction.
@@ -119,7 +119,7 @@ Description
 Type
 :     `array`
 
-### .status.generations[] {id="_statusgenerations"}
+### .status.generations[] {id="_status_generations_2"}
 
 Description
 :   GenerationStatus keeps track of the generation for a given resource so that decisions about forced updates can be made.
@@ -137,14 +137,14 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `group` | `string` | group is the group of the thing you’re tracking |
+| `group` | `string` | group is the group of the thing you're tracking |
 | `hash` | `string` | hash is an optional field set for resources without generation that are content sensitive like secrets and configmaps |
 | `lastGeneration` | `integer` | lastGeneration is the last generation of the workload controller involved |
-| `name` | `string` | name is the name of the thing you’re tracking |
-| `namespace` | `string` | namespace is where the thing you’re tracking is |
-| `resource` | `string` | resource is the resource type of the thing you’re tracking |
+| `name` | `string` | name is the name of the thing you're tracking |
+| `namespace` | `string` | namespace is where the thing you're tracking is |
+| `resource` | `string` | resource is the resource type of the thing you're tracking |
 
-### .status.nodeStatuses {id="_statusnodestatuses"}
+### .status.nodeStatuses {id="_status_nodestatuses"}
 
 Description
 :   nodeStatuses track the deployment values and errors across individual nodes
@@ -153,7 +153,7 @@ Description
 Type
 :     `array`
 
-### .status.nodeStatuses[] {id="_statusnodestatuses"}
+### .status.nodeStatuses[] {id="_status_nodestatuses_2"}
 
 Description
 :   NodeStatus provides information about the current state of a particular node managed by this operator.
@@ -176,9 +176,9 @@ Required
 | `lastFailedTime` | `string` | lastFailedTime is the time the last failed revision failed the last time. |
 | `lastFallbackCount` | `integer` | lastFallbackCount is how often a fallback to a previous revision happened. |
 | `nodeName` | `string` | nodeName is the name of the node |
-| `targetRevision` | `integer` | targetRevision is the generation of the deployment we’re trying to apply. Can not be set on creation of a nodeStatus. |
+| `targetRevision` | `integer` | targetRevision is the generation of the deployment we're trying to apply. Can not be set on creation of a nodeStatus. |
 
-### .status.serviceAccountIssuers {id="_statusserviceaccountissuers"}
+### .status.serviceAccountIssuers {id="_status_serviceaccountissuers"}
 
 Description
 :   serviceAccountIssuers tracks history of used service account issuers.
@@ -191,7 +191,7 @@ Description
 Type
 :     `array`
 
-### .status.serviceAccountIssuers[] {id="_statusserviceaccountissuers"}
+### .status.serviceAccountIssuers[] {id="_status_serviceaccountissuers_2"}
 
 Description
 
@@ -222,7 +222,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified KubeAPIServer
     *   `PUT`: replace status of the specified KubeAPIServer
 
-### /apis/operator.openshift.io/v1/kubeapiservers {id="_apisoperatoropenshiftiov1kubeapiservers"}
+### /apis/operator.openshift.io/v1/kubeapiservers {id="_apisoperator_openshift_iov1kubeapiservers"}
 
 
 HTTP method
@@ -284,7 +284,7 @@ Description
 | 202 - Accepted | [`KubeAPIServer`](/rest_api/operator_apis/kubeapiserver-operator-openshift-io-v1#kubeapiserver-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1/kubeapiservers/{{ name }} {id="_apisoperatoropenshiftiov1kubeapiservers_name"}
+### /apis/operator.openshift.io/v1/kubeapiservers/{{ name }} {asciidoc-title="/apis/operator.openshift.io/v1/kubeapiservers/{{ name }}"}
 
 **Global path parameters**
 
@@ -380,7 +380,7 @@ Description
 | 201 - Created | [`KubeAPIServer`](/rest_api/operator_apis/kubeapiserver-operator-openshift-io-v1#kubeapiserver-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1/kubeapiservers/{{ name }}/status {id="_apisoperatoropenshiftiov1kubeapiservers_name_status"}
+### /apis/operator.openshift.io/v1/kubeapiservers/{{ name }}/status {asciidoc-title="/apis/operator.openshift.io/v1/kubeapiservers/{{ name }}/status"}
 
 **Global path parameters**
 

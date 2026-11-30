@@ -21,7 +21,7 @@ By default, pods related to the Operator deployment mount a `serviceAccountToken
 
 **Procedure**
 
-1.  Update your Operator project’s `ClusterServiceVersion` (CSV) object:
+1.  Update your Operator project's `ClusterServiceVersion` (CSV) object:
     1.  Ensure your Operator has RBAC permission to create `CredentialsRequests` objects:
         ```yaml title="Example clusterPermissions list"
         # ...

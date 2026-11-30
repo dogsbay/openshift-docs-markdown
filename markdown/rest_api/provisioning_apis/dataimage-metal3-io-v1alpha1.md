@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | DataImageSpec defines the desired state of DataImage. |
 | `status` | `object` | DataImageStatus defines the observed state of DataImage. |
 
@@ -57,7 +57,7 @@ Type
 | `error` | `object` | Error count and message when attaching/detaching |
 | `lastReconciled` | `string` | Time of last reconciliation |
 
-### .status.attachedImage {id="_statusattachedimage"}
+### .status.attachedImage {id="_status_attachedimage"}
 
 Description
 :   Currently attached DataImage
@@ -74,7 +74,7 @@ Required
 | --- | --- | --- |
 | `url` | `string` |  |
 
-### .status.error {id="_statuserror"}
+### .status.error {id="_status_error"}
 
 Description
 :   Error count and message when attaching/detaching
@@ -113,7 +113,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified DataImage
     *   `PUT`: replace status of the specified DataImage
 
-### /apis/metal3.io/v1alpha1/dataimages {id="_apismetal3iov1alpha1dataimages"}
+### /apis/metal3.io/v1alpha1/dataimages {id="_apismetal3_iov1alpha1dataimages"}
 
 
 HTTP method
@@ -130,7 +130,7 @@ Description
 | 200 - OK | [`DataImageList`](/rest_api/objects/index#io-metal3-v1alpha1-DataImageList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/dataimages {id="_apismetal3iov1alpha1namespaces_namespace_dataimages"}
+### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/dataimages {asciidoc-title="/apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/dataimages"}
 
 
 HTTP method
@@ -192,7 +192,7 @@ Description
 | 202 - Accepted | [`DataImage`](/rest_api/provisioning_apis/dataimage-metal3-io-v1alpha1#dataimage-metal3-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/dataimages/{{ name }} {id="_apismetal3iov1alpha1namespaces_namespace_dataimages_name"}
+### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/dataimages/{{ name }} {asciidoc-title="/apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/dataimages/{{ name }}"}
 
 **Global path parameters**
 
@@ -288,7 +288,7 @@ Description
 | 201 - Created | [`DataImage`](/rest_api/provisioning_apis/dataimage-metal3-io-v1alpha1#dataimage-metal3-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/dataimages/{{ name }}/status {id="_apismetal3iov1alpha1namespaces_namespace_dataimages_name_status"}
+### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/dataimages/{{ name }}/status {asciidoc-title="/apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/dataimages/{{ name }}/status"}
 
 **Global path parameters**
 

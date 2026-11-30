@@ -46,7 +46,7 @@ Apply the identity provider custom resource (CR) to your cluster after you defin
 
     As long as the `kubeadmin` user has been removed, the `oc login` command provides instructions on how to access a web page where you can retrieve the token.
 
-    You can also access this page from the web console by navigating to **(?) Help** → **Command Line Tools** → **Copy Login Command**.
+    You can also access this page from the web console by navigating to **(?) Help** -> **Command Line Tools** -> **Copy Login Command**.
 1.  Log in to the cluster by running the following command, passing in the token to authenticate:
     ```terminal
     $ oc login --token=<token>

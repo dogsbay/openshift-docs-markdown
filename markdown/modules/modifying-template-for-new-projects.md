@@ -32,7 +32,7 @@ your modified template:
     ```
 1.  Edit the project configuration resource using the web console or CLI.
     *   Using the web console, complete the following tasks:
-        1.  Navigate to the **Administration** → **Cluster Settings** page.
+        1.  Navigate to the **Administration** -> **Cluster Settings** page.
         1.  Click **Configuration** to view all configuration resources.
         1.  Find the entry for **Project** and click **Edit YAML**.
     *   Using the CLI, complete the following tasks:

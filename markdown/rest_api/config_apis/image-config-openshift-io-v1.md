@@ -13,7 +13,7 @@ Description
     for external registries. It allows cluster admins to configure which registries
     OpenShift is allowed to import images from, extra CA trust bundles for external
     registries, and policies to block or allow registry hostnames.
-    When exposing OpenShift’s image registry to the public, this also lets cluster
+    When exposing OpenShift's image registry to the public, this also lets cluster
     admins specify the external hostname.
 
 
@@ -33,7 +33,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec holds user settable values for configuration |
 | `status` | `object` | status holds observed values from the cluster. They may not be overridden. |
 
@@ -55,7 +55,7 @@ Type
 | `imageStreamImportMode` | `string` | imageStreamImportMode controls the import mode behaviour of imagestreams. It can be set to `Legacy` or `PreserveOriginal` or the empty string. If this value is specified, this setting is applied to all newly created imagestreams which do not have the value set. `Legacy` indicates that the legacy behaviour should be used. For manifest lists, the legacy behaviour will discard the manifest list and import a single sub-manifest. In this case, the platform is chosen in the following order of priority: 1. tag annotations; 2. control plane arch/os; 3. linux/amd64; 4. the first manifest in the list. `PreserveOriginal` indicates that the original manifest will be preserved. For manifest lists, the manifest list and all its sub-manifests will be imported. When empty, the behaviour will be decided based on the payload type advertised by the ClusterVersion status, i.e single arch payload implies the import mode is Legacy and multi payload implies PreserveOriginal. |
 | `registrySources` | `object` | registrySources contains configuration that determines how the container runtime should treat individual registries when accessing images for builds+pods. (e.g. whether or not to allow insecure access).  It does not contain configuration for the internal cluster registry. |
 
-### .spec.additionalTrustedCA {id="_specadditionaltrustedca"}
+### .spec.additionalTrustedCA {id="_spec_additionaltrustedca"}
 
 Description
 :   additionalTrustedCA is a reference to a ConfigMap containing additional CAs that
@@ -75,7 +75,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced config map |
 
-### .spec.allowedRegistriesForImport {id="_specallowedregistriesforimport"}
+### .spec.allowedRegistriesForImport {id="_spec_allowedregistriesforimport"}
 
 Description
 :   allowedRegistriesForImport limits the container image registries that normal users may import
@@ -89,7 +89,7 @@ Description
 Type
 :     `array`
 
-### .spec.allowedRegistriesForImport[] {id="_specallowedregistriesforimport"}
+### .spec.allowedRegistriesForImport[] {id="_spec_allowedregistriesforimport_2"}
 
 Description
 :   RegistryLocation contains a location of the registry specified by the registry domain
@@ -104,7 +104,7 @@ Type
 | `domainName` | `string` | domainName specifies a domain name for the registry In case the registry use non-standard (80 or 443) port, the port should be included in the domain name as well. |
 | `insecure` | `boolean` | insecure indicates whether the registry is secure (https) or insecure (http) By default (if not specified) the registry is assumed as secure. |
 
-### .spec.registrySources {id="_specregistrysources"}
+### .spec.registrySources {id="_spec_registrysources"}
 
 Description
 :   registrySources contains configuration that determines how the container runtime
@@ -156,7 +156,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified Image
     *   `PUT`: replace status of the specified Image
 
-### /apis/config.openshift.io/v1/images {id="_apisconfigopenshiftiov1images"}
+### /apis/config.openshift.io/v1/images {id="_apisconfig_openshift_iov1images"}
 
 
 HTTP method
@@ -218,7 +218,7 @@ Description
 | 202 - Accepted | [`Image`](/rest_api/config_apis/image-config-openshift-io-v1#image-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/images/{{ name }} {id="_apisconfigopenshiftiov1images_name"}
+### /apis/config.openshift.io/v1/images/{{ name }} {asciidoc-title="/apis/config.openshift.io/v1/images/{{ name }}"}
 
 **Global path parameters**
 
@@ -314,7 +314,7 @@ Description
 | 201 - Created | [`Image`](/rest_api/config_apis/image-config-openshift-io-v1#image-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/images/{{ name }}/status {id="_apisconfigopenshiftiov1images_name_status"}
+### /apis/config.openshift.io/v1/images/{{ name }}/status {asciidoc-title="/apis/config.openshift.io/v1/images/{{ name }}/status"}
 
 **Global path parameters**
 

@@ -20,7 +20,7 @@ You can list Operator pods within a cluster and their status. You can also colle
     ```terminal
     $ oc get clusteroperators
     ```
-1.  List Operator pods running in the Operator’s namespace, plus pod status, restarts, and age:
+1.  List Operator pods running in the Operator's namespace, plus pod status, restarts, and age:
     ```terminal
     $ oc get pod -n <operator_namespace>
     ```
@@ -35,7 +35,7 @@ You can list Operator pods within a cluster and their status. You can also colle
         ```terminal
         $ oc debug node/my-node
         ```
-    1.  Set `/host` as the root directory within the debug shell. The debug pod mounts the host’s root file system in `/host` within the pod. By changing the root directory to `/host`, you can run binaries contained in the host’s executable paths:
+    1.  Set `/host` as the root directory within the debug shell. The debug pod mounts the host's root file system in `/host` within the pod. By changing the root directory to `/host`, you can run binaries contained in the host's executable paths:
         ```terminal
         # chroot /host
         ```
@@ -46,7 +46,7 @@ You can list Operator pods within a cluster and their status. You can also colle
         
         :::
 
-    1.  List details about the node’s containers, including state and associated pod IDs:
+    1.  List details about the node's containers, including state and associated pod IDs:
         ```terminal
         # crictl ps
         ```

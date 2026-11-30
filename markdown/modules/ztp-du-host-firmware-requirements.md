@@ -23,10 +23,10 @@ Bare-metal hosts require the firmware to be configured before the host can be pr
     | CPU Power and Performance Policy | Performance |
     | Uncore Frequency Scaling | Disabled |
     | Performance P-limit | Disabled |
-    | Enhanced Intel SpeedStep ® Tech | Enabled |
+    | Enhanced Intel SpeedStep (R) Tech | Enabled |
     | Intel Configurable TDP | Enabled |
     | Configurable TDP Level | Level 2 |
-    | Intel® Turbo Boost Technology | Enabled |
+    | Intel(R) Turbo Boost Technology | Enabled |
     | Energy Efficient Turbo | Disabled |
     | Hardware P-States | Disabled |
     | Package C-State | C0/C1 state |

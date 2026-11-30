@@ -1,7 +1,7 @@
 # Configuring persistent storage for Elasticsearch {id="cluster-logging-elasticsearch-persistent-storage-about_{{ context }}"}
 
 By default, the `openshift_logging` creates an ephemeral
-deployment in which all of a pod’s data is lost upon restart.
+deployment in which all of a pod's data is lost upon restart.
 
 For production environments, each Elasticsearch DeploymentConfig requires a persistent storage volume. You can specify an existing persistent
 volume claim or allow {{ product_title }} to create one.

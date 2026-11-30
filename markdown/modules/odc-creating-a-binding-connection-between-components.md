@@ -20,7 +20,7 @@ You can create a binding connection with Operator-backed components, as demonstr
     **Figure 1. Service Binding dialog**
 
     ![odc-sbc-modal](/images/odc-sbc-modal.png)
-1.  Optional: If there is difficulty in making a binding connection using the Topology view, go to **+Add** → **YAML** → **Import YAML**.
+1.  Optional: If there is difficulty in making a binding connection using the Topology view, go to **+Add** -> **YAML** -> **Import YAML**.
 1.  Optional: In the YAML editor, add the `ServiceBinding` resource:
     ```YAML
     apiVersion: binding.operators.coreos.com/v1alpha1

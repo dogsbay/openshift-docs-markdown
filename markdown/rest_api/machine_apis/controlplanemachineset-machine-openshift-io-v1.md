@@ -22,7 +22,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | ControlPlaneMachineSet represents the configuration of the ControlPlaneMachineSet. |
 | `status` | `object` | ControlPlaneMachineSetStatus represents the status of the ControlPlaneMachineSet CRD. |
 
@@ -45,17 +45,17 @@ Required
 | --- | --- | --- |
 | `machineNamePrefix` | `string` | machineNamePrefix is the prefix used when creating machine names. Each machine name will consist of this prefix, followed by a randomly generated string of 5 characters, and the index of the machine. It must be a lowercase RFC 1123 subdomain, consisting of lowercase alphanumeric characters, hyphens ('-'), and periods ('.'). Each block, separated by periods, must start and end with an alphanumeric character. Hyphens are not allowed at the start or end of a block, and consecutive periods are not permitted. The prefix must be between 1 and 245 characters in length. For example, if machineNamePrefix is set to 'control-plane', and three machines are created, their names might be: control-plane-abcde-0, control-plane-fghij-1, control-plane-klmno-2 |
 | `replicas` | `integer` | replicas defines how many Control Plane Machines should be created by this ControlPlaneMachineSet. This field is immutable and cannot be changed after cluster installation. The ControlPlaneMachineSet only operates with 3 or 5 node control planes, 3 and 5 are the only valid values for this field. |
-| `selector` | `object` | Label selector for Machines. Existing Machines selected by this selector will be the ones affected by this ControlPlaneMachineSet. It must match the template’s labels. This field is considered immutable after creation of the resource. |
+| `selector` | `object` | Label selector for Machines. Existing Machines selected by this selector will be the ones affected by this ControlPlaneMachineSet. It must match the template's labels. This field is considered immutable after creation of the resource. |
 | `state` | `string` | state defines whether the ControlPlaneMachineSet is Active or Inactive. When Inactive, the ControlPlaneMachineSet will not take any action on the state of the Machines within the cluster. When Active, the ControlPlaneMachineSet will reconcile the Machines and will update the Machines as necessary. Once Active, a ControlPlaneMachineSet cannot be made Inactive. To prevent further action please remove the ControlPlaneMachineSet. |
 | `strategy` | `object` | strategy defines how the ControlPlaneMachineSet will update Machines when it detects a change to the ProviderSpec. |
 | `template` | `object` | template describes the Control Plane Machines that will be created by this ControlPlaneMachineSet. |
 
-### .spec.selector {id="_specselector"}
+### .spec.selector {id="_spec_selector"}
 
 Description
 :   Label selector for Machines. Existing Machines selected by this
     selector will be the ones affected by this ControlPlaneMachineSet.
-    It must match the template’s labels.
+    It must match the template's labels.
     This field is considered immutable after creation of the resource.
 
 
@@ -68,7 +68,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.selector.matchExpressions {id="_specselectormatchexpressions"}
+### .spec.selector.matchExpressions {id="_spec_selector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -77,7 +77,7 @@ Description
 Type
 :     `array`
 
-### .spec.selector.matchExpressions[] {id="_specselectormatchexpressions"}
+### .spec.selector.matchExpressions[] {id="_spec_selector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -95,10 +95,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.strategy {id="_specstrategy"}
+### .spec.strategy {id="_spec_strategy"}
 
 Description
 :   strategy defines how the ControlPlaneMachineSet will update
@@ -112,7 +112,7 @@ Type
 | --- | --- | --- |
 | `type` | `string` | type defines the type of update strategy that should be used when updating Machines owned by the ControlPlaneMachineSet. Valid values are "RollingUpdate" and "OnDelete". The current default value is "RollingUpdate". |
 
-### .spec.template {id="_spectemplate"}
+### .spec.template {id="_spec_template"}
 
 Description
 :   template describes the Control Plane Machines that will be created
@@ -131,7 +131,7 @@ Required
 | `machineType` | `string` | machineType determines the type of Machines that should be managed by the ControlPlaneMachineSet. Currently, the only valid value is machines_v1beta1_machine_openshift_io. |
 | `machines_v1beta1_machine_openshift_io` | `object` | OpenShiftMachineV1Beta1Machine defines the template for creating Machines from the v1beta1.machine.openshift.io API group. |
 
-### .spec.template.machines_v1beta1_machine_openshift_io {id="_spectemplatemachines_v1beta1_machine_openshift_io"}
+### .spec.template.machines_v1beta1_machine_openshift_io {id="_spec_template_machines_v1beta1_machine_openshift_io"}
 
 Description
 :   OpenShiftMachineV1Beta1Machine defines the template for creating Machines
@@ -152,7 +152,7 @@ Required
 | `metadata` | `object` | ObjectMeta is the standard object metadata More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata Labels are required to match the ControlPlaneMachineSet selector. |
 | `spec` | `object` | spec contains the desired configuration of the Control Plane Machines. The ProviderSpec within contains platform specific details for creating the Control Plane Machines. The ProviderSe should be complete apart from the platform specific failure domain field. This will be overridden when the Machines are created based on the FailureDomains field. |
 
-### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains {id="_spectemplatemachines_v1beta1_machine_openshift_iofailuredomains"}
+### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains {id="_spec_template_machines_v1beta1_machine_openshift_io_failuredomains"}
 
 Description
 :   failureDomains is the list of failure domains (sometimes called
@@ -185,7 +185,7 @@ Required
 | `vsphere` | `array` | vsphere configures failure domain information for the VSphere platform. |
 | `vsphere[]` | `object` | VSphereFailureDomain configures failure domain information for the vSphere platform |
 
-### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.aws {id="_spectemplatemachines_v1beta1_machine_openshift_iofailuredomainsaws"}
+### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.aws {id="_spec_template_machines_v1beta1_machine_openshift_io_failuredomains_aws"}
 
 Description
 :   aws configures failure domain information for the AWS platform.
@@ -194,7 +194,7 @@ Description
 Type
 :     `array`
 
-### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.aws[] {id="_spectemplatemachines_v1beta1_machine_openshift_iofailuredomainsaws"}
+### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.aws[] {id="_spec_template_machines_v1beta1_machine_openshift_io_failuredomains_aws_2"}
 
 Description
 :   AWSFailureDomain configures failure domain information for the AWS platform.
@@ -208,7 +208,7 @@ Type
 | `placement` | `object` | placement configures the placement information for this instance. |
 | `subnet` | `object` | subnet is a reference to the subnet to use for this instance. |
 
-### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.aws[].placement {id="_spectemplatemachines_v1beta1_machine_openshift_iofailuredomainsawsplacement"}
+### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.aws[].placement {id="_spec_template_machines_v1beta1_machine_openshift_io_failuredomains_aws_placement"}
 
 Description
 :   placement configures the placement information for this instance.
@@ -225,7 +225,7 @@ Required
 | --- | --- | --- |
 | `availabilityZone` | `string` | availabilityZone is the availability zone of the instance. |
 
-### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.aws[].subnet {id="_spectemplatemachines_v1beta1_machine_openshift_iofailuredomainsawssubnet"}
+### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.aws[].subnet {id="_spec_template_machines_v1beta1_machine_openshift_io_failuredomains_aws_subnet"}
 
 Description
 :   subnet is a reference to the subnet to use for this instance.
@@ -246,7 +246,7 @@ Required
 | `id` | `string` | id of resource. |
 | `type` | `string` | type determines how the reference will fetch the AWS resource. |
 
-### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.aws[].subnet.filters {id="_spectemplatemachines_v1beta1_machine_openshift_iofailuredomainsawssubnetfilters"}
+### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.aws[].subnet.filters {id="_spec_template_machines_v1beta1_machine_openshift_io_failuredomains_aws_subnet_filters"}
 
 Description
 :   filters is a set of filters used to identify a resource.
@@ -255,7 +255,7 @@ Description
 Type
 :     `array`
 
-### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.aws[].subnet.filters[] {id="_spectemplatemachines_v1beta1_machine_openshift_iofailuredomainsawssubnetfilters"}
+### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.aws[].subnet.filters[] {id="_spec_template_machines_v1beta1_machine_openshift_io_failuredomains_aws_subnet_filters_2"}
 
 Description
 :   AWSResourceFilter is a filter used to identify an AWS resource
@@ -273,7 +273,7 @@ Required
 | `name` | `string` | name of the filter. Filter names are case-sensitive. |
 | `values` | `array (string)` | values includes one or more filter values. Filter values are case-sensitive. |
 
-### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.azure {id="_spectemplatemachines_v1beta1_machine_openshift_iofailuredomainsazure"}
+### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.azure {id="_spec_template_machines_v1beta1_machine_openshift_io_failuredomains_azure"}
 
 Description
 :   azure configures failure domain information for the Azure platform.
@@ -282,7 +282,7 @@ Description
 Type
 :     `array`
 
-### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.azure[] {id="_spectemplatemachines_v1beta1_machine_openshift_iofailuredomainsazure"}
+### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.azure[] {id="_spec_template_machines_v1beta1_machine_openshift_io_failuredomains_azure_2"}
 
 Description
 :   AzureFailureDomain configures failure domain information for the Azure platform.
@@ -300,7 +300,7 @@ Required
 | `subnet` | `string` | subnet is the name of the network subnet in which the VM will be created. When omitted, the subnet value from the machine providerSpec template will be used. |
 | `zone` | `string` | Availability Zone for the virtual machine. If nil, the virtual machine should be deployed to no zone. |
 
-### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.gcp {id="_spectemplatemachines_v1beta1_machine_openshift_iofailuredomainsgcp"}
+### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.gcp {id="_spec_template_machines_v1beta1_machine_openshift_io_failuredomains_gcp"}
 
 Description
 :   gcp configures failure domain information for the GCP platform.
@@ -309,7 +309,7 @@ Description
 Type
 :     `array`
 
-### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.gcp[] {id="_spectemplatemachines_v1beta1_machine_openshift_iofailuredomainsgcp"}
+### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.gcp[] {id="_spec_template_machines_v1beta1_machine_openshift_io_failuredomains_gcp_2"}
 
 Description
 :   GCPFailureDomain configures failure domain information for the GCP platform
@@ -326,7 +326,7 @@ Required
 | --- | --- | --- |
 | `zone` | `string` | zone is the zone in which the GCP machine provider will create the VM. |
 
-### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.nutanix {id="_spectemplatemachines_v1beta1_machine_openshift_iofailuredomainsnutanix"}
+### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.nutanix {id="_spec_template_machines_v1beta1_machine_openshift_io_failuredomains_nutanix"}
 
 Description
 :   nutanix configures failure domain information for the Nutanix platform.
@@ -335,7 +335,7 @@ Description
 Type
 :     `array`
 
-### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.nutanix[] {id="_spectemplatemachines_v1beta1_machine_openshift_iofailuredomainsnutanix"}
+### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.nutanix[] {id="_spec_template_machines_v1beta1_machine_openshift_io_failuredomains_nutanix_2"}
 
 Description
 :   NutanixFailureDomainReference refers to the failure domain of the Nutanix platform.
@@ -350,9 +350,9 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `name` | `string` | name of the failure domain in which the nutanix machine provider will create the VM. Failure domains are defined in a cluster’s config.openshift.io/Infrastructure resource. |
+| `name` | `string` | name of the failure domain in which the nutanix machine provider will create the VM. Failure domains are defined in a cluster's config.openshift.io/Infrastructure resource. |
 
-### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.openstack {id="_spectemplatemachines_v1beta1_machine_openshift_iofailuredomainsopenstack"}
+### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.openstack {id="_spec_template_machines_v1beta1_machine_openshift_io_failuredomains_openstack"}
 
 Description
 :   openstack configures failure domain information for the OpenStack platform.
@@ -361,7 +361,7 @@ Description
 Type
 :     `array`
 
-### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.openstack[] {id="_spectemplatemachines_v1beta1_machine_openshift_iofailuredomainsopenstack"}
+### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.openstack[] {id="_spec_template_machines_v1beta1_machine_openshift_io_failuredomains_openstack_2"}
 
 Description
 :   OpenStackFailureDomain configures failure domain information for the OpenStack platform.
@@ -375,7 +375,7 @@ Type
 | `availabilityZone` | `string` | availabilityZone is the nova availability zone in which the OpenStack machine provider will create the VM. If not specified, the VM will be created in the default availability zone specified in the nova configuration. Availability zone names must NOT contain : since it is used by admin users to specify hosts where instances are launched in server creation. Also, it must not contain spaces otherwise it will lead to node that belongs to this availability zone register failure, see kubernetes/cloud-provider-openstack#1379 for further information. The maximum length of availability zone name is 63 as per labels limits. |
 | `rootVolume` | `object` | rootVolume contains settings that will be used by the OpenStack machine provider to create the root volume attached to the VM. If not specified, no root volume will be created. |
 
-### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.openstack[].rootVolume {id="_spectemplatemachines_v1beta1_machine_openshift_iofailuredomainsopenstackrootvolume"}
+### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.openstack[].rootVolume {id="_spec_template_machines_v1beta1_machine_openshift_io_failuredomains_openstack_rootvolume"}
 
 Description
 :   rootVolume contains settings that will be used by the OpenStack machine provider to create the root volume attached to the VM.
@@ -394,7 +394,7 @@ Required
 | `availabilityZone` | `string` | availabilityZone specifies the Cinder availability zone where the root volume will be created. If not specifified, the root volume will be created in the availability zone specified by the volume type in the cinder configuration. If the volume type (configured in the OpenStack cluster) does not specify an availability zone, the root volume will be created in the default availability zone specified in the cinder configuration. See https://docs.openstack.org/cinder/latest/admin/availability-zone-type.html for more details. If the OpenStack cluster is deployed with the cross_az_attach configuration option set to false, the root volume will have to be in the same availability zone as the VM (defined by OpenStackFailureDomain.AvailabilityZone). Availability zone names must NOT contain spaces otherwise it will lead to volume that belongs to this availability zone register failure, see kubernetes/cloud-provider-openstack#1379 for further information. The maximum length of availability zone name is 63 as per labels limits. |
 | `volumeType` | `string` | volumeType specifies the type of the root volume that will be provisioned. The maximum length of a volume type name is 255 characters, as per the OpenStack limit. |
 
-### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.vsphere {id="_spectemplatemachines_v1beta1_machine_openshift_iofailuredomainsvsphere"}
+### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.vsphere {id="_spec_template_machines_v1beta1_machine_openshift_io_failuredomains_vsphere"}
 
 Description
 :   vsphere configures failure domain information for the VSphere platform.
@@ -403,7 +403,7 @@ Description
 Type
 :     `array`
 
-### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.vsphere[] {id="_spectemplatemachines_v1beta1_machine_openshift_iofailuredomainsvsphere"}
+### .spec.template.machines_v1beta1_machine_openshift_io.failureDomains.vsphere[] {id="_spec_template_machines_v1beta1_machine_openshift_io_failuredomains_vsphere_2"}
 
 Description
 :   VSphereFailureDomain configures failure domain information for the vSphere platform
@@ -418,9 +418,9 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `name` | `string` | name of the failure domain in which the vSphere machine provider will create the VM. Failure domains are defined in a cluster’s config.openshift.io/Infrastructure resource. When balancing machines across failure domains, the control plane machine set will inject configuration from the Infrastructure resource into the machine providerSpec to allocate the machine to a failure domain. |
+| `name` | `string` | name of the failure domain in which the vSphere machine provider will create the VM. Failure domains are defined in a cluster's config.openshift.io/Infrastructure resource. When balancing machines across failure domains, the control plane machine set will inject configuration from the Infrastructure resource into the machine providerSpec to allocate the machine to a failure domain. |
 
-### .spec.template.machines_v1beta1_machine_openshift_io.metadata {id="_spectemplatemachines_v1beta1_machine_openshift_iometadata"}
+### .spec.template.machines_v1beta1_machine_openshift_io.metadata {id="_spec_template_machines_v1beta1_machine_openshift_io_metadata"}
 
 Description
 :   ObjectMeta is the standard object metadata
@@ -440,7 +440,7 @@ Required
 | `annotations` | `object (string)` | annotations is an unstructured key value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: http://kubernetes.io/docs/user-guide/annotations |
 | `labels` | `object (string)` | Map of string keys and values that can be used to organize and categorize (scope and select) objects. May match selectors of replication controllers and services. More info: http://kubernetes.io/docs/user-guide/labels. This field must contain both the 'machine.openshift.io/cluster-api-machine-role' and 'machine.openshift.io/cluster-api-machine-type' labels, both with a value of 'master'. It must also contain a label with the key 'machine.openshift.io/cluster-api-cluster'. |
 
-### .spec.template.machines_v1beta1_machine_openshift_io.spec {id="_spectemplatemachines_v1beta1_machine_openshift_iospec"}
+### .spec.template.machines_v1beta1_machine_openshift_io.spec {id="_spec_template_machines_v1beta1_machine_openshift_io_spec"}
 
 Description
 :   spec contains the desired configuration of the Control Plane Machines.
@@ -463,7 +463,7 @@ Type
 | `taints` | `array` | The list of the taints to be applied to the corresponding Node in additive manner. This list will not overwrite any other taints added to the Node on an ongoing basis by other entities. These taints should be actively reconciled e.g. if you ask the machine controller to apply a taint and then manually remove the taint the machine controller will put it back) but not have the machine controller remove any taints |
 | `taints[]` | `object` | The node this Taint is attached to has the "effect" on any pod that does not tolerate the Taint. |
 
-### .spec.template.machines_v1beta1_machine_openshift_io.spec.lifecycleHooks {id="_spectemplatemachines_v1beta1_machine_openshift_iospeclifecyclehooks"}
+### .spec.template.machines_v1beta1_machine_openshift_io.spec.lifecycleHooks {id="_spec_template_machines_v1beta1_machine_openshift_io_spec_lifecyclehooks"}
 
 Description
 :   lifecycleHooks allow users to pause operations on the machine at
@@ -480,7 +480,7 @@ Type
 | `preTerminate` | `array` | preTerminate hooks prevent the machine from being terminated. PreTerminate hooks be actioned after the Machine has been drained. |
 | `preTerminate[]` | `object` | LifecycleHook represents a single instance of a lifecycle hook |
 
-### .spec.template.machines_v1beta1_machine_openshift_io.spec.lifecycleHooks.preDrain {id="_spectemplatemachines_v1beta1_machine_openshift_iospeclifecyclehookspredrain"}
+### .spec.template.machines_v1beta1_machine_openshift_io.spec.lifecycleHooks.preDrain {id="_spec_template_machines_v1beta1_machine_openshift_io_spec_lifecyclehooks_predrain"}
 
 Description
 :   preDrain hooks prevent the machine from being drained.
@@ -490,7 +490,7 @@ Description
 Type
 :     `array`
 
-### .spec.template.machines_v1beta1_machine_openshift_io.spec.lifecycleHooks.preDrain[] {id="_spectemplatemachines_v1beta1_machine_openshift_iospeclifecyclehookspredrain"}
+### .spec.template.machines_v1beta1_machine_openshift_io.spec.lifecycleHooks.preDrain[] {id="_spec_template_machines_v1beta1_machine_openshift_io_spec_lifecyclehooks_predrain_2"}
 
 Description
 :   LifecycleHook represents a single instance of a lifecycle hook
@@ -509,7 +509,7 @@ Required
 | `name` | `string` | name defines a unique name for the lifcycle hook. The name should be unique and descriptive, ideally 1-3 words, in CamelCase or it may be namespaced, eg. foo.example.com/CamelCase. Names must be unique and should only be managed by a single entity. |
 | `owner` | `string` | owner defines the owner of the lifecycle hook. This should be descriptive enough so that users can identify who/what is responsible for blocking the lifecycle. This could be the name of a controller (e.g. clusteroperator/etcd) or an administrator managing the hook. |
 
-### .spec.template.machines_v1beta1_machine_openshift_io.spec.lifecycleHooks.preTerminate {id="_spectemplatemachines_v1beta1_machine_openshift_iospeclifecyclehookspreterminate"}
+### .spec.template.machines_v1beta1_machine_openshift_io.spec.lifecycleHooks.preTerminate {id="_spec_template_machines_v1beta1_machine_openshift_io_spec_lifecyclehooks_preterminate"}
 
 Description
 :   preTerminate hooks prevent the machine from being terminated.
@@ -519,7 +519,7 @@ Description
 Type
 :     `array`
 
-### .spec.template.machines_v1beta1_machine_openshift_io.spec.lifecycleHooks.preTerminate[] {id="_spectemplatemachines_v1beta1_machine_openshift_iospeclifecyclehookspreterminate"}
+### .spec.template.machines_v1beta1_machine_openshift_io.spec.lifecycleHooks.preTerminate[] {id="_spec_template_machines_v1beta1_machine_openshift_io_spec_lifecyclehooks_preterminate_2"}
 
 Description
 :   LifecycleHook represents a single instance of a lifecycle hook
@@ -538,7 +538,7 @@ Required
 | `name` | `string` | name defines a unique name for the lifcycle hook. The name should be unique and descriptive, ideally 1-3 words, in CamelCase or it may be namespaced, eg. foo.example.com/CamelCase. Names must be unique and should only be managed by a single entity. |
 | `owner` | `string` | owner defines the owner of the lifecycle hook. This should be descriptive enough so that users can identify who/what is responsible for blocking the lifecycle. This could be the name of a controller (e.g. clusteroperator/etcd) or an administrator managing the hook. |
 
-### .spec.template.machines_v1beta1_machine_openshift_io.spec.metadata {id="_spectemplatemachines_v1beta1_machine_openshift_iospecmetadata"}
+### .spec.template.machines_v1beta1_machine_openshift_io.spec.metadata {id="_spec_template_machines_v1beta1_machine_openshift_io_spec_metadata"}
 
 Description
 :   ObjectMeta will autopopulate the Node created. Use this to
@@ -559,7 +559,7 @@ Type
 | `ownerReferences` | `array` | List of objects depended by this object. If ALL objects in the list have been deleted, this object will be garbage collected. If this object is managed by a controller, then an entry in this list will point to this controller, with the controller field set to true. There cannot be more than one managing controller. |
 | `ownerReferences[]` | `object` | OwnerReference contains enough information to let you identify an owning object. An owning object must be in the same namespace as the dependent, or be cluster-scoped, so there is no namespace field. |
 
-### .spec.template.machines_v1beta1_machine_openshift_io.spec.metadata.ownerReferences {id="_spectemplatemachines_v1beta1_machine_openshift_iospecmetadataownerreferences"}
+### .spec.template.machines_v1beta1_machine_openshift_io.spec.metadata.ownerReferences {id="_spec_template_machines_v1beta1_machine_openshift_io_spec_metadata_ownerreferences"}
 
 Description
 :   List of objects depended by this object. If ALL objects in the list have
@@ -571,7 +571,7 @@ Description
 Type
 :     `array`
 
-### .spec.template.machines_v1beta1_machine_openshift_io.spec.metadata.ownerReferences[] {id="_spectemplatemachines_v1beta1_machine_openshift_iospecmetadataownerreferences"}
+### .spec.template.machines_v1beta1_machine_openshift_io.spec.metadata.ownerReferences[] {id="_spec_template_machines_v1beta1_machine_openshift_io_spec_metadata_ownerreferences_2"}
 
 Description
 :   OwnerReference contains enough information to let you identify an owning
@@ -598,7 +598,7 @@ Required
 | `name` | `string` | Name of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#names |
 | `uid` | `string` | UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#uids |
 
-### .spec.template.machines_v1beta1_machine_openshift_io.spec.providerSpec {id="_spectemplatemachines_v1beta1_machine_openshift_iospecproviderspec"}
+### .spec.template.machines_v1beta1_machine_openshift_io.spec.providerSpec {id="_spec_template_machines_v1beta1_machine_openshift_io_spec_providerspec"}
 
 Description
 :   providerSpec details Provider-specific configuration to use during node creation.
@@ -611,7 +611,7 @@ Type
 | --- | --- | --- |
 | `value` | `` | value is an inlined, serialized representation of the resource configuration. It is recommended that providers maintain their own versioned API types that should be serialized/deserialized from this field, akin to component config. |
 
-### .spec.template.machines_v1beta1_machine_openshift_io.spec.taints {id="_spectemplatemachines_v1beta1_machine_openshift_iospectaints"}
+### .spec.template.machines_v1beta1_machine_openshift_io.spec.taints {id="_spec_template_machines_v1beta1_machine_openshift_io_spec_taints"}
 
 Description
 :   The list of the taints to be applied to the corresponding Node in additive
@@ -625,7 +625,7 @@ Description
 Type
 :     `array`
 
-### .spec.template.machines_v1beta1_machine_openshift_io.spec.taints[] {id="_spectemplatemachines_v1beta1_machine_openshift_iospectaints"}
+### .spec.template.machines_v1beta1_machine_openshift_io.spec.taints[] {id="_spec_template_machines_v1beta1_machine_openshift_io_spec_taints_2"}
 
 Description
 :   The node this Taint is attached to has the "effect" on
@@ -658,25 +658,25 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `conditions` | `array` | conditions represents the observations of the ControlPlaneMachineSet’s current state. Known .status.conditions.type are: Available, Degraded and Progressing. |
+| `conditions` | `array` | conditions represents the observations of the ControlPlaneMachineSet's current state. Known .status.conditions.type are: Available, Degraded and Progressing. |
 | `conditions[]` | `object` | Condition contains details for one aspect of the current state of this API Resource. |
-| `observedGeneration` | `integer` | observedGeneration is the most recent generation observed for this ControlPlaneMachineSet. It corresponds to the ControlPlaneMachineSets’s generation, which is updated on mutation by the API Server. |
+| `observedGeneration` | `integer` | observedGeneration is the most recent generation observed for this ControlPlaneMachineSet. It corresponds to the ControlPlaneMachineSets's generation, which is updated on mutation by the API Server. |
 | `readyReplicas` | `integer` | readyReplicas is the number of Control Plane Machines created by the ControlPlaneMachineSet controller which are ready. Note that this value may be higher than the desired number of replicas while rolling updates are in-progress. |
 | `replicas` | `integer` | replicas is the number of Control Plane Machines created by the ControlPlaneMachineSet controller. Note that during update operations this value may differ from the desired replica count. |
 | `unavailableReplicas` | `integer` | unavailableReplicas is the number of Control Plane Machines that are still required before the ControlPlaneMachineSet reaches the desired available capacity. When this value is non-zero, the number of ReadyReplicas is less than the desired Replicas. |
 | `updatedReplicas` | `integer` | updatedReplicas is the number of non-terminated Control Plane Machines created by the ControlPlaneMachineSet controller that have the desired provider spec and are ready. This value is set to 0 when a change is detected to the desired spec. When the update strategy is RollingUpdate, this will also coincide with starting the process of updating the Machines. When the update strategy is OnDelete, this value will remain at 0 until a user deletes an existing replica and its replacement has become ready. |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
-:   conditions represents the observations of the ControlPlaneMachineSet’s current state.
+:   conditions represents the observations of the ControlPlaneMachineSet's current state.
     Known .status.conditions.type are: Available, Degraded and Progressing.
 
 
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   Condition contains details for one aspect of the current state of this API Resource.
@@ -698,7 +698,7 @@ Required
 | `lastTransitionTime` | `string` | lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable. |
 | `message` | `string` | message is a human readable message indicating details about the transition. This may be an empty string. |
 | `observedGeneration` | `integer` | observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. |
-| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition’s last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
+| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
@@ -726,7 +726,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified ControlPlaneMachineSet
     *   `PUT`: replace status of the specified ControlPlaneMachineSet
 
-### /apis/machine.openshift.io/v1/controlplanemachinesets {id="_apismachineopenshiftiov1controlplanemachinesets"}
+### /apis/machine.openshift.io/v1/controlplanemachinesets {id="_apismachine_openshift_iov1controlplanemachinesets"}
 
 
 HTTP method
@@ -743,7 +743,7 @@ Description
 | 200 - OK | [`ControlPlaneMachineSetList`](/rest_api/objects/index#io-openshift-machine-v1-ControlPlaneMachineSetList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machine.openshift.io/v1/namespaces/{{ namespace }}/controlplanemachinesets {id="_apismachineopenshiftiov1namespaces_namespace_controlplanemachinesets"}
+### /apis/machine.openshift.io/v1/namespaces/{{ namespace }}/controlplanemachinesets {asciidoc-title="/apis/machine.openshift.io/v1/namespaces/{{ namespace }}/controlplanemachinesets"}
 
 
 HTTP method
@@ -805,7 +805,7 @@ Description
 | 202 - Accepted | [`ControlPlaneMachineSet`](/rest_api/machine_apis/controlplanemachineset-machine-openshift-io-v1#controlplanemachineset-machine-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machine.openshift.io/v1/namespaces/{{ namespace }}/controlplanemachinesets/{{ name }} {id="_apismachineopenshiftiov1namespaces_namespace_controlplanemachinesets_name"}
+### /apis/machine.openshift.io/v1/namespaces/{{ namespace }}/controlplanemachinesets/{{ name }} {asciidoc-title="/apis/machine.openshift.io/v1/namespaces/{{ namespace }}/controlplanemachinesets/{{ name }}"}
 
 **Global path parameters**
 
@@ -901,7 +901,7 @@ Description
 | 201 - Created | [`ControlPlaneMachineSet`](/rest_api/machine_apis/controlplanemachineset-machine-openshift-io-v1#controlplanemachineset-machine-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machine.openshift.io/v1/namespaces/{{ namespace }}/controlplanemachinesets/{{ name }}/scale {id="_apismachineopenshiftiov1namespaces_namespace_controlplanemachinesets_name_scale"}
+### /apis/machine.openshift.io/v1/namespaces/{{ namespace }}/controlplanemachinesets/{{ name }}/scale {asciidoc-title="/apis/machine.openshift.io/v1/namespaces/{{ namespace }}/controlplanemachinesets/{{ name }}/scale"}
 
 **Global path parameters**
 
@@ -975,7 +975,7 @@ Description
 | 201 - Created | [`Scale`](/rest_api/autoscale_apis/scale-autoscaling-v1#scale-autoscaling-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machine.openshift.io/v1/namespaces/{{ namespace }}/controlplanemachinesets/{{ name }}/status {id="_apismachineopenshiftiov1namespaces_namespace_controlplanemachinesets_name_status"}
+### /apis/machine.openshift.io/v1/namespaces/{{ namespace }}/controlplanemachinesets/{{ name }}/status {asciidoc-title="/apis/machine.openshift.io/v1/namespaces/{{ namespace }}/controlplanemachinesets/{{ name }}/status"}
 
 **Global path parameters**
 

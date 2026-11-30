@@ -46,7 +46,7 @@ To deploy a private cluster, you must:
 ** The internet to obtain installation media.
 
 {% if aws_specialized %}
-You can use any machine that meets these access requirements and follows your company’s guidelines. For example, this machine can be a bastion host on your cloud network.
+You can use any machine that meets these access requirements and follows your company's guidelines. For example, this machine can be a bastion host on your cloud network.
 
 
 :::note

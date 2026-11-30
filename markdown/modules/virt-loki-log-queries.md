@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "REFERENCE" %}
 # {{ VirtProductName }} LogQL queries {id="virt-loki-log-queries_{{ context }}"}
 
-To diagnose issues and monitor {{ VirtProductName }} components, you can view and filter aggregated logs by running Loki Query Language (LogQL) queries on the **Observe** → **Logs** page in the web console. {._abstract}
+To diagnose issues and monitor {{ VirtProductName }} components, you can view and filter aggregated logs by running Loki Query Language (LogQL) queries on the **Observe** -> **Logs** page in the web console. {._abstract}
 
 The default log type is _infrastructure_. The `virt-launcher` log type is _application_.
 

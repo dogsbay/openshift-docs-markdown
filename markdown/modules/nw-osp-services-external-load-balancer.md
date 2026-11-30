@@ -10,9 +10,9 @@ to use a user-managed load balancer in place of the default load balancer. {._ab
 
 :::important
 
-Configuring a user-managed load balancer depends on your vendor’s load balancer.
+Configuring a user-managed load balancer depends on your vendor's load balancer.
 
-The information and examples in this section are for guideline purposes only. Consult the vendor documentation for more specific information about the vendor’s load balancer.
+The information and examples in this section are for guideline purposes only. Consult the vendor documentation for more specific information about the vendor's load balancer.
 
 :::
 
@@ -44,14 +44,14 @@ The following configuration options are supported for user-managed load balancer
 
     :::tip
 
-    You can list all IP addresses that exist in a network by checking the machine config pool’s resources.
+    You can list all IP addresses that exist in a network by checking the machine config pool's resources.
     
     :::
 
 
 Before you configure a user-managed load balancer for your {{ product_title }} cluster, consider the following information:
 
-*   For a front-end IP address, you can use the same IP address for the front-end IP address, the Ingress Controller load balancer, and API load balancer. Check the vendor’s documentation for this capability.
+*   For a front-end IP address, you can use the same IP address for the front-end IP address, the Ingress Controller load balancer, and API load balancer. Check the vendor's documentation for this capability.
 *   For a back-end IP address, ensure that an IP address for an {{ product_title }} control plane node does not change during the lifetime of the user-managed load balancer. You can achieve this by completing one of the following actions:
     *   Assign a static IP address to each control plane node.
     *   Configure each node to receive the same IP address from the DHCP every time the node requests a DHCP lease. Depending on the vendor, the DHCP lease might be in the form of an IP reservation or a static DHCP assignment.

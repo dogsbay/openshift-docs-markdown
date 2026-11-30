@@ -3,7 +3,7 @@
 
 The `email` and `preferred_username` Entra ID optional claims provide {{ product_title }} with the information it needs to create user accounts. Group claims enable group-based access control. {._abstract}
 
-In addition to individual user authentication, {{ product_title }} provides group claim functionality. This functionality allows an OpenID Connect (OIDC) identity provider, such as Entra ID, to offer a user’s group membership for use within {{ product_title }}.
+In addition to individual user authentication, {{ product_title }} provides group claim functionality. This functionality allows an OpenID Connect (OIDC) identity provider, such as Entra ID, to offer a user's group membership for use within {{ product_title }}.
 
 **Additional resources**
 {._additional-resources}

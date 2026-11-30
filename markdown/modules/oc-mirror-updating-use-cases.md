@@ -25,7 +25,7 @@ mirror:
           - name: stable
 ```
 
-## Mirroring a specific {{ product_title }} version by pruning the existing images {id="_mirroring_a_specific_product_title_version_by_pruning_the_existing_images"}
+## Mirroring a specific {{ product_title }} version by pruning the existing images {asciidoc-title="Mirroring a specific {{ product_title }} version by pruning the existing images"}
 
 ```yaml title="Updated ImageSetConfiguration file"
 apiVersion: mirror.openshift.io/v1alpha2
@@ -95,7 +95,7 @@ mirror:
 
 Replacing `rhacs-operator` with `new_operator_name` prunes the Red Hat Advanced Cluster Security for Kubernetes Operator.
 
-## Pruning all the {{ product_title }} images {id="_pruning_all_the_product_title_images"}
+## Pruning all the {{ product_title }} images {asciidoc-title="Pruning all the {{ product_title }} images"}
 
 ```yaml title="Updated ImageSetConfiguration file"
 apiVersion: mirror.openshift.io/v1alpha2

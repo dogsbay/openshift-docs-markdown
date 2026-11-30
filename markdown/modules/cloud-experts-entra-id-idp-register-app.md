@@ -9,7 +9,7 @@ Register an application in Entra ID using your cluster OAuth callback URL to gen
 
 **Procedure**
 
-1.  Create the cluster’s OAuth callback URL by changing the specified variables and running the following command:
+1.  Create the cluster's OAuth callback URL by changing the specified variables and running the following command:
     ```terminal
     $ domain=$(rosa describe cluster -c <cluster_name> | grep "DNS" | grep -oE '\S+.openshiftapps.com')
     echo "OAuth callback URL: https://oauth.${domain}/oauth2callback/AAD"

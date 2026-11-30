@@ -33,7 +33,7 @@ Any Windows instances that are to be attached to the cluster as a node must fulf
 
     :::note
 
-    Format each entry in the config map’s data section by using the address as the key while formatting the value as `username=<username>`.
+    Format each entry in the config map's data section by using the address as the key while formatting the value as `username=<username>`.
     
     :::
 

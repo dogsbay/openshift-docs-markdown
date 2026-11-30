@@ -322,7 +322,7 @@ mirror the repository.
 {% endif %}
 
 {% if vsphere_upi_vsphere %}
-1.  If you are installing a three-node cluster or a cluster with user-provisioned infrastructure, set the `compute.replicas` parameter to `0`. In a three-node cluster, this ensures that the cluster’s control planes are schedulable. For more information, see "Installing a three-node cluster". In a cluster with user-provisioned infrastructure, you must manually deploy compute machines before you finish installing {{ product_title }}.
+1.  If you are installing a three-node cluster or a cluster with user-provisioned infrastructure, set the `compute.replicas` parameter to `0`. In a three-node cluster, this ensures that the cluster's control planes are schedulable. For more information, see "Installing a three-node cluster". In a cluster with user-provisioned infrastructure, you must manually deploy compute machines before you finish installing {{ product_title }}.
 {% endif %}
 1.  Back up the `install-config.yaml` file so that you can use it to install many clusters.
 

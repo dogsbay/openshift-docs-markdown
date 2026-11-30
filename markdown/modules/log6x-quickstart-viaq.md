@@ -44,7 +44,7 @@ To use the default ViaQ data model, follow these steps:
     ```terminal
     $ oc create sa collector -n openshift-logging
     ```
-1.  Allow the collector’s service account to write data to the `LokiStack` CR:
+1.  Allow the collector's service account to write data to the `LokiStack` CR:
     ```terminal
     $ oc adm policy add-cluster-role-to-user logging-collector-logs-writer -z collector -n openshift-logging
     ```

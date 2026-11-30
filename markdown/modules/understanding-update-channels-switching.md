@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "CONCEPT" %}
 # Considerations for switching between channels {id="switching-between-channels_{{ context }}"}
 
-You can switch your cluster’s update channel through the web console or the CLI, in order to access different update recommendations for your cluster. {._abstract}
+You can switch your cluster's update channel through the web console or the CLI, in order to access different update recommendations for your cluster. {._abstract}
 
 You can switch the channel from the CLI by running the following command:
 

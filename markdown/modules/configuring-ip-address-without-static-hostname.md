@@ -5,7 +5,7 @@ You can configure an IP address without assigning a static hostname. If a static
 
 The configuration examples in the procedure, update the IP addresses for the following components:
 
-*   The node’s IP address to `10.10.10.2`
+*   The node's IP address to `10.10.10.2`
 *   The gateway address to `10.10.10.254`
 *   The netmask to `255.255.255.0`
 *   The DNS server address to `4.4.4.41`

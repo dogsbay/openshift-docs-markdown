@@ -57,4 +57,4 @@ Follow this procedure to deploy a simple pod directly onto the DPU.
     $ oc get pods -n openshift-dpu-operator
     ```
 
-    Ensure the pod’s status is `Running`.
+    Ensure the pod's status is `Running`.

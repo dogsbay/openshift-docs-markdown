@@ -7,7 +7,7 @@ OLM defines a handful of property types, again using the reserved `olm.*` prefix
 
 ## olm.package property {id="olm-fb-catalogs-package-prop_{{ context }}"}
 
-The `olm.package` property defines the package name and version. This is a required property on bundles, and there must be exactly one of these properties. The `packageName` field must match the bundle’s first-class `package` field, and the `version` field must be a valid semantic version.
+The `olm.package` property defines the package name and version. This is a required property on bundles, and there must be exactly one of these properties. The `packageName` field must match the bundle's first-class `package` field, and the `version` field must be a valid semantic version.
 
 ```go title="olm.package property"
 #PropertyPackage: {

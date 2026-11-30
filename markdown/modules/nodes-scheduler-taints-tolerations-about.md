@@ -234,7 +234,7 @@ If you use the `tolerationSeconds` parameter with no value, pods are never evict
 
 {{ product_title }} evicts pods in a rate-limited way to prevent massive pod evictions in scenarios such as the master becoming partitioned from the nodes.
 
-By default, if more than 55% of nodes in a given zone are unhealthy, the node lifecycle controller changes that zone’s state to `PartialDisruption` and the rate of pod evictions is reduced. For small clusters (by default, 50 nodes or less) in this state, nodes in this zone are not tainted and evictions are stopped.
+By default, if more than 55% of nodes in a given zone are unhealthy, the node lifecycle controller changes that zone's state to `PartialDisruption` and the rate of pod evictions is reduced. For small clusters (by default, 50 nodes or less) in this state, nodes in this zone are not tainted and evictions are stopped.
 
 For more information, see "Rate limits on eviction" in the Kubernetes documentation.
 

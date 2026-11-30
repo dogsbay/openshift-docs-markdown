@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Map VM memory more efficiently with huge pages {id="virt-configuring-huge-pages-for-vms_{{ context }}"}
 
-Configure a virtual machine (VM) to use pre-allocated huge pages so that the VM’s memory is mapped more efficiently than with standard 4Ki pages. {._abstract}
+Configure a virtual machine (VM) to use pre-allocated huge pages so that the VM's memory is mapped more efficiently than with standard 4Ki pages. {._abstract}
 
 The memory request must be divisible by the page size. For example, you cannot request `500Mi` memory with a page size of `1Gi`.
 

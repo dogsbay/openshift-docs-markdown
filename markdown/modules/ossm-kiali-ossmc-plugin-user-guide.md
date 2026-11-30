@@ -31,8 +31,8 @@ Under **Workloads**, the OSSMC plugin adds a **Service Mesh** tab that contains 
 
 *   **Overview** subtab provides a summary of the selected workload including a localized topology graph showing the workload with all inbound and outbound edges and nodes
 *   **Traffic** subtab displays information about all inbound and outbound traffic to the workload.
-*   **Logs** subtab shows the logs for the workload’s containers
-    *   You can view container logs individually or in a unified fashion, ordered by log time. This is especially helpful to see how the Envoy sidecar proxy logs relate to your workload’s application logs.
+*   **Logs** subtab shows the logs for the workload's containers
+    *   You can view container logs individually or in a unified fashion, ordered by log time. This is especially helpful to see how the Envoy sidecar proxy logs relate to your workload's application logs.
     *   You can enable the tracing span integration which then allows you to see which logs correspond to trace spans.
 *   **Metrics** subtab shows both inbound and outbound metric graphs in the corresponding subtabs. All the workload metrics can be displayed here, providing you with a detail view of the performance of your workload.
     *   You can enable the tracing span integration which allows you to see which spans occurred at the same time as the metrics. Click a span marker in the graph to view the specific spans associated with that timeframe.

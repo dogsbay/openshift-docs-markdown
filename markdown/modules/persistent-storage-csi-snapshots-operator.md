@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "CONCEPT" %}
 # About the CSI Snapshot Controller Operator {id="persistent-storage-csi-snapshots-operator_{{ context }}"}
 
-You can manage volume snapshots in {{ product_title }} by using the CSI Snapshot Controller Operator’s custom resource definitions (CRDs) for snapshot requests, storage, and configuration. {._abstract}
+You can manage volume snapshots in {{ product_title }} by using the CSI Snapshot Controller Operator's custom resource definitions (CRDs) for snapshot requests, storage, and configuration. {._abstract}
 
 The Container Storage Interface (CSI) Snapshot Controller Operator runs in the `openshift-cluster-storage-operator` namespace. It is installed by the Cluster Version Operator (CVO) in all clusters by default.
 

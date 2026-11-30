@@ -14,7 +14,7 @@ $ oc login -u <username> -p <password> --certificate-authority=<path_to_ca.crt>
 
 For self-signed certificates, the `ca.crt` file must contain the custom CA certificate, otherwise the login will not succeed.
 
-The Cluster Authentication Operator publishes the OAuth server’s serving certificate in the `oauth-serving-cert` config map in the `openshift-config-managed` namespace. You can find the certificate in the `data.ca-bundle.crt` key of the config map.
+The Cluster Authentication Operator publishes the OAuth server's serving certificate in the `oauth-serving-cert` config map in the `openshift-config-managed` namespace. You can find the certificate in the `data.ca-bundle.crt` key of the config map.
 
 :::
 

@@ -8,4 +8,4 @@ Installing the {{ JaegerShortName }} with the Service Mesh on {{ product_title }
 *   Jaeger uses Elasticsearch for storage by default when you select either the `production` or `streaming` deployment option.
 *   The community version of Istio provides a generic "tracing" route. {{ SMProductName }} uses a "jaeger" route that is installed by the {{ JaegerName }} Operator and is already protected by OAuth.
 *   {{ SMProductName }} uses a sidecar for the Envoy proxy, and Jaeger also uses a sidecar, for the Jaeger agent.
-These two sidecars are configured separately and should not be confused with each other. The proxy sidecar creates spans related to the pod’s ingress and egress traffic. The agent sidecar receives the spans emitted by the application and sends them to the Jaeger Collector.
+These two sidecars are configured separately and should not be confused with each other. The proxy sidecar creates spans related to the pod's ingress and egress traffic. The agent sidecar receives the spans emitted by the application and sends them to the Jaeger Collector.

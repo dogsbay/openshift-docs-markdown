@@ -21,7 +21,7 @@ You can find information about available {{ product_title }} advisories and upda
 
 **Procedure**
 
-1.  From the web console, click **Administration** → **Cluster Settings** and review the contents of the **Details** tab.
+1.  From the web console, click **Administration** -> **Cluster Settings** and review the contents of the **Details** tab.
 
 {% if not openshift_origin %}
 1.  For production clusters, ensure that the **Channel** is set to the correct channel for the version that you want to update to, such as `stable-{{ product_version }}`{minja}.

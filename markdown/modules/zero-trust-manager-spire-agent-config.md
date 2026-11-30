@@ -70,7 +70,7 @@ Use the `SpireAgent` custom resource to configure the SPIRE Agent `DaemonSet` on
 
 
 `spec.workloadAttestors.workloadAttestorsVerification.hostCertFileName`
-:   Specifies the file name for the kubelet’s CA certificate. When combined with `hostCertBasePath`, forms the full path. Required when type is `hostCert`. Optional when type is `auto`. Defaults to `kubelet-ca.crt` if not specified.
+:   Specifies the file name for the kubelet's CA certificate. When combined with `hostCertBasePath`, forms the full path. Required when type is `hostCert`. Optional when type is `auto`. Defaults to `kubelet-ca.crt` if not specified.
 
 
 `spec.workloadAttestors.disableContainerSelectors`

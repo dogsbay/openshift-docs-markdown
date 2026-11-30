@@ -97,23 +97,23 @@ Provisioning bare-metal hosts to the cluster by using the BMO sets the `spec.ext
 
 
 `stringData.nmstate.interfaces[].name`
-:   Specifies the name of the bare-metal node’s first network interface controller (NIC). Replace `<nic1_name>` with the NIC name.
+:   Specifies the name of the bare-metal node's first network interface controller (NIC). Replace `<nic1_name>` with the NIC name.
 
 
 `stringData.nmstate.interfaces[].ipv4.address[].ip`
-:   Specifies the IP address of the bare-metal node’s NIC. Replace `<ip_address>` with the IP address.
+:   Specifies the IP address of the bare-metal node's NIC. Replace `<ip_address>` with the IP address.
 
 
 `stringData.nmstate.dns-resolver.config.server[]`
-:   Specifies the IP address of the bare-metal node’s DNS resolver. Replace `<dns_ip_address>` with the DNS server IP address.
+:   Specifies the IP address of the bare-metal node's DNS resolver. Replace `<dns_ip_address>` with the DNS server IP address.
 
 
 `stringData.nmstate.routes.config[].next-hop-address`
-:   Specifies the IP address of the bare-metal node’s external gateway. Replace `<next_hop_ip_address>` with the gateway IP address.
+:   Specifies the IP address of the bare-metal node's external gateway. Replace `<next_hop_ip_address>` with the gateway IP address.
 
 
 `stringData.nmstate.routes.config[].next-hop-interface`
-:   Specifies the name of the bare-metal node’s external gateway interface. Replace `<next_hop_nic1_name>` with the interface name.
+:   Specifies the name of the bare-metal node's external gateway interface. Replace `<next_hop_nic1_name>` with the interface name.
 
 
 `data.username`
@@ -121,11 +121,11 @@ Provisioning bare-metal hosts to the cluster by using the BMO sets the `spec.ext
 
 
 `spec.bootMACAddress`
-:   Specifies the MAC address of the bare-metal node’s first NIC. See the "BMC addressing" section for additional BMC configuration options.
+:   Specifies the MAC address of the bare-metal node's first NIC. See the "BMC addressing" section for additional BMC configuration options.
 
 
 `spec.bmc.address`
-:   Specifies the BMC address. Replace `<protocol>` with the BMC protocol, such as IPMI, Redfish, or others. Replace `<bmc_url>` with the URL of the bare-metal node’s baseboard management controller.
+:   Specifies the BMC address. Replace `<protocol>` with the BMC protocol, such as IPMI, Redfish, or others. Replace `<bmc_url>` with the URL of the bare-metal node's baseboard management controller.
 
 
 `spec.rootDeviceHints.deviceName`
@@ -195,11 +195,11 @@ Provisioning bare-metal hosts to the cluster by using the BMO sets the `spec.ext
 
 
 `spec.bootMACAddress`
-:   Specifies the MAC address of the bare-metal node’s first NIC. See the "BMC addressing" section for additional BMC configuration options.
+:   Specifies the MAC address of the bare-metal node's first NIC. See the "BMC addressing" section for additional BMC configuration options.
 
 
 `spec.bmc.address`
-:   Specifies the BMC address. Replace `<protocol>` with the BMC protocol, such as IPMI, Redfish, or others. Replace `<bmc_url>` with the URL of the bare-metal node’s baseboard management controller.
+:   Specifies the BMC address. Replace `<protocol>` with the BMC protocol, such as IPMI, Redfish, or others. Replace `<bmc_url>` with the URL of the bare-metal node's baseboard management controller.
 
 
 `spec.rootDeviceHints.deviceName`

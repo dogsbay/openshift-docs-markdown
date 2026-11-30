@@ -3,7 +3,7 @@
 
 You can use in-place pod resizing to scale pod resources up or down without application disruption by adding a resize policy to a pod specification.  {._abstract}
 
-You cannot add or modify a resize policy in an existing pod, but you can add or edit the policy in the pod’s owner object, such as a deployment, if the pod has an owner object. 
+You cannot add or modify a resize policy in an existing pod, but you can add or edit the policy in the pod's owner object, such as a deployment, if the pod has an owner object. 
 
 **Procedure**
 

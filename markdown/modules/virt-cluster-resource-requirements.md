@@ -8,7 +8,7 @@ Each cluster machine must accommodate the following overhead requirements in add
 
 :::important
 
-The numbers noted in this documentation are based on Red Hat’s test methodology and setup. These numbers can vary based on your own individual setup and environments.
+The numbers noted in this documentation are based on Red Hat's test methodology and setup. These numbers can vary based on your own individual setup and environments.
 
 :::
 

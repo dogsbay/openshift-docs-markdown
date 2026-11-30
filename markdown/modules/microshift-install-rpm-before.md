@@ -5,9 +5,9 @@ Before installing {{ microshift_short }} for memory configuration and FIPS mode,
 
 ## Configuring volume groups {id="microshift-configuring-volume-groups_{{ context }}"}
 
-{{ microshift_short }} uses the logical volume manager storage (LVMS) Container Storage Interface (CSI) plugin for providing storage to persistent volumes (PVs). LVMS relies on the Linux logical volume manager (LVM) to dynamically manage the backing logical volumes (LVs) for PVs. For this reason, your machine must have an LVM volume group (VG) with unused space in which LVMS can create the LVs for your workload’s PVs.
+{{ microshift_short }} uses the logical volume manager storage (LVMS) Container Storage Interface (CSI) plugin for providing storage to persistent volumes (PVs). LVMS relies on the Linux logical volume manager (LVM) to dynamically manage the backing logical volumes (LVs) for PVs. For this reason, your machine must have an LVM volume group (VG) with unused space in which LVMS can create the LVs for your workload's PVs.
 
-To configure a volume group (VG) that allows LVMS to create the LVs for your workload’s PVs, lower the **Desired Size** of your root volume during the installation of {{ op_system_base }}. Lowering the size of your root volume allows unallocated space on the disk for additional LVs created by LVMS at runtime.
+To configure a volume group (VG) that allows LVMS to create the LVs for your workload's PVs, lower the **Desired Size** of your root volume during the installation of {{ op_system_base }}. Lowering the size of your root volume allows unallocated space on the disk for additional LVs created by LVMS at runtime.
 
 ## Prepare for FIPS mode {id="microshift-prepare-for-fips-mode_{{ context }}"}
 

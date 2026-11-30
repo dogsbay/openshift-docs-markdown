@@ -28,7 +28,7 @@ If the `insights-config` `ConfigMap` object does not exist, you must create it w
 
 **Procedure**
 
-1.  Go to **Workloads** → **ConfigMaps** and select **Project: openshift-insights**.
+1.  Go to **Workloads** -> **ConfigMaps** and select **Project: openshift-insights**.
 1.  Click the **insights-config** `ConfigMap` object to open it.
 1.  Click **Actions** and select **Edit ConfigMap**.
 1.  Click the **YAML view** radio button.

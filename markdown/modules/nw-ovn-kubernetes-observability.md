@@ -84,7 +84,7 @@ Use the following procedure to view OVN-Kubernetes network traffic using the CLI
     2024/12/02 19:41:41.327715 src=10.131.0.6, dst=10.131.0.2
     ...
     ```
-1.  You can filter the content by type, such as source pods, by entering the following command with the `-filter-src-ip` flag and your pod’s IP address. For example:
+1.  You can filter the content by type, such as source pods, by entering the following command with the `-filter-src-ip` flag and your pod's IP address. For example:
     ```terminal
     # /usr/bin/ovnkube-observ -add-ovs-collector -filter-src-ip <pod_ip_address>
     ```

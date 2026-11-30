@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | FirmwareSchemaSpec defines the desired state of FirmwareSchema. |
 
 ### .spec {id="_spec"}
@@ -44,7 +44,7 @@ Required
 | `schema` | `object` | Map of firmware name to schema |
 | `schema{}` | `object` | Additional data describing the firmware setting. |
 
-### .spec.schema {id="_specschema"}
+### .spec.schema {id="_spec_schema"}
 
 Description
 :   Map of firmware name to schema
@@ -53,7 +53,7 @@ Description
 Type
 :     `object`
 
-### .spec.schema{} {id="_specschema"}
+### .spec.schema{} {id="_spec_schema_2"}
 
 Description
 :   Additional data describing the firmware setting.
@@ -70,7 +70,7 @@ Type
 | `max_length` | `integer` | Maximum length for a String type setting. |
 | `min_length` | `integer` | Minimum length for a String type setting. |
 | `read_only` | `boolean` | Whether or not this setting is read only. |
-| `unique` | `boolean` | Whether or not this setting’s value is unique to this node, e.g. a serial number. |
+| `unique` | `boolean` | Whether or not this setting's value is unique to this node, e.g. a serial number. |
 | `upper_bound` | `integer` | The highest value for an Integer type setting. |
 
 ## API endpoints {id="_api_endpoints"}
@@ -89,7 +89,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update the specified FirmwareSchema
     *   `PUT`: replace the specified FirmwareSchema
 
-### /apis/metal3.io/v1alpha1/firmwareschemas {id="_apismetal3iov1alpha1firmwareschemas"}
+### /apis/metal3.io/v1alpha1/firmwareschemas {id="_apismetal3_iov1alpha1firmwareschemas"}
 
 
 HTTP method
@@ -106,7 +106,7 @@ Description
 | 200 - OK | [`FirmwareSchemaList`](/rest_api/objects/index#io-metal3-v1alpha1-FirmwareSchemaList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/firmwareschemas {id="_apismetal3iov1alpha1namespaces_namespace_firmwareschemas"}
+### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/firmwareschemas {asciidoc-title="/apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/firmwareschemas"}
 
 
 HTTP method
@@ -168,7 +168,7 @@ Description
 | 202 - Accepted | [`FirmwareSchema`](/rest_api/provisioning_apis/firmwareschema-metal3-io-v1alpha1#firmwareschema-metal3-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/firmwareschemas/{{ name }} {id="_apismetal3iov1alpha1namespaces_namespace_firmwareschemas_name"}
+### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/firmwareschemas/{{ name }} {asciidoc-title="/apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/firmwareschemas/{{ name }}"}
 
 **Global path parameters**
 

@@ -5,7 +5,7 @@ Verify that your cluster was installed and is running effectively on {{ oci_dist
 
 **Procedure**
 
-1.  From the [Red Hat Hybrid Cloud Console](https://console.redhat.com/openshift), go to **Clusters > Assisted Clusters** and select your cluster’s name.
+1.  From the [Red Hat Hybrid Cloud Console](https://console.redhat.com/openshift), go to **Clusters > Assisted Clusters** and select your cluster's name.
 1.  On the **Installation Progress** page, check that the Installation progress bar is at 100% and a message displays indicating `Installation completed successfully`.
 1.  Under **Host inventory**, confirm that the status of all control plane and compute nodes is `Installed`.
 

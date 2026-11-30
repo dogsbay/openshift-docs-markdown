@@ -24,8 +24,8 @@ TLS certificates
 
 
 DNS management
-:   You are responsible for creating and maintaining the necessary CNAME or A records with your DNS provider to route traffic from your custom FQDN to the cluster’s ingress router.
+:   You are responsible for creating and maintaining the necessary CNAME or A records with your DNS provider to route traffic from your custom FQDN to the cluster's ingress router.
 
 
 Automated renewal
-:   Automated certificate management, such as AWS Certificate Manager or automatic Let’s Encrypt rotation, is not natively integrated at the cluster service level. You must manage certificate renewals manually or by using data-plane Operators such as cert-manager.
+:   Automated certificate management, such as AWS Certificate Manager or automatic Let's Encrypt rotation, is not natively integrated at the cluster service level. You must manage certificate renewals manually or by using data-plane Operators such as cert-manager.

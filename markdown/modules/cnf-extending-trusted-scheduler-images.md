@@ -21,7 +21,7 @@ Supply a digest if your upgrade requires a scheduler image from another stream, 
     ```terminal
     sha256:819186877851017bb783d0c291fb990b7136c64a1fac7b031942e4ee1e0c3d53
     ```
-1.  Add the digest to the NUMA Resources Operator subscription’s trusted list by running the following command:
+1.  Add the digest to the NUMA Resources Operator subscription's trusted list by running the following command:
     ```terminal
     $ oc patch subscription numaresources-operator \
       -n openshift-numaresources \

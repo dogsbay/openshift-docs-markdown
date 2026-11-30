@@ -6,7 +6,7 @@ Configure IP addressing for a new bare-metal node by using either static configu
 
 :::important
 
-Some administrators prefer to use static IP addresses so that each node’s IP address remains constant in the absence of a DHCP server. To configure static IP addresses with NMState, see "Optional: Configuring host network interfaces in the `install-config.yaml` file" in the "Setting up the environment for an OpenShift installation" section for additional details.
+Some administrators prefer to use static IP addresses so that each node's IP address remains constant in the absence of a DHCP server. To configure static IP addresses with NMState, see "Optional: Configuring host network interfaces in the `install-config.yaml` file" in the "Setting up the environment for an OpenShift installation" section for additional details.
 
 :::
 
@@ -17,14 +17,14 @@ Preparing the bare-metal node requires executing the following procedure from th
 
 *   You have downloaded the `oc` binary.
 *   You have installed a bare-metal cluster.
-*   If you intend to use DHCP to provide the new machine’s IP address, you have a DHCP server on your network.
+*   If you intend to use DHCP to provide the new machine's IP address, you have a DHCP server on your network.
 *   If you intend to use PXE to provide the boot image, you have a PXE server on your network.
 *   If you intend to install a machine of a different architecture than the control plane, your cluster uses the multi-architecture release image.
 
 **Procedure**
 
 1.  Power off the bare-metal node by using the baseboard management controller (BMC), and ensure it is off.
-1.  Retrieve the user name and password of the bare-metal node’s baseboard management controller.
+1.  Retrieve the user name and password of the bare-metal node's baseboard management controller.
 1.  Create `base64` strings from the user name and password:
     ```terminal
     $ echo -ne "root" | base64
@@ -142,7 +142,7 @@ Preparing the bare-metal node requires executing the following procedure from th
         :   Specifies the base64-encoded password.
 
         `spec.bootMACAddress: <nic1_mac_address>`
-        :   Specifies the MAC address of the bare-metal node’s first NIC. See the "BMC addressing" section for additional BMC configuration options.
+        :   Specifies the MAC address of the bare-metal node's first NIC. See the "BMC addressing" section for additional BMC configuration options.
 
         `spec.bmc.address: <protocol>://<bmc_url>`
         :   Specifies the BMC address protocol. Replace `<protocol>` with the BMC protocol, such as IPMI, Redfish, or others.
@@ -206,7 +206,7 @@ Preparing the bare-metal node requires executing the following procedure from th
         :   Specifies the base64-encoded password.
 
         `spec.bootMACAddress: <nic1_mac_address>`
-        :   Specifies the MAC address of the bare-metal node’s first NIC. See the "BMC addressing" section for additional BMC configuration options.
+        :   Specifies the MAC address of the bare-metal node's first NIC. See the "BMC addressing" section for additional BMC configuration options.
 
         `spec.bmc.address: <protocol>://<bmc_url>`
         :   Specifies the BMC address protocol. Replace `<protocol>` with the BMC protocol, such as IPMI, Redfish, or others.

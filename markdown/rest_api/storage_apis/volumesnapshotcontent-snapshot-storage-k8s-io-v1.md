@@ -26,7 +26,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec defines properties of a VolumeSnapshotContent created by the underlying storage system. Required. |
 | `status` | `object` | status represents the current information of a snapshot. |
 
@@ -52,11 +52,11 @@ Required
 | `deletionPolicy` | `string` | deletionPolicy determines whether this VolumeSnapshotContent and its physical snapshot on the underlying storage system should be deleted when its bound VolumeSnapshot is deleted. Supported values are "Retain" and "Delete". "Retain" means that the VolumeSnapshotContent and its physical snapshot on underlying storage system are kept. "Delete" means that the VolumeSnapshotContent and its physical snapshot on underlying storage system are deleted. For dynamically provisioned snapshots, this field will automatically be filled in by the CSI snapshotter sidecar with the "DeletionPolicy" field defined in the corresponding VolumeSnapshotClass. For pre-existing snapshots, users MUST specify this field when creating the  VolumeSnapshotContent object. Required. |
 | `driver` | `string` | driver is the name of the CSI driver used to create the physical snapshot on the underlying storage system. This MUST be the same as the name returned by the CSI GetPluginName() call for that driver. Required. |
 | `source` | `object` | source specifies whether the snapshot is (or should be) dynamically provisioned or already exists, and just requires a Kubernetes object representation. This field is immutable after creation. Required. |
-| `sourceVolumeMode` | `string` | SourceVolumeMode is the mode of the volume whose snapshot is taken. Can be either “Filesystem” or “Block”. If not specified, it indicates the source volume’s mode is unknown. This field is immutable. This field is an alpha field. |
+| `sourceVolumeMode` | `string` | SourceVolumeMode is the mode of the volume whose snapshot is taken. Can be either “Filesystem” or “Block”. If not specified, it indicates the source volume's mode is unknown. This field is immutable. This field is an alpha field. |
 | `volumeSnapshotClassName` | `string` | name of the VolumeSnapshotClass from which this snapshot was (or will be) created. Note that after provisioning, the VolumeSnapshotClass may be deleted or recreated with different set of values, and as such, should not be referenced post-snapshot creation. |
-| `volumeSnapshotRef` | `object` | volumeSnapshotRef specifies the VolumeSnapshot object to which this VolumeSnapshotContent object is bound. VolumeSnapshot.Spec.VolumeSnapshotContentName field must reference to this VolumeSnapshotContent’s name for the bidirectional binding to be valid. For a pre-existing VolumeSnapshotContent object, name and namespace of the VolumeSnapshot object MUST be provided for binding to happen. This field is immutable after creation. Required. |
+| `volumeSnapshotRef` | `object` | volumeSnapshotRef specifies the VolumeSnapshot object to which this VolumeSnapshotContent object is bound. VolumeSnapshot.Spec.VolumeSnapshotContentName field must reference to this VolumeSnapshotContent's name for the bidirectional binding to be valid. For a pre-existing VolumeSnapshotContent object, name and namespace of the VolumeSnapshot object MUST be provided for binding to happen. This field is immutable after creation. Required. |
 
-### .spec.source {id="_specsource"}
+### .spec.source {id="_spec_source"}
 
 Description
 :   source specifies whether the snapshot is (or should be) dynamically provisioned
@@ -73,13 +73,13 @@ Type
 | `snapshotHandle` | `string` | snapshotHandle specifies the CSI "snapshot_id" of a pre-existing snapshot on the underlying storage system for which a Kubernetes object representation was (or should be) created. This field is immutable. |
 | `volumeHandle` | `string` | volumeHandle specifies the CSI "volume_id" of the volume from which a snapshot should be dynamically taken from. This field is immutable. |
 
-### .spec.volumeSnapshotRef {id="_specvolumesnapshotref"}
+### .spec.volumeSnapshotRef {id="_spec_volumesnapshotref"}
 
 Description
 :   volumeSnapshotRef specifies the VolumeSnapshot object to which this
     VolumeSnapshotContent object is bound.
     VolumeSnapshot.Spec.VolumeSnapshotContentName field must reference to
-    this VolumeSnapshotContent’s name for the bidirectional binding to be valid.
+    this VolumeSnapshotContent's name for the bidirectional binding to be valid.
     For a pre-existing VolumeSnapshotContent object, name and namespace of the
     VolumeSnapshot object MUST be provided for binding to happen.
     This field is immutable after creation.
@@ -117,7 +117,7 @@ Type
 | `snapshotHandle` | `string` | snapshotHandle is the CSI "snapshot_id" of a snapshot on the underlying storage system. If not specified, it indicates that dynamic snapshot creation has either failed or it is still in progress. |
 | `volumeGroupSnapshotHandle` | `string` | VolumeGroupSnapshotHandle is the CSI "group_snapshot_id" of a group snapshot on the underlying storage system. |
 
-### .status.error {id="_statuserror"}
+### .status.error {id="_status_error"}
 
 Description
 :   error is the last observed error during snapshot creation, if any.
@@ -150,7 +150,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified VolumeSnapshotContent
     *   `PUT`: replace status of the specified VolumeSnapshotContent
 
-### /apis/snapshot.storage.k8s.io/v1/volumesnapshotcontents {id="_apissnapshotstoragek8siov1volumesnapshotcontents"}
+### /apis/snapshot.storage.k8s.io/v1/volumesnapshotcontents {id="_apissnapshot_storage_k8s_iov1volumesnapshotcontents"}
 
 
 HTTP method
@@ -212,7 +212,7 @@ Description
 | 202 - Accepted | [`VolumeSnapshotContent`](/rest_api/storage_apis/volumesnapshotcontent-snapshot-storage-k8s-io-v1#volumesnapshotcontent-snapshot-storage-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/snapshot.storage.k8s.io/v1/volumesnapshotcontents/{{ name }} {id="_apissnapshotstoragek8siov1volumesnapshotcontents_name"}
+### /apis/snapshot.storage.k8s.io/v1/volumesnapshotcontents/{{ name }} {asciidoc-title="/apis/snapshot.storage.k8s.io/v1/volumesnapshotcontents/{{ name }}"}
 
 **Global path parameters**
 
@@ -308,7 +308,7 @@ Description
 | 201 - Created | [`VolumeSnapshotContent`](/rest_api/storage_apis/volumesnapshotcontent-snapshot-storage-k8s-io-v1#volumesnapshotcontent-snapshot-storage-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/snapshot.storage.k8s.io/v1/volumesnapshotcontents/{{ name }}/status {id="_apissnapshotstoragek8siov1volumesnapshotcontents_name_status"}
+### /apis/snapshot.storage.k8s.io/v1/volumesnapshotcontents/{{ name }}/status {asciidoc-title="/apis/snapshot.storage.k8s.io/v1/volumesnapshotcontents/{{ name }}/status"}
 
 **Global path parameters**
 

@@ -31,7 +31,7 @@ You can perform any of the following tasks to manage application memory:
 {._additional-resources}
 
 *   [Understanding compute resources and containers](/nodes/clusters/nodes-cluster-overcommit#nodes-cluster-overcommit-reserving-memory_nodes-cluster-overcommit)
-*   [Tuning Java’s footprint in OpenShift (Part 1)](https://developers.redhat.com/blog/2014/07/15/dude-wheres-my-paas-memory-tuning-javas-footprint-in-openshift-part-1/)
-*   [Tuning Java’s footprint in OpenShift (Part 2)](https://developers.redhat.com/blog/2014/07/22/dude-wheres-my-paas-memory-tuning-javas-footprint-in-openshift-part-2/)
+*   [Tuning Java's footprint in OpenShift (Part 1)](https://developers.redhat.com/blog/2014/07/15/dude-wheres-my-paas-memory-tuning-javas-footprint-in-openshift-part-1/)
+*   [Tuning Java's footprint in OpenShift (Part 2)](https://developers.redhat.com/blog/2014/07/22/dude-wheres-my-paas-memory-tuning-javas-footprint-in-openshift-part-2/)
 *   [OpenJDK and Containers](https://developers.redhat.com/blog/2017/04/04/openjdk-and-containers/)
 {% endif %}

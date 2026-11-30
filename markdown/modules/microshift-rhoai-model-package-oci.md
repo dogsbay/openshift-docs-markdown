@@ -52,7 +52,7 @@ If you already have S3-compatible object storage or a configured persistent volu
     $ sudo podman build -t $IMAGE_REF
     ```
 
-    Because CRI-O and Podman share storage, using `sudo` is required to make the image part of the root’s container storage and usable by {{ microshift_short }}.
+    Because CRI-O and Podman share storage, using `sudo` is required to make the image part of the root's container storage and usable by {{ microshift_short }}.
     ```text title="Example output"
     STEP 1/4: FROM registry.access.redhat.com/ubi9/ubi-minimal:latest
     Trying to pull registry.access.redhat.com/ubi9/ubi-minimal:latest...

@@ -13,7 +13,7 @@ The default installation type uses installer-provisioned infrastructure, where t
 
 You can also install {{ product_title }} on infrastructure that you provision. If you do not use infrastructure that the installation program provisions, you must manage and support the cluster resources yourself.
 
-## Installing a cluster on installer-provisioned infrastructure {id="_installing_a_cluster_on_installer-provisioned_infrastructure"}
+## Installing a cluster on installer-provisioned infrastructure {id="_installing_a_cluster_on_installer_provisioned_infrastructure"}
 
 You can install a cluster on {{ azure_first }} infrastructure that is provisioned by the {{ product_title }} installation program, by using one of the following methods:
 

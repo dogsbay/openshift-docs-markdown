@@ -16,7 +16,7 @@ To enable Secure Boot manually, refer to the hardware guide for the node and exe
 **Procedure**
 
 1.  Boot the node and enter the BIOS menu.
-1.  Set the node’s boot mode to `UEFI Enabled`.
+1.  Set the node's boot mode to `UEFI Enabled`.
 1.  Enable Secure Boot.
 
     :::important

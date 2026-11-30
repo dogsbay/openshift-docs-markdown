@@ -9,7 +9,7 @@ For more information, see the "Creating ConfigMap objects for the image-based up
 
 :::note
 
-In a disconnected environment, if the seed cluster’s release image registry is different from the target cluster’s release image registry, you must create an `ImageDigestMirrorSet` (IDMS) resource to configure alternative mirrored repository locations. For more information, see "Configuring image registry repository mirroring". 
+In a disconnected environment, if the seed cluster's release image registry is different from the target cluster's release image registry, you must create an `ImageDigestMirrorSet` (IDMS) resource to configure alternative mirrored repository locations. For more information, see "Configuring image registry repository mirroring". 
 
 You can retrieve the release registry used in the seed image by running the following command:
 

@@ -3,7 +3,7 @@
 
 The Network Observability Operator integrates with the {{ product_title }} console to visualize and analyze network traffic through views that display traffic overviews, topology graphs, and detailed flow tables for troubleshooting connectivity issues. {._abstract}
 
-The Network observability metrics dashboards in **Observe** → **Dashboards** are available only to users with administrator access.
+The Network observability metrics dashboards in **Observe** -> **Dashboards** are available only to users with administrator access.
 
 
 :::note

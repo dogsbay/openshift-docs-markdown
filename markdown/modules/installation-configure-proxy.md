@@ -85,7 +85,7 @@ For bare-metal installations, if you do not assign node IP addresses from the ra
 *   You have an existing `install-config.yaml` file.
 
 {%- endif %}
-*   You have reviewed the sites that your cluster requires access to and determined whether any of them need to bypass the proxy. By default, the proxy handles all cluster egress traffic, including calls to hosting cloud provider APIs. You added sites to the `Proxy` object’s `spec.noProxy` field to bypass the proxy if necessary.
+*   You have reviewed the sites that your cluster requires access to and determined whether any of them need to bypass the proxy. By default, the proxy handles all cluster egress traffic, including calls to hosting cloud provider APIs. You added sites to the `Proxy` object's `spec.noProxy` field to bypass the proxy if necessary.
 
     :::note
 
@@ -133,11 +133,11 @@ For bare-metal installations, if you do not assign node IP addresses from the ra
         If you have added the Amazon `EC2`, `Elastic Load Balancing`, and `S3` VPC endpoints to your VPC, you must add these endpoints to the `noProxy` field.
 {%- endif %}
 {%- if vsphere %}
-        You must include vCenter’s IP address and the IP range that you use for its machines.
+        You must include vCenter's IP address and the IP range that you use for its machines.
 {%- endif %}
 
     `additionalTrustBundle`
-    :   If you specify this value, the installation program generates a config map named `user-ca-bundle` in the `openshift-config` namespace to hold the additional CA certificates. If you specify `additionalTrustBundle` and at least one proxy setting, the `Proxy` object references the `user-ca-bundle` config map in the `trustedCA` field. The Cluster Network Operator then creates a `trusted-ca-bundle` config map that merges the contents specified for the `trustedCA` parameter with the {{ op_system }} trust bundle. You must set the `additionalTrustBundle` field unless an authority from the {{ op_system }} trust bundle signs the proxy’s identity certificate.
+    :   If you specify this value, the installation program generates a config map named `user-ca-bundle` in the `openshift-config` namespace to hold the additional CA certificates. If you specify `additionalTrustBundle` and at least one proxy setting, the `Proxy` object references the `user-ca-bundle` config map in the `trustedCA` field. The Cluster Network Operator then creates a `trusted-ca-bundle` config map that merges the contents specified for the `trustedCA` parameter with the {{ op_system }} trust bundle. You must set the `additionalTrustBundle` field unless an authority from the {{ op_system }} trust bundle signs the proxy's identity certificate.
 
     `additionalTrustBundlePolicy`
     :   Specifies the policy that determines the configuration of the `Proxy` object to reference the `user-ca-bundle` config map in the `trustedCA` field. The allowed values are `Proxyonly` and `Always`. Use `Proxyonly` to reference the `user-ca-bundle` config map only when you configure an `http/https` proxy. Use `Always` to always reference the `user-ca-bundle` config map. The default value is `Proxyonly`. Optional parameter.

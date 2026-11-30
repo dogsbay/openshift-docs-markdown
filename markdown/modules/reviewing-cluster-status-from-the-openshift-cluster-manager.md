@@ -30,7 +30,7 @@ From the {{ product_title }} web console, you can review detailed information ab
     *   A list of any issues that have been detected
     *   A list of alerts that are firing
     *   The cluster Operator status and version
-    *   The cluster’s resource usage
+    *   The cluster's resource usage
 1.  Optional: Go to the **Overview** menu to view information that {{ red_hat_lightspeed }} collects about your cluster:
     *   Potential issues that your cluster might be exposed to, categorized by risk level
     *   Health-check status by category

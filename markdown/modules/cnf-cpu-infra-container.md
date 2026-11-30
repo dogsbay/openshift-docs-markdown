@@ -16,7 +16,7 @@ Partitioning the CPUs prevents noisy processes from interfering with latency-sen
 | Latency-sensitive workload pods | Pins to a specific set of exclusive CPUs from the isolated pool |
 | OS processes/systemd services | Pins to reserved CPUs |
 
-The allocatable capacity of cores on a node for pods of all QoS process types, `Burstable`,  `BestEffort`, or `Guaranteed`, is equal to the capacity of the isolated pool. The capacity of the reserved pool is removed from the node’s total core capacity for use by the cluster and operating system housekeeping duties.
+The allocatable capacity of cores on a node for pods of all QoS process types, `Burstable`,  `BestEffort`, or `Guaranteed`, is equal to the capacity of the isolated pool. The capacity of the reserved pool is removed from the node's total core capacity for use by the cluster and operating system housekeeping duties.
 
 
 Example 1

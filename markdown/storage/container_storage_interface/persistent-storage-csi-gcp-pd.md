@@ -74,7 +74,7 @@ You can provision and manage Google Cloud Platform (GCP) persistent disk (PD) st
 {._additional-resources}
 
 *   [Using customer-managed encryption keys (CMEK)](https://cloud.google.com/kubernetes-engine/docs/how-to/using-cmek)
-*   [Retrieving a resource’s ID](https://cloud.google.com/kms/docs/resource-hierarchy#retrieve_resource_id)
+*   [Retrieving a resource's ID](https://cloud.google.com/kms/docs/resource-hierarchy#retrieve_resource_id)
 *   [Getting a Cloud KMS resource ID](https://cloud.google.com/kms/docs/getting-resource-ids)
 
 {% if not (openshift_rosa or openshift_dedicated) %}

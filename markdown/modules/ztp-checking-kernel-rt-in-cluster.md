@@ -19,7 +19,7 @@ Always use the latest version of the realtime kernel in your {{ product_title }}
     ```terminal
     $ DTK_IMAGE=$(oc adm release info --image-for=driver-toolkit quay.io/openshift-release-dev/ocp-release:$OCP_VERSION-x86_64)
     ```
-1.  Run the release image container and extract the kernel version that is packaged with cluster’s current release:
+1.  Run the release image container and extract the kernel version that is packaged with cluster's current release:
     ```terminal
     $ podman run --rm $DTK_IMAGE rpm -qa | grep 'kernel-rt-core-' | sed 's#kernel-rt-core-##'
     ```
@@ -38,7 +38,7 @@ Always use the latest version of the realtime kernel in your {{ product_title }}
 
 **Verification**
 
-Check that the kernel version listed for the cluster’s current release matches actual realtime kernel that is running in the cluster. Run the following commands to check the running realtime kernel version:
+Check that the kernel version listed for the cluster's current release matches actual realtime kernel that is running in the cluster. Run the following commands to check the running realtime kernel version:
 
 1.  Open a remote shell connection to the cluster node:
     ```terminal

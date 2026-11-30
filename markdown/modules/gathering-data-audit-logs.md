@@ -25,7 +25,7 @@ You can use the must-gather tool to collect the audit logs for debugging your cl
 
 :::note
 
-In {{ product_title }} deployments, customers who are not using the Customer Cloud Subscription (CCS) model must request a copy of your cluster’s audit logs by contacting Red Hat Support. This is because using the must-gather tool requires `cluster-admin` privileges.
+In {{ product_title }} deployments, customers who are not using the Customer Cloud Subscription (CCS) model must request a copy of your cluster's audit logs by contacting Red Hat Support. This is because using the must-gather tool requires `cluster-admin` privileges.
 
 :::
 

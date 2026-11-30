@@ -2,7 +2,7 @@
 # Configuring the log store for emptyDir storage {id="cluster-logging-elasticsearch-persistent-storage-empty_{{ context }}"}
 
 You can use emptyDir with your log store, which creates an ephemeral
-deployment in which all of a pod’s data is lost upon restart.
+deployment in which all of a pod's data is lost upon restart.
 
 
 :::note

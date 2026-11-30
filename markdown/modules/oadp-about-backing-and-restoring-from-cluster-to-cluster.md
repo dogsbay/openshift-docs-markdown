@@ -27,7 +27,7 @@ In OADP 1.2 and later, the Velero Restic file system backup option is called `fi
 :::
 
 
-*   You must also use Velero’s File System Backup to migrate data between AWS regions or between Microsoft Azure regions.
+*   You must also use Velero's File System Backup to migrate data between AWS regions or between Microsoft Azure regions.
 *   Velero does not support restoring data to a cluster with an _earlier_ Kubernetes version than the source cluster.
 *   It is theoretically possible to migrate workloads to a destination with a _later_ Kubernetes version than the source, but you must consider the compatibility of API groups between clusters for each custom resource. If a Kubernetes version upgrade breaks the compatibility of core or native API groups, you must first update the impacted custom resources.
 

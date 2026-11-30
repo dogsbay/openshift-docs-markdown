@@ -6,7 +6,7 @@ Before attaching a VM to the physical network by using a localnet topology, you 
 
 :::note
 
-In the {{ product_title }} web console, bridge mappings appear under **Networking** → **Physical networks**.
+In the {{ product_title }} web console, bridge mappings appear under **Networking** -> **Physical networks**.
 
 :::
 

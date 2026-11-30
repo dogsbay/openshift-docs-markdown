@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | DeploymentSpec is the specification of the desired behavior of the Deployment. |
 | `status` | `object` | DeploymentStatus is the most recently observed status of the Deployment. |
 
@@ -46,11 +46,11 @@ Required
 | `progressDeadlineSeconds` | `integer` | The maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s. |
 | `replicas` | `integer` | Number of desired pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1. |
 | `revisionHistoryLimit` | `integer` | The number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10. |
-| `selector` | [`LabelSelector`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-LabelSelector) | Label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template’s labels. |
+| `selector` | [`LabelSelector`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-LabelSelector) | Label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels. |
 | `strategy` | `object` | DeploymentStrategy describes how to replace existing pods with new ones. |
 | `template` | [`PodTemplateSpec`](/rest_api/objects/index#io-k8s-api-core-v1-PodTemplateSpec) | Template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always". |
 
-### .spec.strategy {id="_specstrategy"}
+### .spec.strategy {id="_spec_strategy"}
 
 Description
 :   DeploymentStrategy describes how to replace existing pods with new ones.
@@ -64,7 +64,7 @@ Type
 | `rollingUpdate` | `object` | Spec to control the desired behavior of rolling update. |
 | `type` | `string` | Type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.<br>Possible enum values:  - `"Recreate"` Kill all existing pods before creating new ones.  - `"RollingUpdate"` Replace the old ReplicaSets by new one using rolling update i.e gradually scale down the old ReplicaSets and scale up the new one. |
 
-### .spec.strategy.rollingUpdate {id="_specstrategyrollingupdate"}
+### .spec.strategy.rollingUpdate {id="_spec_strategy_rollingupdate"}
 
 Description
 :   Spec to control the desired behavior of rolling update.
@@ -91,7 +91,7 @@ Type
 | --- | --- | --- |
 | `availableReplicas` | `integer` | Total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment. |
 | `collisionCount` | `integer` | Count of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet. |
-| `conditions` | `array` | Represents the latest available observations of a deployment’s current state. |
+| `conditions` | `array` | Represents the latest available observations of a deployment's current state. |
 | `conditions[]` | `object` | DeploymentCondition describes the state of a deployment at a certain point. |
 | `observedGeneration` | `integer` | The generation observed by the deployment controller. |
 | `readyReplicas` | `integer` | Total number of non-terminating pods targeted by this Deployment with a Ready Condition. |
@@ -100,16 +100,16 @@ Type
 | `unavailableReplicas` | `integer` | Total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created. |
 | `updatedReplicas` | `integer` | Total number of non-terminating pods targeted by this deployment that have the desired template spec. |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
-:   Represents the latest available observations of a deployment’s current state.
+:   Represents the latest available observations of a deployment's current state.
 
 
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   DeploymentCondition describes the state of a deployment at a certain point.
@@ -128,7 +128,7 @@ Required
 | `lastTransitionTime` | [`Time`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | Last time the condition transitioned from one status to another. |
 | `lastUpdateTime` | [`Time`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | The last time this condition was updated. |
 | `message` | `string` | A human readable message indicating details about the transition. |
-| `reason` | `string` | The reason for the condition’s last transition. |
+| `reason` | `string` | The reason for the condition's last transition. |
 | `status` | `string` | Status of the condition, one of True, False, Unknown. |
 | `type` | `string` | Type of deployment condition. |
 
@@ -192,7 +192,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/namespaces/{{ namespace }}/deployments {id="_apisappsv1namespaces_namespace_deployments"}
+### /apis/apps/v1/namespaces/{{ namespace }}/deployments {asciidoc-title="/apis/apps/v1/namespaces/{{ namespace }}/deployments"}
 
 
 HTTP method
@@ -260,7 +260,7 @@ Description
 | 202 - Accepted | [`Deployment`](/rest_api/workloads_apis/deployment-apps-v1#deployment-apps-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/watch/namespaces/{{ namespace }}/deployments {id="_apisappsv1watchnamespaces_namespace_deployments"}
+### /apis/apps/v1/watch/namespaces/{{ namespace }}/deployments {asciidoc-title="/apis/apps/v1/watch/namespaces/{{ namespace }}/deployments"}
 
 
 HTTP method
@@ -277,7 +277,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/namespaces/{{ namespace }}/deployments/{{ name }} {id="_apisappsv1namespaces_namespace_deployments_name"}
+### /apis/apps/v1/namespaces/{{ namespace }}/deployments/{{ name }} {asciidoc-title="/apis/apps/v1/namespaces/{{ namespace }}/deployments/{{ name }}"}
 
 **Global path parameters**
 
@@ -374,7 +374,7 @@ Description
 | 201 - Created | [`Deployment`](/rest_api/workloads_apis/deployment-apps-v1#deployment-apps-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/watch/namespaces/{{ namespace }}/deployments/{{ name }} {id="_apisappsv1watchnamespaces_namespace_deployments_name"}
+### /apis/apps/v1/watch/namespaces/{{ namespace }}/deployments/{{ name }} {asciidoc-title="/apis/apps/v1/watch/namespaces/{{ namespace }}/deployments/{{ name }}"}
 
 **Global path parameters**
 
@@ -397,7 +397,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/namespaces/{{ namespace }}/deployments/{{ name }}/status {id="_apisappsv1namespaces_namespace_deployments_name_status"}
+### /apis/apps/v1/namespaces/{{ namespace }}/deployments/{{ name }}/status {asciidoc-title="/apis/apps/v1/namespaces/{{ namespace }}/deployments/{{ name }}/status"}
 
 **Global path parameters**
 

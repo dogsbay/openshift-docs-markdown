@@ -13,5 +13,5 @@ This release of {{ SMProductName }} is included with the {{ SMProductName }} Ope
 
 ## Fixed issues {id="ossm-fixed-issues-2-5-5_{{ context }}"}
 
-*   [OSSM-8001](https://issues.redhat.com/browse/OSSM-8001) Previously, when the `runAsUser` and `runAsGroup` parameters were set to the same value in pods, the proxy GID was incorrectly set to match the container’s GID, causing traffic interception issues with iptables rules applied by Istio CNI. Now, containers can have the same value for the `runAsUser` and `runAsGroup` parameters, and iptables rules apply correctly.
+*   [OSSM-8001](https://issues.redhat.com/browse/OSSM-8001) Previously, when the `runAsUser` and `runAsGroup` parameters were set to the same value in pods, the proxy GID was incorrectly set to match the container's GID, causing traffic interception issues with iptables rules applied by Istio CNI. Now, containers can have the same value for the `runAsUser` and `runAsGroup` parameters, and iptables rules apply correctly.
 *   [OSSM-8074](https://issues.redhat.com/browse/OSSM-8074) Previously, the {{ KialiProduct }} failed to install the Kiali Server when a {{ SMProductShortName }} had a numeric-only namespace (e.g., `12345`). Now, namespaces with only numerals work correctly.

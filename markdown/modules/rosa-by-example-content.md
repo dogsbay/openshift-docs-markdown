@@ -3,7 +3,7 @@
 
 {{ rosa_cli_first }} offers the following options for interacting with your cluster. {._abstract}
 
-## rosa create account-roles {id="_rosa_create_account-roles"}
+## rosa create account-roles {id="_rosa_create_account_roles"}
 Create account-wide Identity and Access Management (IAM) roles before creating your cluster.
 
 ```bash title="Example usage"
@@ -39,7 +39,7 @@ Create an autoscaler for a cluster
   rosa create autoscaler --cluster=mycluster --min-cores 10 --max-cores 100
 ```
 
-## rosa create break-glass-credential {id="_rosa_create_break-glass-credential"}
+## rosa create break-glass-credential {id="_rosa_create_break_glass_credential"}
 Create a break glass credential for a cluster.
 
 ```bash title="Example usage"
@@ -66,7 +66,7 @@ Create a decision for an Access Request
   rosa create decision --access-request <access_request_id> --decision Approved
 ```
 
-## rosa create dns-domain {id="_rosa_create_dns-domain"}
+## rosa create dns-domain {id="_rosa_create_dns_domain"}
 Create Domain Name System (DNS) domain.
 
 ```bash title="Example usage"
@@ -74,7 +74,7 @@ Create Domain Name System (DNS) domain.
   rosa create dns-domain
 ```
 
-## rosa create external-auth-provider {id="_rosa_create_external-auth-provider"}
+## rosa create external-auth-provider {id="_rosa_create_external_auth_provider"}
 Create an external authentication provider for a cluster.
 
 ```bash title="Example usage"
@@ -101,7 +101,7 @@ Add an identity provider (IDP) for a cluster
   rosa create idp --cluster=mycluster --interactive
 ```
 
-## rosa create image-mirror {id="_rosa_create_image-mirror"}
+## rosa create image-mirror {id="_rosa_create_image_mirror"}
 Create image mirror for a cluster
 
 ```bash title="Example usage"
@@ -124,7 +124,7 @@ Create a custom kubeletconfig for a cluster
   rosa create kubeletconfig --cluster=mycluster --pod-pids-limit=5000
 ```
 
-## rosa create log-forwarder {id="_rosa_create_log-forwarder"}
+## rosa create log-forwarder {id="_rosa_create_log_forwarder"}
 Create a log forwarder for a Hosted Control Plane cluster
 
 ```bash title="Example usage"
@@ -185,7 +185,7 @@ If no TEMPLATE_NAME is provided, or if no matching directory is found, the defau
 built-in template 'rosa-quickstart-default-vpc' will be used.
 ```
 
-## rosa create ocm-role {id="_rosa_create_ocm-role"}
+## rosa create ocm-role {id="_rosa_create_ocm_role"}
 Create role used by {{ hybrid_console }}
 
 ```bash title="Example usage"
@@ -196,7 +196,7 @@ Create role used by {{ hybrid_console }}
   rosa create ocm-role --permissions-boundary arn:aws:iam::123456789012:policy/perm-boundary
 ```
 
-## rosa create oidc-config {id="_rosa_create_oidc-config"}
+## rosa create oidc-config {id="_rosa_create_oidc_config"}
 Create OpenID Connect (OIDC) config compliant with OIDC protocol.
 
 ```bash title="Example usage"
@@ -204,7 +204,7 @@ Create OpenID Connect (OIDC) config compliant with OIDC protocol.
   rosa create oidc-config
 ```
 
-## rosa create oidc-provider {id="_rosa_create_oidc-provider"}
+## rosa create oidc-provider {id="_rosa_create_oidc_provider"}
 Create OpenID Connect (OIDC) provider for an AWS Security Token Service (STS) cluster.
 
 ```bash title="Example usage"
@@ -212,7 +212,7 @@ Create OpenID Connect (OIDC) provider for an AWS Security Token Service (STS) cl
   rosa create oidc-provider --cluster=mycluster
 ```
 
-## rosa create operator-roles {id="_rosa_create_operator-roles"}
+## rosa create operator-roles {id="_rosa_create_operator_roles"}
 Create Operator Identity and Access Management (IAM) roles for a cluster.
 
 ```bash title="Example usage"
@@ -223,7 +223,7 @@ Create Operator Identity and Access Management (IAM) roles for a cluster.
   rosa create operator-roles -c mycluster --permissions-boundary arn:aws:iam::123456789012:policy/perm-boundary
 ```
 
-## rosa create tuning-configs {id="_rosa_create_tuning-configs"}
+## rosa create tuning-configs {id="_rosa_create_tuning_configs"}
 Add tuning config
 
 ```bash title="Example usage"
@@ -231,7 +231,7 @@ Add tuning config
   rosa create tuning-config --name=tuned1 --spec-path=file1 --cluster=mycluster"
 ```
 
-## rosa create user-role {id="_rosa_create_user-role"}
+## rosa create user-role {id="_rosa_create_user_role"}
 Create user role to verify account association
 
 ```bash title="Example usage"
@@ -242,7 +242,7 @@ Create user role to verify account association
   rosa create user-role --permissions-boundary arn:aws:iam::123456789012:policy/perm-boundary
 ```
 
-## rosa delete account-roles {id="_rosa_delete_account-roles"}
+## rosa delete account-roles {id="_rosa_delete_account_roles"}
 Delete account roles
 
 ```bash title="Example usage"
@@ -274,7 +274,7 @@ Delete cluster
   rosa delete cluster --cluster=mycluster
 ```
 
-## rosa delete dns-domain {id="_rosa_delete_dns-domain"}
+## rosa delete dns-domain {id="_rosa_delete_dns_domain"}
 Delete DNS domain
 
 ```bash title="Example usage"
@@ -282,7 +282,7 @@ Delete DNS domain
   rosa delete dns-domain github-1
 ```
 
-## rosa delete external-auth-provider {id="_rosa_delete_external-auth-provider"}
+## rosa delete external-auth-provider {id="_rosa_delete_external_auth_provider"}
 Delete external authentication provider
 
 ```bash title="Example usage"
@@ -308,7 +308,7 @@ Delete cluster identity providers (IDPs)
   rosa delete idp github-1 --cluster=mycluster
 ```
 
-## rosa delete image-mirror {id="_rosa_delete_image-mirror"}
+## rosa delete image-mirror {id="_rosa_delete_image_mirror"}
 Delete image mirror from a cluster
 
 ```bash title="Example usage"
@@ -344,7 +344,7 @@ Delete a kubeletconfig from a cluster
   rosa delete kubeletconfig --cluster foo --name bar
 ```
 
-## rosa delete log-forwarder {id="_rosa_delete_log-forwarder"}
+## rosa delete log-forwarder {id="_rosa_delete_log_forwarder"}
 Delete log forwarder
 
 ```bash title="Example usage"
@@ -360,7 +360,7 @@ Delete machine pool
   rosa delete machinepool --cluster=mycluster mp-1
 ```
 
-## rosa delete ocm-role {id="_rosa_delete_ocm-role"}
+## rosa delete ocm-role {id="_rosa_delete_ocm_role"}
 Delete the {{ hybrid_console }} role
 
 ```bash title="Example usage"
@@ -368,7 +368,7 @@ Delete the {{ hybrid_console }} role
 rosa delete ocm-role --role-arn arn:aws:iam::123456789012:role/xxx-OCM-Role-1223456778
 ```
 
-## rosa delete oidc-config {id="_rosa_delete_oidc-config"}
+## rosa delete oidc-config {id="_rosa_delete_oidc_config"}
 Delete an OpenID Connect (OIDC) configuration
 
 ```bash title="Example usage"
@@ -376,7 +376,7 @@ Delete an OpenID Connect (OIDC) configuration
   rosa delete oidc-config --oidc-config-id <oidc_config_id>
 ```
 
-## rosa delete oidc-provider {id="_rosa_delete_oidc-provider"}
+## rosa delete oidc-provider {id="_rosa_delete_oidc_provider"}
 Delete OpenID Connect (OIDC) provider
 
 ```bash title="Example usage"
@@ -384,7 +384,7 @@ Delete OpenID Connect (OIDC) provider
   rosa delete oidc-provider --cluster=mycluster
 ```
 
-## rosa delete operator-roles {id="_rosa_delete_operator-roles"}
+## rosa delete operator-roles {id="_rosa_delete_operator_roles"}
 Delete Operator Roles
 
 ```bash title="Example usage"
@@ -392,7 +392,7 @@ Delete Operator Roles
   rosa delete operator-roles --cluster=mycluster
 ```
 
-## rosa delete tuning-configs {id="_rosa_delete_tuning-configs"}
+## rosa delete tuning-configs {id="_rosa_delete_tuning_configs"}
 Delete tuning config
 
 ```bash title="Example usage"
@@ -400,7 +400,7 @@ Delete tuning config
   rosa delete tuning-config --cluster=mycluster tuned1
 ```
 
-## rosa delete user-role {id="_rosa_delete_user-role"}
+## rosa delete user-role {id="_rosa_delete_user_role"}
 Delete user role
 
 ```bash title="Example usage"
@@ -408,7 +408,7 @@ Delete user role
 rosa delete user-role --role-arn {prefix}-User-{username}-Role
 ```
 
-## rosa describe access-request {id="_rosa_describe_access-request"}
+## rosa describe access-request {id="_rosa_describe_access_request"}
 Show details of an Access Request
 
 ```bash title="Example usage"
@@ -424,7 +424,7 @@ Show details of an add-on
   rosa describe addon codeready-workspaces
 ```
 
-## rosa describe addon-installation {id="_rosa_describe_addon-installation"}
+## rosa describe addon-installation {id="_rosa_describe_addon_installation"}
 Show details of an add-on installation
 
 ```bash title="Example usage"
@@ -448,7 +448,7 @@ Show details of the autoscaler for a cluster
   rosa describe autoscaler --cluster foo
 ```
 
-## rosa describe break-glass-credential {id="_rosa_describe_break-glass-credential"}
+## rosa describe break-glass-credential {id="_rosa_describe_break_glass_credential"}
 Show details of a break glass credential on a cluster
 
 ```bash title="Example usage"
@@ -464,7 +464,7 @@ Show details of a cluster
   rosa describe cluster --cluster=mycluster
 ```
 
-## rosa describe external-auth-provider {id="_rosa_describe_external-auth-provider"}
+## rosa describe external-auth-provider {id="_rosa_describe_external_auth_provider"}
 Show details of an external authentication provider on a cluster
 
 ```bash title="Example usage"
@@ -501,7 +501,7 @@ Show details of a kubeletconfig for a cluster
   rosa describe kubeletconfig --cluster foo --name bar
 ```
 
-## rosa describe log-forwarder {id="_rosa_describe_log-forwarder"}
+## rosa describe log-forwarder {id="_rosa_describe_log_forwarder"}
 Show details of a specific log forwarder used by a cluster
 
 ```bash title="Example usage"
@@ -517,7 +517,7 @@ Show details of a machine pool on a cluster
   rosa describe machinepool --cluster=mycluster --machinepool=mymachinepool
 ```
 
-## rosa describe tuning-configs {id="_rosa_describe_tuning-configs"}
+## rosa describe tuning-configs {id="_rosa_describe_tuning_configs"}
 Show details of tuning config
 
 ```bash title="Example usage"
@@ -533,7 +533,7 @@ Show details of an upgrade
   rosa describe upgrade
 ```
 
-## rosa download openshift-client {id="_rosa_download_openshift-client"}
+## rosa download openshift-client {id="_rosa_download_openshift_client"}
 Download OpenShift client tools
 
 ```bash title="Example usage"
@@ -541,7 +541,7 @@ Download OpenShift client tools
   rosa download oc
 ```
 
-## rosa download rosa-client {id="_rosa_download_rosa-client"}
+## rosa download rosa-client {id="_rosa_download_rosa_client"}
 Download ROSA client tools
 
 ```bash title="Example usage"
@@ -585,7 +585,7 @@ Edit cluster
   rosa edit cluster -c mycluster --interactive
 ```
 
-## rosa edit image-mirror {id="_rosa_edit_image-mirror"}
+## rosa edit image-mirror {id="_rosa_edit_image_mirror"}
 Edit image mirror for a cluster
 
 ```bash title="Example usage"
@@ -640,7 +640,7 @@ Edit machine pool
   rosa edit machinepool --node-drain-grace-period="1 hour" --cluster=mycluster mp1
 ```
 
-## rosa edit tuning-configs {id="_rosa_edit_tuning-configs"}
+## rosa edit tuning-configs {id="_rosa_edit_tuning_configs"}
 Edit tuning config
 
 ```bash title="Example usage"
@@ -678,7 +678,7 @@ Install add-ons on cluster
   rosa install addon --cluster=mycluster codeready-workspaces
 ```
 
-## rosa link ocm-role {id="_rosa_link_ocm-role"}
+## rosa link ocm-role {id="_rosa_link_ocm_role"}
 Link OCM role to specific OCM organization.
 
 ```bash title="Example usage"
@@ -686,7 +686,7 @@ Link OCM role to specific OCM organization.
   rosa link ocm-role --role-arn arn:aws:iam::123456789012:role/ManagedOpenshift-OCM-Role
 ```
 
-## rosa link user-role {id="_rosa_link_user-role"}
+## rosa link user-role {id="_rosa_link_user_role"}
 Link user role to specific OCM account.
 
 ```bash title="Example usage"
@@ -694,7 +694,7 @@ Link user role to specific OCM account.
   rosa link user-role --role-arn arn:aws:iam::{accountid}:role/{prefix}-User-{username}-Role
 ```
 
-## rosa list access-request {id="_rosa_list_access-request"}
+## rosa list access-request {id="_rosa_list_access_request"}
 List Access Requests
 
 ```bash title="Example usage"
@@ -702,7 +702,7 @@ List Access Requests
   rosa list access-request --cluster foo
 ```
 
-## rosa list account-roles {id="_rosa_list_account-roles"}
+## rosa list account-roles {id="_rosa_list_account_roles"}
 List account roles and policies
 
 ```bash title="Example usage"
@@ -718,7 +718,7 @@ List add-on installations
   rosa list addons --cluster=mycluster
 ```
 
-## rosa list break-glass-credentials {id="_rosa_list_break-glass-credentials"}
+## rosa list break-glass-credentials {id="_rosa_list_break_glass_credentials"}
 List break glass credential
 
 ```bash title="Example usage"
@@ -734,7 +734,7 @@ List clusters
   rosa list clusters
 ```
 
-## rosa list dns-domain {id="_rosa_list_dns-domain"}
+## rosa list dns-domain {id="_rosa_list_dns_domain"}
 List DNS Domains
 
 ```bash title="Example usage"
@@ -742,7 +742,7 @@ List DNS Domains
   rosa list dns-domain
 ```
 
-## rosa list external-auth-providers {id="_rosa_list_external-auth-providers"}
+## rosa list external-auth-providers {id="_rosa_list_external_auth_providers"}
 List external authentication provider
 
 ```bash title="Example usage"
@@ -783,7 +783,7 @@ List cluster identity providers (IDPs)
   rosa list idps --cluster=mycluster
 ```
 
-## rosa list image-mirrors {id="_rosa_list_image-mirrors"}
+## rosa list image-mirrors {id="_rosa_list_image_mirrors"}
 List cluster image mirrors
 
 ```bash title="Example usage"
@@ -799,7 +799,7 @@ List cluster ingresses
   rosa list ingresses --cluster=mycluster
 ```
 
-## rosa list instance-types {id="_rosa_list_instance-types"}
+## rosa list instance-types {id="_rosa_list_instance_types"}
 List Instance types
 
 ```bash title="Example usage"
@@ -815,7 +815,7 @@ List kubeletconfigs
   rosa list kubeletconfig --cluster foo
 ```
 
-## rosa list log-forwarders {id="_rosa_list_log-forwarders"}
+## rosa list log-forwarders {id="_rosa_list_log_forwarders"}
 List cluster log forwarders
 
 ```bash title="Example usage"
@@ -834,7 +834,7 @@ List cluster machine pools
   rosa list machinepools --cluster=mycluster --all
 ```
 
-## rosa list ocm-roles {id="_rosa_list_ocm-roles"}
+## rosa list ocm-roles {id="_rosa_list_ocm_roles"}
 List the OCM roles
 
 ```bash title="Example usage"
@@ -842,7 +842,7 @@ List the OCM roles
   rosa list ocm-roles
 ```
 
-## rosa list oidc-config {id="_rosa_list_oidc-config"}
+## rosa list oidc-config {id="_rosa_list_oidc_config"}
 List OIDC Configuration resources
 
 ```bash title="Example usage"
@@ -850,7 +850,7 @@ List OIDC Configuration resources
   rosa list oidc-config
 ```
 
-## rosa list oidc-providers {id="_rosa_list_oidc-providers"}
+## rosa list oidc-providers {id="_rosa_list_oidc_providers"}
 List OpenID Connect (OIDC) providers
 
 ```bash title="Example usage"
@@ -858,7 +858,7 @@ List OpenID Connect (OIDC) providers
   rosa list oidc-providers
 ```
 
-## rosa list operator-roles {id="_rosa_list_operator-roles"}
+## rosa list operator-roles {id="_rosa_list_operator_roles"}
 List operator roles and policies
 
 ```bash title="Example usage"
@@ -874,7 +874,7 @@ List available regions
   rosa list regions
 ```
 
-## rosa list tuning-configs {id="_rosa_list_tuning-configs"}
+## rosa list tuning-configs {id="_rosa_list_tuning_configs"}
 List tuning configs
 
 ```bash title="Example usage"
@@ -882,7 +882,7 @@ List tuning configs
   rosa list tuning-configs -c mycluster
 ```
 
-## rosa list user-roles {id="_rosa_list_user-roles"}
+## rosa list user-roles {id="_rosa_list_user_roles"}
 List user roles
 
 ```bash title="Example usage"
@@ -947,7 +947,7 @@ Show cluster uninstallation logs
   rosa logs uninstall --cluster=mycluster
 ```
 
-## rosa register oidc-config {id="_rosa_register_oidc-config"}
+## rosa register oidc-config {id="_rosa_register_oidc_config"}
 Registers unmanaged OIDC config with Openshift Clusters Manager.
 
 ```bash title="Example usage"
@@ -955,7 +955,7 @@ Registers unmanaged OIDC config with Openshift Clusters Manager.
   rosa register oidc-config
 ```
 
-## rosa revoke break-glass-credentials {id="_rosa_revoke_break-glass-credentials"}
+## rosa revoke break-glass-credentials {id="_rosa_revoke_break_glass_credentials"}
 Revoke break glass credentials
 
 ```bash title="Example usage"
@@ -982,7 +982,7 @@ Uninstall add-on from cluster
   rosa uninstall addon --cluster=mycluster codeready-workspaces
 ```
 
-## rosa unlink ocm-role {id="_rosa_unlink_ocm-role"}
+## rosa unlink ocm-role {id="_rosa_unlink_ocm_role"}
 Unlink the OCM role from a specific OCM organization
 
 ```bash title="Example usage"
@@ -990,7 +990,7 @@ Unlink the OCM role from a specific OCM organization
   rosa unlink ocm-role --role-arn arn:aws:iam::123456789012:role/ManagedOpenshift-OCM-Role
 ```
 
-## rosa unlink user-role {id="_rosa_unlink_user-role"}
+## rosa unlink user-role {id="_rosa_unlink_user_role"}
 Unlink the user role from a specific OCM account
 
 ```bash title="Example usage"
@@ -998,7 +998,7 @@ Unlink the user role from a specific OCM account
   rosa unlink user-role --role-arn arn:aws:iam::{accountid}:role/{prefix}-User-{username}-Role
 ```
 
-## rosa upgrade account-roles {id="_rosa_upgrade_account-roles"}
+## rosa upgrade account-roles {id="_rosa_upgrade_account_roles"}
 Upgrade account-wide IAM roles to the latest version.
 
 ```bash title="Example usage"
@@ -1031,7 +1031,7 @@ Upgrade machinepool
   rosa upgrade machinepool np1 -c mycluster --version 4.12.20
 ```
 
-## rosa upgrade operator-roles {id="_rosa_upgrade_operator-roles"}
+## rosa upgrade operator-roles {id="_rosa_upgrade_operator_roles"}
 Upgrade operator IAM roles for a cluster.
 
 ```bash title="Example usage"
@@ -1055,7 +1055,7 @@ Verify Virtual Private Cloud (VPC) subnets are configured correctly
   rosa verify network --subnet-ids subnet-03046a9b92b5014fb,subnet-03046a9c92b5014fb
 ```
 
-## rosa verify openshift-client {id="_rosa_verify_openshift-client"}
+## rosa verify openshift-client {id="_rosa_verify_openshift_client"}
 Verify OpenShift client tools
 
 ```bash title="Example usage"
@@ -1085,7 +1085,7 @@ Verify AWS quota is ok for cluster install
   rosa verify quota --region=us-west-2
 ```
 
-## rosa verify rosa-client {id="_rosa_verify_rosa-client"}
+## rosa verify rosa-client {id="_rosa_verify_rosa_client"}
 Verify ROSA client tools
 
 ```bash title="Example usage"

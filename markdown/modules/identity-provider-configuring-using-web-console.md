@@ -9,7 +9,7 @@ You can configure identity providers on your {{ product_title }} cluster through
 
 **Procedure**
 
-1.  Navigate to **Administration** → **Cluster Settings**.
+1.  Navigate to **Administration** -> **Cluster Settings**.
 1.  Under the **Configuration** tab, click **OAuth**.
 1.  Under the **Identity Providers** section, select your identity provider from the **Add** drop-down list.
 

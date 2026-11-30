@@ -36,13 +36,13 @@ where:
 
 
 `issuer`
-:   Specifies the authorization server’s issuer identifier, which is a URL that uses the `https` scheme and has no query or fragment components. This is the location where `.well-known` RFC 5785 resources containing information about the authorization server are published.
+:   Specifies the authorization server's issuer identifier, which is a URL that uses the `https` scheme and has no query or fragment components. This is the location where `.well-known` RFC 5785 resources containing information about the authorization server are published.
 
 `authorization_endpoint`
-:   Specifies the URL of the authorization server’s authorization endpoint.
+:   Specifies the URL of the authorization server's authorization endpoint.
 
 `token_endpoint`
-:   Specifies the URL of the authorization server’s token endpoint.
+:   Specifies the URL of the authorization server's token endpoint.
 
 `scopes_supported`
 :   Specifies a JSON array containing a list of the OAuth 2.0 RFC 6749 scope values that this authorization server supports. Note that not all supported scope values are advertised.

@@ -78,12 +78,12 @@ When TLS tracking is enabled, this rule alerts when traffic uses deprecated TLS 
     NAME                               AGE
     netobserv-health-alerts            5m
     ```
-1.  In the {{ product_title }} web console, go to **Observe** → **Alerting**.
+1.  In the {{ product_title }} web console, go to **Observe** -> **Alerting**.
 1.  Select the **Alerting Rules** tab.
 1.  Filter on `TLSInsecureVersion` to view the generated alert variants (for example, `TLSInsecureVersion_PerNamespaceWarning`).
 1.  When network observability detects insecure TLS traffic exceeding the configured threshold, alerts are triggered and are displayed in the **Alerts** view.
 1.  Verify that TLS security violations are displayed in the **Network Health** dashboard:
-    1.  Go to **Observe** → **Network Traffic**.
+    1.  Go to **Observe** -> **Network Traffic**.
     1.  Click the **Health** tab.
     1.  Select the **Namespaces**, **Nodes**, or **Workloads** tab based on your `groupBy` configuration.
     1.  TLS security violations appear in the health dashboard with links to investigate the affected traffic.

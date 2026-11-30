@@ -13,7 +13,7 @@ You can add unauthenticated users to the following cluster roles:
 
 :::important
 
-Always verify compliance with your organization’s security standards when modifying unauthenticated access.
+Always verify compliance with your organization's security standards when modifying unauthenticated access.
 
 :::
 

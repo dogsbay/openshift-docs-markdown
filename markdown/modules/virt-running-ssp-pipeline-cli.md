@@ -43,7 +43,7 @@ Use a `PipelineRun` resource to run the example pipelines. A `PipelineRun` objec
                     fsGroup: 107
                     runAsUser: 107
     ```
-    *   For `<windows_image_download_url>`, specify the URL for the Windows 11 64-bit ISO file. The product’s language must be English (United States).
+    *   For `<windows_image_download_url>`, specify the URL for the Windows 11 64-bit ISO file. The product's language must be English (United States).
     *   Example `PipelineRun` objects have a special parameter, `acceptEula`. By setting this parameter, you are agreeing to the applicable Microsoft user license agreements for each deployment or installation of the Microsoft products. If you set it to false, the pipeline exits at the first task.
 1.  Apply the `PipelineRun` manifest:
     ```terminal

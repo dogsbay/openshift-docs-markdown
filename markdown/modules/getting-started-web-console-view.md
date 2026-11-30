@@ -12,7 +12,7 @@ After you have deployed the necessary applications and loaded data into the data
 
 **Procedure**
 
-1.  Navigate to **Workloads** → **Topology**.
+1.  Navigate to **Workloads** -> **Topology**.
 1.  Click the **Open URL** link from the `parksmap` deployment.
 
     **Figure 1. National parks across the world**

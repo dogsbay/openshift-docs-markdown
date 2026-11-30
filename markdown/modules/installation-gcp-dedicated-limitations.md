@@ -64,5 +64,5 @@ GCD has the following encryption and Key Management Service (KMS) requirements:
 GCD has the following additional limitations:
 
 *   The installation program automatically detects a GCD sovereign cloud environment based on the domain-scoped project ID prefix (such as `eu0:`) and the region prefix (such as `u-`).
-*   The universe domain from the GCD credentials is recorded on the cluster’s `Infrastructure` custom resource at `status.platformStatus.gcp.universeDomain`. Cluster components use this value to route API requests to the correct GCD endpoints.
+*   The universe domain from the GCD credentials is recorded on the cluster's `Infrastructure` custom resource at `status.platformStatus.gcp.universeDomain`. Cluster components use this value to route API requests to the correct GCD endpoints.
 *   Multi-project installations that use Shared VPC (XPN) are not supported.

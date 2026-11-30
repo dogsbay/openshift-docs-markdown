@@ -13,10 +13,10 @@
 # Rotating {{ aws_short }} OIDC bound service account signer keys {id="rotating-bound-service-keys_{{ context }}"}
 {% endif %}
 {% if rotate_gcp %}
-# Rotating {{ gcp_short }} OIDC bound service account signer keys {id="_rotating_gcp_short_oidc_bound_service_account_signer_keys"}
+# Rotating {{ gcp_short }} OIDC bound service account signer keys {asciidoc-title="Rotating {{ gcp_short }} OIDC bound service account signer keys"}
 {% endif %}
 {% if rotate_azure %}
-# Rotating {{ azure_short }} OIDC bound service account signer keys {id="_rotating_azure_short_oidc_bound_service_account_signer_keys"}
+# Rotating {{ azure_short }} OIDC bound service account signer keys {asciidoc-title="Rotating {{ azure_short }} OIDC bound service account signer keys"}
 {% endif %}
 
 You can rotate the bound service account signer key for an {{ product_title }} cluster

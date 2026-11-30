@@ -26,7 +26,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | Spec defines the desired state of Gateway. |
 | `status` | `object` | Status defines the current state of Gateway. |
 
@@ -50,10 +50,10 @@ Required
 | `addresses[]` | `object` | GatewaySpecAddress describes an address that can be bound to a Gateway. |
 | `gatewayClassName` | `string` | GatewayClassName used for this Gateway. This is the name of a GatewayClass resource. |
 | `infrastructure` | `object` | Infrastructure defines infrastructure level attributes about this Gateway instance.<br>Support: Extended |
-| `listeners` | `array` | Listeners associated with this Gateway. Listeners define logical endpoints that are bound on this Gateway’s addresses. At least one Listener MUST be specified.<br>Distinct Listeners<br>Each Listener in a set of Listeners (for example, in a single Gateway) MUST be _distinct_, in that a traffic flow MUST be able to be assigned to exactly one listener. (This section uses "set of Listeners" rather than "Listeners in a single Gateway" because implementations MAY merge configuration from multiple Gateways onto a single data plane, and these rules _also_ apply in that case).<br>Practically, this means that each listener in a set MUST have a unique combination of Port, Protocol, and, if supported by the protocol, Hostname.<br>Some combinations of port, protocol, and TLS settings are considered Core support and MUST be supported by implementations based on the objects they support:<br>HTTPRoute<br>1. HTTPRoute, Port: 80, Protocol: HTTP 2. HTTPRoute, Port: 443, Protocol: HTTPS, TLS Mode: Terminate, TLS keypair provided<br>TLSRoute<br>1. TLSRoute, Port: 443, Protocol: TLS, TLS Mode: Passthrough<br>"Distinct" Listeners have the following property:<br>**The implementation can match inbound requests to a single distinct Listener**.<br>When multiple Listeners share values for fields (for example, two Listeners with the same Port value), the implementation can match requests to only one of the Listeners using other Listener fields.<br>When multiple listeners have the same value for the Protocol field, then each of the Listeners with matching Protocol values MUST have different values for other fields.<br>The set of fields that MUST be different for a Listener differs per protocol. The following rules define the rules for what fields MUST be considered for Listeners to be distinct with each protocol currently defined in the Gateway API spec.<br>The set of listeners that all share a protocol value MUST have _different_ values for _at least one_ of these fields to be distinct:<br>* **HTTP, HTTPS, TLS**: Port, Hostname * **TCP, UDP**: Port<br>One **very** important rule to call out involves what happens when an implementation:<br>* Supports TCP protocol Listeners, as well as HTTP, HTTPS, or TLS protocol   Listeners, and * sees HTTP, HTTPS, or TLS protocols with the same `port` as one with TCP   Protocol.<br>In this case all the Listeners that share a port with the TCP Listener are not distinct and so MUST NOT be accepted.<br>If an implementation does not support TCP Protocol Listeners, then the previous rule does not apply, and the TCP Listeners SHOULD NOT be accepted.<br>Note that the `tls` field is not used for determining if a listener is distinct, because Listeners that _only_ differ on TLS config will still conflict in all cases.<br><mark>#</mark> Listeners that are distinct only by Hostname<br>When the Listeners are distinct based only on Hostname, inbound request hostnames MUST match from the most specific to least specific Hostname values to choose the correct Listener and its associated set of Routes.<br>Exact matches MUST be processed before wildcard matches, and wildcard matches MUST be processed before fallback (empty Hostname value) matches. For example, `"foo.example.com"` takes precedence over `"\*.example.com"`, and `"\*.example.com"` takes precedence over `""`.<br>Additionally, if there are multiple wildcard entries, more specific wildcard entries must be processed before less specific wildcard entries. For example, `"\*.foo.example.com"` takes precedence over `"\*.example.com"`.<br>The precise definition here is that the higher the number of dots in the hostname to the right of the wildcard character, the higher the precedence.<br>The wildcard character will match any number of characters _and dots_ to the left, however, so `"\*.example.com"` will match both `"foo.bar.example.com"` _and_ `"bar.example.com"`.<br>Handling indistinct Listeners<br>If a set of Listeners contains Listeners that are not distinct, then those Listeners are _Conflicted_, and the implementation MUST set the "Conflicted" condition in the Listener Status to "True".<br>The words "indistinct" and "conflicted" are considered equivalent for the purpose of this documentation.<br>Implementations MAY choose to accept a Gateway with some Conflicted Listeners only if they only accept the partial Listener set that contains no Conflicted Listeners.<br>Specifically, an implementation MAY accept a partial Listener set subject to the following rules:<br>* The implementation MUST NOT pick one conflicting Listener as the winner.   ALL indistinct Listeners must not be accepted for processing. * At least one distinct Listener MUST be present, or else the Gateway effectively   contains _no_ Listeners, and must be rejected from processing as a whole.<br>The implementation MUST set a "ListenersNotValid" condition on the Gateway Status when the Gateway contains Conflicted Listeners whether or not they accept the Gateway. That Condition SHOULD clearly indicate in the Message which Listeners are conflicted, and which are Accepted. Additionally, the Listener status for those listeners SHOULD indicate which Listeners are conflicted and not Accepted.<br>General Listener behavior<br>Note that, for all distinct Listeners, requests SHOULD match at most one Listener. For example, if Listeners are defined for "foo.example.com" and "*.example.com", a request to "foo.example.com" SHOULD only be routed using routes attached to the "foo.example.com" Listener (and not the "*.example.com" Listener).<br>This concept is known as "Listener Isolation", and it is an Extended feature of Gateway API. Implementations that do not support Listener Isolation MUST clearly document this, and MUST NOT claim support for the `GatewayHTTPListenerIsolation` feature.<br>Implementations that _do_ support Listener Isolation SHOULD claim support for the Extended `GatewayHTTPListenerIsolation` feature and pass the associated conformance tests.<br>Compatible Listeners<br>A Gateway’s Listeners are considered _compatible_ if:<br>1. They are distinct. 2. The implementation can serve them in compliance with the Addresses    requirement that all Listeners are available on all assigned    addresses.<br>Compatible combinations in Extended support are expected to vary across implementations. A combination that is compatible for one implementation may not be compatible for another.<br>For example, an implementation that cannot serve both TCP and UDP listeners on the same address, or cannot mix HTTPS and generic TLS listens on the same port would not consider those cases compatible, even though they are distinct.<br>Implementations MAY merge separate Gateways onto a single set of Addresses if all Listeners across all Gateways are compatible.<br>In a future release the MinItems=1 requirement MAY be dropped.<br>Support: Core |
+| `listeners` | `array` | Listeners associated with this Gateway. Listeners define logical endpoints that are bound on this Gateway's addresses. At least one Listener MUST be specified.<br>Distinct Listeners<br>Each Listener in a set of Listeners (for example, in a single Gateway) MUST be _distinct_, in that a traffic flow MUST be able to be assigned to exactly one listener. (This section uses "set of Listeners" rather than "Listeners in a single Gateway" because implementations MAY merge configuration from multiple Gateways onto a single data plane, and these rules _also_ apply in that case).<br>Practically, this means that each listener in a set MUST have a unique combination of Port, Protocol, and, if supported by the protocol, Hostname.<br>Some combinations of port, protocol, and TLS settings are considered Core support and MUST be supported by implementations based on the objects they support:<br>HTTPRoute<br>1. HTTPRoute, Port: 80, Protocol: HTTP 2. HTTPRoute, Port: 443, Protocol: HTTPS, TLS Mode: Terminate, TLS keypair provided<br>TLSRoute<br>1. TLSRoute, Port: 443, Protocol: TLS, TLS Mode: Passthrough<br>"Distinct" Listeners have the following property:<br>**The implementation can match inbound requests to a single distinct Listener**.<br>When multiple Listeners share values for fields (for example, two Listeners with the same Port value), the implementation can match requests to only one of the Listeners using other Listener fields.<br>When multiple listeners have the same value for the Protocol field, then each of the Listeners with matching Protocol values MUST have different values for other fields.<br>The set of fields that MUST be different for a Listener differs per protocol. The following rules define the rules for what fields MUST be considered for Listeners to be distinct with each protocol currently defined in the Gateway API spec.<br>The set of listeners that all share a protocol value MUST have _different_ values for _at least one_ of these fields to be distinct:<br>* **HTTP, HTTPS, TLS**: Port, Hostname * **TCP, UDP**: Port<br>One **very** important rule to call out involves what happens when an implementation:<br>* Supports TCP protocol Listeners, as well as HTTP, HTTPS, or TLS protocol   Listeners, and * sees HTTP, HTTPS, or TLS protocols with the same `port` as one with TCP   Protocol.<br>In this case all the Listeners that share a port with the TCP Listener are not distinct and so MUST NOT be accepted.<br>If an implementation does not support TCP Protocol Listeners, then the previous rule does not apply, and the TCP Listeners SHOULD NOT be accepted.<br>Note that the `tls` field is not used for determining if a listener is distinct, because Listeners that _only_ differ on TLS config will still conflict in all cases.<br><mark>#</mark> Listeners that are distinct only by Hostname<br>When the Listeners are distinct based only on Hostname, inbound request hostnames MUST match from the most specific to least specific Hostname values to choose the correct Listener and its associated set of Routes.<br>Exact matches MUST be processed before wildcard matches, and wildcard matches MUST be processed before fallback (empty Hostname value) matches. For example, `"foo.example.com"` takes precedence over `"\*.example.com"`, and `"\*.example.com"` takes precedence over `""`.<br>Additionally, if there are multiple wildcard entries, more specific wildcard entries must be processed before less specific wildcard entries. For example, `"\*.foo.example.com"` takes precedence over `"\*.example.com"`.<br>The precise definition here is that the higher the number of dots in the hostname to the right of the wildcard character, the higher the precedence.<br>The wildcard character will match any number of characters _and dots_ to the left, however, so `"\*.example.com"` will match both `"foo.bar.example.com"` _and_ `"bar.example.com"`.<br>Handling indistinct Listeners<br>If a set of Listeners contains Listeners that are not distinct, then those Listeners are _Conflicted_, and the implementation MUST set the "Conflicted" condition in the Listener Status to "True".<br>The words "indistinct" and "conflicted" are considered equivalent for the purpose of this documentation.<br>Implementations MAY choose to accept a Gateway with some Conflicted Listeners only if they only accept the partial Listener set that contains no Conflicted Listeners.<br>Specifically, an implementation MAY accept a partial Listener set subject to the following rules:<br>* The implementation MUST NOT pick one conflicting Listener as the winner.   ALL indistinct Listeners must not be accepted for processing. * At least one distinct Listener MUST be present, or else the Gateway effectively   contains _no_ Listeners, and must be rejected from processing as a whole.<br>The implementation MUST set a "ListenersNotValid" condition on the Gateway Status when the Gateway contains Conflicted Listeners whether or not they accept the Gateway. That Condition SHOULD clearly indicate in the Message which Listeners are conflicted, and which are Accepted. Additionally, the Listener status for those listeners SHOULD indicate which Listeners are conflicted and not Accepted.<br>General Listener behavior<br>Note that, for all distinct Listeners, requests SHOULD match at most one Listener. For example, if Listeners are defined for "foo.example.com" and "*.example.com", a request to "foo.example.com" SHOULD only be routed using routes attached to the "foo.example.com" Listener (and not the "*.example.com" Listener).<br>This concept is known as "Listener Isolation", and it is an Extended feature of Gateway API. Implementations that do not support Listener Isolation MUST clearly document this, and MUST NOT claim support for the `GatewayHTTPListenerIsolation` feature.<br>Implementations that _do_ support Listener Isolation SHOULD claim support for the Extended `GatewayHTTPListenerIsolation` feature and pass the associated conformance tests.<br>Compatible Listeners<br>A Gateway's Listeners are considered _compatible_ if:<br>1. They are distinct. 2. The implementation can serve them in compliance with the Addresses    requirement that all Listeners are available on all assigned    addresses.<br>Compatible combinations in Extended support are expected to vary across implementations. A combination that is compatible for one implementation may not be compatible for another.<br>For example, an implementation that cannot serve both TCP and UDP listeners on the same address, or cannot mix HTTPS and generic TLS listens on the same port would not consider those cases compatible, even though they are distinct.<br>Implementations MAY merge separate Gateways onto a single set of Addresses if all Listeners across all Gateways are compatible.<br>In a future release the MinItems=1 requirement MAY be dropped.<br>Support: Core |
 | `listeners[]` | `object` | Listener embodies the concept of a logical endpoint where a Gateway accepts network connections. |
 
-### .spec.addresses {id="_specaddresses"}
+### .spec.addresses {id="_spec_addresses"}
 
 Description
 :   Addresses requested for this Gateway. This is optional and behavior can
@@ -85,7 +85,7 @@ Description
 Type
 :     `array`
 
-### .spec.addresses[] {id="_specaddresses"}
+### .spec.addresses[] {id="_spec_addresses_2"}
 
 Description
 :   GatewaySpecAddress describes an address that can be bound to a Gateway.
@@ -99,7 +99,7 @@ Type
 | `type` | `string` | Type of the address. |
 | `value` | `string` | When a value is unspecified, an implementation SHOULD automatically assign an address matching the requested type if possible.<br>If an implementation does not support an empty value, they MUST set the "Programmed" condition in status to False with a reason of "AddressNotAssigned".<br>Examples: `1.2.3.4`, `128::1`, `my-ip-address`. |
 
-### .spec.infrastructure {id="_specinfrastructure"}
+### .spec.infrastructure {id="_spec_infrastructure"}
 
 Description
 :   Infrastructure defines infrastructure level attributes about this Gateway instance.
@@ -115,9 +115,9 @@ Type
 | --- | --- | --- |
 | `annotations` | `object (string)` | Annotations that SHOULD be applied to any resources created in response to this Gateway.<br>For implementations creating other Kubernetes objects, this should be the `metadata.annotations` field on resources. For other implementations, this refers to any relevant (implementation specific) "annotations" concepts.<br>An implementation may chose to add additional implementation-specific annotations as they see fit.<br>Support: Extended |
 | `labels` | `object (string)` | Labels that SHOULD be applied to any resources created in response to this Gateway.<br>For implementations creating other Kubernetes objects, this should be the `metadata.labels` field on resources. For other implementations, this refers to any relevant (implementation specific) "labels" concepts.<br>An implementation may chose to add additional implementation-specific labels as they see fit.<br>If an implementation maps these labels to Pods, or any other resource that would need to be recreated when labels change, it SHOULD clearly warn about this behavior in documentation.<br>Support: Extended |
-| `parametersRef` | `object` | ParametersRef is a reference to a resource that contains the configuration parameters corresponding to the Gateway. This is optional if the controller does not require any additional configuration.<br>This follows the same semantics as GatewayClass’s `parametersRef`, but on a per-Gateway basis<br>The Gateway’s GatewayClass may provide its own `parametersRef`. When both are specified, the merging behavior is implementation specific. It is generally recommended that GatewayClass provides defaults that can be overridden by a Gateway.<br>If the referent cannot be found, refers to an unsupported kind, or when the data within that resource is malformed, the Gateway SHOULD be rejected with the "Accepted" status condition set to "False" and an "InvalidParameters" reason.<br>Support: Implementation-specific |
+| `parametersRef` | `object` | ParametersRef is a reference to a resource that contains the configuration parameters corresponding to the Gateway. This is optional if the controller does not require any additional configuration.<br>This follows the same semantics as GatewayClass's `parametersRef`, but on a per-Gateway basis<br>The Gateway's GatewayClass may provide its own `parametersRef`. When both are specified, the merging behavior is implementation specific. It is generally recommended that GatewayClass provides defaults that can be overridden by a Gateway.<br>If the referent cannot be found, refers to an unsupported kind, or when the data within that resource is malformed, the Gateway SHOULD be rejected with the "Accepted" status condition set to "False" and an "InvalidParameters" reason.<br>Support: Implementation-specific |
 
-### .spec.infrastructure.parametersRef {id="_specinfrastructureparametersref"}
+### .spec.infrastructure.parametersRef {id="_spec_infrastructure_parametersref"}
 
 Description
 :   ParametersRef is a reference to a resource that contains the configuration
@@ -125,10 +125,10 @@ Description
     controller does not require any additional configuration.
 
 
-    This follows the same semantics as GatewayClass’s `parametersRef`, but on a per-Gateway basis
+    This follows the same semantics as GatewayClass's `parametersRef`, but on a per-Gateway basis
 
 
-    The Gateway’s GatewayClass may provide its own `parametersRef`. When both are specified,
+    The Gateway's GatewayClass may provide its own `parametersRef`. When both are specified,
     the merging behavior is implementation specific.
     It is generally recommended that GatewayClass provides defaults that can be overridden by a Gateway.
 
@@ -157,11 +157,11 @@ Required
 | `kind` | `string` | Kind is kind of the referent. |
 | `name` | `string` | Name is the name of the referent. |
 
-### .spec.listeners {id="_speclisteners"}
+### .spec.listeners {id="_spec_listeners"}
 
 Description
 :   Listeners associated with this Gateway. Listeners define
-    logical endpoints that are bound on this Gateway’s addresses.
+    logical endpoints that are bound on this Gateway's addresses.
     At least one Listener MUST be specified.
 
 
@@ -334,7 +334,7 @@ Description
     ## Compatible Listeners
 
 
-    A Gateway’s Listeners are considered _compatible_ if:
+    A Gateway's Listeners are considered _compatible_ if:
 
     1.  They are distinct.
     1.  The implementation can serve them in compliance with the Addresses
@@ -365,7 +365,7 @@ Description
 Type
 :     `array`
 
-### .spec.listeners[] {id="_speclisteners"}
+### .spec.listeners[] {id="_spec_listeners_2"}
 
 Description
 :   Listener embodies the concept of a logical endpoint where a Gateway accepts
@@ -384,13 +384,13 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `allowedRoutes` | `object` | AllowedRoutes defines the types of routes that MAY be attached to a Listener and the trusted namespaces where those Route resources MAY be present.<br>Although a client request may match multiple route rules, only one rule may ultimately receive the request. Matching precedence MUST be determined in order of the following criteria:<br>* The most specific match as defined by the Route type. * The oldest Route based on creation timestamp. For example, a Route with   a creation timestamp of "2020-09-08 01:02:03" is given precedence over   a Route with a creation timestamp of "2020-09-08 01:02:04". * If everything else is equivalent, the Route appearing first in   alphabetical order (namespace/name) should be given precedence. For   example, foo/bar is given precedence over foo/baz.<br>All valid rules within a Route attached to this Listener should be implemented. Invalid Route rules can be ignored (sometimes that will mean the full Route). If a Route rule transitions from valid to invalid, support for that Route rule should be dropped to ensure consistency. For example, even if a filter specified by a Route rule is invalid, the rest of the rules within that Route should still be supported.<br>Support: Core |
-| `hostname` | `string` | Hostname specifies the virtual hostname to match for protocol types that define this concept. When unspecified, all hostnames are matched. This field is ignored for protocols that don’t require hostname based matching.<br>Implementations MUST apply Hostname matching appropriately for each of the following protocols:<br>* TLS: The Listener Hostname MUST match the SNI. * HTTP: The Listener Hostname MUST match the Host header of the request. * HTTPS: The Listener Hostname SHOULD match both the SNI and Host header.   Note that this does not require the SNI and Host header to be the same.   The semantics of this are described in more detail below.<br>To ensure security, Section 11.1 of RFC-6066 emphasizes that server implementations that rely on SNI hostname matching MUST also verify hostnames within the application protocol.<br>Section 9.1.2 of RFC-7540 provides a mechanism for servers to reject the reuse of a connection by responding with the HTTP 421 Misdirected Request status code. This indicates that the origin server has rejected the request because it appears to have been misdirected.<br>To detect misdirected requests, Gateways SHOULD match the authority of the requests with all the SNI hostname(s) configured across all the Gateway Listeners on the same port and protocol:<br>* If another Listener has an exact match or more specific wildcard entry,   the Gateway SHOULD return a 421. * If the current Listener (selected by SNI matching during ClientHello)   does not match the Host:     * If another Listener does match the Host the Gateway SHOULD return a       421.     * If no other Listener matches the Host, the Gateway MUST return a       404.<br>For HTTPRoute and TLSRoute resources, there is an interaction with the `spec.hostnames` array. When both listener and route specify hostnames, there MUST be an intersection between the values for a Route to be accepted. For more information, refer to the Route specific Hostnames documentation.<br>Hostnames that are prefixed with a wildcard label (`\*.`) are interpreted as a suffix match. That means that a match for `*.example.com` would match both `test.example.com`, and `foo.test.example.com`, but not `example.com`.<br>Support: Core |
+| `hostname` | `string` | Hostname specifies the virtual hostname to match for protocol types that define this concept. When unspecified, all hostnames are matched. This field is ignored for protocols that don't require hostname based matching.<br>Implementations MUST apply Hostname matching appropriately for each of the following protocols:<br>* TLS: The Listener Hostname MUST match the SNI. * HTTP: The Listener Hostname MUST match the Host header of the request. * HTTPS: The Listener Hostname SHOULD match both the SNI and Host header.   Note that this does not require the SNI and Host header to be the same.   The semantics of this are described in more detail below.<br>To ensure security, Section 11.1 of RFC-6066 emphasizes that server implementations that rely on SNI hostname matching MUST also verify hostnames within the application protocol.<br>Section 9.1.2 of RFC-7540 provides a mechanism for servers to reject the reuse of a connection by responding with the HTTP 421 Misdirected Request status code. This indicates that the origin server has rejected the request because it appears to have been misdirected.<br>To detect misdirected requests, Gateways SHOULD match the authority of the requests with all the SNI hostname(s) configured across all the Gateway Listeners on the same port and protocol:<br>* If another Listener has an exact match or more specific wildcard entry,   the Gateway SHOULD return a 421. * If the current Listener (selected by SNI matching during ClientHello)   does not match the Host:     * If another Listener does match the Host the Gateway SHOULD return a       421.     * If no other Listener matches the Host, the Gateway MUST return a       404.<br>For HTTPRoute and TLSRoute resources, there is an interaction with the `spec.hostnames` array. When both listener and route specify hostnames, there MUST be an intersection between the values for a Route to be accepted. For more information, refer to the Route specific Hostnames documentation.<br>Hostnames that are prefixed with a wildcard label (`\*.`) are interpreted as a suffix match. That means that a match for `*.example.com` would match both `test.example.com`, and `foo.test.example.com`, but not `example.com`.<br>Support: Core |
 | `name` | `string` | Name is the name of the Listener. This name MUST be unique within a Gateway.<br>Support: Core |
 | `port` | `integer` | Port is the network port. Multiple listeners may use the same port, subject to the Listener compatibility rules.<br>Support: Core |
 | `protocol` | `string` | Protocol specifies the network protocol this listener expects to receive.<br>Support: Core |
 | `tls` | `object` | TLS is the TLS configuration for the Listener. This field is required if the Protocol field is "HTTPS" or "TLS". It is invalid to set this field if the Protocol field is "HTTP", "TCP", or "UDP".<br>The association of SNIs to Certificate defined in ListenerTLSConfig is defined based on the Hostname field for this listener.<br>The GatewayClass MUST use the longest matching SNI out of all available certificates for any TLS handshake.<br>Support: Core |
 
-### .spec.listeners[].allowedRoutes {id="_speclistenersallowedroutes"}
+### .spec.listeners[].allowedRoutes {id="_spec_listeners_allowedroutes"}
 
 Description
 :   AllowedRoutes defines the types of routes that MAY be attached to a
@@ -427,11 +427,11 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `kinds` | `array` | Kinds specifies the groups and kinds of Routes that are allowed to bind to this Gateway Listener. When unspecified or empty, the kinds of Routes selected are determined using the Listener protocol.<br>A RouteGroupKind MUST correspond to kinds of Routes that are compatible with the application protocol specified in the Listener’s Protocol field. If an implementation does not support or recognize this resource type, it MUST set the "ResolvedRefs" condition to False for this Listener with the "InvalidRouteKinds" reason.<br>Support: Core |
+| `kinds` | `array` | Kinds specifies the groups and kinds of Routes that are allowed to bind to this Gateway Listener. When unspecified or empty, the kinds of Routes selected are determined using the Listener protocol.<br>A RouteGroupKind MUST correspond to kinds of Routes that are compatible with the application protocol specified in the Listener's Protocol field. If an implementation does not support or recognize this resource type, it MUST set the "ResolvedRefs" condition to False for this Listener with the "InvalidRouteKinds" reason.<br>Support: Core |
 | `kinds[]` | `object` | RouteGroupKind indicates the group and kind of a Route resource. |
 | `namespaces` | `object` | Namespaces indicates namespaces from which Routes may be attached to this Listener. This is restricted to the namespace of this Gateway by default.<br>Support: Core |
 
-### .spec.listeners[].allowedRoutes.kinds {id="_speclistenersallowedrouteskinds"}
+### .spec.listeners[].allowedRoutes.kinds {id="_spec_listeners_allowedroutes_kinds"}
 
 Description
 :   Kinds specifies the groups and kinds of Routes that are allowed to bind
@@ -440,7 +440,7 @@ Description
 
 
     A RouteGroupKind MUST correspond to kinds of Routes that are compatible
-    with the application protocol specified in the Listener’s Protocol field.
+    with the application protocol specified in the Listener's Protocol field.
     If an implementation does not support or recognize this resource type, it
     MUST set the "ResolvedRefs" condition to False for this Listener with the
     "InvalidRouteKinds" reason.
@@ -452,7 +452,7 @@ Description
 Type
 :     `array`
 
-### .spec.listeners[].allowedRoutes.kinds[] {id="_speclistenersallowedrouteskinds"}
+### .spec.listeners[].allowedRoutes.kinds[] {id="_spec_listeners_allowedroutes_kinds_2"}
 
 Description
 :   RouteGroupKind indicates the group and kind of a Route resource.
@@ -470,7 +470,7 @@ Required
 | `group` | `string` | Group is the group of the Route. |
 | `kind` | `string` | Kind is the kind of the Route. |
 
-### .spec.listeners[].allowedRoutes.namespaces {id="_speclistenersallowedroutesnamespaces"}
+### .spec.listeners[].allowedRoutes.namespaces {id="_spec_listeners_allowedroutes_namespaces"}
 
 Description
 :   Namespaces indicates namespaces from which Routes may be attached to this
@@ -488,7 +488,7 @@ Type
 | `from` | `string` | From indicates where Routes will be selected for this Gateway. Possible values are:<br>* All: Routes in all namespaces may be used by this Gateway. * Selector: Routes in namespaces selected by the selector may be used by   this Gateway. * Same: Only Routes in the same namespace may be used by this Gateway.<br>Support: Core |
 | `selector` | `object` | Selector must be specified when From is set to "Selector". In that case, only Routes in Namespaces matching this Selector will be selected by this Gateway. This field is ignored for other values of "From".<br>Support: Core |
 
-### .spec.listeners[].allowedRoutes.namespaces.selector {id="_speclistenersallowedroutesnamespacesselector"}
+### .spec.listeners[].allowedRoutes.namespaces.selector {id="_spec_listeners_allowedroutes_namespaces_selector"}
 
 Description
 :   Selector must be specified when From is set to "Selector". In that case,
@@ -508,7 +508,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.listeners[].allowedRoutes.namespaces.selector.matchExpressions {id="_speclistenersallowedroutesnamespacesselectormatchexpressions"}
+### .spec.listeners[].allowedRoutes.namespaces.selector.matchExpressions {id="_spec_listeners_allowedroutes_namespaces_selector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -517,7 +517,7 @@ Description
 Type
 :     `array`
 
-### .spec.listeners[].allowedRoutes.namespaces.selector.matchExpressions[] {id="_speclistenersallowedroutesnamespacesselectormatchexpressions"}
+### .spec.listeners[].allowedRoutes.namespaces.selector.matchExpressions[] {id="_spec_listeners_allowedroutes_namespaces_selector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -535,10 +535,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.listeners[].tls {id="_speclistenerstls"}
+### .spec.listeners[].tls {id="_spec_listeners_tls"}
 
 Description
 :   TLS is the TLS configuration for the Listener. This field is required if
@@ -564,10 +564,10 @@ Type
 | --- | --- | --- |
 | `certificateRefs` | `array` | CertificateRefs contains a series of references to Kubernetes objects that contains TLS certificates and private keys. These certificates are used to establish a TLS handshake for requests that match the hostname of the associated listener.<br>A single CertificateRef to a Kubernetes Secret has "Core" support. Implementations MAY choose to support attaching multiple certificates to a Listener, but this behavior is implementation-specific.<br>References to a resource in different namespace are invalid UNLESS there is a ReferenceGrant in the target namespace that allows the certificate to be attached. If a ReferenceGrant does not allow this reference, the "ResolvedRefs" condition MUST be set to False for this listener with the "RefNotPermitted" reason.<br>This field is required to have at least one element when the mode is set to "Terminate" (default) and is optional otherwise.<br>CertificateRefs can reference to standard Kubernetes resources, i.e. Secret, or implementation-specific custom resources.<br>Support: Core - A single reference to a Kubernetes Secret of type kubernetes.io/tls<br>Support: Implementation-specific (More than one reference or other resource types) |
 | `certificateRefs[]` | `object` | SecretObjectReference identifies an API object including its namespace, defaulting to Secret.<br>The API object must be valid in the cluster; the Group and Kind must be registered in the cluster for this reference to be valid.<br>References to objects with invalid Group and Kind are not valid, and must be rejected by the implementation, with appropriate Conditions set on the containing object. |
-| `mode` | `string` | Mode defines the TLS behavior for the TLS session initiated by the client. There are two possible modes:<br>- Terminate: The TLS session between the downstream client and the   Gateway is terminated at the Gateway. This mode requires certificates   to be specified in some way, such as populating the certificateRefs   field. - Passthrough: The TLS session is NOT terminated by the Gateway. This   implies that the Gateway can’t decipher the TLS stream except for   the ClientHello message of the TLS protocol. The certificateRefs field   is ignored in this mode.<br>Support: Core |
+| `mode` | `string` | Mode defines the TLS behavior for the TLS session initiated by the client. There are two possible modes:<br>- Terminate: The TLS session between the downstream client and the   Gateway is terminated at the Gateway. This mode requires certificates   to be specified in some way, such as populating the certificateRefs   field. - Passthrough: The TLS session is NOT terminated by the Gateway. This   implies that the Gateway can't decipher the TLS stream except for   the ClientHello message of the TLS protocol. The certificateRefs field   is ignored in this mode.<br>Support: Core |
 | `options` | `object (string)` | Options are a list of key/value pairs to enable extended TLS configuration for each implementation. For example, configuring the minimum TLS version or supported cipher suites.<br>A set of common keys MAY be defined by the API in the future. To avoid any ambiguity, implementation-specific definitions MUST use domain-prefixed names, such as `example.com/my-custom-option`. Un-prefixed names are reserved for key names defined by Gateway API.<br>Support: Implementation-specific |
 
-### .spec.listeners[].tls.certificateRefs {id="_speclistenerstlscertificaterefs"}
+### .spec.listeners[].tls.certificateRefs {id="_spec_listeners_tls_certificaterefs"}
 
 Description
 :   CertificateRefs contains a series of references to Kubernetes objects that
@@ -605,7 +605,7 @@ Description
 Type
 :     `array`
 
-### .spec.listeners[].tls.certificateRefs[] {id="_speclistenerstlscertificaterefs"}
+### .spec.listeners[].tls.certificateRefs[] {id="_spec_listeners_tls_certificaterefs_2"}
 
 Description
 :   SecretObjectReference identifies an API object including its namespace,
@@ -633,7 +633,7 @@ Required
 | `group` | `string` | Group is the group of the referent. For example, "gateway.networking.k8s.io". When unspecified or empty string, core API group is inferred. |
 | `kind` | `string` | Kind is kind of the referent. For example "Secret". |
 | `name` | `string` | Name is the name of the referent. |
-| `namespace` | `string` | Namespace is the namespace of the referenced object. When unspecified, the local namespace is inferred.<br>Note that when a namespace different than the local namespace is specified, a ReferenceGrant object is required in the referent namespace to allow that namespace’s owner to accept the reference. See the ReferenceGrant documentation for details.<br>Support: Core |
+| `namespace` | `string` | Namespace is the namespace of the referenced object. When unspecified, the local namespace is inferred.<br>Note that when a namespace different than the local namespace is specified, a ReferenceGrant object is required in the referent namespace to allow that namespace's owner to accept the reference. See the ReferenceGrant documentation for details.<br>Support: Core |
 
 ### .status {id="_status"}
 
@@ -653,7 +653,7 @@ Type
 | `listeners` | `array` | Listeners provide status for each unique listener port defined in the Spec. |
 | `listeners[]` | `object` | ListenerStatus is the status associated with a Listener. |
 
-### .status.addresses {id="_statusaddresses"}
+### .status.addresses {id="_status_addresses"}
 
 Description
 :   Addresses lists the network addresses that have been bound to the
@@ -671,7 +671,7 @@ Description
 Type
 :     `array`
 
-### .status.addresses[] {id="_statusaddresses"}
+### .status.addresses[] {id="_status_addresses_2"}
 
 Description
 :   GatewayStatusAddress describes a network address that is bound to a Gateway.
@@ -689,7 +689,7 @@ Required
 | `type` | `string` | Type of the address. |
 | `value` | `string` | Value of the address. The validity of the values will depend on the type and support by the controller.<br>Examples: `1.2.3.4`, `128::1`, `my-ip-address`. |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   Conditions describe the current conditions of the Gateway.
@@ -711,7 +711,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   Condition contains details for one aspect of the current state of this API Resource.
@@ -733,11 +733,11 @@ Required
 | `lastTransitionTime` | `string` | lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable. |
 | `message` | `string` | message is a human readable message indicating details about the transition. This may be an empty string. |
 | `observedGeneration` | `integer` | observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. |
-| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition’s last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
+| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.listeners {id="_statuslisteners"}
+### .status.listeners {id="_status_listeners"}
 
 Description
 :   Listeners provide status for each unique listener port defined in the Spec.
@@ -746,7 +746,7 @@ Description
 Type
 :     `array`
 
-### .status.listeners[] {id="_statuslisteners"}
+### .status.listeners[] {id="_status_listeners_2"}
 
 Description
 :   ListenerStatus is the status associated with a Listener.
@@ -764,14 +764,14 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `attachedRoutes` | `integer` | AttachedRoutes represents the total number of Routes that have been successfully attached to this Listener.<br>Successful attachment of a Route to a Listener is based solely on the combination of the AllowedRoutes field on the corresponding Listener and the Route’s ParentRefs field. A Route is successfully attached to a Listener when it is selected by the Listener’s AllowedRoutes field AND the Route has a valid ParentRef selecting the whole Gateway resource or a specific Listener as a parent resource (more detail on attachment semantics can be found in the documentation on the various Route kinds ParentRefs fields). Listener or Route status does not impact successful attachment, i.e. the AttachedRoutes field count MUST be set for Listeners with condition Accepted: false and MUST count successfully attached Routes that may themselves have Accepted: false conditions.<br>Uses for this field include troubleshooting Route attachment and measuring blast radius/impact of changes to a Listener. |
+| `attachedRoutes` | `integer` | AttachedRoutes represents the total number of Routes that have been successfully attached to this Listener.<br>Successful attachment of a Route to a Listener is based solely on the combination of the AllowedRoutes field on the corresponding Listener and the Route's ParentRefs field. A Route is successfully attached to a Listener when it is selected by the Listener's AllowedRoutes field AND the Route has a valid ParentRef selecting the whole Gateway resource or a specific Listener as a parent resource (more detail on attachment semantics can be found in the documentation on the various Route kinds ParentRefs fields). Listener or Route status does not impact successful attachment, i.e. the AttachedRoutes field count MUST be set for Listeners with condition Accepted: false and MUST count successfully attached Routes that may themselves have Accepted: false conditions.<br>Uses for this field include troubleshooting Route attachment and measuring blast radius/impact of changes to a Listener. |
 | `conditions` | `array` | Conditions describe the current condition of this listener. |
 | `conditions[]` | `object` | Condition contains details for one aspect of the current state of this API Resource. |
 | `name` | `string` | Name is the name of the Listener that this status corresponds to. |
 | `supportedKinds` | `array` | SupportedKinds is the list indicating the Kinds supported by this listener. This MUST represent the kinds an implementation supports for that Listener configuration.<br>If kinds are specified in Spec that are not supported, they MUST NOT appear in this list and an implementation MUST set the "ResolvedRefs" condition to "False" with the "InvalidRouteKinds" reason. If both valid and invalid Route kinds are specified, the implementation MUST reference the valid Route kinds that have been specified. |
 | `supportedKinds[]` | `object` | RouteGroupKind indicates the group and kind of a Route resource. |
 
-### .status.listeners[].conditions {id="_statuslistenersconditions"}
+### .status.listeners[].conditions {id="_status_listeners_conditions"}
 
 Description
 :   Conditions describe the current condition of this listener.
@@ -780,7 +780,7 @@ Description
 Type
 :     `array`
 
-### .status.listeners[].conditions[] {id="_statuslistenersconditions"}
+### .status.listeners[].conditions[] {id="_status_listeners_conditions_2"}
 
 Description
 :   Condition contains details for one aspect of the current state of this API Resource.
@@ -802,11 +802,11 @@ Required
 | `lastTransitionTime` | `string` | lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable. |
 | `message` | `string` | message is a human readable message indicating details about the transition. This may be an empty string. |
 | `observedGeneration` | `integer` | observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. |
-| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition’s last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
+| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.listeners[].supportedKinds {id="_statuslistenerssupportedkinds"}
+### .status.listeners[].supportedKinds {id="_status_listeners_supportedkinds"}
 
 Description
 :   SupportedKinds is the list indicating the Kinds supported by this
@@ -824,7 +824,7 @@ Description
 Type
 :     `array`
 
-### .status.listeners[].supportedKinds[] {id="_statuslistenerssupportedkinds"}
+### .status.listeners[].supportedKinds[] {id="_status_listeners_supportedkinds_2"}
 
 Description
 :   RouteGroupKind indicates the group and kind of a Route resource.
@@ -862,7 +862,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified Gateway
     *   `PUT`: replace status of the specified Gateway
 
-### /apis/gateway.networking.k8s.io/v1/gateways {id="_apisgatewaynetworkingk8siov1gateways"}
+### /apis/gateway.networking.k8s.io/v1/gateways {id="_apisgateway_networking_k8s_iov1gateways"}
 
 
 HTTP method
@@ -879,7 +879,7 @@ Description
 | 200 - OK | [`GatewayList`](/rest_api/objects/index#io-k8s-networking-gateway-v1-GatewayList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/gateway.networking.k8s.io/v1/namespaces/{{ namespace }}/gateways {id="_apisgatewaynetworkingk8siov1namespaces_namespace_gateways"}
+### /apis/gateway.networking.k8s.io/v1/namespaces/{{ namespace }}/gateways {asciidoc-title="/apis/gateway.networking.k8s.io/v1/namespaces/{{ namespace }}/gateways"}
 
 
 HTTP method
@@ -941,7 +941,7 @@ Description
 | 202 - Accepted | [`Gateway`](/rest_api/network_apis/gateway-gateway-networking-k8s-io-v1#gateway-gateway-networking-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/gateway.networking.k8s.io/v1/namespaces/{{ namespace }}/gateways/{{ name }} {id="_apisgatewaynetworkingk8siov1namespaces_namespace_gateways_name"}
+### /apis/gateway.networking.k8s.io/v1/namespaces/{{ namespace }}/gateways/{{ name }} {asciidoc-title="/apis/gateway.networking.k8s.io/v1/namespaces/{{ namespace }}/gateways/{{ name }}"}
 
 **Global path parameters**
 
@@ -1037,7 +1037,7 @@ Description
 | 201 - Created | [`Gateway`](/rest_api/network_apis/gateway-gateway-networking-k8s-io-v1#gateway-gateway-networking-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/gateway.networking.k8s.io/v1/namespaces/{{ namespace }}/gateways/{{ name }}/status {id="_apisgatewaynetworkingk8siov1namespaces_namespace_gateways_name_status"}
+### /apis/gateway.networking.k8s.io/v1/namespaces/{{ namespace }}/gateways/{{ name }}/status {asciidoc-title="/apis/gateway.networking.k8s.io/v1/namespaces/{{ namespace }}/gateways/{{ name }}/status"}
 
 **Global path parameters**
 

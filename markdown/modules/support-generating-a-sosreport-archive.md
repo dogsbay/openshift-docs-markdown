@@ -40,7 +40,7 @@ The recommended way to generate a `sosreport` for an {{ product_title }} {{ prod
     $ oc debug node/my-cluster-node
     ```
 {%- endif %}
-1.  Set `/host` as the root directory within the debug shell. The debug pod mounts the host’s root file system in `/host` within the pod. By changing the root directory to `/host`, you can run binaries contained in the host’s executable paths:
+1.  Set `/host` as the root directory within the debug shell. The debug pod mounts the host's root file system in `/host` within the pod. By changing the root directory to `/host`, you can run binaries contained in the host's executable paths:
     ```terminal
     # chroot /host
     ```
@@ -75,8 +75,8 @@ The recommended way to generate a `sosreport` for an {{ product_title }} {{ prod
         # sos report --all-logs
         ```
     1.  Press **Enter** when prompted, to continue.
-    1.  Provide the Red Hat Support case ID. `sosreport` adds the ID to the archive’s file name.
-    1.  The `sosreport` output provides the archive’s location and checksum. The following sample output references support case ID `01234567`:
+    1.  Provide the Red Hat Support case ID. `sosreport` adds the ID to the archive's file name.
+    1.  The `sosreport` output provides the archive's location and checksum. The following sample output references support case ID `01234567`:
         ```terminal
         Your sosreport has been generated and saved in:
           /host/var/tmp/sosreport-my-cluster-node-01234567-2020-05-28-eyjknxt.tar.xz
@@ -85,7 +85,7 @@ The recommended way to generate a `sosreport` for an {{ product_title }} {{ prod
         ```
 
         where
-        :   *   The `sosreport` archive’s file path is outside of the `chroot` environment because the toolbox container mounts the host’s root directory at `/host`.
+        :   *   The `sosreport` archive's file path is outside of the `chroot` environment because the toolbox container mounts the host's root directory at `/host`.
 1.  Provide the `sosreport` archive to Red Hat Support for analysis, using one of the following methods.
     *   Upload the file to an existing Red Hat support case.
         1.  Concatenate the `sosreport` archive by running the `oc debug node/<node_name>` command and redirect the output to a file. This command assumes you have exited the previous `oc debug` session:
@@ -94,7 +94,7 @@ The recommended way to generate a `sosreport` for an {{ product_title }} {{ prod
             ```
 
             where
-            :   *   The debug container mounts the host’s root directory at `/host`. Reference the absolute path from the debug container’s root directory, including `/host`, when specifying target files for concatenation.
+            :   *   The debug container mounts the host's root directory at `/host`. Reference the absolute path from the debug container's root directory, including `/host`, when specifying target files for concatenation.
 
         :::note
 

@@ -15,7 +15,7 @@ The software catalog in the {{ product_title }} web console also displays the Op
 
 :::tip
 
-Cluster administrators can view the full list of Operators provided by an enabled catalog source on a cluster by using the **Administration** → **Cluster Settings** → **Configuration** → **OperatorHub** page in the web console.
+Cluster administrators can view the full list of Operators provided by an enabled catalog source on a cluster by using the **Administration** -> **Cluster Settings** -> **Configuration** -> **OperatorHub** page in the web console.
 
 :::
 
@@ -75,7 +75,7 @@ where:
 :   Specifies the namespace to create the catalog in. To make the catalog available cluster-wide in all namespaces, set this value to `{{ global_ns }}`{minja}. The default Red Hat-provided catalog sources also use the `{{ global_ns }}`{minja} namespace. Otherwise, set the value to a specific namespace to make the Operator only available in that namespace.
 
 `metadata.annotations.olm.catalogImageTemplate`
-:   To avoid cluster upgrades potentially leaving Operator installations in an unsupported state or without a continued update path, you can enable automatically changing your Operator catalog’s index image version as part of cluster upgrades. This field is optional.
+:   To avoid cluster upgrades potentially leaving Operator installations in an unsupported state or without a continued update path, you can enable automatically changing your Operator catalog's index image version as part of cluster upgrades. This field is optional.
 
     Set the `olm.catalogImageTemplate` annotation to your index image name and use one or more of the Kubernetes cluster version variables as shown when constructing the template for the image tag. The annotation overwrites the `spec.image` field at run time. See the "Image template for custom catalog sources" section for more details.
 
@@ -127,7 +127,7 @@ where:
 :   Displays the last time OLM polled the container registry for catalog image updates.
 
 `status.registryService`
-:   Displays status information for the catalog’s Operator Registry service.
+:   Displays status information for the catalog's Operator Registry service.
 
 Referencing the `name` of a `CatalogSource` object in a subscription instructs OLM where to search to find a requested Operator:
 

@@ -3,7 +3,7 @@
 # {{ product_title }} on {{ GCP }} architecture models {id="osd-architecture-models-gcp"}
 {%- set context = "osd-architecture-models-gcp" %}
 
-Understand the different cluster architecture models available for {{ product_title }} on {{ GCP }} to choose the deployment option that best fits your organization’s networking and security requirements. {._abstract}
+Understand the different cluster architecture models available for {{ product_title }} on {{ GCP }} to choose the deployment option that best fits your organization's networking and security requirements. {._abstract}
 
 {% leveloffset +1 %}{% include "./modules/osd-gcp-architecture.md" %}{% endleveloffset %}
 {% leveloffset +1 %}{% include "./modules/osd-understanding-private-service-connect.md" %}{% endleveloffset %}

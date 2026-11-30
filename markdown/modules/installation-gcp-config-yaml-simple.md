@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "REFERENCE" %}
 # Sample customized install-config.yaml file for {{ gcp_full }} {id="installation-gcp-config-yaml_{{ context }}"}
 
-To specify more details about your {{ product_title }} cluster’s platform or modify the values of the required parameters, you can customize the `install-config.yaml` file. {._abstract}
+To specify more details about your {{ product_title }} cluster's platform or modify the values of the required parameters, you can customize the `install-config.yaml` file. {._abstract}
 
 
 :::important

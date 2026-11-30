@@ -14,7 +14,7 @@ The Special Resource Operator(SRO) image contains a local repository of Helm cha
 
 **Procedure**
 
-1.  To deploy the simple-kmod using the SRO image’s local Helm repository, use the following `SpecialResource` manifest. Save this YAML as `simple-kmod-local.yaml`.
+1.  To deploy the simple-kmod using the SRO image's local Helm repository, use the following `SpecialResource` manifest. Save this YAML as `simple-kmod-local.yaml`.
     ```yaml
     apiVersion: sro.openshift.io/v1beta1
     kind: SpecialResource

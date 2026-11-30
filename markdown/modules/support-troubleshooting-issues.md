@@ -13,7 +13,7 @@ You can troubleshoot these components by using the following procedures:
     *   Gather logs from a failed installation.
 {% endif %}
 *   **Node issues**: A cluster administrator can verify and troubleshoot node-related issues by reviewing the status, resource usage, and configuration of a node. You can query the following:
-    *   Kubelet’s status on a node.
+    *   Kubelet's status on a node.
     *   Cluster node journal logs.
 
 {% if not (openshift_rosa or openshift_rosa_hcp or openshift_dedicated) %}

@@ -12,7 +12,7 @@ To define custom cluster-wide permissions, you can create a cluster role that sp
     ```
 
     In this command, specify:
-    *   `<name>`, the local role’s name
+    *   `<name>`, the local role's name
     *   `<verb>`, a comma-separated list of the verbs to apply to the role
     *   `<resource>`, the resources that the role applies to
 

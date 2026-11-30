@@ -13,7 +13,7 @@ You can control the cluster and perform auto-scaling, such as scaling up and dow
 It is important to have a cluster that adapts to changing workloads. The {{ product_title }} cluster can horizontally scale up and down when the load increases or decreases.
 
 Machine management is implemented as a custom resource definition (CRD).
-A CRD object defines a new unique object `Kind` in the cluster and enables the Kubernetes API server to handle the object’s entire lifecycle.
+A CRD object defines a new unique object `Kind` in the cluster and enables the Kubernetes API server to handle the object's entire lifecycle.
 
 The Machine API Operator provisions the following resources:
 

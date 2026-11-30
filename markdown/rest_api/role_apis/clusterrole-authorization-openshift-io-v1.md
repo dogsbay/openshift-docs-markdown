@@ -29,7 +29,7 @@ Required
 | `aggregationRule` | [`AggregationRule`](/rest_api/objects/index#io-k8s-api-rbac-v1-AggregationRule) | aggregationRule is an optional field that describes how to build the Rules for this ClusterRole. If AggregationRule is set, then the Rules are controller managed and direct changes to Rules will be stomped by the controller. |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `rules` | `array` | rules holds all the PolicyRules for this ClusterRole |
 | `rules[]` | `object` | PolicyRule holds information that describes a policy rule, but does not contain information about who the rule applies to or which namespace the rule applies to. |
 
@@ -42,7 +42,7 @@ Description
 Type
 :     `array`
 
-### .rules[] {id="_rules"}
+### .rules[] {id="_rules_2"}
 
 Description
 :   PolicyRule holds information that describes a policy rule, but does not contain information about who the rule applies to or which namespace the rule applies to.
@@ -78,7 +78,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update the specified ClusterRole
     *   `PUT`: replace the specified ClusterRole
 
-### /apis/authorization.openshift.io/v1/clusterroles {id="_apisauthorizationopenshiftiov1clusterroles"}
+### /apis/authorization.openshift.io/v1/clusterroles {id="_apisauthorization_openshift_iov1clusterroles"}
 
 
 HTTP method
@@ -125,7 +125,7 @@ Description
 | 202 - Accepted | [`ClusterRole`](/rest_api/role_apis/clusterrole-authorization-openshift-io-v1#clusterrole-authorization-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/authorization.openshift.io/v1/clusterroles/{{ name }} {id="_apisauthorizationopenshiftiov1clusterroles_name"}
+### /apis/authorization.openshift.io/v1/clusterroles/{{ name }} {asciidoc-title="/apis/authorization.openshift.io/v1/clusterroles/{{ name }}"}
 
 **Global path parameters**
 

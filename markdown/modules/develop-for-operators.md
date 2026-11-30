@@ -10,7 +10,7 @@ When you create an application as an Operator, you can build in your own
 knowledge of how to run and maintain the application. 
 You can include features for upgrading, backing up, scaling, or keeping track of the state of the application. 
 If you configure the application correctly, maintenance tasks,
-like updating the Operator, can happen automatically and invisibly to the Operator’s users.
+like updating the Operator, can happen automatically and invisibly to the Operator's users.
 
 An example of a useful Operator is one that is set up to automatically back up
 data at particular times. Having an Operator manage the backup of an application at

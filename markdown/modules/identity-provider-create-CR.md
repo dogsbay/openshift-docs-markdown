@@ -26,7 +26,7 @@ spec:
 ```
 1.  A unique name defining the identity provider. This provider name is
 prefixed to provider user names to form an identity name.
-1.  Controls how mappings are established between this provider’s identities and user objects.
+1.  Controls how mappings are established between this provider's identities and user objects.
 1.  The type of identity provider to be configured.
 
     Provide the parameters that are required for your identity provider type.

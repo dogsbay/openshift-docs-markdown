@@ -14,7 +14,7 @@ Review the rules that {{ oc_first }} uses for the loading and merging order for 
 *   The user and cluster to use is determined. At this point, you may or may not have a context; they are built based on the first match in the following flow, which is run once for the user and once for the cluster:
     *   The value of the `--user` for user name and  `--cluster` option for
     cluster name.
-    *   If the `--context` option is present, then use the context’s value.
+    *   If the `--context` option is present, then use the context's value.
     *   An empty value is allowed at this stage.
 *   The actual cluster information to use is determined. At this point, you may or may not have cluster information. Each piece of the cluster information is built based on the first match in the following flow:
     *   The values of any of the following command-line options:

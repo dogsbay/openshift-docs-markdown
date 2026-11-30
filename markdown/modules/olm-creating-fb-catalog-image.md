@@ -67,8 +67,8 @@ You can use the `opm` CLI to create a catalog image that uses the plain text _fi
         ```
         *   Replace the `<operator_name>` variable with the Operator or package, name.
         *   The `--default-channel` flag specifies the channel that subscriptions default to if unspecified.
-        *   The `--description` flag specifies the path to the Operator’s `README.md` or other documentation.
-        *   The `--icon` flag specifies the path to the Operator’s icon.
+        *   The `--description` flag specifies the path to the Operator's `README.md` or other documentation.
+        *   The `--icon` flag specifies the path to the Operator's icon.
         *   The `--output` flag specifies the output format. `JSON` or `YAML` are valid values.
         *   Replace the `<catalog_dir>` variable with the path for creating the catalog configuration file.
 

@@ -29,4 +29,4 @@ The following Red Hat Bug Fix Advisory (RHBA) is available for the OpenShift Com
 
 ## Deprecations {id="compliance-operator-0-1-57-deprecations_{{ context }}"}
 
-*   Specifying **Install into all namespaces in the cluster** or setting the `WATCH_NAMESPACES` environment variable to `""` no longer affects all namespaces. Any API resources installed in namespaces not specified at the time of Compliance Operator installation is no longer be operational. API resources might require creation in the selected namespace, or the `openshift-compliance` namespace by default. This change improves the Compliance Operator’s memory usage.
+*   Specifying **Install into all namespaces in the cluster** or setting the `WATCH_NAMESPACES` environment variable to `""` no longer affects all namespaces. Any API resources installed in namespaces not specified at the time of Compliance Operator installation is no longer be operational. API resources might require creation in the selected namespace, or the `openshift-compliance` namespace by default. This change improves the Compliance Operator's memory usage.

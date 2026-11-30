@@ -5,7 +5,7 @@ You can configure a service account to function as a constrained OAuth client th
 
 Service accounts can request only a subset of scopes that
 allow access to the following basic user information
-and role-based power inside of the service account’s own namespace:
+and role-based power inside of the service account's own namespace:
 
 *   `user:info`
 *   `user:check-access`

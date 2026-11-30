@@ -4,7 +4,7 @@
 # Architecture models {id="rosa-architecture-models"}
 {%- set context = "rosa-architecture-models" %}
 
-{{ product_title }} has a classic architecture cluster topology meaning the control plane and the worker nodes are deployed in the customer’s AWS account.
+{{ product_title }} has a classic architecture cluster topology meaning the control plane and the worker nodes are deployed in the customer's AWS account.
 
 {% leveloffset +1 %}{% include "./modules/rosa-hcp-classic-comparison.md" %}{% endleveloffset %}
 

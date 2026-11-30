@@ -28,5 +28,5 @@ etcd encryption incurs additional overhead with negligible security risk mitigat
 ## etcd encryption configuration {id="_etcd_encryption_configuration"}
 etcd encryption is configured the same as in OpenShift Container Platform. The aescbc cypher is used and the setting is patched during cluster deployment. For more details, see the [Kubernetes documentation](https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/).
 
-## Multi-region KMS keys for EBS encryption {id="_multi-region_kms_keys_for_ebs_encryption"}
+## Multi-region KMS keys for EBS encryption {id="_multi_region_kms_keys_for_ebs_encryption"}
 Currently, the {{ rosa_cli }} does not accept multi-region KMS keys for EBS encryption. This feature is in our backlog for product updates. The {{ rosa_cli }} accepts single region KMS keys for EBS encryption if it is defined at cluster creation.

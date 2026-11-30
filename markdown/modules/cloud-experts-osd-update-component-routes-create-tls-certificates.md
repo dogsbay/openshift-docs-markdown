@@ -27,7 +27,7 @@ This example uses the following custom component routes:
 
 **Procedure**
 
-*   For each route, run the example `openssl` commands. Set `-subj` to that route’s domain name:
+*   For each route, run the example `openssl` commands. Set `-subj` to that route's domain name:
     ```bash title="Example output:"
     $ openssl req -newkey rsa:2048 -new -nodes -x509 -days 365 -keyout key-console.pem -out cert-console.pem -subj "/CN=console.example.com"
     $ openssl req -newkey rsa:2048 -new -nodes -x509 -days 365 -keyout key-downloads.pem -out cert-downloads.pem -subj "/CN=downloads.console.example.com"

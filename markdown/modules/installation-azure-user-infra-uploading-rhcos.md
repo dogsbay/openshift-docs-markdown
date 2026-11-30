@@ -22,7 +22,7 @@ To make the {{ op_system }} cluster image and bootstrap Ignition config accessib
 
 {% endif %}
 {% if ash_ipi %}
-# Uploading the {{ op_system }} cluster image {id="_uploading_the_op_system_cluster_image"}
+# Uploading the {{ op_system }} cluster image {asciidoc-title="Uploading the {{ op_system }} cluster image"}
 
 To make the {{ op_system }} cluster image accessible during deployment, you can download and upload the image to your Azure Stack Hub environment. {._abstract}
 

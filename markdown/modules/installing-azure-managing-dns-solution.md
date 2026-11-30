@@ -3,7 +3,7 @@
 
 To manage API and Ingress DNS records in your own system, install your cluster with a DNS solution that you manage. {._abstract}
 
-This solution replaces the default cluster-provisioned DNS solution. For example, your organization’s security policies might not allow the use of public DNS services such as {{ azure_first }}. In such scenarios, you can use your own DNS service to bypass the public DNS service and manage your own DNS for the IP addresses of the API and Ingress services.
+This solution replaces the default cluster-provisioned DNS solution. For example, your organization's security policies might not allow the use of public DNS services such as {{ azure_first }}. In such scenarios, you can use your own DNS service to bypass the public DNS service and manage your own DNS for the IP addresses of the API and Ingress services.
 
 If you enable user-managed DNS during installation, the installation program provisions DNS records for the API and Ingress services only within the cluster. To ensure access from outside the cluster, you must provision the DNS records in an external DNS service of your choice for the API and Ingress services after installation.
 

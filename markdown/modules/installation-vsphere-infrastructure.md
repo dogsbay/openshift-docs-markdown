@@ -11,7 +11,7 @@ Both of these releases support Container Storage Interface (CSI) migration, whic
 
 :::note
 
-Red Hat follows Broadcom’s End of Support dates for VMware products that {{ product_title }} runs on. After a VMware product version reaches End of Support, that version is no longer supported for use with {{ product_title }}.
+Red Hat follows Broadcom's End of Support dates for VMware products that {{ product_title }} runs on. After a VMware product version reaches End of Support, that version is no longer supported for use with {{ product_title }}.
 
 :::
 

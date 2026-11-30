@@ -9,7 +9,7 @@ The `cluster-admin` role
 
 
 The `dedicated-admin` role
-:   As an administrator of an {{ product_title }} cluster, your account has additional permissions and access to all user-created projects in your organization’s cluster. While logged in to an account with the `dedicated-admin` role, you can use the developer CLI commands (under the `oc` command) for increased visibility and management capabilities over objects across projects, while the administrator CLI commands (under the `oc adm` command) enable you to complete additional operations.
+:   As an administrator of an {{ product_title }} cluster, your account has additional permissions and access to all user-created projects in your organization's cluster. While logged in to an account with the `dedicated-admin` role, you can use the developer CLI commands (under the `oc` command) for increased visibility and management capabilities over objects across projects, while the administrator CLI commands (under the `oc adm` command) enable you to complete additional operations.
 
 
 :::note

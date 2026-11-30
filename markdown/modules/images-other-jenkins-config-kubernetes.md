@@ -36,7 +36,7 @@ In {{ product_title }} 4.10 and later, the recommended pattern for running Jenki
 
 The Jenkins image also provides auto-discovery and auto-configuration of additional agent images for the Kubernetes plugin.
 
-With the {{ product_title }} sync plugin, on Jenkins startup, the Jenkins image searches within the project it is running, or the projects listed in the plugin’s configuration, for the following items:
+With the {{ product_title }} sync plugin, on Jenkins startup, the Jenkins image searches within the project it is running, or the projects listed in the plugin's configuration, for the following items:
 
 *   Image streams with the `role`  label set to `jenkins-agent`.
 *   Image stream tags with the `role` annotation set to `jenkins-agent`.

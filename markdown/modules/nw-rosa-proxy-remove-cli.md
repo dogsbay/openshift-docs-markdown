@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Remove the cluster-wide proxy using CLI {id="nw-rosa-proxy-remove-cli_{{ context }}"}
 
-You must use the ROSA CLI, `rosa`, to remove the proxy’s address from your cluster. {._abstract}
+You must use the ROSA CLI, `rosa`, to remove the proxy's address from your cluster. {._abstract}
 
 **Prerequisites**
 

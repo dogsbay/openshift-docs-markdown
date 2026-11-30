@@ -27,7 +27,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec is the specification of the desired behavior of Tuned. More info: https://git.k8s.io/community/contributors/devel/api-conventions.md#spec-and-status |
 | `status` | `object` | TunedStatus is the status for a Tuned resource. |
 
@@ -49,7 +49,7 @@ Type
 | `recommend` | `array` | Selection logic for all Tuned profiles. |
 | `recommend[]` | `object` | Selection logic for a single Tuned profile. |
 
-### .spec.profile {id="_specprofile"}
+### .spec.profile {id="_spec_profile"}
 
 Description
 :   Tuned profiles.
@@ -58,7 +58,7 @@ Description
 Type
 :     `array`
 
-### .spec.profile[] {id="_specprofile"}
+### .spec.profile[] {id="_spec_profile_2"}
 
 Description
 :   A Tuned profile.
@@ -77,7 +77,7 @@ Required
 | `data` | `string` | Specification of the Tuned profile to be consumed by the Tuned daemon. |
 | `name` | `string` | Name of the Tuned profile to be used in the recommend section. |
 
-### .spec.recommend {id="_specrecommend"}
+### .spec.recommend {id="_spec_recommend"}
 
 Description
 :   Selection logic for all Tuned profiles.
@@ -86,7 +86,7 @@ Description
 Type
 :     `array`
 
-### .spec.recommend[] {id="_specrecommend"}
+### .spec.recommend[] {id="_spec_recommend_2"}
 
 Description
 :   Selection logic for a single Tuned profile.
@@ -109,7 +109,7 @@ Required
 | `priority` | `integer` | Tuned profile priority. Highest priority is 0. |
 | `profile` | `string` | Name of the Tuned profile to recommend. |
 
-### .spec.recommend[].match {id="_specrecommendmatch"}
+### .spec.recommend[].match {id="_spec_recommend_match"}
 
 Description
 :   Rules governing application of a Tuned profile connected by logical OR operator.
@@ -118,7 +118,7 @@ Description
 Type
 :     `array`
 
-### .spec.recommend[].match[] {id="_specrecommendmatch"}
+### .spec.recommend[].match[] {id="_spec_recommend_match_2"}
 
 Description
 :   Rules governing application of a Tuned profile.
@@ -138,7 +138,7 @@ Required
 | `type` | `string` | Match type: [node/pod]. If omitted, "node" is assumed. |
 | `value` | `string` | Node or Pod label value. If omitted, the presence of label name is enough to match. |
 
-### .spec.recommend[].operand {id="_specrecommendoperand"}
+### .spec.recommend[].operand {id="_spec_recommend_operand"}
 
 Description
 :   Optional operand configuration.
@@ -153,7 +153,7 @@ Type
 | `tunedConfig` | `object` | Global configuration for the TuneD daemon as defined in tuned-main.conf |
 | `verbosity` | `integer` | klog logging verbosity |
 
-### .spec.recommend[].operand.tunedConfig {id="_specrecommendoperandtunedconfig"}
+### .spec.recommend[].operand.tunedConfig {id="_spec_recommend_operand_tunedconfig"}
 
 Description
 :   Global configuration for the TuneD daemon as defined in tuned-main.conf
@@ -180,7 +180,7 @@ Type
 | `conditions` | `array` | conditions represents the state of the Tuned profile |
 | `conditions[]` | `object` | StatusCondition represents a partial state of the per-node Profile application. |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   conditions represents the state of the Tuned profile
@@ -189,7 +189,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   StatusCondition represents a partial state of the per-node Profile application.
@@ -208,7 +208,7 @@ Required
 | --- | --- | --- |
 | `lastTransitionTime` | `string` | lastTransitionTime is the time of the last update to the current status property. |
 | `message` | `string` | message provides additional information about the current condition. This is only to be consumed by humans. |
-| `reason` | `string` | reason is the CamelCase reason for the condition’s current status. |
+| `reason` | `string` | reason is the CamelCase reason for the condition's current status. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type specifies the aspect reported by this condition. |
 
@@ -232,7 +232,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified Tuned
     *   `PUT`: replace status of the specified Tuned
 
-### /apis/tuned.openshift.io/v1/tuneds {id="_apistunedopenshiftiov1tuneds"}
+### /apis/tuned.openshift.io/v1/tuneds {id="_apistuned_openshift_iov1tuneds"}
 
 
 HTTP method
@@ -249,7 +249,7 @@ Description
 | 200 - OK | [`TunedList`](/rest_api/objects/index#io-openshift-tuned-v1-TunedList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/tuned.openshift.io/v1/namespaces/{{ namespace }}/tuneds {id="_apistunedopenshiftiov1namespaces_namespace_tuneds"}
+### /apis/tuned.openshift.io/v1/namespaces/{{ namespace }}/tuneds {asciidoc-title="/apis/tuned.openshift.io/v1/namespaces/{{ namespace }}/tuneds"}
 
 
 HTTP method
@@ -311,7 +311,7 @@ Description
 | 202 - Accepted | [`Tuned`](/rest_api/node_apis/tuned-tuned-openshift-io-v1#tuned-tuned-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/tuned.openshift.io/v1/namespaces/{{ namespace }}/tuneds/{{ name }} {id="_apistunedopenshiftiov1namespaces_namespace_tuneds_name"}
+### /apis/tuned.openshift.io/v1/namespaces/{{ namespace }}/tuneds/{{ name }} {asciidoc-title="/apis/tuned.openshift.io/v1/namespaces/{{ namespace }}/tuneds/{{ name }}"}
 
 **Global path parameters**
 
@@ -407,7 +407,7 @@ Description
 | 201 - Created | [`Tuned`](/rest_api/node_apis/tuned-tuned-openshift-io-v1#tuned-tuned-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/tuned.openshift.io/v1/namespaces/{{ namespace }}/tuneds/{{ name }}/status {id="_apistunedopenshiftiov1namespaces_namespace_tuneds_name_status"}
+### /apis/tuned.openshift.io/v1/namespaces/{{ namespace }}/tuneds/{{ name }}/status {asciidoc-title="/apis/tuned.openshift.io/v1/namespaces/{{ namespace }}/tuneds/{{ name }}/status"}
 
 **Global path parameters**
 

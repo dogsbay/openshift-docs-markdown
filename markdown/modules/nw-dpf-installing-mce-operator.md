@@ -10,7 +10,7 @@ You do not need to install Red Hat Advanced Cluster Management or create a `Mult
 *   You have access to the management cluster as a user with the `cluster-admin` role.
 *   You have installed the OpenShift CLI (`oc`).
 *   No `MultiClusterEngine` resource exists on the cluster.
-*   If you already have an existing `MultiClusterEngine` resource with a different name, note that the following verification commands use `mce`. Substitute your resource’s name where needed.
+*   If you already have an existing `MultiClusterEngine` resource with a different name, note that the following verification commands use `mce`. Substitute your resource's name where needed.
 
 **Procedure**
 

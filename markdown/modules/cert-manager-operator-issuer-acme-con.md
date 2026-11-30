@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "CONCEPT" %}
 # Configuring an ACME issuer {id="cert-manager-operator-issuer-acme-con_{{ context }}"}
 
-The {{ cert_manager_operator }} supports using Automated Certificate Management Environment (ACME) CA servers, such as _Let’s Encrypt_, to issue certificates.  {._abstract}
+The {{ cert_manager_operator }} supports using Automated Certificate Management Environment (ACME) CA servers, such as _Let's Encrypt_, to issue certificates.  {._abstract}
 
 Explicit credentials are configured by specifying the secret details in the `Issuer` API object. Ambient credentials are extracted from the environment, metadata services, or local files which are not explicitly configured in the `Issuer` API object.
 

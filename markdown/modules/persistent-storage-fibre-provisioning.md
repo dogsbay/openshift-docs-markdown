@@ -5,7 +5,7 @@ You can provision Fibre Channel volumes by using the `PersistentVolume` API. {._
 
 Before provisioning the volumes, the following items must be available.
 
-*   The `targetWWNs` (array of Fibre Channel target’s World Wide
+*   The `targetWWNs` (array of Fibre Channel target's World Wide
 Names).
 *   A valid LUN number.
 *   The filesystem type.

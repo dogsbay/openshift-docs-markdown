@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "CONCEPT" %}
 # Understanding destination rules {id="ossm-routing-destination-rules_{{ context }}"}
 
-Destination rules are applied after virtual service routing rules are evaluated, so they apply to the traffic’s real destination. Virtual services route traffic to a destination. Destination rules configure what happens to traffic at that destination.
+Destination rules are applied after virtual service routing rules are evaluated, so they apply to the traffic's real destination. Virtual services route traffic to a destination. Destination rules configure what happens to traffic at that destination.
 
 By default, {{ SMProductName }} uses a least requests load balancing policy, where the service instance in the pool with the least number of active connections receives the request. {{ SMProductName }} also supports the following models, which you can specify in destination rules for requests to a particular service or service subset.
 

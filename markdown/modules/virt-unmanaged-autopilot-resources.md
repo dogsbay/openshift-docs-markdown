@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Stop reconciliation of a managed resource {id="virt-unmanaged-autopilot-resources_{{ context }}"}
 
-Mark a resource as unmanaged so that the `virt-platform-autopilot` controller does not reconcile it after it is created. You take full ownership of that resource’s configuration. {._abstract}
+Mark a resource as unmanaged so that the `virt-platform-autopilot` controller does not reconcile it after it is created. You take full ownership of that resource's configuration. {._abstract}
 
 <!-- unresolved include: ./snippets/virt-unmanaged-resource-note.md (target not found in corpus) -->
 

@@ -11,7 +11,7 @@ title: Kubernetes NMState Operator
 
 The Kubernetes NMState Operator provides a Kubernetes API for performing state-driven network configuration across the {{ product_title }} cluster nodes with NMState. {._abstract}
 
-The Kubernetes NMState Operator provides users with functionality to configure various network interface types, DNS, and routing on cluster nodes. Additionally, the daemons on the cluster nodes periodically report on the state of each node’s network interfaces to the API server.
+The Kubernetes NMState Operator provides users with functionality to configure various network interface types, DNS, and routing on cluster nodes. Additionally, the daemons on the cluster nodes periodically report on the state of each node's network interfaces to the API server.
 
 
 :::important

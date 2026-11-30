@@ -3,7 +3,7 @@
 
 After a cluster is installed, you can configure machine pools by adding labels, taints, and additional machine pools. {._abstract}
 
-After a cluster’s installation, you can:
+After a cluster's installation, you can:
 
 *   Remove or add labels to any machine pool.
 *   Add additional machine pools to an existing cluster.

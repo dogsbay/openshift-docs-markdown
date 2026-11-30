@@ -27,7 +27,7 @@ spec:
 **Procedure**
 
 1.  Find the application host. See the instructions in _Verifying your serverless application deployment_.
-1.  Find the ingress gateway’s public address:
+1.  Find the ingress gateway's public address:
     ```terminal
     $ oc -n knative-serving-ingress get svc kourier
     ```
@@ -37,7 +37,7 @@ spec:
     ```
 
     The public address is surfaced in the `EXTERNAL-IP` field, and in this case is `a83e86291bcdd11e993af02b7a65e514-33544245.us-east-1.elb.amazonaws.com`.
-1.  Manually set the host header of your HTTP request to the application’s host, but direct the request itself against the public address of the ingress gateway.
+1.  Manually set the host header of your HTTP request to the application's host, but direct the request itself against the public address of the ingress gateway.
     ```terminal
     $ curl -H "Host: hello-default.example.com" a83e86291bcdd11e993af02b7a65e514-33544245.us-east-1.elb.amazonaws.com
     ```

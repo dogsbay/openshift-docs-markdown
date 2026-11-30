@@ -66,7 +66,7 @@ The following API endpoints are available:
 *   `/apis/apps.openshift.io/v1/namespaces/{{ namespace }}/deploymentconfigs/{{ name }}/rollback`{minja}
     *   `POST`: create rollback of a DeploymentConfig
 
-### /apis/apps.openshift.io/v1/namespaces/{{ namespace }}/deploymentconfigs/{{ name }}/rollback {id="_apisappsopenshiftiov1namespaces_namespace_deploymentconfigs_name_rollback"}
+### /apis/apps.openshift.io/v1/namespaces/{{ namespace }}/deploymentconfigs/{{ name }}/rollback {asciidoc-title="/apis/apps.openshift.io/v1/namespaces/{{ namespace }}/deploymentconfigs/{{ name }}/rollback"}
 
 **Global path parameters**
 

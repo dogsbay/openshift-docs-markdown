@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Update the registry certificate authority in the AgentServiceConfig resource with the mirror registry {id="hcp-ibm-z-update-registry-ca_{{ context }}"}
 
-When you use a mirror registry for images, agents need to trust the registry’s certificate to securely pull images. You can add the certificate authority of the mirror registry to the `AgentServiceConfig` custom resource by creating a `ConfigMap`. {._abstract}
+When you use a mirror registry for images, agents need to trust the registry's certificate to securely pull images. You can add the certificate authority of the mirror registry to the `AgentServiceConfig` custom resource by creating a `ConfigMap`. {._abstract}
 
 **Prerequisites**
 

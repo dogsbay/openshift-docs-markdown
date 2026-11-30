@@ -13,7 +13,7 @@ Geneve provides benefits over VLANs, such as an increase in networks from 4096 t
 
 Cloud, virtual, and bare-metal environments running {{ product_title }} can use a high percentage of the capabilities of a network interface card (NIC) with minimal tuning. Production clusters using OVN-Kubernetes with Geneve tunneling can handle high-throughput traffic effectively and scale up (for example, utilizing 100 Gbps NICs) and scale out (for example, adding more NICs) without requiring special configuration.
 
-In some high-performance scenarios where maximum efficiency is critical, targeted performance tuning can help optimize CPU usage, reduce overhead, and ensure that you are making full use of the NIC’s capabilities.
+In some high-performance scenarios where maximum efficiency is critical, targeted performance tuning can help optimize CPU usage, reduce overhead, and ensure that you are making full use of the NIC's capabilities.
 
 For environments where maximum throughput and CPU efficiency are critical, you can further optimize performance with the following strategies:
 

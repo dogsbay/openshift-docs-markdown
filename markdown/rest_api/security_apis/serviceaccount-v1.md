@@ -24,7 +24,7 @@ Type
 | `imagePullSecrets` | `array` | ImagePullSecrets is a list of references to secrets in the same namespace to use for pulling any images in pods that reference this ServiceAccount. ImagePullSecrets are distinct from Secrets because Secrets can be mounted in the pod, but ImagePullSecrets are only accessed by the kubelet. More info: https://kubernetes.io/docs/concepts/containers/images/#specifying-imagepullsecrets-on-a-pod |
 | `imagePullSecrets[]` | `object` | LocalObjectReference contains enough information to let you locate the referenced object inside the same namespace. |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `secrets` | `array` | Secrets is a list of the secrets in the same namespace that pods running using this ServiceAccount are allowed to use. Pods are only limited to this list if this service account has a "kubernetes.io/enforce-mountable-secrets" annotation set to "true". The "kubernetes.io/enforce-mountable-secrets" annotation is deprecated since v1.32. Prefer separate namespaces to isolate access to mounted secrets. This field should not be used to find auto-generated service account token secrets for use outside of pods. Instead, tokens can be requested directly using the TokenRequest API, or service account token secrets can be manually created. More info: https://kubernetes.io/docs/concepts/configuration/secret |
 | `secrets[]` | `object` | ObjectReference contains enough information to let you inspect or modify the referred object. |
 
@@ -37,7 +37,7 @@ Description
 Type
 :     `array`
 
-### .imagePullSecrets[] {id="_imagepullsecrets"}
+### .imagePullSecrets[] {id="_imagepullsecrets_2"}
 
 Description
 :   LocalObjectReference contains enough information to let you locate the referenced object inside the same namespace.
@@ -59,7 +59,7 @@ Description
 Type
 :     `array`
 
-### .secrets[] {id="_secrets"}
+### .secrets[] {id="_secrets_2"}
 
 Description
 :   ObjectReference contains enough information to let you inspect or modify the referred object.
@@ -134,7 +134,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/{{ namespace }}/serviceaccounts {id="_apiv1namespaces_namespace_serviceaccounts"}
+### /api/v1/namespaces/{{ namespace }}/serviceaccounts {asciidoc-title="/api/v1/namespaces/{{ namespace }}/serviceaccounts"}
 
 
 HTTP method
@@ -202,7 +202,7 @@ Description
 | 202 - Accepted | [`ServiceAccount`](/rest_api/security_apis/serviceaccount-v1#serviceaccount-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/namespaces/{{ namespace }}/serviceaccounts {id="_apiv1watchnamespaces_namespace_serviceaccounts"}
+### /api/v1/watch/namespaces/{{ namespace }}/serviceaccounts {asciidoc-title="/api/v1/watch/namespaces/{{ namespace }}/serviceaccounts"}
 
 
 HTTP method
@@ -219,7 +219,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/{{ namespace }}/serviceaccounts/{{ name }} {id="_apiv1namespaces_namespace_serviceaccounts_name"}
+### /api/v1/namespaces/{{ namespace }}/serviceaccounts/{{ name }} {asciidoc-title="/api/v1/namespaces/{{ namespace }}/serviceaccounts/{{ name }}"}
 
 **Global path parameters**
 
@@ -316,7 +316,7 @@ Description
 | 201 - Created | [`ServiceAccount`](/rest_api/security_apis/serviceaccount-v1#serviceaccount-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/namespaces/{{ namespace }}/serviceaccounts/{{ name }} {id="_apiv1watchnamespaces_namespace_serviceaccounts_name"}
+### /api/v1/watch/namespaces/{{ namespace }}/serviceaccounts/{{ name }} {asciidoc-title="/api/v1/watch/namespaces/{{ namespace }}/serviceaccounts/{{ name }}"}
 
 **Global path parameters**
 

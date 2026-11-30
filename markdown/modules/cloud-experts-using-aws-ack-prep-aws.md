@@ -31,7 +31,7 @@ Create the AWS Identity and Access Management (IAM) trust policy and role that t
 
     :::note
 
-    You can find the recommended policy in each project’s GitHub repository, for example https://github.com/aws-controllers-k8s/s3-controller/blob/main/config/iam/recommended-policy-arn.
+    You can find the recommended policy in each project's GitHub repository, for example https://github.com/aws-controllers-k8s/s3-controller/blob/main/config/iam/recommended-policy-arn.
     
     :::
 

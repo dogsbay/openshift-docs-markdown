@@ -15,7 +15,7 @@ The {{ product_title }} installation process requires external network access. Y
 
 **Prerequisites**
 
-*   [Configure OpenStack’s networking service to have DHCP agents forward instances' DNS queries](https://docs.openstack.org/neutron/rocky/admin/config-dns-res.html#case-2-dhcp-agents-forward-dns-queries-from-instances)
+*   [Configure OpenStack's networking service to have DHCP agents forward instances' DNS queries](https://docs.openstack.org/neutron/rocky/admin/config-dns-res.html#case-2-dhcp-agents-forward-dns-queries-from-instances)
 
 **Procedure**
 
@@ -36,7 +36,7 @@ The {{ product_title }} installation process requires external network access. Y
 
     :::important
 
-    If the external network’s CIDR range overlaps one of the default network ranges, you must change the matching network ranges in the `install-config.yaml` file before you start the installation process.
+    If the external network's CIDR range overlaps one of the default network ranges, you must change the matching network ranges in the `install-config.yaml` file before you start the installation process.
 
     The default network ranges are:
     | Network | Range |

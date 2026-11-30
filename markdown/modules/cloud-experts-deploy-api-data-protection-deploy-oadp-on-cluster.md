@@ -84,7 +84,7 @@ Deploy {{ oadp_first }} to your cluster using the {{ oc_first }} tool to enable 
      region: $REGION
     EOF
     ```
-1.  Check your application’s storage default storage class by running the following command with your desired namespace:
+1.  Check your application's storage default storage class by running the following command with your desired namespace:
     ```terminal
     $ oc get pvc -n <namespace>
     ```

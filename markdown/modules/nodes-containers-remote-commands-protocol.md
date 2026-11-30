@@ -32,10 +32,10 @@ where:
 
 Additionally, the client can add parameters to the request to indicate any of the following conditions:
 
-*   The client should send input to the remote container’s command (stdin).
-*   The client’s terminal is a TTY.
-*   The remote container’s command should send output from stdout to the client.
-*   The remote container’s command should send output from stderr to the client.
+*   The client should send input to the remote container's command (stdin).
+*   The client's terminal is a TTY.
+*   The remote container's command should send output from stdout to the client.
+*   The remote container's command should send output from stderr to the client.
 
 After sending an `exec` request to the API server, the client upgrades the
 connection to one that supports multiplexed streams; the current implementation

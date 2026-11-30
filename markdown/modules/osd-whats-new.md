@@ -1,5 +1,5 @@
 {%- set _mod_docs_content_type = "CONCEPT" %}
-# What’s new with {{ product_title }} {id="osd-whats-new_{{ context }}"}
+# What's new with {{ product_title }} {id="osd-whats-new_{{ context }}"}
 
 Find new additions, recent changes, and relevant updates for {{ product_title }} listed below in quarterly increments. {._abstract}
 

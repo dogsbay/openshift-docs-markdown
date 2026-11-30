@@ -5,6 +5,6 @@ You can require a confirmation dialog before the **Stop**, **Restart**, and **Pa
 
 **Procedure**
 
-1.  Click **Virtualization** → **Settings** → **Cluster** → **General settings**.
+1.  Click **Virtualization** -> **Settings** -> **Cluster** -> **General settings**.
 1.  Click **VirtualMachine actions confirmation**.
 1.  Toggle the **VirtualMachine actions confirmation** setting to **On**.

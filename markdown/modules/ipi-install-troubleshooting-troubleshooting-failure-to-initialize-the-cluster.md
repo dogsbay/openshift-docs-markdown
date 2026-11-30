@@ -131,7 +131,7 @@ The installation program uses the Cluster Version Operator to create all the com
       relatedObjects: null
       version: ""
     ```
-1.  Get the cluster Operator’s status condition by running the following command:
+1.  Get the cluster Operator's status condition by running the following command:
     ```terminal
     $ oc --kubeconfig=${INSTALL_DIR}/auth/kubeconfig get clusteroperator <operator> \
          -o=jsonpath='{range .status.conditions[*]}{.type}{" "}{.status}{" "}{.message}{"\n"}{end}'

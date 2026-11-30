@@ -91,7 +91,7 @@ spec:
       name: ratings
 ```
 
-```yaml title="Import all services from the red-mesh’s west-data-center namespace into the green-mesh. These services will be accessible as &lt;name>.west-data-center.svc.red-mesh-imports.local"
+```yaml title="Import all services from the red-mesh's west-data-center namespace into the green-mesh. These services will be accessible as &lt;name>.west-data-center.svc.red-mesh-imports.local"
 kind: ImportedServiceSet
 apiVersion: federation.maistra.io/v1
 metadata:

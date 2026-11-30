@@ -30,7 +30,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec holds user settable values for configuration |
 | `status` | `object` | status holds observed values from the cluster. They may not be overridden. |
 
@@ -50,7 +50,7 @@ Type
 | `templates` | `object` | templates allow you to customize pages like the login page. |
 | `tokenConfig` | `object` | tokenConfig contains options for authorization and access tokens |
 
-### .spec.identityProviders {id="_specidentityproviders"}
+### .spec.identityProviders {id="_spec_identityproviders"}
 
 Description
 :   identityProviders is an ordered list of ways for a user to identify themselves.
@@ -60,7 +60,7 @@ Description
 Type
 :     `array`
 
-### .spec.identityProviders[] {id="_specidentityproviders"}
+### .spec.identityProviders[] {id="_spec_identityproviders_2"}
 
 Description
 :   IdentityProvider provides identities for users authenticating using credentials
@@ -84,7 +84,7 @@ Type
 | `requestHeader` | `object` | requestHeader enables user authentication using request header credentials |
 | `type` | `string` | type identifies the identity provider type for this entry. |
 
-### .spec.identityProviders[].basicAuth {id="_specidentityprovidersbasicauth"}
+### .spec.identityProviders[].basicAuth {id="_spec_identityproviders_basicauth"}
 
 Description
 :   basicAuth contains configuration options for the BasicAuth IdP
@@ -100,7 +100,7 @@ Type
 | `tlsClientKey` | `object` | tlsClientKey is an optional reference to a secret by name that contains the PEM-encoded TLS private key for the client certificate referenced in tlsClientCert. The key "tls.key" is used to locate the data. If specified and the secret or expected key is not found, the identity provider is not honored. If the specified certificate data is not valid, the identity provider is not honored. The namespace for this secret is openshift-config. |
 | `url` | `string` | url is the remote URL to connect to |
 
-### .spec.identityProviders[].basicAuth.ca {id="_specidentityprovidersbasicauthca"}
+### .spec.identityProviders[].basicAuth.ca {id="_spec_identityproviders_basicauth_ca"}
 
 Description
 :   ca is an optional reference to a config map by name containing the PEM-encoded CA bundle.
@@ -123,7 +123,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced config map |
 
-### .spec.identityProviders[].basicAuth.tlsClientCert {id="_specidentityprovidersbasicauthtlsclientcert"}
+### .spec.identityProviders[].basicAuth.tlsClientCert {id="_spec_identityproviders_basicauth_tlsclientcert"}
 
 Description
 :   tlsClientCert is an optional reference to a secret by name that contains the
@@ -145,7 +145,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced secret |
 
-### .spec.identityProviders[].basicAuth.tlsClientKey {id="_specidentityprovidersbasicauthtlsclientkey"}
+### .spec.identityProviders[].basicAuth.tlsClientKey {id="_spec_identityproviders_basicauth_tlsclientkey"}
 
 Description
 :   tlsClientKey is an optional reference to a secret by name that contains the
@@ -167,7 +167,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced secret |
 
-### .spec.identityProviders[].github {id="_specidentityprovidersgithub"}
+### .spec.identityProviders[].github {id="_spec_identityproviders_github"}
 
 Description
 :   github enables user authentication using GitHub credentials
@@ -185,7 +185,7 @@ Type
 | `organizations` | `array (string)` | organizations optionally restricts which organizations are allowed to log in |
 | `teams` | `array (string)` | teams optionally restricts which teams are allowed to log in. Format is &lt;org>/&lt;team>. |
 
-### .spec.identityProviders[].github.ca {id="_specidentityprovidersgithubca"}
+### .spec.identityProviders[].github.ca {id="_spec_identityproviders_github_ca"}
 
 Description
 :   ca is an optional reference to a config map by name containing the PEM-encoded CA bundle.
@@ -209,7 +209,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced config map |
 
-### .spec.identityProviders[].github.clientSecret {id="_specidentityprovidersgithubclientsecret"}
+### .spec.identityProviders[].github.clientSecret {id="_spec_identityproviders_github_clientsecret"}
 
 Description
 :   clientSecret is a required reference to the secret by name containing the oauth client secret.
@@ -229,7 +229,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced secret |
 
-### .spec.identityProviders[].gitlab {id="_specidentityprovidersgitlab"}
+### .spec.identityProviders[].gitlab {id="_spec_identityproviders_gitlab"}
 
 Description
 :   gitlab enables user authentication using GitLab credentials
@@ -245,7 +245,7 @@ Type
 | `clientSecret` | `object` | clientSecret is a required reference to the secret by name containing the oauth client secret. The key "clientSecret" is used to locate the data. If the secret or expected key is not found, the identity provider is not honored. The namespace for this secret is openshift-config. |
 | `url` | `string` | url is the oauth server base URL |
 
-### .spec.identityProviders[].gitlab.ca {id="_specidentityprovidersgitlabca"}
+### .spec.identityProviders[].gitlab.ca {id="_spec_identityproviders_gitlab_ca"}
 
 Description
 :   ca is an optional reference to a config map by name containing the PEM-encoded CA bundle.
@@ -268,7 +268,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced config map |
 
-### .spec.identityProviders[].gitlab.clientSecret {id="_specidentityprovidersgitlabclientsecret"}
+### .spec.identityProviders[].gitlab.clientSecret {id="_spec_identityproviders_gitlab_clientsecret"}
 
 Description
 :   clientSecret is a required reference to the secret by name containing the oauth client secret.
@@ -288,7 +288,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced secret |
 
-### .spec.identityProviders[].google {id="_specidentityprovidersgoogle"}
+### .spec.identityProviders[].google {id="_spec_identityproviders_google"}
 
 Description
 :   google enables user authentication using Google credentials
@@ -303,7 +303,7 @@ Type
 | `clientSecret` | `object` | clientSecret is a required reference to the secret by name containing the oauth client secret. The key "clientSecret" is used to locate the data. If the secret or expected key is not found, the identity provider is not honored. The namespace for this secret is openshift-config. |
 | `hostedDomain` | `string` | hostedDomain is the optional Google App domain (e.g. "mycompany.com") to restrict logins to |
 
-### .spec.identityProviders[].google.clientSecret {id="_specidentityprovidersgoogleclientsecret"}
+### .spec.identityProviders[].google.clientSecret {id="_spec_identityproviders_google_clientsecret"}
 
 Description
 :   clientSecret is a required reference to the secret by name containing the oauth client secret.
@@ -323,7 +323,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced secret |
 
-### .spec.identityProviders[].htpasswd {id="_specidentityprovidershtpasswd"}
+### .spec.identityProviders[].htpasswd {id="_spec_identityproviders_htpasswd"}
 
 Description
 :   htpasswd enables user authentication using an HTPasswd file to validate credentials
@@ -336,7 +336,7 @@ Type
 | --- | --- | --- |
 | `fileData` | `object` | fileData is a required reference to a secret by name containing the data to use as the htpasswd file. The key "htpasswd" is used to locate the data. If the secret or expected key is not found, the identity provider is not honored. If the specified htpasswd data is not valid, the identity provider is not honored. The namespace for this secret is openshift-config. |
 
-### .spec.identityProviders[].htpasswd.fileData {id="_specidentityprovidershtpasswdfiledata"}
+### .spec.identityProviders[].htpasswd.fileData {id="_spec_identityproviders_htpasswd_filedata"}
 
 Description
 :   fileData is a required reference to a secret by name containing the data to use as the htpasswd file.
@@ -357,7 +357,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced secret |
 
-### .spec.identityProviders[].keystone {id="_specidentityproviderskeystone"}
+### .spec.identityProviders[].keystone {id="_spec_identityproviders_keystone"}
 
 Description
 :   keystone enables user authentication using keystone password credentials
@@ -374,7 +374,7 @@ Type
 | `tlsClientKey` | `object` | tlsClientKey is an optional reference to a secret by name that contains the PEM-encoded TLS private key for the client certificate referenced in tlsClientCert. The key "tls.key" is used to locate the data. If specified and the secret or expected key is not found, the identity provider is not honored. If the specified certificate data is not valid, the identity provider is not honored. The namespace for this secret is openshift-config. |
 | `url` | `string` | url is the remote URL to connect to |
 
-### .spec.identityProviders[].keystone.ca {id="_specidentityproviderskeystoneca"}
+### .spec.identityProviders[].keystone.ca {id="_spec_identityproviders_keystone_ca"}
 
 Description
 :   ca is an optional reference to a config map by name containing the PEM-encoded CA bundle.
@@ -397,7 +397,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced config map |
 
-### .spec.identityProviders[].keystone.tlsClientCert {id="_specidentityproviderskeystonetlsclientcert"}
+### .spec.identityProviders[].keystone.tlsClientCert {id="_spec_identityproviders_keystone_tlsclientcert"}
 
 Description
 :   tlsClientCert is an optional reference to a secret by name that contains the
@@ -419,7 +419,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced secret |
 
-### .spec.identityProviders[].keystone.tlsClientKey {id="_specidentityproviderskeystonetlsclientkey"}
+### .spec.identityProviders[].keystone.tlsClientKey {id="_spec_identityproviders_keystone_tlsclientkey"}
 
 Description
 :   tlsClientKey is an optional reference to a secret by name that contains the
@@ -441,7 +441,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced secret |
 
-### .spec.identityProviders[].ldap {id="_specidentityprovidersldap"}
+### .spec.identityProviders[].ldap {id="_spec_identityproviders_ldap"}
 
 Description
 :   ldap enables user authentication using LDAP credentials
@@ -459,7 +459,7 @@ Type
 | `insecure` | `boolean` | insecure, if true, indicates the connection should not use TLS WARNING: Should not be set to `true` with the URL scheme "ldaps://" as "ldaps://" URLs always          attempt to connect using TLS, even when `insecure` is set to `true` When `true`, "ldap://" URLS connect insecurely. When `false`, "ldap://" URLs are upgraded to a TLS connection using StartTLS as specified in https://tools.ietf.org/html/rfc2830. |
 | `url` | `string` | url is an RFC 2255 URL which specifies the LDAP search parameters to use. The syntax of the URL is: ldap://host:port/basedn?attribute?scope?filter |
 
-### .spec.identityProviders[].ldap.attributes {id="_specidentityprovidersldapattributes"}
+### .spec.identityProviders[].ldap.attributes {id="_spec_identityproviders_ldap_attributes"}
 
 Description
 :   attributes maps LDAP attributes to identities
@@ -475,7 +475,7 @@ Type
 | `name` | `array (string)` | name is the list of attributes whose values should be used as the display name. Optional. If unspecified, no display name is set for the identity LDAP standard display name attribute is "cn" |
 | `preferredUsername` | `array (string)` | preferredUsername is the list of attributes whose values should be used as the preferred username. LDAP standard login attribute is "uid" |
 
-### .spec.identityProviders[].ldap.bindPassword {id="_specidentityprovidersldapbindpassword"}
+### .spec.identityProviders[].ldap.bindPassword {id="_spec_identityproviders_ldap_bindpassword"}
 
 Description
 :   bindPassword is an optional reference to a secret by name
@@ -496,7 +496,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced secret |
 
-### .spec.identityProviders[].ldap.ca {id="_specidentityprovidersldapca"}
+### .spec.identityProviders[].ldap.ca {id="_spec_identityproviders_ldap_ca"}
 
 Description
 :   ca is an optional reference to a config map by name containing the PEM-encoded CA bundle.
@@ -519,7 +519,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced config map |
 
-### .spec.identityProviders[].openID {id="_specidentityprovidersopenid"}
+### .spec.identityProviders[].openID {id="_spec_identityproviders_openid"}
 
 Description
 :   openID enables user authentication using OpenID credentials
@@ -538,7 +538,7 @@ Type
 | `extraScopes` | `array (string)` | extraScopes are any scopes to request in addition to the standard "openid" scope. |
 | `issuer` | `string` | issuer is the URL that the OpenID Provider asserts as its Issuer Identifier. It must use the https scheme with no query or fragment component. |
 
-### .spec.identityProviders[].openID.ca {id="_specidentityprovidersopenidca"}
+### .spec.identityProviders[].openID.ca {id="_spec_identityproviders_openid_ca"}
 
 Description
 :   ca is an optional reference to a config map by name containing the PEM-encoded CA bundle.
@@ -561,7 +561,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced config map |
 
-### .spec.identityProviders[].openID.claims {id="_specidentityprovidersopenidclaims"}
+### .spec.identityProviders[].openID.claims {id="_spec_identityproviders_openid_claims"}
 
 Description
 :   claims mappings
@@ -577,7 +577,7 @@ Type
 | `name` | `array (string)` | name is the list of claims whose values should be used as the display name. Optional. If unspecified, no display name is set for the identity |
 | `preferredUsername` | `array (string)` | preferredUsername is the list of claims whose values should be used as the preferred username. If unspecified, the preferred username is determined from the value of the sub claim |
 
-### .spec.identityProviders[].openID.clientSecret {id="_specidentityprovidersopenidclientsecret"}
+### .spec.identityProviders[].openID.clientSecret {id="_spec_identityproviders_openid_clientsecret"}
 
 Description
 :   clientSecret is a required reference to the secret by name containing the oauth client secret.
@@ -597,7 +597,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced secret |
 
-### .spec.identityProviders[].requestHeader {id="_specidentityprovidersrequestheader"}
+### .spec.identityProviders[].requestHeader {id="_spec_identityproviders_requestheader"}
 
 Description
 :   requestHeader enables user authentication using request header credentials
@@ -617,7 +617,7 @@ Type
 | `nameHeaders` | `array (string)` | nameHeaders is the set of headers to check for the display name |
 | `preferredUsernameHeaders` | `array (string)` | preferredUsernameHeaders is the set of headers to check for the preferred username |
 
-### .spec.identityProviders[].requestHeader.ca {id="_specidentityprovidersrequestheaderca"}
+### .spec.identityProviders[].requestHeader.ca {id="_spec_identityproviders_requestheader_ca"}
 
 Description
 :   ca is a required reference to a config map by name containing the PEM-encoded CA bundle.
@@ -640,7 +640,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced config map |
 
-### .spec.templates {id="_spectemplates"}
+### .spec.templates {id="_spec_templates"}
 
 Description
 :   templates allow you to customize pages like the login page.
@@ -655,7 +655,7 @@ Type
 | `login` | `object` | login is the name of a secret that specifies a go template to use to render the login page. The key "login.html" is used to locate the template data. If specified and the secret or expected key is not found, the default login page is used. If the specified template is not valid, the default login page is used. If unspecified, the default login page is used. The namespace for this secret is openshift-config. |
 | `providerSelection` | `object` | providerSelection is the name of a secret that specifies a go template to use to render the provider selection page. The key "providers.html" is used to locate the template data. If specified and the secret or expected key is not found, the default provider selection page is used. If the specified template is not valid, the default provider selection page is used. If unspecified, the default provider selection page is used. The namespace for this secret is openshift-config. |
 
-### .spec.templates.error {id="_spectemplateserror"}
+### .spec.templates.error {id="_spec_templates_error"}
 
 Description
 :   error is the name of a secret that specifies a go template to use to render error pages
@@ -678,7 +678,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced secret |
 
-### .spec.templates.login {id="_spectemplateslogin"}
+### .spec.templates.login {id="_spec_templates_login"}
 
 Description
 :   login is the name of a secret that specifies a go template to use to render the login page.
@@ -700,7 +700,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced secret |
 
-### .spec.templates.providerSelection {id="_spectemplatesproviderselection"}
+### .spec.templates.providerSelection {id="_spec_templates_providerselection"}
 
 Description
 :   providerSelection is the name of a secret that specifies a go template to use to render
@@ -723,7 +723,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced secret |
 
-### .spec.tokenConfig {id="_spectokenconfig"}
+### .spec.tokenConfig {id="_spec_tokenconfig"}
 
 Description
 :   tokenConfig contains options for authorization and access tokens
@@ -765,7 +765,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified OAuth
     *   `PUT`: replace status of the specified OAuth
 
-### /apis/config.openshift.io/v1/oauths {id="_apisconfigopenshiftiov1oauths"}
+### /apis/config.openshift.io/v1/oauths {id="_apisconfig_openshift_iov1oauths"}
 
 
 HTTP method
@@ -827,7 +827,7 @@ Description
 | 202 - Accepted | [`OAuth`](/rest_api/config_apis/oauth-config-openshift-io-v1#oauth-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/oauths/{{ name }} {id="_apisconfigopenshiftiov1oauths_name"}
+### /apis/config.openshift.io/v1/oauths/{{ name }} {asciidoc-title="/apis/config.openshift.io/v1/oauths/{{ name }}"}
 
 **Global path parameters**
 
@@ -923,7 +923,7 @@ Description
 | 201 - Created | [`OAuth`](/rest_api/config_apis/oauth-config-openshift-io-v1#oauth-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/oauths/{{ name }}/status {id="_apisconfigopenshiftiov1oauths_name_status"}
+### /apis/config.openshift.io/v1/oauths/{{ name }}/status {asciidoc-title="/apis/config.openshift.io/v1/oauths/{{ name }}/status"}
 
 **Global path parameters**
 

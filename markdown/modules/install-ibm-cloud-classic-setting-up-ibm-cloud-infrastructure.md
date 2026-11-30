@@ -41,7 +41,7 @@ Create all nodes with a single public virtual LAN (VLAN) and a single private VL
 {{ product_title }} deploys with two networks:
 
 *   `provisioning`: The `provisioning` network is a non-routable network used for provisioning the underlying operating system on each node that is a part of the {{ product_title }} cluster.
-*   `baremetal`: The `baremetal` network is a routable network. You can use any NIC order to interface with the `baremetal` network, provided it is not the NIC specified in the `provisioningNetworkInterface` configuration setting or the NIC associated to a node’s `bootMACAddress` configuration setting for the `provisioning` network.
+*   `baremetal`: The `baremetal` network is a routable network. You can use any NIC order to interface with the `baremetal` network, provided it is not the NIC specified in the `provisioningNetworkInterface` configuration setting or the NIC associated to a node's `bootMACAddress` configuration setting for the `provisioning` network.
 
 While the cluster nodes can contain more than two NICs, the installation process only focuses on the first two NICs. For example:
 
@@ -121,7 +121,7 @@ Each {{ product_title }} node in the cluster must have access to an NTP server. 
 
 :::important
 
-Define a consistent clock date and time format in each cluster node’s firmware settings, or installation might fail.
+Define a consistent clock date and time format in each cluster node's firmware settings, or installation might fail.
 
 :::
 
@@ -142,7 +142,7 @@ See the "Configuring the public subnet" section for details.
 
 ## Ensure BMC access privileges {id="_ensure_bmc_access_privileges"}
 
-The **Remote management** page for each node on the dashboard has the node’s IPMI credentials. The default IPMI privileges prevent the user from making certain boot target changes. You must change the privilege level to `OPERATOR` so that Ironic can make those changes.
+The **Remote management** page for each node on the dashboard has the node's IPMI credentials. The default IPMI privileges prevent the user from making certain boot target changes. You must change the privilege level to `OPERATOR` so that Ironic can make those changes.
 
 In the `install-config.yaml` file, add the `privilegelevel` parameter to the URLs used to configure each BMC. See the "Configuring the install-config.yaml file" section for additional details. For example:
 
@@ -152,9 +152,9 @@ ipmi://<IP>:<port>?privilegelevel=OPERATOR
 
 Contact {{ ibm_cloud_name }} support to request that they increase the IPMI privileges to `ADMINISTRATOR` for each node.
 
-## Create bare-metal servers {id="_create_bare-metal_servers"}
+## Create bare-metal servers {id="_create_bare_metal_servers"}
 
-Create bare-metal servers in the {{ ibm_cloud_name }} dashboard by navigating to **Create resource** → **Bare Metal Servers for Classic**.
+Create bare-metal servers in the {{ ibm_cloud_name }} dashboard by navigating to **Create resource** -> **Bare Metal Servers for Classic**.
 
 You can also create bare-metal servers with the `ibmcloud` CLI utility. For example:
 

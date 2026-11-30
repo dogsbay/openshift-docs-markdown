@@ -17,7 +17,7 @@ If you try to delete a Volume Attributes Class while it is still being used by a
     $ mypvc
     ```
 1.  Complete one of the following steps:
-    *   Specify a different Volume Attributes Class name in the PVC’s `volumeAttributesClassName` parameter:
+    *   Specify a different Volume Attributes Class name in the PVC's `volumeAttributesClassName` parameter:
         ```yaml title="Example PVC definition specifying a Volume Attributes Class"
         apiVersion: v1
         kind: PersistentVolumeClaim

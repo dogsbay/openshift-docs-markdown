@@ -82,7 +82,7 @@ This preparation ensures the BGP Cloud Connector discovers and peers with an {{ 
             --role-name bgp-cloud-connector-operator \
             --policy-arn ${POLICY_ARN}
         ```
-1.  Create a dedicated security group for BGP traffic in your cluster’s VPC by entering the following command:
+1.  Create a dedicated security group for BGP traffic in your cluster's VPC by entering the following command:
     ```terminal
     $ BGP_SG_ID=$(aws ec2 create-security-group \
         --group-name "bgp-peering-sg" \

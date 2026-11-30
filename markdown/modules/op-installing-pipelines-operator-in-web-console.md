@@ -25,7 +25,7 @@ The supported profiles are:
 
 **Procedure**
 
-1.  In the **Administrator** perspective of the web console, navigate to **Ecosystem** → **Software Catalog**.
+1.  In the **Administrator** perspective of the web console, navigate to **Ecosystem** -> **Software Catalog**.
 1.  Use the **Filter by keyword** box to search for `{{ pipelines_title }}`{minja} Operator in the catalog. Click the **{{ pipelines_title }}** Operator tile.
 1.  Read the brief description about the Operator on the **{{ pipelines_title }}** Operator page. Click **Install**.
 1.  On the **Install Operator** page:

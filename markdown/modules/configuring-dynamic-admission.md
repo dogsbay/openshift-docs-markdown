@@ -14,7 +14,7 @@ The webhook server is also configured as an aggregated API server. This allows o
 **Procedure**
 
 1.  Build a webhook server container image and make it available to the cluster by using an image registry.
-1.  Create a local CA key and certificate and use them to sign the webhook server’s certificate signing request (CSR).
+1.  Create a local CA key and certificate and use them to sign the webhook server's certificate signing request (CSR).
 1.  Create a new project for webhook resources:
     ```terminal
     $ oc new-project my-webhook-namespace

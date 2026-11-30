@@ -7,7 +7,7 @@ title: Workloads APIs
 {%- set toc = "macro" -%}
 {%- set toc_title = true %}
 
-## BuildConfig [build.openshift.io/v1] {id="_buildconfig_buildopenshiftiov1"}
+## BuildConfig [build.openshift.io/v1] {id="_buildconfig_build_openshift_iov1"}
 
 
 Description
@@ -23,7 +23,7 @@ Description
 Type
 :     `object`
 
-## Build [build.openshift.io/v1] {id="_build_buildopenshiftiov1"}
+## Build [build.openshift.io/v1] {id="_build_build_openshift_iov1"}
 
 
 Description
@@ -36,7 +36,7 @@ Description
 Type
 :     `object`
 
-## BuildLog [build.openshift.io/v1] {id="_buildlog_buildopenshiftiov1"}
+## BuildLog [build.openshift.io/v1] {id="_buildlog_build_openshift_iov1"}
 
 
 Description
@@ -49,7 +49,7 @@ Description
 Type
 :     `object`
 
-## BuildRequest [build.openshift.io/v1] {id="_buildrequest_buildopenshiftiov1"}
+## BuildRequest [build.openshift.io/v1] {id="_buildrequest_build_openshift_iov1"}
 
 
 Description
@@ -92,7 +92,7 @@ Description
 Type
 :     `object`
 
-## DeploymentConfig [apps.openshift.io/v1] {id="_deploymentconfig_appsopenshiftiov1"}
+## DeploymentConfig [apps.openshift.io/v1] {id="_deploymentconfig_apps_openshift_iov1"}
 
 
 Description
@@ -108,7 +108,7 @@ Description
 Type
 :     `object`
 
-## DeploymentConfigRollback [apps.openshift.io/v1] {id="_deploymentconfigrollback_appsopenshiftiov1"}
+## DeploymentConfigRollback [apps.openshift.io/v1] {id="_deploymentconfigrollback_apps_openshift_iov1"}
 
 
 Description
@@ -121,7 +121,7 @@ Description
 Type
 :     `object`
 
-## DeploymentLog [apps.openshift.io/v1] {id="_deploymentlog_appsopenshiftiov1"}
+## DeploymentLog [apps.openshift.io/v1] {id="_deploymentlog_apps_openshift_iov1"}
 
 
 Description
@@ -134,7 +134,7 @@ Description
 Type
 :     `object`
 
-## DeploymentRequest [apps.openshift.io/v1] {id="_deploymentrequest_appsopenshiftiov1"}
+## DeploymentRequest [apps.openshift.io/v1] {id="_deploymentrequest_apps_openshift_iov1"}
 
 
 Description

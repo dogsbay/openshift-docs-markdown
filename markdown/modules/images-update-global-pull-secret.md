@@ -44,7 +44,7 @@ The global pull secret is a HostedControlPlane feature only and is not an OCP st
 The global pull secret is a HostedControlPlane feature only and is not an OCP standalone feature and is also only available on {{ product_title }} version 4.20.6 and later.
 {% endif %}
 
-To transfer your cluster to another owner, you must initiate the transfer in {{ cluster_manager_url }} and then update the pull secret on the cluster. Updating a cluster’s pull secret without initiating the transfer in {{ cluster_manager }} causes the cluster to stop reporting Telemetry metrics in {{ cluster_manager }}.
+To transfer your cluster to another owner, you must initiate the transfer in {{ cluster_manager_url }} and then update the pull secret on the cluster. Updating a cluster's pull secret without initiating the transfer in {{ cluster_manager }} causes the cluster to stop reporting Telemetry metrics in {{ cluster_manager }}.
 
 For more information, see _Transferring cluster ownership_ under _Additional resources_ in the {{ cluster_manager_first }} documentation.
 

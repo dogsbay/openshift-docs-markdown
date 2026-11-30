@@ -117,7 +117,7 @@ The following command applies to a single cluster named `du-sno-1-zone-1` and th
     This is a template context value set to the name of the target managed cluster.
 
     To retrieve group-specific configuration, use the `.ManagedClusterLabels` field.
-    This is a template context value set to the value of the managed cluster’s labels.
+    This is a template context value set to the value of the managed cluster's labels.
     
     :::
 

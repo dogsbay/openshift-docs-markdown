@@ -61,7 +61,7 @@ where:
 | Viewer, Operator, Editor, Reader, Writer, Manager | All Identity and IAM enabled services in Default resource group |
 | Viewer, Reader | Internet Services service |
 | Viewer, Operator, Reader, Writer, Manager, Content Reader, Object Reader, Object Writer, Editor | Cloud Object Storage service |
-| Viewer | Default resource group: The resource type should equal `Resource group`, with a value of `Default`. If your account administrator changed your account’s default resource group to something other than Default, use that value instead. |
+| Viewer | Default resource group: The resource type should equal `Resource group`, with a value of `Default`. If your account administrator changed your account's default resource group to something other than Default, use that value instead. |
 | Viewer, Operator, Editor, Reader, Manager | Workspace for {{ ibm_power_server_name }} service in &lt;resource_group> resource group |
 | Viewer, Operator, Editor, Reader, Writer, Manager, Administrator | Internet Services service in &lt;resource_group> resource group: CIS functional scope string equals reliability |
 | Viewer, Operator, Editor | Transit Gateway service |

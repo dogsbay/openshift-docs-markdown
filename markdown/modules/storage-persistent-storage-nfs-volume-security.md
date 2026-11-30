@@ -7,7 +7,7 @@ Developers request NFS storage by referencing either a PVC by name or the NFS vo
 definition.
 
 The `/etc/exports` file on the NFS server contains the accessible NFS directories. The target NFS directory has POSIX owner and group IDs. The
-{{ product_title }} NFS plugin mounts the container’s NFS directory with the same POSIX ownership and permissions found on the exported NFS directory.
+{{ product_title }} NFS plugin mounts the container's NFS directory with the same POSIX ownership and permissions found on the exported NFS directory.
 However, the container is not run with its effective UID equal to the owner of the NFS mount, which is the desired behavior.
 
 As an example, if the target NFS directory appears on the NFS server as:
@@ -31,7 +31,7 @@ Then the container must match SELinux labels, and either run with a UID of `6553
 
 :::note
 
-The owner ID of `65534` is used as an example. Even though NFS’s `root_squash` maps `root`, uid `0`, to `nfsnobody`, uid `65534`, NFS
+The owner ID of `65534` is used as an example. Even though NFS's `root_squash` maps `root`, uid `0`, to `nfsnobody`, uid `65534`, NFS
 exports can have arbitrary owner IDs. Owner `65534` is not required for NFS exports.
 
 :::

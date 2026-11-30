@@ -29,7 +29,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec is the specification of the desired behavior of the Config Operator. |
 | `status` | `object` | status defines the observed status of the Config Operator. |
 
@@ -66,11 +66,11 @@ Type
 | `generations` | `array` | generations are used to determine when an item needs to be reconciled or has changed in a way that needs a reaction. |
 | `generations[]` | `object` | GenerationStatus keeps track of the generation for a given resource so that decisions about forced updates can be made. |
 | `latestAvailableRevision` | `integer` | latestAvailableRevision is the deploymentID of the most recent deployment |
-| `observedGeneration` | `integer` | observedGeneration is the last generation change you’ve dealt with |
+| `observedGeneration` | `integer` | observedGeneration is the last generation change you've dealt with |
 | `readyReplicas` | `integer` | readyReplicas indicates how many replicas are ready and at the desired state |
 | `version` | `string` | version is the level this availability applies to |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   conditions is a list of conditions and their status
@@ -79,7 +79,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   OperatorCondition is just the standard condition fields.
@@ -102,7 +102,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.generations {id="_statusgenerations"}
+### .status.generations {id="_status_generations"}
 
 Description
 :   generations are used to determine when an item needs to be reconciled or has changed in a way that needs a reaction.
@@ -111,7 +111,7 @@ Description
 Type
 :     `array`
 
-### .status.generations[] {id="_statusgenerations"}
+### .status.generations[] {id="_status_generations_2"}
 
 Description
 :   GenerationStatus keeps track of the generation for a given resource so that decisions about forced updates can be made.
@@ -129,12 +129,12 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `group` | `string` | group is the group of the thing you’re tracking |
+| `group` | `string` | group is the group of the thing you're tracking |
 | `hash` | `string` | hash is an optional field set for resources without generation that are content sensitive like secrets and configmaps |
 | `lastGeneration` | `integer` | lastGeneration is the last generation of the workload controller involved |
-| `name` | `string` | name is the name of the thing you’re tracking |
-| `namespace` | `string` | namespace is where the thing you’re tracking is |
-| `resource` | `string` | resource is the resource type of the thing you’re tracking |
+| `name` | `string` | name is the name of the thing you're tracking |
+| `namespace` | `string` | namespace is where the thing you're tracking is |
+| `resource` | `string` | resource is the resource type of the thing you're tracking |
 
 ## API endpoints {id="_api_endpoints"}
 
@@ -154,7 +154,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified Config
     *   `PUT`: replace status of the specified Config
 
-### /apis/operator.openshift.io/v1/configs {id="_apisoperatoropenshiftiov1configs"}
+### /apis/operator.openshift.io/v1/configs {id="_apisoperator_openshift_iov1configs"}
 
 
 HTTP method
@@ -216,7 +216,7 @@ Description
 | 202 - Accepted | [`Config`](/rest_api/operator_apis/config-operator-openshift-io-v1#config-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1/configs/{{ name }} {id="_apisoperatoropenshiftiov1configs_name"}
+### /apis/operator.openshift.io/v1/configs/{{ name }} {asciidoc-title="/apis/operator.openshift.io/v1/configs/{{ name }}"}
 
 **Global path parameters**
 
@@ -312,7 +312,7 @@ Description
 | 201 - Created | [`Config`](/rest_api/operator_apis/config-operator-openshift-io-v1#config-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1/configs/{{ name }}/status {id="_apisoperatoropenshiftiov1configs_name_status"}
+### /apis/operator.openshift.io/v1/configs/{{ name }}/status {asciidoc-title="/apis/operator.openshift.io/v1/configs/{{ name }}/status"}
 
 **Global path parameters**
 

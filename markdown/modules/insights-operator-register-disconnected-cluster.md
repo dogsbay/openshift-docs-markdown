@@ -20,6 +20,6 @@ By registering your disconnected cluster, you can continue to report your subscr
 
 1.  Go to the [**Register disconnected cluster**](https://console.redhat.com/openshift/register) web page on the {{ hybrid_console }}.
 1.  Optional: To access the **Register disconnected cluster** web page from the home page of the {{ hybrid_console }}, go to the **Cluster List** navigation menu item and then select the **Register cluster** button.
-1.  Enter your cluster’s details in the provided fields on the **Register disconnected cluster** page.
+1.  Enter your cluster's details in the provided fields on the **Register disconnected cluster** page.
 1.  From the **Subscription settings** section of the page, select the subscription settings that apply to your Red&#160;Hat subscription offering.
 1.  To register your disconnected cluster, select the **Register cluster** button.

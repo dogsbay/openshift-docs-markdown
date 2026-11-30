@@ -5,7 +5,7 @@ The Multiarch Tuning Operator optimizes workload management within multi-archite
 
 Architecture-aware workload scheduling allows the scheduler to place pods onto nodes that match the architecture of the pod images.
 
-By default, the scheduler does not consider the architecture of a pod’s container images when determining the placement of new pods onto nodes.
+By default, the scheduler does not consider the architecture of a pod's container images when determining the placement of new pods onto nodes.
 
 To enable architecture-aware workload scheduling, you must create the `ClusterPodPlacementConfig` object. When you create the `ClusterPodPlacementConfig` object, the Multiarch Tuning Operator deploys the necessary operands to support architecture-aware workload scheduling. You can also use the `nodeAffinityScoring` plugin in the `ClusterPodPlacementConfig` object to set cluster-wide scores for node architectures. If you enable the `nodeAffinityScoring` plugin, the scheduler first filters nodes with compatible architectures and then places the pod on the node with the highest score.
 

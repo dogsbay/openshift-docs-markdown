@@ -21,7 +21,7 @@ Type
 | `automountServiceAccountToken` | `boolean` | AutomountServiceAccountToken indicates whether pods running as this service account should have an API token automatically mounted. Can be overridden at the pod level. |
 | `imagePullSecrets` | [`array (LocalObjectReference core/v1)`](/rest_api/objects/index#localobjectreference-core-v1) | ImagePullSecrets is a list of references to secrets in the same namespace to use for pulling any images in pods that reference this ServiceAccount. ImagePullSecrets are distinct from Secrets because Secrets can be mounted in the pod, but ImagePullSecrets are only accessed by the kubelet. More info: https://kubernetes.io/docs/concepts/containers/images/#specifying-imagepullsecrets-on-a-pod |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta meta/v1`](/rest_api/objects/index#objectmeta-meta-v1) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta meta/v1`](/rest_api/objects/index#objectmeta-meta-v1) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `secrets` | [`array (ObjectReference core/v1)`](/rest_api/objects/index#objectreference-core-v1) | Secrets is the list of secrets allowed to be used by pods running using this ServiceAccount. More info: https://kubernetes.io/docs/concepts/configuration/secret |
 
 ## API endpoints {id="_api_endpoints"}
@@ -73,7 +73,7 @@ Description
 | --- | --- |
 | 200 - OK | [`ServiceAccountList core/v1`](/rest_api/objects/index#serviceaccountlist-core-v1) |
 
-### /api/v1/namespaces/{{ namespace }}/serviceaccounts {id="_apiv1namespaces_namespace_serviceaccounts"}
+### /api/v1/namespaces/{{ namespace }}/serviceaccounts {asciidoc-title="/api/v1/namespaces/{{ namespace }}/serviceaccounts"}
 
 **Global path parameters**
 
@@ -178,7 +178,7 @@ Description
 | --- | --- |
 | 200 - OK | [`ServiceAccount core/v1`](/rest_api/security_apis/serviceaccount-core-v1#serviceaccount-core-v1) |
 
-### /api/v1/namespaces/{{ namespace }}/serviceaccounts/{{ name }} {id="_apiv1namespaces_namespace_serviceaccounts_name"}
+### /api/v1/namespaces/{{ namespace }}/serviceaccounts/{{ name }} {asciidoc-title="/api/v1/namespaces/{{ namespace }}/serviceaccounts/{{ name }}"}
 
 **Global path parameters**
 
@@ -291,7 +291,7 @@ Description
 | --- | --- |
 | 200 - OK | [`ServiceAccount core/v1`](/rest_api/security_apis/serviceaccount-core-v1#serviceaccount-core-v1) |
 
-### /api/v1/namespaces/{{ namespace }}/serviceaccounts/{{ name }}/token {id="_apiv1namespaces_namespace_serviceaccounts_name_token"}
+### /api/v1/namespaces/{{ namespace }}/serviceaccounts/{{ name }}/token {asciidoc-title="/api/v1/namespaces/{{ namespace }}/serviceaccounts/{{ name }}/token"}
 
 **Global path parameters**
 

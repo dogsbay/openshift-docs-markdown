@@ -19,7 +19,7 @@ To verify the imported entitlement secrets, list architecture-specific secrets a
 
 **Verification**
 
-*   Verify that the secrets match the cluster architecture (for example, `-amd64` or `-arm64`) by checking the output of the list command to ensure the relevant secrets are present. The output shows secrets that include the name of the cluster’s architecture, and look similar to the following:
+*   Verify that the secrets match the cluster architecture (for example, `-amd64` or `-arm64`) by checking the output of the list command to ensure the relevant secrets are present. The output shows secrets that include the name of the cluster's architecture, and look similar to the following:
     ```terminal
     etc-pki-entitlement                 Opaque                    2      28h
     etc-pki-entitlement-amd64           Opaque                    2      88s

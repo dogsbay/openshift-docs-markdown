@@ -3,7 +3,7 @@
 
 Review the backend storage options for {{ oadp_full }} virtual machine data protection (VMDP) backup storage locations. This helps you to configure S3-compatible or file system storage for your backup repository. {._abstract}
 
-## S3-compatible storage {id="_s3-compatible_storage"}
+## S3-compatible storage {id="_s3_compatible_storage"}
 
 **S3 storage options**
 

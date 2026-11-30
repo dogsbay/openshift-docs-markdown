@@ -65,5 +65,5 @@ spec:
   type: ClusterIP
 ```
 1.  Application specification.
-1.  Configuration of which application’s metrics are scraped.
+1.  Configuration of which application's metrics are scraped.
 1.  Configuration of the way metrics are scraped.

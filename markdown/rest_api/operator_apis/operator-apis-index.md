@@ -7,7 +7,7 @@ title: Operator APIs
 {%- set toc = "macro" -%}
 {%- set toc_title = true %}
 
-## Authentication [operator.openshift.io/v1] {id="_authentication_operatoropenshiftiov1"}
+## Authentication [operator.openshift.io/v1] {id="_authentication_operator_openshift_iov1"}
 
 
 Description
@@ -20,7 +20,7 @@ Description
 Type
 :     `object`
 
-## CloudCredential [operator.openshift.io/v1] {id="_cloudcredential_operatoropenshiftiov1"}
+## CloudCredential [operator.openshift.io/v1] {id="_cloudcredential_operator_openshift_iov1"}
 
 
 Description
@@ -33,7 +33,7 @@ Description
 Type
 :     `object`
 
-## ClusterCSIDriver [operator.openshift.io/v1] {id="_clustercsidriver_operatoropenshiftiov1"}
+## ClusterCSIDriver [operator.openshift.io/v1] {id="_clustercsidriver_operator_openshift_iov1"}
 
 
 Description
@@ -48,7 +48,7 @@ Description
 Type
 :     `object`
 
-## Console [operator.openshift.io/v1] {id="_console_operatoropenshiftiov1"}
+## Console [operator.openshift.io/v1] {id="_console_operator_openshift_iov1"}
 
 
 Description
@@ -61,7 +61,7 @@ Description
 Type
 :     `object`
 
-## Config [operator.openshift.io/v1] {id="_config_operatoropenshiftiov1"}
+## Config [operator.openshift.io/v1] {id="_config_operator_openshift_iov1"}
 
 
 Description
@@ -75,7 +75,7 @@ Description
 Type
 :     `object`
 
-## Config [imageregistry.operator.openshift.io/v1] {id="_config_imageregistryoperatoropenshiftiov1"}
+## Config [imageregistry.operator.openshift.io/v1] {id="_config_imageregistry_operator_openshift_iov1"}
 
 
 Description
@@ -89,7 +89,7 @@ Description
 Type
 :     `object`
 
-## Config [samples.operator.openshift.io/v1] {id="_config_samplesoperatoropenshiftiov1"}
+## Config [samples.operator.openshift.io/v1] {id="_config_samples_operator_openshift_iov1"}
 
 
 Description
@@ -102,7 +102,7 @@ Description
 Type
 :     `object`
 
-## CSISnapshotController [operator.openshift.io/v1] {id="_csisnapshotcontroller_operatoropenshiftiov1"}
+## CSISnapshotController [operator.openshift.io/v1] {id="_csisnapshotcontroller_operator_openshift_iov1"}
 
 
 Description
@@ -115,7 +115,7 @@ Description
 Type
 :     `object`
 
-## DNS [operator.openshift.io/v1] {id="_dns_operatoropenshiftiov1"}
+## DNS [operator.openshift.io/v1] {id="_dns_operator_openshift_iov1"}
 
 
 Description
@@ -136,7 +136,7 @@ Description
 Type
 :     `object`
 
-## DNSRecord [ingress.operator.openshift.io/v1] {id="_dnsrecord_ingressoperatoropenshiftiov1"}
+## DNSRecord [ingress.operator.openshift.io/v1] {id="_dnsrecord_ingress_operator_openshift_iov1"}
 
 
 Description
@@ -158,7 +158,7 @@ Description
 Type
 :     `object`
 
-## Etcd [operator.openshift.io/v1] {id="_etcd_operatoropenshiftiov1"}
+## Etcd [operator.openshift.io/v1] {id="_etcd_operator_openshift_iov1"}
 
 
 Description
@@ -171,7 +171,7 @@ Description
 Type
 :     `object`
 
-## ImageContentSourcePolicy [operator.openshift.io/v1alpha1] {id="_imagecontentsourcepolicy_operatoropenshiftiov1alpha1"}
+## ImageContentSourcePolicy [operator.openshift.io/v1alpha1] {id="_imagecontentsourcepolicy_operator_openshift_iov1alpha1"}
 
 
 Description
@@ -185,7 +185,7 @@ Description
 Type
 :     `object`
 
-## ImagePruner [imageregistry.operator.openshift.io/v1] {id="_imagepruner_imageregistryoperatoropenshiftiov1"}
+## ImagePruner [imageregistry.operator.openshift.io/v1] {id="_imagepruner_imageregistry_operator_openshift_iov1"}
 
 
 Description
@@ -199,7 +199,7 @@ Description
 Type
 :     `object`
 
-## IngressController [operator.openshift.io/v1] {id="_ingresscontroller_operatoropenshiftiov1"}
+## IngressController [operator.openshift.io/v1] {id="_ingresscontroller_operator_openshift_iov1"}
 
 
 Description
@@ -227,7 +227,7 @@ Description
 Type
 :     `object`
 
-## InsightsOperator [operator.openshift.io/v1] {id="_insightsoperator_operatoropenshiftiov1"}
+## InsightsOperator [operator.openshift.io/v1] {id="_insightsoperator_operator_openshift_iov1"}
 
 
 Description
@@ -238,7 +238,7 @@ Description
 Type
 :     `object`
 
-## KubeAPIServer [operator.openshift.io/v1] {id="_kubeapiserver_operatoropenshiftiov1"}
+## KubeAPIServer [operator.openshift.io/v1] {id="_kubeapiserver_operator_openshift_iov1"}
 
 
 Description
@@ -251,7 +251,7 @@ Description
 Type
 :     `object`
 
-## KubeControllerManager [operator.openshift.io/v1] {id="_kubecontrollermanager_operatoropenshiftiov1"}
+## KubeControllerManager [operator.openshift.io/v1] {id="_kubecontrollermanager_operator_openshift_iov1"}
 
 
 Description
@@ -264,7 +264,7 @@ Description
 Type
 :     `object`
 
-## KubeScheduler [operator.openshift.io/v1] {id="_kubescheduler_operatoropenshiftiov1"}
+## KubeScheduler [operator.openshift.io/v1] {id="_kubescheduler_operator_openshift_iov1"}
 
 
 Description
@@ -277,7 +277,7 @@ Description
 Type
 :     `object`
 
-## KubeStorageVersionMigrator [operator.openshift.io/v1] {id="_kubestorageversionmigrator_operatoropenshiftiov1"}
+## KubeStorageVersionMigrator [operator.openshift.io/v1] {id="_kubestorageversionmigrator_operator_openshift_iov1"}
 
 
 Description
@@ -290,7 +290,7 @@ Description
 Type
 :     `object`
 
-## MachineConfiguration [operator.openshift.io/v1] {id="_machineconfiguration_operatoropenshiftiov1"}
+## MachineConfiguration [operator.openshift.io/v1] {id="_machineconfiguration_operator_openshift_iov1"}
 
 
 Description
@@ -303,11 +303,11 @@ Description
 Type
 :     `object`
 
-## Network [operator.openshift.io/v1] {id="_network_operatoropenshiftiov1"}
+## Network [operator.openshift.io/v1] {id="_network_operator_openshift_iov1"}
 
 
 Description
-:   Network describes the cluster’s desired network configuration. It is
+:   Network describes the cluster's desired network configuration. It is
     consumed by the cluster-network-operator.
 
 
@@ -317,7 +317,7 @@ Description
 Type
 :     `object`
 
-## OpenShiftAPIServer [operator.openshift.io/v1] {id="_openshiftapiserver_operatoropenshiftiov1"}
+## OpenShiftAPIServer [operator.openshift.io/v1] {id="_openshiftapiserver_operator_openshift_iov1"}
 
 
 Description
@@ -330,7 +330,7 @@ Description
 Type
 :     `object`
 
-## OpenShiftControllerManager [operator.openshift.io/v1] {id="_openshiftcontrollermanager_operatoropenshiftiov1"}
+## OpenShiftControllerManager [operator.openshift.io/v1] {id="_openshiftcontrollermanager_operator_openshift_iov1"}
 
 
 Description
@@ -343,7 +343,7 @@ Description
 Type
 :     `object`
 
-## OperatorPKI [network.operator.openshift.io/v1] {id="_operatorpki_networkoperatoropenshiftiov1"}
+## OperatorPKI [network.operator.openshift.io/v1] {id="_operatorpki_network_operator_openshift_iov1"}
 
 
 Description
@@ -376,7 +376,7 @@ Description
 Type
 :     `object`
 
-## ServiceCA [operator.openshift.io/v1] {id="_serviceca_operatoropenshiftiov1"}
+## ServiceCA [operator.openshift.io/v1] {id="_serviceca_operator_openshift_iov1"}
 
 
 Description
@@ -389,7 +389,7 @@ Description
 Type
 :     `object`
 
-## Storage [operator.openshift.io/v1] {id="_storage_operatoropenshiftiov1"}
+## Storage [operator.openshift.io/v1] {id="_storage_operator_openshift_iov1"}
 
 
 Description

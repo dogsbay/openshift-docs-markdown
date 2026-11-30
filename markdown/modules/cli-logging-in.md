@@ -46,7 +46,7 @@ Authentication headers are sent only when using HTTPS transport.
     *   For the `Server` prompt, enter the {{ product_title }} server URL.
     *   For the `Use insecure connections?` prompt, enter whether to use insecure connections.
     *   For the `Username` prompt, enter the username to log in with.
-    *   For the `Password` prompt, enter the user’s password.
+    *   For the `Password` prompt, enter the user's password.
 
     :::note
 

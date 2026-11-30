@@ -129,7 +129,7 @@ The steps for performing a user-provisioned infrastructure installation are prov
 *   [Configuring the firewall to allow required sites](/installing/install_config/configuring-firewall#configuring-firewall-module_configuring-firewall)
 *   [About remote health monitoring](/support/remote_health_monitoring/about-remote-health-monitoring#about-remote-health-monitoring)
 *   [Customize your cluster](/post_installation_configuration/cluster-tasks#available_cluster_customizations)
-*   [Configuring additional trust stores for the mirror registry’s CA](/openshift_images/image-configuration#images-configuration-cas_image-configuration)
+*   [Configuring additional trust stores for the mirror registry's CA](/openshift_images/image-configuration#images-configuration-cas_image-configuration)
 *   [Remote health reporting](/support/remote_health_monitoring/remote-health-reporting#remote-health-reporting)
 *   [View the events from the vSphere Problem Detector Operator to determine if the cluster has permission or storage configuration issues](/installing/installing_vsphere/using-vsphere-problem-detector-operator#vsphere-problem-detector-viewing-events_vsphere-problem-detector)
 *   [Creating an encrypted storage class for encrypted virtual machines](/storage/container_storage_interface/persistent-storage-csi-vsphere#vsphere-pv-encryption)

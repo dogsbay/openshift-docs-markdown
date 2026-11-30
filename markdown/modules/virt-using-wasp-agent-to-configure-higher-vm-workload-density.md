@@ -108,7 +108,7 @@ The `wasp-agent` component deploys an Open Container Initiative (OCI) hook to en
         ```
         1.  Enable memory overcommitment in {{ VirtProductName }} by using the web console or the CLI.
             *   Web console
-                1.  In the {{ product_title }} web console, go to **Virtualization** → **Settings**.
+                1.  In the {{ product_title }} web console, go to **Virtualization** -> **Settings**.
                 1.  Click **Cluster**.
                 1.  Expand **Memory Density**.
                 1.  Set **Configure memory density** to on.

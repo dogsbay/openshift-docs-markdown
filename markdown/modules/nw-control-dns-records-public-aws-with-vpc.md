@@ -14,14 +14,14 @@ By using a shared VPC, an organization can connect resources from multiple proje
 
 **Procedure**
 
-1.  Get the Role ARN of the IAM Role that you created to allow Account B to access Account A’s Route 53 hosted zone by running the following command:
+1.  Get the Role ARN of the IAM Role that you created to allow Account B to access Account A's Route 53 hosted zone by running the following command:
     ```terminal
     $ aws --profile account-a iam get-role --role-name user-rol1 | head -1
     ```
     ```terminal title="Example output"
     ROLE	arn:aws:iam::1234567890123:role/user-rol1	2023-09-14T17:21:54+00:00	3600	/	AROA3SGB2ZRKRT5NISNJN	user-rol1
     ```
-1.  Locate the private hosted zone to use with Account A’s credentials by running the following command:
+1.  Locate the private hosted zone to use with Account A's credentials by running the following command:
     ```terminal
     $ aws --profile account-a route53 list-hosted-zones | grep testextdnsoperator.apacshift.support
     ```

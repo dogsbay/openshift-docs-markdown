@@ -32,13 +32,13 @@ Configure {{ product_title }} to use an external OIDC identity provider for dire
     ```
 
     Replace `<secret_value>` with the value of the secret for the `console-test` client in your identity provider.
-1.  Optional: Create a config map that contains the provider’s certificate authority bundle by running the following command:
+1.  Optional: Create a config map that contains the provider's certificate authority bundle by running the following command:
     ```terminal
     $ oc create configmap keycloak-oidc-ca --from-file=ca-bundle.crt=my-directory/ca-bundle.crt \
         -n openshift-config
     ```
 
-    Specify the path to your provider’s `ca-bundle.crt` file.
+    Specify the path to your provider's `ca-bundle.crt` file.
 1.  Edit the authentication configuration by running the following command:
     ```terminal
     $ oc edit authentication.config/cluster

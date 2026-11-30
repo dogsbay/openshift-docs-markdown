@@ -7,7 +7,7 @@ title: Project APIs
 {%- set toc = "macro" -%}
 {%- set toc_title = true %}
 
-## Project [project.openshift.io/v1] {id="_project_projectopenshiftiov1"}
+## Project [project.openshift.io/v1] {id="_project_project_openshift_iov1"}
 
 
 Description
@@ -26,7 +26,7 @@ Description
 Type
 :     `object`
 
-## ProjectRequest [project.openshift.io/v1] {id="_projectrequest_projectopenshiftiov1"}
+## ProjectRequest [project.openshift.io/v1] {id="_projectrequest_project_openshift_iov1"}
 
 
 Description

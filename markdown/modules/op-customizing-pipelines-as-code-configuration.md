@@ -13,7 +13,7 @@ To customize {{ pac }}, cluster administrators can configure the following param
 | `hub-url` | The base URL for the [Tekton Hub API](https://api.hub.tekton.dev/v1). | `https://hub.tekton.dev/` |
 | `hub-catalog-name` | The Tekton Hub catalog name. | `tekton` |
 | `tekton-dashboard-url` | The URL of the Tekton Hub dashboard. {{ pac }} uses this URL to generate a `PipelineRun` URL on the Tekton Hub dashboard. | NA |
-| `bitbucket-cloud-check-source-ip` | Indicates whether to secure the service requests by querying IP ranges for a public Bitbucket. Changing the parameter’s default value might result into a security issue. | `enabled` |
+| `bitbucket-cloud-check-source-ip` | Indicates whether to secure the service requests by querying IP ranges for a public Bitbucket. Changing the parameter's default value might result into a security issue. | `enabled` |
 | `bitbucket-cloud-additional-source-ip` | Indicates whether to provide an additional set of IP ranges or networks, which are separated by commas. | NA |
 | `max-keep-run-upper-limit` | A maximum limit for the `max-keep-run` value for a pipeline run. | NA |
 | `default-max-keep-runs` | A default limit for the `max-keep-run` value for a pipeline run. If defined, the value is applied to all pipeline runs that do not have a `max-keep-run` annotation. | NA |

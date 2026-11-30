@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "CONCEPT" %}
 # vSphere storage policy {id="persistent-storage-csi-vsphere-stor-policy_{{ context }}"}
 
-The vSphere CSI Driver Operator storage class uses vSphere’s storage policy. {{ product_title }} automatically creates a storage policy that targets datastore configured in cloud configuration. {._abstract}
+The vSphere CSI Driver Operator storage class uses vSphere's storage policy. {{ product_title }} automatically creates a storage policy that targets datastore configured in cloud configuration. {._abstract}
 
 ```yaml
 kind: StorageClass

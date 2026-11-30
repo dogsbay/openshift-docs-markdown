@@ -7,7 +7,7 @@ You can upload an operating system image by using the `virtctl` command-line too
 
 *   You must have an `ISO`, `IMG`, or `QCOW2` operating system image file.
 *   For best performance, compress the image file by using the [virt-sparsify](https://libguestfs.org/virt-sparsify.1.html) tool or the `xz` or `gzip` utilities.
-*   The client machine must be configured to trust the {{ product_title }} router’s
+*   The client machine must be configured to trust the {{ product_title }} router's
 certificate.
 *   You have installed the `virtctl` CLI.
 *   You have installed the {{ oc_first }}.

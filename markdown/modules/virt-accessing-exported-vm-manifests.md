@@ -69,7 +69,7 @@ You can retrieve the `VirtualMachine` manifest from the export server after you 
       phase: Ready
       serviceName: virt-export-example-export
     ```
-    *   `status.links.external.manifests.url` where the `type` is `all` contains the `VirtualMachine` manifest, `DataVolume` manifest, if present, and a `ConfigMap` manifest that contains the public certificate for the external URL’s ingress or route.
+    *   `status.links.external.manifests.url` where the `type` is `all` contains the `VirtualMachine` manifest, `DataVolume` manifest, if present, and a `ConfigMap` manifest that contains the public certificate for the external URL's ingress or route.
     *   `status.links.external.manifests.url` where the `type` is `auth-header-secret` contains a secret containing a header that is compatible with Containerized Data Importer (CDI). The header contains a text version of the export token.
 1.  Log in to the target cluster.
 1.  Get the `Secret` manifest by running the following command:

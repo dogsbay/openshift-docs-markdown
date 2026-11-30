@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "CONCEPT" %}
 # Understanding the OSToy UI {id="cloud-experts-deploying-application-lab-understanding-ostoy-ui_{{ context }}"}
 
-The following diagram explains the various parts of the OSToy application’s UI. {._abstract}
+The following diagram explains the various parts of the OSToy application's UI. {._abstract}
 
 ![Preview of the OSToy homepage](/images/ostoy-homepage.png)
 

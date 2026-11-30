@@ -13,7 +13,7 @@ If your service mesh application is constructed with a complex array of microser
 
 If you have a project, add your project to the [`ServiceMeshMemberRoll` resource](/service_mesh/v2x/ossm-create-mesh#ossm-member-roll-create_ossm-create-mesh).
 
-If you don’t have a project, install the [Bookinfo sample application](/service_mesh/v2x/ossm-create-mesh#ossm-tutorial-bookinfo-overview_ossm-create-mesh) and add it to the `ServiceMeshMemberRoll` resource. The sample application helps illustrate security concepts.
+If you don't have a project, install the [Bookinfo sample application](/service_mesh/v2x/ossm-create-mesh#ossm-tutorial-bookinfo-overview_ossm-create-mesh) and add it to the `ServiceMeshMemberRoll` resource. The sample application helps illustrate security concepts.
 
 {% leveloffset +1 %}{% include "./modules/ossm-security-mtls.md" %}{% endleveloffset %}
 

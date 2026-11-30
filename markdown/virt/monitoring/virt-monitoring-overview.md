@@ -13,7 +13,7 @@ You can monitor the health of your cluster and VMs with the following tools:
 
 
 Monitoring {{ VirtProductName }} VM health status
-:   View the overall health of your {{ VirtProductName }} environment in the web console by navigating to the **Home** → **Overview** page in the {{ product_title }} web console. The **Status** card displays the overall health of {{ VirtProductName }} based on the alerts and conditions.
+:   View the overall health of your {{ VirtProductName }} environment in the web console by navigating to the **Home** -> **Overview** page in the {{ product_title }} web console. The **Status** card displays the overall health of {{ VirtProductName }} based on the alerts and conditions.
 
 {% if not (openshift_rosa or openshift_dedicated or openshift_rosa_hcp) %}
 

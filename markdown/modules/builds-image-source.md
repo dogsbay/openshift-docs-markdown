@@ -58,5 +58,5 @@ This feature is not supported for builds using the custom strategy.
 
 When using an input image from a mirrored registry, if you get a `build error: failed to pull image` message, you can resolve the error by using either of the following methods:
 
-*   Create an input secret that contains the authentication credentials for the builder image’s repository and all known mirrors. In this case, create a pull secret for credentials to the image registry and its mirrors.
+*   Create an input secret that contains the authentication credentials for the builder image's repository and all known mirrors. In this case, create a pull secret for credentials to the image registry and its mirrors.
 *   Use the input secret as the pull secret on the `BuildConfig` object.

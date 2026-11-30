@@ -28,7 +28,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec describes the desired state of this AlertRelabelConfig object. |
 | `status` | `object` | status describes the current state of this AlertRelabelConfig object. |
 
@@ -50,7 +50,7 @@ Required
 | `configs` | `array` | configs is a list of sequentially evaluated alert relabel configs. |
 | `configs[]` | `object` | RelabelConfig allows dynamic rewriting of label sets for alerts. See Prometheus documentation: - https://prometheus.io/docs/prometheus/latest/configuration/configuration/#alert_relabel_configs - https://prometheus.io/docs/prometheus/latest/configuration/configuration/#relabel_config |
 
-### .spec.configs {id="_specconfigs"}
+### .spec.configs {id="_spec_configs"}
 
 Description
 :   configs is a list of sequentially evaluated alert relabel configs.
@@ -59,7 +59,7 @@ Description
 Type
 :     `array`
 
-### .spec.configs[] {id="_specconfigs"}
+### .spec.configs[] {id="_spec_configs_2"}
 
 Description
 :   RelabelConfig allows dynamic rewriting of label sets for alerts.
@@ -95,7 +95,7 @@ Type
 | `conditions` | `array` | conditions contains details on the state of the AlertRelabelConfig, may be empty. |
 | `conditions[]` | `object` | Condition contains details for one aspect of the current state of this API Resource. |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   conditions contains details on the state of the AlertRelabelConfig, may be
@@ -105,7 +105,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   Condition contains details for one aspect of the current state of this API Resource.
@@ -127,7 +127,7 @@ Required
 | `lastTransitionTime` | `string` | lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable. |
 | `message` | `string` | message is a human readable message indicating details about the transition. This may be an empty string. |
 | `observedGeneration` | `integer` | observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. |
-| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition’s last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
+| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
@@ -151,7 +151,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified AlertRelabelConfig
     *   `PUT`: replace status of the specified AlertRelabelConfig
 
-### /apis/monitoring.openshift.io/v1/alertrelabelconfigs {id="_apismonitoringopenshiftiov1alertrelabelconfigs"}
+### /apis/monitoring.openshift.io/v1/alertrelabelconfigs {id="_apismonitoring_openshift_iov1alertrelabelconfigs"}
 
 
 HTTP method
@@ -168,7 +168,7 @@ Description
 | 200 - OK | [`AlertRelabelConfigList`](/rest_api/objects/index#io-openshift-monitoring-v1-AlertRelabelConfigList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/monitoring.openshift.io/v1/namespaces/{{ namespace }}/alertrelabelconfigs {id="_apismonitoringopenshiftiov1namespaces_namespace_alertrelabelconfigs"}
+### /apis/monitoring.openshift.io/v1/namespaces/{{ namespace }}/alertrelabelconfigs {asciidoc-title="/apis/monitoring.openshift.io/v1/namespaces/{{ namespace }}/alertrelabelconfigs"}
 
 
 HTTP method
@@ -230,7 +230,7 @@ Description
 | 202 - Accepted | [`AlertRelabelConfig`](/rest_api/monitoring_apis/alertrelabelconfig-monitoring-openshift-io-v1#alertrelabelconfig-monitoring-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/monitoring.openshift.io/v1/namespaces/{{ namespace }}/alertrelabelconfigs/{{ name }} {id="_apismonitoringopenshiftiov1namespaces_namespace_alertrelabelconfigs_name"}
+### /apis/monitoring.openshift.io/v1/namespaces/{{ namespace }}/alertrelabelconfigs/{{ name }} {asciidoc-title="/apis/monitoring.openshift.io/v1/namespaces/{{ namespace }}/alertrelabelconfigs/{{ name }}"}
 
 **Global path parameters**
 
@@ -326,7 +326,7 @@ Description
 | 201 - Created | [`AlertRelabelConfig`](/rest_api/monitoring_apis/alertrelabelconfig-monitoring-openshift-io-v1#alertrelabelconfig-monitoring-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/monitoring.openshift.io/v1/namespaces/{{ namespace }}/alertrelabelconfigs/{{ name }}/status {id="_apismonitoringopenshiftiov1namespaces_namespace_alertrelabelconfigs_name_status"}
+### /apis/monitoring.openshift.io/v1/namespaces/{{ namespace }}/alertrelabelconfigs/{{ name }}/status {asciidoc-title="/apis/monitoring.openshift.io/v1/namespaces/{{ namespace }}/alertrelabelconfigs/{{ name }}/status"}
 
 **Global path parameters**
 

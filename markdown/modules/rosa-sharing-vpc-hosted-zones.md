@@ -26,14 +26,14 @@ After the **Cluster Creator** provides the DNS domain and the IAM roles, create 
 
 *   You have the full domain name from the **Cluster Creator**.
 {%- if openshift_rosa_hcp %}
-*   You have the _Ingress Operator Cloud Credentials_ role’s Amazon Resource Name (ARN) from the **Cluster Creator**.
+*   You have the _Ingress Operator Cloud Credentials_ role's Amazon Resource Name (ARN) from the **Cluster Creator**.
 {%- endif %}
 {%- if openshift_rosa %}
-*   You have the _Ingress Operator Cloud Credentials_ role’s ARN from the **Cluster Creator**.
+*   You have the _Ingress Operator Cloud Credentials_ role's ARN from the **Cluster Creator**.
 {%- endif %}
-*   You have the _Installer_ role’s ARN from the **Cluster Creator**.
+*   You have the _Installer_ role's ARN from the **Cluster Creator**.
 {%- if openshift_rosa_hcp %}
-*   You have the _Control plane Operator Cloud Credentials_ role’s ARN from the **Cluster Creator**.
+*   You have the _Control plane Operator Cloud Credentials_ role's ARN from the **Cluster Creator**.
 
 {% include "./snippets/rosa-long-cluster-name.md" %}
 {%- endif %}
@@ -41,7 +41,7 @@ After the **Cluster Creator** provides the DNS domain and the IAM roles, create 
 **Procedure**
 
 {% if openshift_rosa_hcp %}
-1.  In the [Resource Access Manager of the AWS console](https://aws.amazon.com/ram/), create a resource share that shares the previously created VPC’s public and private subnets with the **Cluster Creator’s** AWS account ID.
+1.  In the [Resource Access Manager of the AWS console](https://aws.amazon.com/ram/), create a resource share that shares the previously created VPC's public and private subnets with the **Cluster Creator's** AWS account ID.
 1.  Update the `Route 53 role` and add the _Installer_ and _Ingress Operator Cloud Credentials_ roles to the principal section of the trust policy.
     ```terminal
     {
@@ -81,13 +81,13 @@ After the **Cluster Creator** provides the DNS domain and the IAM roles, create 
       ]
     }
     ```
-1.  Create a private hosted zone in the [Route 53 section of the AWS console](https://us-east-1.console.aws.amazon.com/route53/v2/). In the hosted zone configuration, the domain name is `rosa.<cluster-name>.<base-domain>`. The private hosted zone must be associated with the network owner’s VPC.
-1.  Create a local hosted zone in the [Route 53 section of the AWS console](https://us-east-1.console.aws.amazon.com/route53/v2/). In the hosted zone configuration, the domain name is `<cluster-name>.hypershift.local`. The local hosted zone must be associated with the network owner’s VPC.
-1.  After the hosted zones are created and associated with the network owner’s VPC, provide the following to the **Cluster Creator** to continue configuration:
+1.  Create a private hosted zone in the [Route 53 section of the AWS console](https://us-east-1.console.aws.amazon.com/route53/v2/). In the hosted zone configuration, the domain name is `rosa.<cluster-name>.<base-domain>`. The private hosted zone must be associated with the network owner's VPC.
+1.  Create a local hosted zone in the [Route 53 section of the AWS console](https://us-east-1.console.aws.amazon.com/route53/v2/). In the hosted zone configuration, the domain name is `<cluster-name>.hypershift.local`. The local hosted zone must be associated with the network owner's VPC.
+1.  After the hosted zones are created and associated with the network owner's VPC, provide the following to the **Cluster Creator** to continue configuration:
     *   Hosted zone IDs
 {% endif %}
 {% if openshift_rosa %}
-1.  In the [Resource Access Manager of the AWS console](https://console.aws.amazon.com/ram/), create a resource share that shares the previously created public and private subnets with the **Cluster Creator’s** AWS account ID.
+1.  In the [Resource Access Manager of the AWS console](https://console.aws.amazon.com/ram/), create a resource share that shares the previously created public and private subnets with the **Cluster Creator's** AWS account ID.
 1.  Update the VPC sharing IAM role and add the _Installer_ and _Ingress Operator Cloud Credentials_ roles to the principal section of the trust policy.
     ```terminal
     {

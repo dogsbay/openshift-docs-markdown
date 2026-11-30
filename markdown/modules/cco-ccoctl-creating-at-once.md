@@ -74,7 +74,7 @@ Otherwise, you can create the AWS resources individually. For more information, 
 
 {% endif %}
 {% if google_cloud_platform %}
-# Creating {{ gcp_short }} resources with the Cloud Credential Operator utility {id="_creating_gcp_short_resources_with_the_cloud_credential_operator_utility"}
+# Creating {{ gcp_short }} resources with the Cloud Credential Operator utility {asciidoc-title="Creating {{ gcp_short }} resources with the Cloud Credential Operator utility"}
 
 You can use the `ccoctl gcp create-all` command to automate the creation of {{ gcp_short }} resources.
 {% endif %}
@@ -250,7 +250,7 @@ You must have:
     :   Specifies the directory containing the files for the component `CredentialsRequest` objects.
 
     `<azure_dns_zone_resource_group_name>`
-    :   Specifies the name of the resource group containing the cluster’s base domain Azure DNS zone.
+    :   Specifies the name of the resource group containing the cluster's base domain Azure DNS zone.
 
     `<azure_tenant_id>`
     :   Specifies the Azure tenant ID to use.

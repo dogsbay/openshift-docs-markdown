@@ -91,7 +91,7 @@ RDMA over Converged Ethernet (RoCE) is the only supported mode when using RDMA o
     
     :::
 
-    An optional library, app-netutil, provides several API methods for gathering network information about a container’s parent pod.
+    An optional library, app-netutil, provides several API methods for gathering network information about a container's parent pod.
 
 1.  Create the `SriovNetworkNodePolicy` object by running the following command:
     ```terminal

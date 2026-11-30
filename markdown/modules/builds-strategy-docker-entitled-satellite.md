@@ -20,5 +20,5 @@ Docker strategy builds can use Red Hat Satellite repositories to install subscri
     RUN ln -s /run/secrets/rhsm /etc/rhsm-host (3)
     ```
     1.  You must include the command to remove the `/etc/rhsm-host` directory and all its contents in your Dockerfile before executing any `yum` or `dnf` commands.
-    1.  Contact your Satellite system administrator to find the correct repositories for the build’s installed packages.
+    1.  Contact your Satellite system administrator to find the correct repositories for the build's installed packages.
     1.  You must restore the `/etc/rhsm-host` symbolic link to keep your image compatible with other Red Hat container images.

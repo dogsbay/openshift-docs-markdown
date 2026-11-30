@@ -5,7 +5,7 @@ If you did not specify additional allowed principals when you created your clust
 
 **Procedure**
 
-*   Run the following command to edit your cluster and add an additional principal who can access this cluster’s endpoint:
+*   Run the following command to edit your cluster and add an additional principal who can access this cluster's endpoint:
     ```terminal
     $ rosa edit cluster -c <cluster_name> --additional-allowed-principals <arn_string>
     ```

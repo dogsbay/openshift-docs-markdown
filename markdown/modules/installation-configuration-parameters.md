@@ -71,7 +71,7 @@ The following tables specify the required, network, and optional installation co
 {% endif %}
 
 {% if agent %}
-# Available installation configuration parameters {id="_available_installation_configuration_parameters"}
+# Available installation configuration parameters {id="_available_installation_configuration_parameters_2"}
 
 To customize your cluster installation, you can use configuration parameters in the `install-config.yaml` file. {._abstract}
 

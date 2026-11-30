@@ -25,7 +25,7 @@ To adapt the Kernel Module Management (KMM) Operator to your {{ product_title }}
 
     :::note
 
-    If you want to configure `KMM Hub`, create the `ConfigMap` using the name `kmm-operator-hub-manager-config` in the KMM Hub controller’s namespace.
+    If you want to configure `KMM Hub`, create the `ConfigMap` using the name `kmm-operator-hub-manager-config` in the KMM Hub controller's namespace.
     
     :::
 

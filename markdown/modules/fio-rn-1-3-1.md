@@ -9,7 +9,7 @@ The following Red Hat Bug Fix Advisory (RHBA) is available for the OpenShift Fil
 
 ## New features and enhancements {id="file-integrity-operator-1-3-1-new-features-and-enhancements_{{ context }}"}
 
-*   FIO now includes kubelet certificates as default files, excluding them from issuing warnings when they’re managed by {{ product_title }}. ([**OCPBUGS-14348**](https://issues.redhat.com/browse/OCPBUGS-14348))
+*   FIO now includes kubelet certificates as default files, excluding them from issuing warnings when they're managed by {{ product_title }}. ([**OCPBUGS-14348**](https://issues.redhat.com/browse/OCPBUGS-14348))
 *   FIO now correctly directs email to the address for Red Hat Technical Support. ([**OCPBUGS-5023**](https://issues.redhat.com/browse/OCPBUGS-5023))
 
 ## Bug fixes {id="file-integrity-operator-1-3-1-bug-fixes_{{ context }}"}

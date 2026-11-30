@@ -5,15 +5,15 @@ To distribute compute machines across Nutanix failure domains by replacing a com
 
 **Prerequisites**
 
-*   You have configured the failure domains in the cluster’s Infrastructure custom resource (CR).
+*   You have configured the failure domains in the cluster's Infrastructure custom resource (CR).
 
 **Procedure**
 
-1.  Run the following command to view the cluster’s Infrastructure CR.
+1.  Run the following command to view the cluster's Infrastructure CR.
     ```terminal
     $ oc describe infrastructures.config.openshift.io cluster
     ```
-1.  For each failure domain (`platformSpec.nutanix.failureDomains`), note the cluster’s UUID, name, and subnet object UUID. These values are required to add a failure domain to a compute machine set.
+1.  For each failure domain (`platformSpec.nutanix.failureDomains`), note the cluster's UUID, name, and subnet object UUID. These values are required to add a failure domain to a compute machine set.
 1.  List the compute machine sets in your cluster by running the following command:
     ```terminal
     $ oc get machinesets -n openshift-machine-api
@@ -91,7 +91,7 @@ To distribute compute machines across Nutanix failure domains by replacing a com
 
     :::note
 
-    Be sure that the values you specify for the `cluster` and `subnets` fields match the values that were configured in the `failureDomains` stanza in the cluster’s Infrastructure CR.
+    Be sure that the values you specify for the `cluster` and `subnets` fields match the values that were configured in the `failureDomains` stanza in the cluster's Infrastructure CR.
     
     :::
 

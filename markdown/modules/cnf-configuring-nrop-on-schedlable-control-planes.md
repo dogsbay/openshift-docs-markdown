@@ -43,7 +43,7 @@ To run workloads on control plane nodes, configure the NUMA Resources Operator (
     
     :::
 
-    1.  For a compact cluster, the compact cluster’s master nodes are also the schedulable nodes, so specify only the master pool. Create the following `nodeGroups` configuration in the `NUMAResourcesOperator` CR:
+    1.  For a compact cluster, the compact cluster's master nodes are also the schedulable nodes, so specify only the master pool. Create the following `nodeGroups` configuration in the `NUMAResourcesOperator` CR:
         ```yaml
         apiVersion: nodetopology.openshift.io/v1
         kind: NUMAResourcesOperator
@@ -80,7 +80,7 @@ To run workloads on control plane nodes, configure the NUMA Resources Operator (
         
         :::
 
-    1.  After you update the `nodeGroups` field in the `NUMAResourcesOperator` CR to reflect your cluster’s configuration, apply the changes by running the following command:
+    1.  After you update the `nodeGroups` field in the `NUMAResourcesOperator` CR to reflect your cluster's configuration, apply the changes by running the following command:
         ```terminal
         $ oc apply -f <filename>.yaml
         ```

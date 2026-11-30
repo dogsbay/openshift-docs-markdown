@@ -15,7 +15,7 @@ Support for the {{ es_op }} is deprecated.
 
 Istio will remove support for first-party JSON Web Tokens (JWTs). Istio will still support third-Party JWTs.
 
-## Deprecated and removed features in {{ SMProductName }} 2.4 {id="_deprecated_and_removed_features_in_smproductname_24"}
+## Deprecated and removed features in {{ SMProductName }} 2.4 {asciidoc-title="Deprecated and removed features in {{ SMProductName }} 2.4"}
 
 The v2.1 `ServiceMeshControlPlane` resource is no longer supported. Customers should upgrade their mesh deployments to use a later version of the `ServiceMeshControlPlane` resource.
 
@@ -34,7 +34,7 @@ Support for the following cipher suites, which were deprecated in {{ SMProductNa
 *   AES256-GCM-SHA384
 *   AES256-SHA
 
-## Deprecated and removed features in {{ SMProductName }} 2.3 {id="_deprecated_and_removed_features_in_smproductname_23"}
+## Deprecated and removed features in {{ SMProductName }} 2.3 {asciidoc-title="Deprecated and removed features in {{ SMProductName }} 2.3"}
 
 Support for the following cipher suites has been deprecated. In a future release, they will be removed from the default list of ciphers used in TLS negotiations on both the client and server sides.
 
@@ -49,21 +49,21 @@ Support for the following cipher suites has been deprecated. In a future release
 
 The `ServiceMeshExtension` API, which was deprecated in {{ SMProductName }} version 2.2, was removed in {{ SMProductName }} version 2.3. If you are using the `ServiceMeshExtension` API, you must migrate to the `WasmPlugin` API to continue using your WebAssembly extensions.
 
-## Deprecated features in {{ SMProductName }} 2.2 {id="_deprecated_features_in_smproductname_22"}
+## Deprecated features in {{ SMProductName }} 2.2 {asciidoc-title="Deprecated features in {{ SMProductName }} 2.2"}
 
 The `ServiceMeshExtension` API is deprecated as of release 2.2 and will be removed in a future release.  While `ServiceMeshExtension` API is still supported in release 2.2, customers should start moving to the new `WasmPlugin` API.
 
-## Removed features in {{ SMProductName }} 2.2 {id="_removed_features_in_smproductname_22"}
+## Removed features in {{ SMProductName }} 2.2 {asciidoc-title="Removed features in {{ SMProductName }} 2.2"}
 
 This release marks the end of support for {{ SMProductShortName }} control planes based on Service Mesh 1.1 for all platforms.
 
-## Removed features in {{ SMProductName }} 2.1 {id="_removed_features_in_smproductname_21"}
+## Removed features in {{ SMProductName }} 2.1 {asciidoc-title="Removed features in {{ SMProductName }} 2.1"}
 
 In Service Mesh 2.1, the Mixer component is removed. Bug fixes and support is provided through the end of the Service Mesh 2.0 life cycle.
 
 Upgrading from a Service Mesh 2.0.x release to 2.1 will not proceed if Mixer plugins are enabled. Mixer plugins must be ported to WebAssembly Extensions.
 
-## Deprecated features in {{ SMProductName }} 2.0 {id="_deprecated_features_in_smproductname_20"}
+## Deprecated features in {{ SMProductName }} 2.0 {asciidoc-title="Deprecated features in {{ SMProductName }} 2.0"}
 
 The Mixer component was deprecated in release 2.0 and will be removed in release 2.1. While using Mixer for implementing extensions was still supported in release 2.0, extensions should have been migrated to the new [WebAssembly](https://istio.io/latest/blog/2020/wasm-announce/) mechanism.
 

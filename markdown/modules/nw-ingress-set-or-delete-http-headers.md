@@ -54,7 +54,7 @@ The following procedure modifies the Ingress Controller to set the X-Forwarded-C
     :   Specifies the type of action being taken on the header. This field can have the value `Set` or `Delete`.
 
     `spec.httpHeaders.actions.request.action.set.value`
-    :   Specifies a `value` when setting HTTP headers. The value can be a string from a list of available directives for that header, for example `DENY`, or it can be a dynamic value that will be interpreted using HAProxy’s dynamic value syntax. In this case, a dynamic value is added.
+    :   Specifies a `value` when setting HTTP headers. The value can be a string from a list of available directives for that header, for example `DENY`, or it can be a dynamic value that will be interpreted using HAProxy's dynamic value syntax. In this case, a dynamic value is added.
 
     :::note
 

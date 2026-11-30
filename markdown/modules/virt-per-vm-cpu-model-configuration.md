@@ -6,7 +6,7 @@ Set a named CPU model on a single virtual machine (VM) when that VM needs a diff
 The VM CPU model depends on the availability of CPU models within the VM and the cluster.
 
 *   If the VM does not have a defined CPU model, the `defaultCPUModel` is automatically set using the CPU model defined at the cluster-wide level.
-*   If both the VM and the cluster have a defined CPU model, the VM’s CPU model takes precedence.
+*   If both the VM and the cluster have a defined CPU model, the VM's CPU model takes precedence.
 *   If neither the VM nor the cluster have a defined CPU model, the host-model is automatically set using the CPU model defined at the host level.
 
 **Prerequisites**

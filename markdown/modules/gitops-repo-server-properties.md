@@ -10,7 +10,7 @@ The following properties are available for configuring the Repo server component
 | `MountSAToken` | `false` | Whether the `ServiceAccount` token should be mounted to the repo-server pod. |
 | `ServiceAccount` | `""` | The name of the `ServiceAccount` to use with the repo-server pod. |
 | `VerifyTLS` | `false` | Whether to enforce strict TLS checking on all components when communicating with repo server. |
-| `AutoTLS` | `""` | Provider to use for setting up TLS the repo-server’s gRPC TLS certificate (one of: openshift). Currently only available for OpenShift. |
+| `AutoTLS` | `""` | Provider to use for setting up TLS the repo-server's gRPC TLS certificate (one of: openshift). Currently only available for OpenShift. |
 | `Image` | `argoproj/argocd` | The container image for Argo CD Repo server. This overrides the `ARGOCD_REPOSERVER_IMAGE` environment variable. |
 | `Version` | same as `.spec.Version` | The tag to use with the Argo CD Repo server. |
 | `LogLevel` | `info` | The log level used by the Argo CD Repo server. Valid options are debug, info, error, and warn. |

@@ -2,7 +2,7 @@
 
 # Remove stale CSI driver and Machine API permissions from service accounts managed by a WIF configuration {id="wif-remove-stale-csi-driver-machine-api-permissions_{{ context }}"}
 
-You can remove stale permissions from the CSI driver and Machine API service accounts to reduce the scope of permissions to only those required for the cluster’s operation. {._abstract}
+You can remove stale permissions from the CSI driver and Machine API service accounts to reduce the scope of permissions to only those required for the cluster's operation. {._abstract}
 
 The `wif-config` permission set enables Workload Identity Federation (WIF) authentication for {{ product_title }} service accounts to securely interact with {{ gcp_full }} services.
 
@@ -40,7 +40,7 @@ This procedure is applicable to clusters using WIF with versions `4.20`, `4.21`,
     $ /tmp/scripts/apply.sh
     $ /tmp/scripts/prune.sh
     ```
-1.  Remove the CSI driver service account’s redundant project-level `iam.serviceAccountUser` role binding:
+1.  Remove the CSI driver service account's redundant project-level `iam.serviceAccountUser` role binding:
     ```terminal
     $ gcloud projects remove-iam-policy-binding "${PROJECT_ID}" \
       --member="serviceAccount:gcp-pd-csi-driver-op-${WIF_SUFFIX}@${PROJECT_ID}.iam.gserviceaccount.com" \

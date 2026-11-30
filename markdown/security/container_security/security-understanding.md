@@ -7,7 +7,7 @@ title: Understanding container security
 # Understanding container security {id="security-understanding"}
 {%- set context = "security-understanding" %}
 
-You should understand how {{ product_title }} secures containerized workloads across multiple layers host, container orchestration, build, and application to help you meet your organization’s security requirements and compliance standards. {._abstract}
+You should understand how {{ product_title }} secures containerized workloads across multiple layers host, container orchestration, build, and application to help you meet your organization's security requirements and compliance standards. {._abstract}
 
 Securing a containerized application relies on multiple levels of security:
 
@@ -24,7 +24,7 @@ Securing a containerized application relies on multiple levels of security:
 
 Beyond what a platform such as {{ product_title }} offers out of the box, your organization will likely have its own security demands. Some level of compliance verification might be needed before you can even bring {{ product_title }} into your data center.
 
-Likewise, you might need to add your own agents, specialized hardware drivers, or encryption features to {{ product_title }}, before it can meet your organization’s security standards.
+Likewise, you might need to add your own agents, specialized hardware drivers, or encryption features to {{ product_title }}, before it can meet your organization's security standards.
 
 This guide provides a high-level walkthrough of the container security measures available in {{ product_title }}, including solutions for the host layer, the container and orchestration layer, and the build and application layer. It then points you to specific {{ product_title }} documentation to help you achieve those security measures.
 
@@ -38,7 +38,7 @@ This guide contains the following information:
 *   How networking and attached storage are secured in {{ product_title }}.
 *   Containerized solutions for API management and SSO.
 
-The goal of this guide is to understand the incredible security benefits of using {{ product_title }} for your containerized workloads and how the entire Red Hat ecosystem plays a part in making and keeping containers secure. It will also help you understand how you can engage with the {{ product_title }} to achieve your organization’s security goals.
+The goal of this guide is to understand the incredible security benefits of using {{ product_title }} for your containerized workloads and how the entire Red Hat ecosystem plays a part in making and keeping containers secure. It will also help you understand how you can engage with the {{ product_title }} to achieve your organization's security goals.
 
 {% leveloffset +1 %}{% include "./modules/security-understanding-containers.md" %}{% endleveloffset %}
 

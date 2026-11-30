@@ -3,7 +3,7 @@
 
 With file-based catalogs, catalog maintainers can focus on Operator curation and compatibility. {._abstract}
 
-Because Operator authors have already produced Operator-specific catalogs for their Operators, catalog maintainers can build their catalog by rendering each Operator catalog into a subdirectory of the catalog’s root directory.
+Because Operator authors have already produced Operator-specific catalogs for their Operators, catalog maintainers can build their catalog by rendering each Operator catalog into a subdirectory of the catalog's root directory.
 
 There are many possible ways to build a file-based catalog; the following steps outline a simple approach:
 

@@ -14,7 +14,7 @@ You can use the web console to install the {{ support_log_gather }}. {._abstract
 **Procedure**
 
 1.  Log in to the {{ product_title }} web console.
-1.  Navigate to **Ecosystem** → **Software Catalog**.
+1.  Navigate to **Ecosystem** -> **Software Catalog**.
 1.  In the filter box, enter **{{ support_log_gather }}**.
 1.  Select **{{ support_log_gather }}**.
 1.  From **Version** list, select the {{ support_log_gather }} version, and click **Install**.
@@ -30,10 +30,10 @@ You can use the web console to install the {{ support_log_gather }}. {._abstract
 **Verification**
 
 1.  Verify that the Operator is installed successfully:
-    1.  Navigate to **Ecosystem** → **Software Catalog**.
+    1.  Navigate to **Ecosystem** -> **Software Catalog**.
     1.  Verify that **{{ support_log_gather }}** is listed with a **Status** of **Succeeded** in the `must-gather-operator` namespace.
 1.  Verify that {{ support_log_gather }} pods are running:
-    1.  Navigate to **Workloads** → **Pods**
+    1.  Navigate to **Workloads** -> **Pods**
     1.  Verify that the status of the {{ support_log_gather }} pods is **Running**.
 
         You can use the {{ support_log_gather }} only after the pods are up and running.

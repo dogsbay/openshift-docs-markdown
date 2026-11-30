@@ -14,7 +14,7 @@ Description
     Use the ABI to install {{ product_title }} on bare-metal servers without requiring additional servers or VMs for managing the installation, but does not provide ongoing lifecycle management, monitoring or automations.
     The ABI can be run on any system for example, from a laptop to generate an ISO installation image.
     The ISO is used as the installation media for the cluster control plane nodes.
-    You can monitor the progress by using the ABI from any system with network connectivity to the control plane node’s API interfaces.
+    You can monitor the progress by using the ABI from any system with network connectivity to the control plane node's API interfaces.
 
     ABI supports the following:
 

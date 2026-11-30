@@ -6,7 +6,7 @@ Because MCP server for Red Hat OpenShift grants AI agents access to cluster reso
 
 :::important
 
-This feature uses AI technology. Do not include any personal information or other sensitive information in your input. Interactions may be used to improve Red Hat’s products or services. Always review AI-generated content before using it.
+This feature uses AI technology. Do not include any personal information or other sensitive information in your input. Interactions may be used to improve Red Hat's products or services. Always review AI-generated content before using it.
 
 :::
 
@@ -38,7 +38,7 @@ enabled = false
 
 ## Required verification workflow: Human in the loop (HITL) enforcement {id="ai-app-mcp-server-ai-safety-hitl_{{ context }}"}
 
-*   It is recommended that you assess the AI agent’s proposed action in the MCP client.
+*   It is recommended that you assess the AI agent's proposed action in the MCP client.
 *   You should manually check suggested resource versions (for example, ensure the model is not suggesting deprecated APIs).
 *   It is recommended that you use a human approval mechanism in the AI client interface for "write" actions.
 
@@ -85,7 +85,7 @@ In an emergency, you can use any of the following possible actions to revoke acc
     ```
 *   **RBAC revocation**:
 
-    Remove the user’s rolebinding or clusterrolebinding. For more information, see "Install MCP server for Red Hat OpenShift".
+    Remove the user's rolebinding or clusterrolebinding. For more information, see "Install MCP server for Red Hat OpenShift".
 *   **Remove access through the MCP gateway**
 
     To remove access through the gateway, you can delete the MCPServerRegistration CR by running the following command:

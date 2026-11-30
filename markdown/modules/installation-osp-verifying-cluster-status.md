@@ -1,11 +1,11 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Verifying cluster status {id="installation-osp-verifying-cluster-status_{{ context }}"}
 
-You can verify your {{ product_title }} cluster’s status during or after installation. {._abstract}
+You can verify your {{ product_title }} cluster's status during or after installation. {._abstract}
 
 **Procedure**
 
-1.  In the cluster environment, export the administrator’s kubeconfig file by entering the following command:
+1.  In the cluster environment, export the administrator's kubeconfig file by entering the following command:
     ```terminal
     $ export KUBECONFIG=<installation_directory>/auth/kubeconfig
     ```

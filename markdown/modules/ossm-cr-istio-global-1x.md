@@ -46,7 +46,7 @@ These parameters are specific to the proxy subset of global parameters.
 
 | Type | Parameter | Description | Values | Default value |
 | --- | --- | --- | --- | --- |
-| `requests` | `cpu` | The amount of CPU resources requested for Envoy proxy. | CPU resources, specified in cores or millicores (for example, 200m, 0.5, 1) based on your environment’s configuration. | `10m` |
-|  | `memory` | The amount of memory requested for Envoy proxy | Available memory in bytes(for example, 200Ki, 50Mi, 5Gi) based on your environment’s configuration. | `128Mi` |
-| Limits | `cpu` | The maximum amount of CPU resources requested for Envoy proxy. | CPU resources, specified in cores or millicores (for example, 200m, 0.5, 1) based on your environment’s configuration. | `2000m` |
-|  | `memory` | The maximum amount of memory Envoy proxy is permitted to use. | Available memory in bytes (for example, 200Ki, 50Mi, 5Gi) based on your environment’s configuration. | `1024Mi` |
+| `requests` | `cpu` | The amount of CPU resources requested for Envoy proxy. | CPU resources, specified in cores or millicores (for example, 200m, 0.5, 1) based on your environment's configuration. | `10m` |
+|  | `memory` | The amount of memory requested for Envoy proxy | Available memory in bytes(for example, 200Ki, 50Mi, 5Gi) based on your environment's configuration. | `128Mi` |
+| Limits | `cpu` | The maximum amount of CPU resources requested for Envoy proxy. | CPU resources, specified in cores or millicores (for example, 200m, 0.5, 1) based on your environment's configuration. | `2000m` |
+|  | `memory` | The maximum amount of memory Envoy proxy is permitted to use. | Available memory in bytes (for example, 200Ki, 50Mi, 5Gi) based on your environment's configuration. | `1024Mi` |

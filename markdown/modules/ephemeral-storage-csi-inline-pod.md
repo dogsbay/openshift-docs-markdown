@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Embedding a CSI inline ephemeral volume in the pod specification {id="ephemeral-storage-csi-inline-pod_{{ context }}"}
 
-To provision temporary storage that automatically follows your pod’s lifecycle, embed a Container Storage Interface (CSI) inline ephemeral volume in the pod specification so the CSI driver manages volume creation and cleanup as pods start/stop. {._abstract}
+To provision temporary storage that automatically follows your pod's lifecycle, embed a Container Storage Interface (CSI) inline ephemeral volume in the pod specification so the CSI driver manages volume creation and cleanup as pods start/stop. {._abstract}
 
 **Procedure**
 

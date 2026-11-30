@@ -19,7 +19,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta meta/v1`](/rest_api/objects/index#objectmeta-meta-v1) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta meta/v1`](/rest_api/objects/index#objectmeta-meta-v1) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | PodSpec is a description of a pod. |
 | `status` | `object` | PodStatus represents information about the status of a pod. Status may trail the actual state of a system, especially if the node that hosts the pod cannot contact the control plane. |
 
@@ -41,26 +41,26 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `activeDeadlineSeconds` | `integer` | Optional duration in seconds the pod may be active on the node relative to StartTime before the system will actively try to mark it failed and kill associated containers. Value must be a positive integer. |
-| `affinity` | [`Affinity core/v1`](/rest_api/objects/index#affinity-core-v1) | If specified, the pod’s scheduling constraints |
+| `affinity` | [`Affinity core/v1`](/rest_api/objects/index#affinity-core-v1) | If specified, the pod's scheduling constraints |
 | `automountServiceAccountToken` | `boolean` | AutomountServiceAccountToken indicates whether a service account token should be automatically mounted. |
 | `containers` | [`array (Container core/v1)`](/rest_api/objects/index#container-core-v1) | List of containers belonging to the pod. Containers cannot currently be added or removed. There must be at least one container in a Pod. Cannot be updated. |
 | `dnsConfig` | [`PodDNSConfig core/v1`](/rest_api/objects/index#poddnsconfig-core-v1) | Specifies the DNS parameters of a pod. Parameters specified here will be merged to the generated DNS configuration based on DNSPolicy. |
 | `dnsPolicy` | `string` | Set DNS policy for the pod. Defaults to "ClusterFirst". Valid values are 'ClusterFirstWithHostNet', 'ClusterFirst', 'Default' or 'None'. DNS parameters given in DNSConfig will be merged with the policy selected with DNSPolicy. To have DNS options set along with hostNetwork, you have to specify DNS policy explicitly to 'ClusterFirstWithHostNet'. |
-| `enableServiceLinks` | `boolean` | EnableServiceLinks indicates whether information about services should be injected into pod’s environment variables, matching the syntax of Docker links. Optional: Defaults to true. |
-| `ephemeralContainers` | [`array (EphemeralContainer core/v1)`](/rest_api/objects/index#ephemeralcontainer-core-v1) | List of ephemeral containers run in this pod. Ephemeral containers may be run in an existing pod to perform user-initiated actions such as debugging. This list cannot be specified when creating a pod, and it cannot be modified by updating the pod spec. In order to add an ephemeral container to an existing pod, use the pod’s ephemeralcontainers subresource. This field is alpha-level and is only honored by servers that enable the EphemeralContainers feature. |
-| `hostAliases` | [`array (HostAlias core/v1)`](/rest_api/objects/index#hostalias-core-v1) | HostAliases is an optional list of hosts and IPs that will be injected into the pod’s hosts file if specified. This is only valid for non-hostNetwork pods. |
-| `hostIPC` | `boolean` | Use the host’s ipc namespace. Optional: Default to false. |
-| `hostNetwork` | `boolean` | Host networking requested for this pod. Use the host’s network namespace. If this option is set, the ports that will be used must be specified. Default to false. |
-| `hostPID` | `boolean` | Use the host’s pid namespace. Optional: Default to false. |
-| `hostname` | `string` | Specifies the hostname of the Pod If not specified, the pod’s hostname will be set to a system-defined value. |
+| `enableServiceLinks` | `boolean` | EnableServiceLinks indicates whether information about services should be injected into pod's environment variables, matching the syntax of Docker links. Optional: Defaults to true. |
+| `ephemeralContainers` | [`array (EphemeralContainer core/v1)`](/rest_api/objects/index#ephemeralcontainer-core-v1) | List of ephemeral containers run in this pod. Ephemeral containers may be run in an existing pod to perform user-initiated actions such as debugging. This list cannot be specified when creating a pod, and it cannot be modified by updating the pod spec. In order to add an ephemeral container to an existing pod, use the pod's ephemeralcontainers subresource. This field is alpha-level and is only honored by servers that enable the EphemeralContainers feature. |
+| `hostAliases` | [`array (HostAlias core/v1)`](/rest_api/objects/index#hostalias-core-v1) | HostAliases is an optional list of hosts and IPs that will be injected into the pod's hosts file if specified. This is only valid for non-hostNetwork pods. |
+| `hostIPC` | `boolean` | Use the host's ipc namespace. Optional: Default to false. |
+| `hostNetwork` | `boolean` | Host networking requested for this pod. Use the host's network namespace. If this option is set, the ports that will be used must be specified. Default to false. |
+| `hostPID` | `boolean` | Use the host's pid namespace. Optional: Default to false. |
+| `hostname` | `string` | Specifies the hostname of the Pod If not specified, the pod's hostname will be set to a system-defined value. |
 | `imagePullSecrets` | [`array (LocalObjectReference core/v1)`](/rest_api/objects/index#localobjectreference-core-v1) | ImagePullSecrets is an optional list of references to secrets in the same namespace to use for pulling any of the images used by this PodSpec. If specified, these secrets will be passed to individual puller implementations for them to use. For example, in the case of docker, only DockerConfig type secrets are honored. More info: https://kubernetes.io/docs/concepts/containers/images#specifying-imagepullsecrets-on-a-pod |
 | `initContainers` | [`array (Container core/v1)`](/rest_api/objects/index#container-core-v1) | List of initialization containers belonging to the pod. Init containers are executed in order prior to containers being started. If any init container fails, the pod is considered to have failed and is handled according to its restartPolicy. The name for an init container or normal container must be unique among all containers. Init containers may not have Lifecycle actions, Readiness probes, Liveness probes, or Startup probes. The resourceRequirements of an init container are taken into account during scheduling by finding the highest request/limit for each resource type, and then using the max of of that value or the sum of the normal containers. Limits are applied to init containers in a similar fashion. Init containers cannot currently be added or removed. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/ |
 | `nodeName` | `string` | NodeName is a request to schedule this pod onto a specific node. If it is non-empty, the scheduler simply schedules this pod onto that node, assuming that it fits resource requirements. |
-| `nodeSelector` | `object (string)` | NodeSelector is a selector which must be true for the pod to fit on a node. Selector which must match a node’s labels for the pod to be scheduled on that node. More info: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/ |
+| `nodeSelector` | `object (string)` | NodeSelector is a selector which must be true for the pod to fit on a node. Selector which must match a node's labels for the pod to be scheduled on that node. More info: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/ |
 | `overhead` | [`object (Quantity api/none)`](/rest_api/objects/index#quantity-api-none) | Overhead represents the resource overhead associated with running a pod for a given RuntimeClass. This field will be autopopulated at admission time by the RuntimeClass admission controller. If the RuntimeClass admission controller is enabled, overhead must not be set in Pod create requests. The RuntimeClass admission controller will reject Pod create requests which have the overhead already set. If RuntimeClass is configured and selected in the PodSpec, Overhead will be set to the value defined in the corresponding RuntimeClass, otherwise it will remain unset and treated as zero. More info: https://git.k8s.io/enhancements/keps/sig-node/688-pod-overhead/README.md This field is beta-level as of Kubernetes v1.18, and is only honored by servers that enable the PodOverhead feature. |
 | `preemptionPolicy` | `string` | PreemptionPolicy is the Policy for preempting pods with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. This field is beta-level, gated by the NonPreemptingPriority feature-gate. |
 | `priority` | `integer` | The priority value. Various system components use this field to find the priority of the pod. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. |
-| `priorityClassName` | `string` | If specified, indicates the pod’s priority. "system-node-critical" and "system-cluster-critical" are two special keywords which indicate the highest priorities with the former being the highest priority. Any other name must be defined by creating a PriorityClass object with that name. If not specified, the pod priority will be default or zero if there is no default. |
+| `priorityClassName` | `string` | If specified, indicates the pod's priority. "system-node-critical" and "system-cluster-critical" are two special keywords which indicate the highest priorities with the former being the highest priority. Any other name must be defined by creating a PriorityClass object with that name. If not specified, the pod priority will be default or zero if there is no default. |
 | `readinessGates` | [`array (PodReadinessGate core/v1)`](/rest_api/objects/index#podreadinessgate-core-v1) | If specified, all readiness gates will be evaluated for pod readiness. A pod is ready when all its containers are ready AND all conditions specified in the readiness gates have status equal to "True" More info: https://git.k8s.io/enhancements/keps/sig-network/580-pod-readiness-gates |
 | `restartPolicy` | `string` | Restart policy for all containers within the pod. One of Always, OnFailure, Never. Default to Always. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#restart-policy |
 | `runtimeClassName` | `string` | RuntimeClassName refers to a RuntimeClass object in the node.k8s.io group, which should be used to run this pod.  If no RuntimeClass resource matches the named class, the pod will not be run. If unset or empty, the "legacy" RuntimeClass will be used, which is an implicit class with an empty definition that uses the default runtime handler. More info: https://git.k8s.io/enhancements/keps/sig-node/585-runtime-class This is a beta feature as of Kubernetes v1.14. |
@@ -68,11 +68,11 @@ Required
 | `securityContext` | [`PodSecurityContext core/v1`](/rest_api/objects/index#podsecuritycontext-core-v1) | SecurityContext holds pod-level security attributes and common container settings. Optional: Defaults to empty.  See type description for default values of each field. |
 | `serviceAccount` | `string` | DeprecatedServiceAccount is a depreciated alias for ServiceAccountName. Deprecated: Use serviceAccountName instead. |
 | `serviceAccountName` | `string` | ServiceAccountName is the name of the ServiceAccount to use to run this pod. More info: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/ |
-| `setHostnameAsFQDN` | `boolean` | If true the pod’s hostname will be configured as the pod’s FQDN, rather than the leaf name (the default). In Linux containers, this means setting the FQDN in the hostname field of the kernel (the nodename field of struct utsname). In Windows containers, this means setting the registry value of hostname for the registry key HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters to FQDN. If a pod does not have FQDN, this has no effect. Default to false. |
+| `setHostnameAsFQDN` | `boolean` | If true the pod's hostname will be configured as the pod's FQDN, rather than the leaf name (the default). In Linux containers, this means setting the FQDN in the hostname field of the kernel (the nodename field of struct utsname). In Windows containers, this means setting the registry value of hostname for the registry key HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters to FQDN. If a pod does not have FQDN, this has no effect. Default to false. |
 | `shareProcessNamespace` | `boolean` | Share a single process namespace between all of the containers in a pod. When this is set containers will be able to view and signal processes from other containers in the same pod, and the first process in each container will not be assigned PID 1. HostPID and ShareProcessNamespace cannot both be set. Optional: Default to false. |
 | `subdomain` | `string` | If specified, the fully qualified Pod hostname will be "&lt;hostname>.&lt;subdomain>.&lt;pod namespace>.svc.&lt;cluster domain>". If not specified, the pod will not have a domainname at all. |
 | `terminationGracePeriodSeconds` | `integer` | Optional duration in seconds the pod needs to terminate gracefully. May be decreased in delete request. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). If this value is nil, the default grace period will be used instead. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. Defaults to 30 seconds. |
-| `tolerations` | [`array (Toleration core/v1)`](/rest_api/objects/index#toleration-core-v1) | If specified, the pod’s tolerations. |
+| `tolerations` | [`array (Toleration core/v1)`](/rest_api/objects/index#toleration-core-v1) | If specified, the pod's tolerations. |
 | `topologySpreadConstraints` | [`array (TopologySpreadConstraint core/v1)`](/rest_api/objects/index#topologyspreadconstraint-core-v1) | TopologySpreadConstraints describes how a group of pods ought to spread across topology domains. Scheduler will schedule pods in a way which abides by the constraints. All topologySpreadConstraints are ANDed. |
 | `volumes` | [`array (Volume core/v1)`](/rest_api/objects/index#volume-core-v1) | List of volumes that can be mounted by containers belonging to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes |
 
@@ -99,7 +99,7 @@ Type
 | `initContainerStatuses[]` | `object` | ContainerStatus contains details for the current status of this container. |
 | `message` | `string` | A human readable message indicating details about why the pod is in this condition. |
 | `nominatedNodeName` | `string` | nominatedNodeName is set only when this pod preempts other pods on the node, but it cannot be scheduled right away as preemption victims receive their graceful termination periods. This field does not guarantee that the pod will be scheduled on this node. Scheduler may decide to place the pod elsewhere if other nodes become available sooner. Scheduler may also decide to give the resources on this node to a higher priority pod that is created after preemption. As a result, this field may be different than PodSpec.nodeName when the pod is scheduled. |
-| `phase` | `string` | The phase of a Pod is a simple, high-level summary of where the Pod is in its lifecycle. The conditions array, the reason and message fields, and the individual container status arrays contain more detail about the pod’s status. There are five possible phase values:<br>Pending: The pod has been accepted by the Kubernetes system, but one or more of the container images has not been created. This includes time before being scheduled as well as time spent downloading images over the network, which could take a while. Running: The pod has been bound to a node, and all of the containers have been created. At least one container is still running, or is in the process of starting or restarting. Succeeded: All containers in the pod have terminated in success, and will not be restarted. Failed: All containers in the pod have terminated, and at least one container has terminated in failure. The container either exited with non-zero status or was terminated by the system. Unknown: For some reason the state of the pod could not be obtained, typically due to an error in communicating with the host of the pod.<br>More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-phase |
+| `phase` | `string` | The phase of a Pod is a simple, high-level summary of where the Pod is in its lifecycle. The conditions array, the reason and message fields, and the individual container status arrays contain more detail about the pod's status. There are five possible phase values:<br>Pending: The pod has been accepted by the Kubernetes system, but one or more of the container images has not been created. This includes time before being scheduled as well as time spent downloading images over the network, which could take a while. Running: The pod has been bound to a node, and all of the containers have been created. At least one container is still running, or is in the process of starting or restarting. Succeeded: All containers in the pod have terminated in success, and will not be restarted. Failed: All containers in the pod have terminated, and at least one container has terminated in failure. The container either exited with non-zero status or was terminated by the system. Unknown: For some reason the state of the pod could not be obtained, typically due to an error in communicating with the host of the pod.<br>More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-phase |
 | `podIP` | `string` | IP address allocated to the pod. Routable at least within the cluster. Empty if not yet allocated. |
 | `podIPs` | [`array (PodIP core/v1)`](/rest_api/objects/index#podip-core-v1) | podIPs holds the IP addresses allocated to the pod. If this field is specified, the 0th entry must match the podIP field. Pods may be allocated at most 1 value for each of IPv4 and IPv6. This list is empty if no IPs have been allocated yet. |
 | `qosClass` | `string` | The Quality of Service (QOS) classification assigned to the pod based on resource requirements See PodQOSClass type for available QOS classes More info: https://git.k8s.io/community/contributors/design-proposals/node/resource-qos.md |
@@ -138,15 +138,15 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `containerID` | `string` | Container’s ID in the format 'docker://&lt;container_id>'. |
+| `containerID` | `string` | Container's ID in the format 'docker://&lt;container_id>'. |
 | `image` | `string` | The image the container is running. More info: https://kubernetes.io/docs/concepts/containers/images |
-| `imageID` | `string` | ImageID of the container’s image. |
-| `lastState` | [`ContainerState core/v1`](/rest_api/objects/index#containerstate-core-v1) | Details about the container’s last termination condition. |
+| `imageID` | `string` | ImageID of the container's image. |
+| `lastState` | [`ContainerState core/v1`](/rest_api/objects/index#containerstate-core-v1) | Details about the container's last termination condition. |
 | `name` | `string` | This must be a DNS_LABEL. Each container in a pod must have a unique name. Cannot be updated. |
 | `ready` | `boolean` | Specifies whether the container has passed its readiness probe. |
 | `restartCount` | `integer` | The number of times the container has been restarted, currently based on the number of dead containers that have not yet been removed. Note that this is calculated from dead containers. But those containers are subject to garbage collection. This value will get capped at 5 by GC. |
 | `started` | `boolean` | Specifies whether the container has passed its startup probe. Initialized as false, becomes true after startupProbe is considered successful. Resets to false when the container is restarted, or if kubelet loses state temporarily. Is always true when no startupProbe is defined. |
-| `state` | [`ContainerState core/v1`](/rest_api/objects/index#containerstate-core-v1) | Details about the container’s current condition. |
+| `state` | [`ContainerState core/v1`](/rest_api/objects/index#containerstate-core-v1) | Details about the container's current condition. |
 
 
 Description
@@ -180,15 +180,15 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `containerID` | `string` | Container’s ID in the format 'docker://&lt;container_id>'. |
+| `containerID` | `string` | Container's ID in the format 'docker://&lt;container_id>'. |
 | `image` | `string` | The image the container is running. More info: https://kubernetes.io/docs/concepts/containers/images |
-| `imageID` | `string` | ImageID of the container’s image. |
-| `lastState` | [`ContainerState core/v1`](/rest_api/objects/index#containerstate-core-v1) | Details about the container’s last termination condition. |
+| `imageID` | `string` | ImageID of the container's image. |
+| `lastState` | [`ContainerState core/v1`](/rest_api/objects/index#containerstate-core-v1) | Details about the container's last termination condition. |
 | `name` | `string` | This must be a DNS_LABEL. Each container in a pod must have a unique name. Cannot be updated. |
 | `ready` | `boolean` | Specifies whether the container has passed its readiness probe. |
 | `restartCount` | `integer` | The number of times the container has been restarted, currently based on the number of dead containers that have not yet been removed. Note that this is calculated from dead containers. But those containers are subject to garbage collection. This value will get capped at 5 by GC. |
 | `started` | `boolean` | Specifies whether the container has passed its startup probe. Initialized as false, becomes true after startupProbe is considered successful. Resets to false when the container is restarted, or if kubelet loses state temporarily. Is always true when no startupProbe is defined. |
-| `state` | [`ContainerState core/v1`](/rest_api/objects/index#containerstate-core-v1) | Details about the container’s current condition. |
+| `state` | [`ContainerState core/v1`](/rest_api/objects/index#containerstate-core-v1) | Details about the container's current condition. |
 
 
 Description
@@ -222,15 +222,15 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `containerID` | `string` | Container’s ID in the format 'docker://&lt;container_id>'. |
+| `containerID` | `string` | Container's ID in the format 'docker://&lt;container_id>'. |
 | `image` | `string` | The image the container is running. More info: https://kubernetes.io/docs/concepts/containers/images |
-| `imageID` | `string` | ImageID of the container’s image. |
-| `lastState` | [`ContainerState core/v1`](/rest_api/objects/index#containerstate-core-v1) | Details about the container’s last termination condition. |
+| `imageID` | `string` | ImageID of the container's image. |
+| `lastState` | [`ContainerState core/v1`](/rest_api/objects/index#containerstate-core-v1) | Details about the container's last termination condition. |
 | `name` | `string` | This must be a DNS_LABEL. Each container in a pod must have a unique name. Cannot be updated. |
 | `ready` | `boolean` | Specifies whether the container has passed its readiness probe. |
 | `restartCount` | `integer` | The number of times the container has been restarted, currently based on the number of dead containers that have not yet been removed. Note that this is calculated from dead containers. But those containers are subject to garbage collection. This value will get capped at 5 by GC. |
 | `started` | `boolean` | Specifies whether the container has passed its startup probe. Initialized as false, becomes true after startupProbe is considered successful. Resets to false when the container is restarted, or if kubelet loses state temporarily. Is always true when no startupProbe is defined. |
-| `state` | [`ContainerState core/v1`](/rest_api/objects/index#containerstate-core-v1) | Details about the container’s current condition. |
+| `state` | [`ContainerState core/v1`](/rest_api/objects/index#containerstate-core-v1) | Details about the container's current condition. |
 
 ## API endpoints {id="_api_endpoints"}
 
@@ -314,7 +314,7 @@ Description
 | --- | --- |
 | 200 - OK | [`PodList core/v1`](/rest_api/objects/index#podlist-core-v1) |
 
-### /api/v1/namespaces/{{ namespace }}/pods {id="_apiv1namespaces_namespace_pods"}
+### /api/v1/namespaces/{{ namespace }}/pods {asciidoc-title="/api/v1/namespaces/{{ namespace }}/pods"}
 
 **Global path parameters**
 
@@ -419,7 +419,7 @@ Description
 | --- | --- |
 | 200 - OK | [`Pod core/v1`](/rest_api/workloads_apis/pod-core-v1#pod-core-v1) |
 
-### /api/v1/namespaces/{{ namespace }}/pods/{{ name }} {id="_apiv1namespaces_namespace_pods_name"}
+### /api/v1/namespaces/{{ namespace }}/pods/{{ name }} {asciidoc-title="/api/v1/namespaces/{{ namespace }}/pods/{{ name }}"}
 
 **Global path parameters**
 
@@ -532,7 +532,7 @@ Description
 | --- | --- |
 | 200 - OK | [`Pod core/v1`](/rest_api/workloads_apis/pod-core-v1#pod-core-v1) |
 
-### /api/v1/namespaces/{{ namespace }}/pods/{{ name }}/log {id="_apiv1namespaces_namespace_pods_name_log"}
+### /api/v1/namespaces/{{ namespace }}/pods/{{ name }}/log {asciidoc-title="/api/v1/namespaces/{{ namespace }}/pods/{{ name }}/log"}
 
 **Global path parameters**
 
@@ -569,7 +569,7 @@ Description
 | --- | --- |
 | 200 - OK | `string` |
 
-### /api/v1/namespaces/{{ namespace }}/pods/{{ name }}/exec {id="_apiv1namespaces_namespace_pods_name_exec"}
+### /api/v1/namespaces/{{ namespace }}/pods/{{ name }}/exec {asciidoc-title="/api/v1/namespaces/{{ namespace }}/pods/{{ name }}/exec"}
 
 **Global path parameters**
 
@@ -617,7 +617,7 @@ Description
 | --- | --- |
 | 200 - OK | `string` |
 
-### /api/v1/namespaces/{{ namespace }}/pods/{{ name }}/proxy {id="_apiv1namespaces_namespace_pods_name_proxy"}
+### /api/v1/namespaces/{{ namespace }}/pods/{{ name }}/proxy {asciidoc-title="/api/v1/namespaces/{{ namespace }}/pods/{{ name }}/proxy"}
 
 **Global path parameters**
 
@@ -730,7 +730,7 @@ Description
 | --- | --- |
 | 200 - OK | `string` |
 
-### /api/v1/namespaces/{{ namespace }}/pods/{{ name }}/attach {id="_apiv1namespaces_namespace_pods_name_attach"}
+### /api/v1/namespaces/{{ namespace }}/pods/{{ name }}/attach {asciidoc-title="/api/v1/namespaces/{{ namespace }}/pods/{{ name }}/attach"}
 
 **Global path parameters**
 
@@ -777,7 +777,7 @@ Description
 | --- | --- |
 | 200 - OK | `string` |
 
-### /api/v1/namespaces/{{ namespace }}/pods/{{ name }}/status {id="_apiv1namespaces_namespace_pods_name_status"}
+### /api/v1/namespaces/{{ namespace }}/pods/{{ name }}/status {asciidoc-title="/api/v1/namespaces/{{ namespace }}/pods/{{ name }}/status"}
 
 **Global path parameters**
 
@@ -861,7 +861,7 @@ Description
 | --- | --- |
 | 200 - OK | [`Pod core/v1`](/rest_api/workloads_apis/pod-core-v1#pod-core-v1) |
 
-### /api/v1/namespaces/{{ namespace }}/pods/{{ name }}/binding {id="_apiv1namespaces_namespace_pods_name_binding"}
+### /api/v1/namespaces/{{ namespace }}/pods/{{ name }}/binding {asciidoc-title="/api/v1/namespaces/{{ namespace }}/pods/{{ name }}/binding"}
 
 **Global path parameters**
 
@@ -898,7 +898,7 @@ Description
 | --- | --- |
 | 200 - OK | [`Binding core/v1`](/rest_api/metadata_apis/binding-core-v1#binding-core-v1) |
 
-### /api/v1/namespaces/{{ namespace }}/pods/{{ name }}/eviction {id="_apiv1namespaces_namespace_pods_name_eviction"}
+### /api/v1/namespaces/{{ namespace }}/pods/{{ name }}/eviction {asciidoc-title="/api/v1/namespaces/{{ namespace }}/pods/{{ name }}/eviction"}
 
 **Global path parameters**
 
@@ -935,7 +935,7 @@ Description
 | --- | --- |
 | 200 - OK | [`Eviction policy/v1`](/rest_api/objects/index#eviction-policy-v1) |
 
-### /api/v1/namespaces/{{ namespace }}/pods/{{ name }}/portforward {id="_apiv1namespaces_namespace_pods_name_portforward"}
+### /api/v1/namespaces/{{ namespace }}/pods/{{ name }}/portforward {asciidoc-title="/api/v1/namespaces/{{ namespace }}/pods/{{ name }}/portforward"}
 
 **Global path parameters**
 
@@ -978,7 +978,7 @@ Description
 | --- | --- |
 | 200 - OK | `string` |
 
-### /api/v1/namespaces/{{ namespace }}/pods/{{ name }}/proxy/{{ path }} {id="_apiv1namespaces_namespace_pods_name_proxy_path"}
+### /api/v1/namespaces/{{ namespace }}/pods/{{ name }}/proxy/{{ path }} {asciidoc-title="/api/v1/namespaces/{{ namespace }}/pods/{{ name }}/proxy/{{ path }}"}
 
 **Global path parameters**
 

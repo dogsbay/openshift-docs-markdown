@@ -26,7 +26,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | OperatorGroupSpec is the spec for an OperatorGroup resource. |
 | `status` | `object` | OperatorGroupStatus is the status for an OperatorGroupResource. |
 
@@ -41,16 +41,16 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `selector` | `object` | Selector selects the OperatorGroup’s target namespaces. |
+| `selector` | `object` | Selector selects the OperatorGroup's target namespaces. |
 | `serviceAccountName` | `string` | ServiceAccountName is the admin specified service account which will be used to deploy operator(s) in this operator group. |
-| `staticProvidedAPIs` | `boolean` | Static tells OLM not to update the OperatorGroup’s providedAPIs annotation |
+| `staticProvidedAPIs` | `boolean` | Static tells OLM not to update the OperatorGroup's providedAPIs annotation |
 | `targetNamespaces` | `array (string)` | TargetNamespaces is an explicit set of namespaces to target. If it is set, Selector is ignored. |
 | `upgradeStrategy` | `string` | UpgradeStrategy defines the upgrade strategy for operators in the namespace. There are currently two supported upgrade strategies:<br>Default: OLM will only allow clusterServiceVersions to move to the replacing phase from the succeeded phase. This effectively means that OLM will not allow operators to move to the next version if an installation or upgrade has failed.<br>TechPreviewUnsafeFailForward: OLM will allow clusterServiceVersions to move to the replacing phase from the succeeded phase or from the failed phase. Additionally, OLM will generate new installPlans when a subscription references a failed installPlan and the catalog has been updated with a new upgrade for the existing set of operators.<br>WARNING: The TechPreviewUnsafeFailForward upgrade strategy is unsafe and may result in unexpected behavior or unrecoverable data loss unless you have deep understanding of the set of operators being managed in the namespace. |
 
-### .spec.selector {id="_specselector"}
+### .spec.selector {id="_spec_selector"}
 
 Description
-:   Selector selects the OperatorGroup’s target namespaces.
+:   Selector selects the OperatorGroup's target namespaces.
 
 
 Type
@@ -62,7 +62,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.selector.matchExpressions {id="_specselectormatchexpressions"}
+### .spec.selector.matchExpressions {id="_spec_selector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -71,7 +71,7 @@ Description
 Type
 :     `array`
 
-### .spec.selector.matchExpressions[] {id="_specselectormatchexpressions"}
+### .spec.selector.matchExpressions[] {id="_spec_selector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -89,7 +89,7 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
 ### .status {id="_status"}
@@ -107,22 +107,22 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `conditions` | `array` | Conditions is an array of the OperatorGroup’s conditions. |
+| `conditions` | `array` | Conditions is an array of the OperatorGroup's conditions. |
 | `conditions[]` | `object` | Condition contains details for one aspect of the current state of this API Resource. |
-| `lastUpdated` | `string` | LastUpdated is a timestamp of the last time the OperatorGroup’s status was Updated. |
+| `lastUpdated` | `string` | LastUpdated is a timestamp of the last time the OperatorGroup's status was Updated. |
 | `namespaces` | `array (string)` | Namespaces is the set of target namespaces for the OperatorGroup. |
 | `serviceAccountRef` | `object` | ServiceAccountRef references the service account object specified. |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
-:   Conditions is an array of the OperatorGroup’s conditions.
+:   Conditions is an array of the OperatorGroup's conditions.
 
 
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   Condition contains details for one aspect of the current state of this API Resource.
@@ -144,11 +144,11 @@ Required
 | `lastTransitionTime` | `string` | lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable. |
 | `message` | `string` | message is a human readable message indicating details about the transition. This may be an empty string. |
 | `observedGeneration` | `integer` | observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. |
-| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition’s last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
+| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.serviceAccountRef {id="_statusserviceaccountref"}
+### .status.serviceAccountRef {id="_status_serviceaccountref"}
 
 Description
 :   ServiceAccountRef references the service account object specified.
@@ -187,7 +187,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified OperatorGroup
     *   `PUT`: replace status of the specified OperatorGroup
 
-### /apis/operators.coreos.com/v1/operatorgroups {id="_apisoperatorscoreoscomv1operatorgroups"}
+### /apis/operators.coreos.com/v1/operatorgroups {id="_apisoperators_coreos_comv1operatorgroups"}
 
 
 HTTP method
@@ -204,7 +204,7 @@ Description
 | 200 - OK | [`OperatorGroupList`](/rest_api/objects/index#com-coreos-operators-v1-OperatorGroupList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operators.coreos.com/v1/namespaces/{{ namespace }}/operatorgroups {id="_apisoperatorscoreoscomv1namespaces_namespace_operatorgroups"}
+### /apis/operators.coreos.com/v1/namespaces/{{ namespace }}/operatorgroups {asciidoc-title="/apis/operators.coreos.com/v1/namespaces/{{ namespace }}/operatorgroups"}
 
 
 HTTP method
@@ -266,7 +266,7 @@ Description
 | 202 - Accepted | [`OperatorGroup`](/rest_api/operatorhub_apis/operatorgroup-operators-coreos-com-v1#operatorgroup-operators-coreos-com-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operators.coreos.com/v1/namespaces/{{ namespace }}/operatorgroups/{{ name }} {id="_apisoperatorscoreoscomv1namespaces_namespace_operatorgroups_name"}
+### /apis/operators.coreos.com/v1/namespaces/{{ namespace }}/operatorgroups/{{ name }} {asciidoc-title="/apis/operators.coreos.com/v1/namespaces/{{ namespace }}/operatorgroups/{{ name }}"}
 
 **Global path parameters**
 
@@ -362,7 +362,7 @@ Description
 | 201 - Created | [`OperatorGroup`](/rest_api/operatorhub_apis/operatorgroup-operators-coreos-com-v1#operatorgroup-operators-coreos-com-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operators.coreos.com/v1/namespaces/{{ namespace }}/operatorgroups/{{ name }}/status {id="_apisoperatorscoreoscomv1namespaces_namespace_operatorgroups_name_status"}
+### /apis/operators.coreos.com/v1/namespaces/{{ namespace }}/operatorgroups/{{ name }}/status {asciidoc-title="/apis/operators.coreos.com/v1/namespaces/{{ namespace }}/operatorgroups/{{ name }}/status"}
 
 **Global path parameters**
 

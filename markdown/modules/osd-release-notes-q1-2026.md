@@ -17,7 +17,7 @@ Virtualization support for {{ product_title }} on {{ GCP }}
 
     **Key improvements:**
 
-    *   Improved discoverability: Locate {{ product_title }} quickly within the {{ GCP }} console alongside Google’s native compute and container offerings, allowing you to start creating clusters immediately.
+    *   Improved discoverability: Locate {{ product_title }} quickly within the {{ GCP }} console alongside Google's native compute and container offerings, allowing you to start creating clusters immediately.
     *   Streamlined onboarding: Validate your {{ GCP }} configuration directly in the console before transitioning to a guided deployment flow in the {{ hybrid_console }}.
     *   Unified billing and procurement: Use the {{ GCP }} Marketplace to simplify setup and apply your existing {{ GCP }} committed spend, negotiated discounts, or pay-as-you-go pricing.
 

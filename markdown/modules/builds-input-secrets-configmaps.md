@@ -14,7 +14,7 @@ In some scenarios, build operations require credentials or other configuration d
 For example, when building a Java application with Maven, you can set up a private mirror of Maven Central or JCenter that is accessed by private keys. To download libraries from that private mirror, you have to supply the
 following:
 
-1.  A `settings.xml` file configured with the mirror’s URL and connection settings.
+1.  A `settings.xml` file configured with the mirror's URL and connection settings.
 1.  A private key referenced in the settings file, such as `~/.ssh/id_rsa`.
 
 For security reasons, you do not want to expose your credentials in the application image.

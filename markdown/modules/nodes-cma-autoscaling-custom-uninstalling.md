@@ -9,7 +9,7 @@ You can remove the custom metrics autoscaler from your {{ product_title }} clust
 
 **Procedure**
 
-1.  In the {{ product_title }} web console, click **Ecosystem** → **Installed Operators**.
+1.  In the {{ product_title }} web console, click **Ecosystem** -> **Installed Operators**.
 
 {% if not (openshift_rosa or openshift_rosa_hcp or openshift_dedicated) %}
 1.  Switch to the **openshift-keda** project.
@@ -22,7 +22,7 @@ You can remove the custom metrics autoscaler from your {{ product_title }} clust
     1.  Find the custom resource, and then click **Delete KedaController**.
     1.  Click **Uninstall**.
 1.  Remove the Custom Metrics Autoscaler Operator:
-    1.  Click **Ecosystem** → **Installed Operators**.
+    1.  Click **Ecosystem** -> **Installed Operators**.
     1.  Find the **CustomMetricsAutoscaler**  Operator and click the Options menu {{ kebab }} and select **Uninstall Operator**.
     1.  Click **Uninstall**.
 1.  Optional: Use the OpenShift CLI to remove the custom metrics autoscaler components:

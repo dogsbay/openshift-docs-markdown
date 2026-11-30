@@ -5,7 +5,7 @@ As a cluster administrator you can configure egress routing policies by using th
 
 You can follow the optional step in the procedure to enable IP forwarding alongside the `routingViaHost=true` configuration if you need the host network of the node to act as a router for traffic not related to OVN-Kubernetes. For example, possible use cases for combining local gateway with IP forwarding include:
 
-*   Configuring all pod egress traffic to be forwarded via the node’s IP
+*   Configuring all pod egress traffic to be forwarded via the node's IP
 *   Integrating OVN-Kubernetes CNI with external network address translation (NAT) devices
 *   Configuring OVN-Kubernetes CNI to use a kernel routing table
 

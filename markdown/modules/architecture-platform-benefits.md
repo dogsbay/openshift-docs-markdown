@@ -7,7 +7,7 @@ You can use the powerful and flexible platform management tools of {{ product_ti
 {% if openshift_origin or openshift_enterprise %}
 *   Hybrid cloud deployments. You can deploy {{ product_title }} clusters to a variety of public cloud platforms or in your data center.
 {%- endif %}
-* Integrated Red Hat technology. Major components in {{ product_title }} come from {{ op_system_base_full }} and related Red Hat technologies. {{ product_title }} benefits from the intense testing and certification initiatives for Red Hat’s enterprise quality software.
+* Integrated Red Hat technology. Major components in {{ product_title }} come from {{ op_system_base_full }} and related Red Hat technologies. {{ product_title }} benefits from the intense testing and certification initiatives for Red Hat's enterprise quality software.
 * Open source development model. Development is completed in the open, and the source code is available from public software repositories. This open collaboration fosters rapid innovation and development.
 
 Although Kubernetes excels at managing your applications, it does not specify or manage platform-level requirements or deployment processes. Powerful and flexible platform management tools and processes are important benefits that {{ product_title }} {{ product_version }} offers. 

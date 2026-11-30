@@ -5,4 +5,4 @@ A cluster administrator can control egress traffic by using either a router or f
 
 Likewise, a cluster administrator can prevent egress traffic from going outside of an {{ product_title }} cluster by using an egress firewall.
 
-By assigning a fixed egress IP address, you can have all outgoing traffic assigned to that IP address for a particular project. With the egress firewall, you can prevent a pod from connecting to an external network, prevent a pod from connecting to an internal network, or limit a pod’s access to specific internal subnets.
+By assigning a fixed egress IP address, you can have all outgoing traffic assigned to that IP address for a particular project. With the egress firewall, you can prevent a pod from connecting to an external network, prevent a pod from connecting to an internal network, or limit a pod's access to specific internal subnets.

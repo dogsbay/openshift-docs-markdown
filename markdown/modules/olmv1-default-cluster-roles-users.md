@@ -2,7 +2,7 @@
 
 # Common default cluster roles for users {id="olmv1-default-cluster-roles-users_{{ context }}"}
 
-An installed cluster extension can include default cluster roles that grant regular users role-based access control (RBAC) to the extension’s API resources. {._abstract}
+An installed cluster extension can include default cluster roles that grant regular users role-based access control (RBAC) to the extension's API resources. {._abstract}
 
 Cluster extensions commonly include the following default cluster role policies:
 

@@ -4,7 +4,7 @@
 The primary goal of a Model Context Protocol (MCP) gateway is to standardize and simplify how AI models interact with external data and tools. Without a gateway, an AI model would need a custom integration for every single database, API, or local file system it needs to access. {._abstract}
 
 ## Aggregation and orchestration {id="ai-app-mcp-server-mcp-gateway-overview-agg-orch_{{ context }}"}
-A gateway connects to multiple MCP servers simultaneously. Instead of the LLM (Large Language Model) managing ten different connections, it communicates only with the gateway. The gateway then routes the LLM’s request to the specific server that holds the relevant information (for example, fetching Jira tickets from one server and Google Drive docs from another).
+A gateway connects to multiple MCP servers simultaneously. Instead of the LLM (Large Language Model) managing ten different connections, it communicates only with the gateway. The gateway then routes the LLM's request to the specific server that holds the relevant information (for example, fetching Jira tickets from one server and Google Drive docs from another).
 
 ## Security and access control {id="ai-app-mcp-server-mcp-gateway-overview-security-access_{{ context }}"}
 The gateway acts as a security perimeter. 

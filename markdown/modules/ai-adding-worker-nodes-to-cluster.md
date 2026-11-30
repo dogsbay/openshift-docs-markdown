@@ -36,7 +36,7 @@ You can add worker nodes to clusters by writing command-line commands against th
         where:
 
         `<api_vip>`
-        :   Specifies the hostname for the cluster’s API server. This can be the DNS domain for the API server or the IP address of the single node which the worker node can reach. For example, `api.compute-1.example.com`.
+        :   Specifies the hostname for the cluster's API server. This can be the DNS domain for the API server or the IP address of the single node which the worker node can reach. For example, `api.compute-1.example.com`.
 
         `<openshift_cluster_name>`
         :   Specifies the plain text name for the cluster. The cluster name should match the cluster name that was set during the Day 1 cluster installation.

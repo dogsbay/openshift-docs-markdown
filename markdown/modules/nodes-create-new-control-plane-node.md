@@ -57,7 +57,7 @@ Begin creating the new control plane node by creating a `BareMetalHost` object a
     ```
 
     This command also removes the starting `userData` line of the ignition secret.
-1.  Create an Nmstate YAML file titled `new_controlplane_nmstate.yaml` for the new node’s network configuration, using the following example for reference:
+1.  Create an Nmstate YAML file titled `new_controlplane_nmstate.yaml` for the new node's network configuration, using the following example for reference:
     ```yaml title="Example Nmstate YAML file"
     interfaces:
       - name: eno1
@@ -89,7 +89,7 @@ Begin creating the new control plane node by creating a `BareMetalHost` object a
 
     :::note
 
-    If you installed your cluster using the Agent-based Installer, you can use the failed node’s `networkConfig` section in the `agent-config.yaml` file from the original cluster deployment as a starting point for the new control plane node’s Nmstate file. For example, the following command extracts the `networkConfig` section for the first control plane node:
+    If you installed your cluster using the Agent-based Installer, you can use the failed node's `networkConfig` section in the `agent-config.yaml` file from the original cluster deployment as a starting point for the new control plane node's Nmstate file. For example, the following command extracts the `networkConfig` section for the first control plane node:
 
     ```terminal
     $ cat agent-config-iso.yaml | yq .hosts[0].networkConfig > new_controlplane_nmstate.yaml

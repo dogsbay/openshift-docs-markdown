@@ -48,7 +48,7 @@ These are the known issues in {{ gitops_title }} 1.1:
 *   When you delete an Argo CD application from the {{ product_title }} web console, the Argo CD application gets deleted in the user interface, but the deployments are still present in the cluster. As a workaround, delete the Argo CD application from the Argo CD console. [GITOPS-830](https://issues.redhat.com/browse/GITOPS-830)
 
 ## Breaking Change {id="breaking-change-1-1_{{ context }}"}
-### Upgrading from {{ gitops_title }} v1.0.1 {id="_upgrading_from_gitops_title_v101"}
+### Upgrading from {{ gitops_title }} v1.0.1 {asciidoc-title="Upgrading from {{ gitops_title }} v1.0.1"}
 
 When you upgrade from {{ gitops_title }} `v1.0.1` to `v1.1`, the {{ gitops_title }} Operator renames the default Argo CD instance created in the `openshift-gitops` namespace from `argocd-cluster` to `openshift-gitops`.
 

@@ -21,10 +21,10 @@ The {{ product_title }} web console runs in a container connected to the cluster
     
     :::
 
-1.  Create a GitHub repository for the template by clicking **Use this template** → **_Create new repository_**.
+1.  Create a GitHub repository for the template by clicking **Use this template** -> **_Create new repository_**.
 1.  Rename the new repository with the name of your plugin.
 1.  Clone the new repository to your local machine so you can edit the code.
-1.  Edit the `package.json` file, adding your plugin’s metadata to the `consolePlugin` declaration. For example:
+1.  Edit the `package.json` file, adding your plugin's metadata to the `consolePlugin` declaration. For example:
 
     ```json
     "consolePlugin": {

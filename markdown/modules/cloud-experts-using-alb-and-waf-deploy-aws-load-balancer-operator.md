@@ -133,4 +133,4 @@ To deploy Application Load Balancers (ALBs) in {{ product_title }}, you must fir
     aws-load-balancer-operator-controller-manager-577d9ffcb9-w6zqn   2/2     Running   0          2m4s
     ```
 
-    If the pods aren’t running yet, wait briefly and retry the step.
+    If the pods aren't running yet, wait briefly and retry the step.

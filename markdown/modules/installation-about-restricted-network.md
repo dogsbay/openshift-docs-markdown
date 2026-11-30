@@ -37,7 +37,7 @@
 You can install {{ product_title }} {{ product_version }} in a restricted network that lacks an active internet connection. These restricted installations use installer-provisioned or user-provisioned infrastructure, depending on your cloud platform. {._abstract}
 
 {% if not (ibm_power or ibm_cloud) %}
-If you choose to perform a restricted network installation on a cloud platform, you still require access to its cloud APIs. Some cloud functions, such as Amazon Web Service’s Route 53 DNS and IAM services, require internet access.
+If you choose to perform a restricted network installation on a cloud platform, you still require access to its cloud APIs. Some cloud functions, such as Amazon Web Service's Route 53 DNS and IAM services, require internet access.
 Depending on your network, you might require less internet access for an installation on bare-metal hardware, Nutanix, or on VMware vSphere.
 {% endif %}
 
@@ -69,7 +69,7 @@ You complete the installation using a bastion host or portable device that can a
 
 To complete a restricted network installation, you must create a registry that mirrors the contents of the {{ product_registry }} and contains the installation media.
 
-You can create this registry on a mirror host, which can access both the internet and your restricted network, or by using other methods that meet your organization’s security restrictions.
+You can create this registry on a mirror host, which can access both the internet and your restricted network, or by using other methods that meet your organization's security restrictions.
 
 For more information on mirroring images for a disconnected installation, see "Additional resources".
 

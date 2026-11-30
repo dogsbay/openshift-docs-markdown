@@ -30,7 +30,7 @@ Required
 | `allowedTopologies` | [`array (TopologySelectorTerm)`](/rest_api/objects/index#io-k8s-api-core-v1-TopologySelectorTerm) | allowedTopologies restrict the node topologies where volumes can be dynamically provisioned. Each volume plugin defines its own supported topology specifications. An empty TopologySelectorTerm list means there is no topology restriction. This field is only honored by servers that enable the VolumeScheduling feature. |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `mountOptions` | `array (string)` | mountOptions controls the mountOptions for dynamically provisioned PersistentVolumes of this storage class. e.g. ["ro", "soft"]. Not validated - mount of the PVs will simply fail if one is invalid. |
 | `parameters` | `object (string)` | parameters holds the parameters for the provisioner that should create volumes of this storage class. |
 | `provisioner` | `string` | provisioner indicates the type of the provisioner. |
@@ -55,7 +55,7 @@ The following API endpoints are available:
 *   `/apis/storage.k8s.io/v1/watch/storageclasses/{{ name }}`{minja}
     *   `GET`: watch changes to an object of kind StorageClass. deprecated: use the &#x27;watch&#x27; parameter with a list operation instead, filtered to a single item with the &#x27;fieldSelector&#x27; parameter.
 
-### /apis/storage.k8s.io/v1/storageclasses {id="_apisstoragek8siov1storageclasses"}
+### /apis/storage.k8s.io/v1/storageclasses {id="_apisstorage_k8s_iov1storageclasses"}
 
 
 HTTP method
@@ -123,7 +123,7 @@ Description
 | 202 - Accepted | [`StorageClass`](/rest_api/storage_apis/storageclass-storage-k8s-io-v1#storageclass-storage-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/watch/storageclasses {id="_apisstoragek8siov1watchstorageclasses"}
+### /apis/storage.k8s.io/v1/watch/storageclasses {id="_apisstorage_k8s_iov1watchstorageclasses"}
 
 
 HTTP method
@@ -140,7 +140,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/storageclasses/{{ name }} {id="_apisstoragek8siov1storageclasses_name"}
+### /apis/storage.k8s.io/v1/storageclasses/{{ name }} {asciidoc-title="/apis/storage.k8s.io/v1/storageclasses/{{ name }}"}
 
 **Global path parameters**
 
@@ -237,7 +237,7 @@ Description
 | 201 - Created | [`StorageClass`](/rest_api/storage_apis/storageclass-storage-k8s-io-v1#storageclass-storage-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/watch/storageclasses/{{ name }} {id="_apisstoragek8siov1watchstorageclasses_name"}
+### /apis/storage.k8s.io/v1/watch/storageclasses/{{ name }} {asciidoc-title="/apis/storage.k8s.io/v1/watch/storageclasses/{{ name }}"}
 
 **Global path parameters**
 

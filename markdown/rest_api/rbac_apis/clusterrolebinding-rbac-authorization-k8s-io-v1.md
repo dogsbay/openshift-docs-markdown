@@ -25,7 +25,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. |
 | `roleRef` | `object` | RoleRef contains information that points to the role being used |
 | `subjects` | `array` | Subjects holds references to the objects the role applies to. |
 | `subjects[]` | `object` | Subject contains a reference to the object or user identities a role binding applies to.  This can either hold a direct API object reference, or a value for non-objects such as user and group names. |
@@ -60,7 +60,7 @@ Description
 Type
 :     `array`
 
-### .subjects[] {id="_subjects"}
+### .subjects[] {id="_subjects_2"}
 
 Description
 :   Subject contains a reference to the object or user identities a role binding applies to.  This can either hold a direct API object reference, or a value for non-objects such as user and group names.
@@ -99,7 +99,7 @@ The following API endpoints are available:
 *   `/apis/rbac.authorization.k8s.io/v1/watch/clusterrolebindings/{{ name }}`{minja}
     *   `GET`: watch changes to an object of kind ClusterRoleBinding. deprecated: use the &#x27;watch&#x27; parameter with a list operation instead, filtered to a single item with the &#x27;fieldSelector&#x27; parameter.
 
-### /apis/rbac.authorization.k8s.io/v1/clusterrolebindings {id="_apisrbacauthorizationk8siov1clusterrolebindings"}
+### /apis/rbac.authorization.k8s.io/v1/clusterrolebindings {id="_apisrbac_authorization_k8s_iov1clusterrolebindings"}
 
 
 HTTP method
@@ -167,7 +167,7 @@ Description
 | 202 - Accepted | [`ClusterRoleBinding`](/rest_api/rbac_apis/clusterrolebinding-rbac-authorization-k8s-io-v1#clusterrolebinding-rbac-authorization-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/rbac.authorization.k8s.io/v1/watch/clusterrolebindings {id="_apisrbacauthorizationk8siov1watchclusterrolebindings"}
+### /apis/rbac.authorization.k8s.io/v1/watch/clusterrolebindings {id="_apisrbac_authorization_k8s_iov1watchclusterrolebindings"}
 
 
 HTTP method
@@ -184,7 +184,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/rbac.authorization.k8s.io/v1/clusterrolebindings/{{ name }} {id="_apisrbacauthorizationk8siov1clusterrolebindings_name"}
+### /apis/rbac.authorization.k8s.io/v1/clusterrolebindings/{{ name }} {asciidoc-title="/apis/rbac.authorization.k8s.io/v1/clusterrolebindings/{{ name }}"}
 
 **Global path parameters**
 
@@ -281,7 +281,7 @@ Description
 | 201 - Created | [`ClusterRoleBinding`](/rest_api/rbac_apis/clusterrolebinding-rbac-authorization-k8s-io-v1#clusterrolebinding-rbac-authorization-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/rbac.authorization.k8s.io/v1/watch/clusterrolebindings/{{ name }} {id="_apisrbacauthorizationk8siov1watchclusterrolebindings_name"}
+### /apis/rbac.authorization.k8s.io/v1/watch/clusterrolebindings/{{ name }} {asciidoc-title="/apis/rbac.authorization.k8s.io/v1/watch/clusterrolebindings/{{ name }}"}
 
 **Global path parameters**
 

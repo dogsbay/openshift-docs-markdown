@@ -6,5 +6,5 @@ Red&#160;Hat {{ product_title }} enables multiple hardware accelerators. {._abst
 The following hardware accelerators are enabled by Red&#160;Hat {{ product_title }}:
 
 *   NVIDIA GPU
-*   AMD Instinct® GPU
-*   Intel® Gaudi®
+*   AMD Instinct(R) GPU
+*   Intel(R) Gaudi(R)

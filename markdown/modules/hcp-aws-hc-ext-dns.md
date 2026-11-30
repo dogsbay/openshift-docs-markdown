@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Creating a hosted cluster by using the external DNS on {{ aws_short }} {id="hcp-aws-hc-ext-dns_{{ context }}"}
 
-When you create a hosted cluster on {{ aws_short }}, using external DNS provides advantages over standard installation methods. With external DNS, you can automatically synchronize your cluster’s service endpoints with {{ aws_short }} Route 53.  {._abstract}
+When you create a hosted cluster on {{ aws_short }}, using external DNS provides advantages over standard installation methods. With external DNS, you can automatically synchronize your cluster's service endpoints with {{ aws_short }} Route 53.  {._abstract}
 
 Without external DNS, you must manually manage DNS records for every new service or ingress, which increases the risk of configuration errors and downtime.
 

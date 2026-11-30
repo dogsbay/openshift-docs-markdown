@@ -22,7 +22,7 @@ If you want to set up the cluster manually or using other automation tools, or i
 *   [Volume Performance Units (Oracle documentation)](https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumeperformance.htm#vpus)
 *   [Instance Sizing Recommendations for {{ product_title }} Nodes (Oracle documentation)](https://docs.oracle.com/en-us/iaas/Content/openshift-on-oci/installing-agent-about-instance-configurations.htm)
 *   [{{ ai_full }} for {{ product_title }}](https://access.redhat.com/documentation/en-us/assisted_installer_for_openshift_container_platform/)
-*   [Installing a Cluster with Red Hat’s {{ ai_full }} (Oracle documentation)](https://docs.oracle.com/en-us/iaas/Content/openshift-on-oci/installing-assisted.htm)
+*   [Installing a Cluster with Red Hat's {{ ai_full }} (Oracle documentation)](https://docs.oracle.com/en-us/iaas/Content/openshift-on-oci/installing-assisted.htm)
 *   [Internet access for {{ product_title }}](/installing/installing_platform_agnostic/installing-platform-agnostic#cluster-entitlements_installing-platform-agnostic)
 
 {% leveloffset +1 %}{% include "./modules/creating-oci-resources-services.md" %}{% endleveloffset %}

@@ -315,7 +315,7 @@ While you might be able to follow this procedure to deploy a cluster on virtuali
 *   [Customize your cluster](/post_installation_configuration/cluster-tasks#available_cluster_customizations).
 *   [Remote health reporting](/support/remote_health_monitoring/remote-health-reporting#remote-health-reporting)
 *   [Set up your registry and configure registry storage](/registry/configuring_registry_storage/configuring-registry-storage-baremetal#configuring-registry-storage-baremetal)
-*   [Data Gathered and Used by Red Hat’s subscription services ](https://access.redhat.com/solutions/4656511)
+*   [Data Gathered and Used by Red Hat's subscription services ](https://access.redhat.com/solutions/4656511)
 
 {% if context == "installing-with-agent-based-installer" %}
 {%- set agent = "" -%}

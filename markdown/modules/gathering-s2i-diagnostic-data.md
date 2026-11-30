@@ -24,30 +24,30 @@ Watch build, deployment and application pod status to determine where in the S2I
     ```
 
     Use the `-w` flag to monitor pods for changes until you quit the command using `Ctrl+C`.
-1.  Review a failed pod’s logs for errors.
-    *   **If the build pod fails**, review the build pod’s logs:
+1.  Review a failed pod's logs for errors.
+    *   **If the build pod fails**, review the build pod's logs:
         ```terminal
         $ oc logs -f pod/<application_name>-<build_number>-build
         ```
 
         :::note
 
-        Alternatively, you can review the build configuration’s logs using `oc logs -f bc/<application_name>`. The build configuration’s logs include the logs from the build pod.
+        Alternatively, you can review the build configuration's logs using `oc logs -f bc/<application_name>`. The build configuration's logs include the logs from the build pod.
         
         :::
 
-    *   **If the deployment pod fails**, review the deployment pod’s logs:
+    *   **If the deployment pod fails**, review the deployment pod's logs:
         ```terminal
         $ oc logs -f pod/<application_name>-<build_number>-deploy
         ```
 
         :::note
 
-        Alternatively, you can review the deployment configuration’s logs using `oc logs -f dc/<application_name>`. This outputs logs from the deployment pod until the deployment pod completes successfully. The command outputs logs from the application pods if you run it after the deployment pod has completed. After a deployment pod completes, its logs can still be accessed by running `oc logs -f pod/<application_name>-<build_number>-deploy`.
+        Alternatively, you can review the deployment configuration's logs using `oc logs -f dc/<application_name>`. This outputs logs from the deployment pod until the deployment pod completes successfully. The command outputs logs from the application pods if you run it after the deployment pod has completed. After a deployment pod completes, its logs can still be accessed by running `oc logs -f pod/<application_name>-<build_number>-deploy`.
         
         :::
 
-    *   **If an application pod fails, or if an application is not behaving as expected within a running application pod**, review the application pod’s logs:
+    *   **If an application pod fails, or if an application is not behaving as expected within a running application pod**, review the application pod's logs:
         ```terminal
         $ oc logs -f pod/<application_name>-<build_number>-<random_string>
         ```

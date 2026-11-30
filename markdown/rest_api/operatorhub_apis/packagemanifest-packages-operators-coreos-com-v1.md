@@ -66,7 +66,7 @@ Required
 | `packageName` | `string` | PackageName is the name of the overall package, ala `etcd`. |
 | `provider` | `object` | AppLink defines a link to an application |
 
-### .status.channels {id="_statuschannels"}
+### .status.channels {id="_status_channels"}
 
 Description
 :   Channels are the declared channels for the package, ala `stable` or `alpha`.
@@ -75,7 +75,7 @@ Description
 Type
 :     `array`
 
-### .status.channels[] {id="_statuschannels"}
+### .status.channels[] {id="_status_channels_2"}
 
 Description
 :   PackageChannel defines a single channel under a package, pointing to a version of that package.
@@ -99,7 +99,7 @@ Required
 | `entries[]` | `object` | ChannelEntry defines a member of a package channel. |
 | `name` | `string` | Name is the name of the channel, e.g. `alpha` or `stable` |
 
-### .status.channels[].currentCSVDesc {id="_statuschannelscurrentcsvdesc"}
+### .status.channels[].currentCSVDesc {id="_status_channels_currentcsvdesc"}
 
 Description
 :   CSVDescription defines a description of a CSV
@@ -113,9 +113,9 @@ Type
 | `annotations` | `object (string)` |  |
 | `apiservicedefinitions` | [`APIServiceDefinitions`](/rest_api/objects/index#com-github-operator-framework-api-pkg-operators-v1alpha1-APIServiceDefinitions) |  |
 | `customresourcedefinitions` | [`CustomResourceDefinitions`](/rest_api/objects/index#com-github-operator-framework-api-pkg-operators-v1alpha1-CustomResourceDefinitions) |  |
-| `description` | `string` | LongDescription is the CSV’s description |
-| `displayName` | `string` | DisplayName is the CSV’s display name |
-| `icon` | `array` | Icon is the CSV’s base64 encoded icon |
+| `description` | `string` | LongDescription is the CSV's description |
+| `displayName` | `string` | DisplayName is the CSV's display name |
+| `icon` | `array` | Icon is the CSV's base64 encoded icon |
 | `icon[]` | `object` | Icon defines a base64 encoded icon and media type |
 | `installModes` | [`array (InstallMode)`](/rest_api/objects/index#com-github-operator-framework-api-pkg-operators-v1alpha1-InstallMode) | InstallModes specify supported installation types |
 | `keywords` | `array (string)` |  |
@@ -128,18 +128,18 @@ Type
 | `nativeApis` | [`array (GroupVersionKind)`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-GroupVersionKind) |  |
 | `provider` | `object` | AppLink defines a link to an application |
 | `relatedImages` | `array (string)` | List of related images |
-| `version` | [`OperatorVersion`](/rest_api/objects/index#com-github-operator-framework-api-pkg-operators-lib-version-OperatorVersion) | Version is the CSV’s semantic version |
+| `version` | [`OperatorVersion`](/rest_api/objects/index#com-github-operator-framework-api-pkg-operators-lib-version-OperatorVersion) | Version is the CSV's semantic version |
 
-### .status.channels[].currentCSVDesc.icon {id="_statuschannelscurrentcsvdescicon"}
+### .status.channels[].currentCSVDesc.icon {id="_status_channels_currentcsvdesc_icon"}
 
 Description
-:   Icon is the CSV’s base64 encoded icon
+:   Icon is the CSV's base64 encoded icon
 
 
 Type
 :     `array`
 
-### .status.channels[].currentCSVDesc.icon[] {id="_statuschannelscurrentcsvdescicon"}
+### .status.channels[].currentCSVDesc.icon[] {id="_status_channels_currentcsvdesc_icon_2"}
 
 Description
 :   Icon defines a base64 encoded icon and media type
@@ -153,7 +153,7 @@ Type
 | `base64data` | `string` |  |
 | `mediatype` | `string` |  |
 
-### .status.channels[].currentCSVDesc.links {id="_statuschannelscurrentcsvdesclinks"}
+### .status.channels[].currentCSVDesc.links {id="_status_channels_currentcsvdesc_links"}
 
 Description
 
@@ -161,7 +161,7 @@ Description
 Type
 :     `array`
 
-### .status.channels[].currentCSVDesc.links[] {id="_statuschannelscurrentcsvdesclinks"}
+### .status.channels[].currentCSVDesc.links[] {id="_status_channels_currentcsvdesc_links_2"}
 
 Description
 :   AppLink defines a link to an application
@@ -175,7 +175,7 @@ Type
 | `name` | `string` |  |
 | `url` | `string` |  |
 
-### .status.channels[].currentCSVDesc.maintainers {id="_statuschannelscurrentcsvdescmaintainers"}
+### .status.channels[].currentCSVDesc.maintainers {id="_status_channels_currentcsvdesc_maintainers"}
 
 Description
 
@@ -183,7 +183,7 @@ Description
 Type
 :     `array`
 
-### .status.channels[].currentCSVDesc.maintainers[] {id="_statuschannelscurrentcsvdescmaintainers"}
+### .status.channels[].currentCSVDesc.maintainers[] {id="_status_channels_currentcsvdesc_maintainers_2"}
 
 Description
 :   Maintainer defines a project maintainer
@@ -197,7 +197,7 @@ Type
 | `email` | `string` |  |
 | `name` | `string` |  |
 
-### .status.channels[].currentCSVDesc.provider {id="_statuschannelscurrentcsvdescprovider"}
+### .status.channels[].currentCSVDesc.provider {id="_status_channels_currentcsvdesc_provider"}
 
 Description
 :   AppLink defines a link to an application
@@ -211,7 +211,7 @@ Type
 | `name` | `string` |  |
 | `url` | `string` |  |
 
-### .status.channels[].deprecation {id="_statuschannelsdeprecation"}
+### .status.channels[].deprecation {id="_status_channels_deprecation"}
 
 Description
 :   Deprecation conveys information regarding a deprecated resource.
@@ -228,7 +228,7 @@ Required
 | --- | --- | --- |
 | `message` | `string` | Message is a human readable message describing the deprecation. |
 
-### .status.channels[].entries {id="_statuschannelsentries"}
+### .status.channels[].entries {id="_status_channels_entries"}
 
 Description
 :   Entries lists all CSVs in the channel, with their upgrade edges.
@@ -237,7 +237,7 @@ Description
 Type
 :     `array`
 
-### .status.channels[].entries[] {id="_statuschannelsentries"}
+### .status.channels[].entries[] {id="_status_channels_entries_2"}
 
 Description
 :   ChannelEntry defines a member of a package channel.
@@ -256,7 +256,7 @@ Required
 | `name` | `string` | Name is the name of the bundle for this entry. |
 | `version` | `string` | Version is the version of the bundle for this entry. |
 
-### .status.channels[].entries[].deprecation {id="_statuschannelsentriesdeprecation"}
+### .status.channels[].entries[].deprecation {id="_status_channels_entries_deprecation"}
 
 Description
 :   Deprecation conveys information regarding a deprecated resource.
@@ -273,7 +273,7 @@ Required
 | --- | --- | --- |
 | `message` | `string` | Message is a human readable message describing the deprecation. |
 
-### .status.deprecation {id="_statusdeprecation"}
+### .status.deprecation {id="_status_deprecation"}
 
 Description
 :   Deprecation conveys information regarding a deprecated resource.
@@ -290,7 +290,7 @@ Required
 | --- | --- | --- |
 | `message` | `string` | Message is a human readable message describing the deprecation. |
 
-### .status.provider {id="_statusprovider"}
+### .status.provider {id="_status_provider"}
 
 Description
 :   AppLink defines a link to an application
@@ -317,7 +317,7 @@ The following API endpoints are available:
 *   `/apis/packages.operators.coreos.com/v1/namespaces/{{ namespace }}/packagemanifests/{{ name }}/icon`{minja}
     *   `GET`: connect GET requests to icon of PackageManifest
 
-### /apis/packages.operators.coreos.com/v1/packagemanifests {id="_apispackagesoperatorscoreoscomv1packagemanifests"}
+### /apis/packages.operators.coreos.com/v1/packagemanifests {id="_apispackages_operators_coreos_comv1packagemanifests"}
 
 
 HTTP method
@@ -333,7 +333,7 @@ Description
 | --- | --- |
 | 200 - OK | [`PackageManifestList`](/rest_api/objects/index#com-github-operator-framework-operator-lifecycle-manager-pkg-package-server-apis-operators-v1-PackageManifestList) schema |
 
-### /apis/packages.operators.coreos.com/v1/namespaces/{{ namespace }}/packagemanifests {id="_apispackagesoperatorscoreoscomv1namespaces_namespace_packagemanifests"}
+### /apis/packages.operators.coreos.com/v1/namespaces/{{ namespace }}/packagemanifests {asciidoc-title="/apis/packages.operators.coreos.com/v1/namespaces/{{ namespace }}/packagemanifests"}
 
 
 HTTP method
@@ -349,7 +349,7 @@ Description
 | --- | --- |
 | 200 - OK | [`PackageManifestList`](/rest_api/objects/index#com-github-operator-framework-operator-lifecycle-manager-pkg-package-server-apis-operators-v1-PackageManifestList) schema |
 
-### /apis/packages.operators.coreos.com/v1/namespaces/{{ namespace }}/packagemanifests/{{ name }} {id="_apispackagesoperatorscoreoscomv1namespaces_namespace_packagemanifests_name"}
+### /apis/packages.operators.coreos.com/v1/namespaces/{{ namespace }}/packagemanifests/{{ name }} {asciidoc-title="/apis/packages.operators.coreos.com/v1/namespaces/{{ namespace }}/packagemanifests/{{ name }}"}
 
 **Global path parameters**
 
@@ -371,7 +371,7 @@ Description
 | --- | --- |
 | 200 - OK | [`PackageManifest`](/rest_api/operatorhub_apis/packagemanifest-packages-operators-coreos-com-v1#packagemanifest-packages-operators-coreos-com-v1) schema |
 
-### /apis/packages.operators.coreos.com/v1/namespaces/{{ namespace }}/packagemanifests/{{ name }}/icon {id="_apispackagesoperatorscoreoscomv1namespaces_namespace_packagemanifests_name_icon"}
+### /apis/packages.operators.coreos.com/v1/namespaces/{{ namespace }}/packagemanifests/{{ name }}/icon {asciidoc-title="/apis/packages.operators.coreos.com/v1/namespaces/{{ namespace }}/packagemanifests/{{ name }}/icon"}
 
 **Global path parameters**
 

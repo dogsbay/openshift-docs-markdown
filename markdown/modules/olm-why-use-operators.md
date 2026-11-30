@@ -9,7 +9,7 @@ Why deploy on Kubernetes?
 
 
 Why manage your app with Kubernetes APIs and `kubectl` tooling?
-:   These APIs are feature rich, have clients for all platforms and plug into the cluster’s access control/auditing. An Operator uses the Kubernetes extension mechanism, custom resource definitions (CRDs), so your custom object, [for example `MongoDB`](https://marketplace.redhat.com/en-us/products/mongodb-enterprise-advanced-from-ibm), looks and acts just like the built-in, native Kubernetes objects.
+:   These APIs are feature rich, have clients for all platforms and plug into the cluster's access control/auditing. An Operator uses the Kubernetes extension mechanism, custom resource definitions (CRDs), so your custom object, [for example `MongoDB`](https://marketplace.redhat.com/en-us/products/mongodb-enterprise-advanced-from-ibm), looks and acts just like the built-in, native Kubernetes objects.
 
 
 How do Operators compare with service brokers?

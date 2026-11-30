@@ -89,12 +89,12 @@ An attacker with write access could substitute a malicious container image and p
     ```
     *   The `spec.imageSpec` field is optional. If not specified, the operator uses the default RTE image for your {{ product_title }} release.
     Custom operand image override is restricted by default.
-    To enable custom image override, set `EXPORTER_IMAGE_RESTRICTION=false` in the Operator’s environment variables.
+    To enable custom image override, set `EXPORTER_IMAGE_RESTRICTION=false` in the Operator's environment variables.
 
         :::note
 
         For standard deployments, including disconnected environments that use image mirroring (ICSP or IDMS), omit the `spec.imageSpec` field to use the default RTE image.
-        The cluster’s image mirroring configuration automatically redirects the default image to your internal registry.
+        The cluster's image mirroring configuration automatically redirects the default image to your internal registry.
         Only specify `spec.imageSpec` when you need to override the default image with a different version or custom build.
         When specifying a custom image, use a digest-based reference (SHA256) rather than a tag for security and reproducibility.
         

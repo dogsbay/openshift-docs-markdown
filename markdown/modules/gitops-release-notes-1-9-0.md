@@ -5,7 +5,7 @@
 
 ## Errata updates {id="errata-updates-1-9-0_{{ context }}"}
 
-### RHSA-2023:112944 - {{ gitops_title }} 1.9.0 security update advisory {id="_rhsa-2023112944_-_gitops_title_190_security_update_advisory"}
+### RHSA-2023:112944 - {{ gitops_title }} 1.9.0 security update advisory {asciidoc-title="RHSA-2023:112944 - {{ gitops_title }} 1.9.0 security update advisory"}
 
 Issued: 2023-06-09
 

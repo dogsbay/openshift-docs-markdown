@@ -186,7 +186,7 @@ pipeline what to do by using an inline `jenkinsfile`:
 
     :::note
 
-    Alternatively, you can start your pipeline with the {{ product_title }} web console by navigating to the Builds → Pipeline section and clicking **Start Pipeline**, or by visiting the Jenkins Console, navigating to the Pipeline that you created, and clicking **Build Now**.
+    Alternatively, you can start your pipeline with the {{ product_title }} web console by navigating to the Builds -> Pipeline section and clicking **Start Pipeline**, or by visiting the Jenkins Console, navigating to the Pipeline that you created, and clicking **Build Now**.
     
     :::
 
@@ -206,6 +206,6 @@ pipeline what to do by using an inline `jenkinsfile`:
 
         :::note
 
-        The best way to visualize the pipeline execution is by viewing it in the {{ product_title }} web console. You can view your pipelines by logging in to the web console and navigating to Builds → Pipelines.
+        The best way to visualize the pipeline execution is by viewing it in the {{ product_title }} web console. You can view your pipelines by logging in to the web console and navigating to Builds -> Pipelines.
         
         :::

@@ -17,7 +17,7 @@ Description
 Type
 :     `object`
 
-## PerformanceProfile [performance.openshift.io/v2] {id="_performanceprofile_performanceopenshiftiov2"}
+## PerformanceProfile [performance.openshift.io/v2] {id="_performanceprofile_performance_openshift_iov2"}
 
 
 Description
@@ -27,7 +27,7 @@ Description
 Type
 :     `object`
 
-## Profile [tuned.openshift.io/v1] {id="_profile_tunedopenshiftiov1"}
+## Profile [tuned.openshift.io/v1] {id="_profile_tuned_openshift_iov1"}
 
 
 Description
@@ -37,7 +37,7 @@ Description
 Type
 :     `object`
 
-## RuntimeClass [node.k8s.io/v1] {id="_runtimeclass_nodek8siov1"}
+## RuntimeClass [node.k8s.io/v1] {id="_runtimeclass_node_k8s_iov1"}
 
 
 Description
@@ -47,7 +47,7 @@ Description
 Type
 :     `object`
 
-## Tuned [tuned.openshift.io/v1] {id="_tuned_tunedopenshiftiov1"}
+## Tuned [tuned.openshift.io/v1] {id="_tuned_tuned_openshift_iov1"}
 
 
 Description

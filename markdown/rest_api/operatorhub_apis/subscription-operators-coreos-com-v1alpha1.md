@@ -26,7 +26,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | SubscriptionSpec defines an Application that can be installed |
 | `status` | `object` |  |
 
@@ -55,7 +55,7 @@ Required
 | `sourceNamespace` | `string` |  |
 | `startingCSV` | `string` |  |
 
-### .spec.config {id="_specconfig"}
+### .spec.config {id="_spec_config"}
 
 Description
 :   SubscriptionConfig contains configuration specified for a subscription.
@@ -66,26 +66,26 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `affinity` | `object` | If specified, overrides the pod’s scheduling constraints. nil sub-attributes will **not** override the original values in the pod.spec for those sub-attributes. Use empty object ({}) to erase original sub-attribute values. |
-| `annotations` | `object (string)` | Annotations is an unstructured key value map stored with each Deployment, Pod, APIService in the Operator. Typically, annotations may be set by external tools to store and retrieve arbitrary metadata. Use this field to pre-define annotations that OLM should add to each of the Subscription’s deployments, pods, and apiservices. |
+| `affinity` | `object` | If specified, overrides the pod's scheduling constraints. nil sub-attributes will **not** override the original values in the pod.spec for those sub-attributes. Use empty object ({}) to erase original sub-attribute values. |
+| `annotations` | `object (string)` | Annotations is an unstructured key value map stored with each Deployment, Pod, APIService in the Operator. Typically, annotations may be set by external tools to store and retrieve arbitrary metadata. Use this field to pre-define annotations that OLM should add to each of the Subscription's deployments, pods, and apiservices. |
 | `env` | `array` | Env is a list of environment variables to set in the container. Cannot be updated. |
 | `env[]` | `object` | EnvVar represents an environment variable present in a Container. |
 | `envFrom` | `array` | EnvFrom is a list of sources to populate environment variables in the container. The keys defined within a source must be a C_IDENTIFIER. All invalid keys will be reported as an event when the container is starting. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Immutable. |
 | `envFrom[]` | `object` | EnvFromSource represents the source of a set of ConfigMaps or Secrets |
-| `nodeSelector` | `object (string)` | NodeSelector is a selector which must be true for the pod to fit on a node. Selector which must match a node’s labels for the pod to be scheduled on that node. More info: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/ |
+| `nodeSelector` | `object (string)` | NodeSelector is a selector which must be true for the pod to fit on a node. Selector which must match a node's labels for the pod to be scheduled on that node. More info: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/ |
 | `resources` | `object` | Resources represents compute resources required by this container. Immutable. More info: https://kubernetes.io/docs/concepts/configuration/manage-compute-resources-container/ |
-| `selector` | `object` | Selector is the label selector for pods to be configured. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template’s labels. |
-| `tolerations` | `array` | Tolerations are the pod’s tolerations. |
+| `selector` | `object` | Selector is the label selector for pods to be configured. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels. |
+| `tolerations` | `array` | Tolerations are the pod's tolerations. |
 | `tolerations[]` | `object` | The pod this Toleration is attached to tolerates any taint that matches the triple &lt;key,value,effect> using the matching operator &lt;operator>. |
 | `volumeMounts` | `array` | List of VolumeMounts to set in the container. |
 | `volumeMounts[]` | `object` | VolumeMount describes a mounting of a Volume within a container. |
 | `volumes` | `array` | List of Volumes to set in the podSpec. |
 | `volumes[]` | `object` | Volume represents a named volume in a pod that may be accessed by any container in the pod. |
 
-### .spec.config.affinity {id="_specconfigaffinity"}
+### .spec.config.affinity {id="_spec_config_affinity"}
 
 Description
-:   If specified, overrides the pod’s scheduling constraints.
+:   If specified, overrides the pod's scheduling constraints.
     nil sub-attributes will **not** override the original values in the pod.spec for those sub-attributes.
     Use empty object ({}) to erase original sub-attribute values.
 
@@ -99,7 +99,7 @@ Type
 | `podAffinity` | `object` | Describes pod affinity scheduling rules (e.g. co-locate this pod in the same node, zone, etc. as some other pod(s)). |
 | `podAntiAffinity` | `object` | Describes pod anti-affinity scheduling rules (e.g. avoid putting this pod in the same node, zone, etc. as some other pod(s)). |
 
-### .spec.config.affinity.nodeAffinity {id="_specconfigaffinitynodeaffinity"}
+### .spec.config.affinity.nodeAffinity {id="_spec_config_affinity_nodeaffinity"}
 
 Description
 :   Describes node affinity scheduling rules for the pod.
@@ -111,10 +111,10 @@ Type
 | Property | Type | Description |
 | --- | --- | --- |
 | `preferredDuringSchedulingIgnoredDuringExecution` | `array` | The scheduler will prefer to schedule pods to nodes that satisfy the affinity expressions specified by this field, but it may choose a node that violates one or more of the expressions. The node that is most preferred is the one with the greatest sum of weights, i.e. for each node that meets all of the scheduling requirements (resource request, requiredDuringScheduling affinity expressions, etc.), compute a sum by iterating through the elements of this field and adding "weight" to the sum if the node matches the corresponding matchExpressions; the node(s) with the highest sum are the most preferred. |
-| `preferredDuringSchedulingIgnoredDuringExecution[]` | `object` | An empty preferred scheduling term matches all objects with implicit weight 0 (i.e. it’s a no-op). A null preferred scheduling term matches no objects (i.e. is also a no-op). |
+| `preferredDuringSchedulingIgnoredDuringExecution[]` | `object` | An empty preferred scheduling term matches all objects with implicit weight 0 (i.e. it's a no-op). A null preferred scheduling term matches no objects (i.e. is also a no-op). |
 | `requiredDuringSchedulingIgnoredDuringExecution` | `object` | If the affinity requirements specified by this field are not met at scheduling time, the pod will not be scheduled onto the node. If the affinity requirements specified by this field cease to be met at some point during pod execution (e.g. due to an update), the system may or may not try to eventually evict the pod from its node. |
 
-### .spec.config.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution {id="_specconfigaffinitynodeaffinitypreferredduringschedulingignoredduringexecution"}
+### .spec.config.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution {id="_spec_config_affinity_nodeaffinity_preferredduringschedulingignoredduringexecution"}
 
 Description
 :   The scheduler will prefer to schedule pods to nodes that satisfy
@@ -131,11 +131,11 @@ Description
 Type
 :     `array`
 
-### .spec.config.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution[] {id="_specconfigaffinitynodeaffinitypreferredduringschedulingignoredduringexecution"}
+### .spec.config.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution[] {id="_spec_config_affinity_nodeaffinity_preferredduringschedulingignoredduringexecution_2"}
 
 Description
 :   An empty preferred scheduling term matches all objects with implicit weight 0
-    (i.e. it’s a no-op). A null preferred scheduling term matches no objects (i.e. is also a no-op).
+    (i.e. it's a no-op). A null preferred scheduling term matches no objects (i.e. is also a no-op).
 
 
 Type
@@ -151,7 +151,7 @@ Required
 | `preference` | `object` | A node selector term, associated with the corresponding weight. |
 | `weight` | `integer` | Weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100. |
 
-### .spec.config.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution[].preference {id="_specconfigaffinitynodeaffinitypreferredduringschedulingignoredduringexecutionpreference"}
+### .spec.config.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution[].preference {id="_spec_config_affinity_nodeaffinity_preferredduringschedulingignoredduringexecution_preference"}
 
 Description
 :   A node selector term, associated with the corresponding weight.
@@ -162,21 +162,21 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `matchExpressions` | `array` | A list of node selector requirements by node’s labels. |
+| `matchExpressions` | `array` | A list of node selector requirements by node's labels. |
 | `matchExpressions[]` | `object` | A node selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
-| `matchFields` | `array` | A list of node selector requirements by node’s fields. |
+| `matchFields` | `array` | A list of node selector requirements by node's fields. |
 | `matchFields[]` | `object` | A node selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 
-### .spec.config.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution[].preference.matchExpressions {id="_specconfigaffinitynodeaffinitypreferredduringschedulingignoredduringexecutionpreferencematchexpressions"}
+### .spec.config.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution[].preference.matchExpressions {id="_spec_config_affinity_nodeaffinity_preferredduringschedulingignoredduringexecution_preference_matchexpressions"}
 
 Description
-:   A list of node selector requirements by node’s labels.
+:   A list of node selector requirements by node's labels.
 
 
 Type
 :     `array`
 
-### .spec.config.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution[].preference.matchExpressions[] {id="_specconfigaffinitynodeaffinitypreferredduringschedulingignoredduringexecutionpreferencematchexpressions"}
+### .spec.config.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution[].preference.matchExpressions[] {id="_spec_config_affinity_nodeaffinity_preferredduringschedulingignoredduringexecution_preference_matchexpressions_2"}
 
 Description
 :   A node selector requirement is a selector that contains values, a key, and an operator
@@ -194,19 +194,19 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | The label key that the selector applies to. |
-| `operator` | `string` | Represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt. |
+| `operator` | `string` | Represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt. |
 | `values` | `array (string)` | An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch. |
 
-### .spec.config.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution[].preference.matchFields {id="_specconfigaffinitynodeaffinitypreferredduringschedulingignoredduringexecutionpreferencematchfields"}
+### .spec.config.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution[].preference.matchFields {id="_spec_config_affinity_nodeaffinity_preferredduringschedulingignoredduringexecution_preference_matchfields"}
 
 Description
-:   A list of node selector requirements by node’s fields.
+:   A list of node selector requirements by node's fields.
 
 
 Type
 :     `array`
 
-### .spec.config.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution[].preference.matchFields[] {id="_specconfigaffinitynodeaffinitypreferredduringschedulingignoredduringexecutionpreferencematchfields"}
+### .spec.config.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution[].preference.matchFields[] {id="_spec_config_affinity_nodeaffinity_preferredduringschedulingignoredduringexecution_preference_matchfields_2"}
 
 Description
 :   A node selector requirement is a selector that contains values, a key, and an operator
@@ -224,10 +224,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | The label key that the selector applies to. |
-| `operator` | `string` | Represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt. |
+| `operator` | `string` | Represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt. |
 | `values` | `array (string)` | An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch. |
 
-### .spec.config.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution {id="_specconfigaffinitynodeaffinityrequiredduringschedulingignoredduringexecution"}
+### .spec.config.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution {id="_spec_config_affinity_nodeaffinity_requiredduringschedulingignoredduringexecution"}
 
 Description
 :   If the affinity requirements specified by this field are not met at
@@ -249,7 +249,7 @@ Required
 | `nodeSelectorTerms` | `array` | Required. A list of node selector terms. The terms are ORed. |
 | `nodeSelectorTerms[]` | `object` | A null or empty node selector term matches no objects. The requirements of them are ANDed. The TopologySelectorTerm type implements a subset of the NodeSelectorTerm. |
 
-### .spec.config.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms {id="_specconfigaffinitynodeaffinityrequiredduringschedulingignoredduringexecutionnodeselectorterms"}
+### .spec.config.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms {id="_spec_config_affinity_nodeaffinity_requiredduringschedulingignoredduringexecution_nodeselectorterms"}
 
 Description
 :   Required. A list of node selector terms. The terms are ORed.
@@ -258,7 +258,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[] {id="_specconfigaffinitynodeaffinityrequiredduringschedulingignoredduringexecutionnodeselectorterms"}
+### .spec.config.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[] {id="_spec_config_affinity_nodeaffinity_requiredduringschedulingignoredduringexecution_nodeselectorterms_2"}
 
 Description
 :   A null or empty node selector term matches no objects. The requirements of
@@ -271,21 +271,21 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `matchExpressions` | `array` | A list of node selector requirements by node’s labels. |
+| `matchExpressions` | `array` | A list of node selector requirements by node's labels. |
 | `matchExpressions[]` | `object` | A node selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
-| `matchFields` | `array` | A list of node selector requirements by node’s fields. |
+| `matchFields` | `array` | A list of node selector requirements by node's fields. |
 | `matchFields[]` | `object` | A node selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 
-### .spec.config.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[].matchExpressions {id="_specconfigaffinitynodeaffinityrequiredduringschedulingignoredduringexecutionnodeselectortermsmatchexpressions"}
+### .spec.config.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[].matchExpressions {id="_spec_config_affinity_nodeaffinity_requiredduringschedulingignoredduringexecution_nodeselectorterms_matchexpressions"}
 
 Description
-:   A list of node selector requirements by node’s labels.
+:   A list of node selector requirements by node's labels.
 
 
 Type
 :     `array`
 
-### .spec.config.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[].matchExpressions[] {id="_specconfigaffinitynodeaffinityrequiredduringschedulingignoredduringexecutionnodeselectortermsmatchexpressions"}
+### .spec.config.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[].matchExpressions[] {id="_spec_config_affinity_nodeaffinity_requiredduringschedulingignoredduringexecution_nodeselectorterms_matchexpressions_2"}
 
 Description
 :   A node selector requirement is a selector that contains values, a key, and an operator
@@ -303,19 +303,19 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | The label key that the selector applies to. |
-| `operator` | `string` | Represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt. |
+| `operator` | `string` | Represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt. |
 | `values` | `array (string)` | An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch. |
 
-### .spec.config.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[].matchFields {id="_specconfigaffinitynodeaffinityrequiredduringschedulingignoredduringexecutionnodeselectortermsmatchfields"}
+### .spec.config.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[].matchFields {id="_spec_config_affinity_nodeaffinity_requiredduringschedulingignoredduringexecution_nodeselectorterms_matchfields"}
 
 Description
-:   A list of node selector requirements by node’s fields.
+:   A list of node selector requirements by node's fields.
 
 
 Type
 :     `array`
 
-### .spec.config.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[].matchFields[] {id="_specconfigaffinitynodeaffinityrequiredduringschedulingignoredduringexecutionnodeselectortermsmatchfields"}
+### .spec.config.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[].matchFields[] {id="_spec_config_affinity_nodeaffinity_requiredduringschedulingignoredduringexecution_nodeselectorterms_matchfields_2"}
 
 Description
 :   A node selector requirement is a selector that contains values, a key, and an operator
@@ -333,10 +333,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | The label key that the selector applies to. |
-| `operator` | `string` | Represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt. |
+| `operator` | `string` | Represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt. |
 | `values` | `array (string)` | An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch. |
 
-### .spec.config.affinity.podAffinity {id="_specconfigaffinitypodaffinity"}
+### .spec.config.affinity.podAffinity {id="_spec_config_affinity_podaffinity"}
 
 Description
 :   Describes pod affinity scheduling rules (e.g. co-locate this pod in the same node, zone, etc. as some other pod(s)).
@@ -352,7 +352,7 @@ Type
 | `requiredDuringSchedulingIgnoredDuringExecution` | `array` | If the affinity requirements specified by this field are not met at scheduling time, the pod will not be scheduled onto the node. If the affinity requirements specified by this field cease to be met at some point during pod execution (e.g. due to a pod label update), the system may or may not try to eventually evict the pod from its node. When there are multiple elements, the lists of nodes corresponding to each podAffinityTerm are intersected, i.e. all terms must be satisfied. |
 | `requiredDuringSchedulingIgnoredDuringExecution[]` | `object` | Defines a set of pods (namely those matching the labelSelector relative to the given namespace(s)) that this pod should be co-located (affinity) or not co-located (anti-affinity) with, where co-located is defined as running on a node whose value of the label with key &lt;topologyKey> matches that of any node on which a pod of the set of pods is running |
 
-### .spec.config.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution {id="_specconfigaffinitypodaffinitypreferredduringschedulingignoredduringexecution"}
+### .spec.config.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution {id="_spec_config_affinity_podaffinity_preferredduringschedulingignoredduringexecution"}
 
 Description
 :   The scheduler will prefer to schedule pods to nodes that satisfy
@@ -369,7 +369,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[] {id="_specconfigaffinitypodaffinitypreferredduringschedulingignoredduringexecution"}
+### .spec.config.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[] {id="_spec_config_affinity_podaffinity_preferredduringschedulingignoredduringexecution_2"}
 
 Description
 :   The weights of all of the matched WeightedPodAffinityTerm fields are added per-node to find the most preferred node(s)
@@ -388,7 +388,7 @@ Required
 | `podAffinityTerm` | `object` | Required. A pod affinity term, associated with the corresponding weight. |
 | `weight` | `integer` | weight associated with matching the corresponding podAffinityTerm, in the range 1-100. |
 
-### .spec.config.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm {id="_specconfigaffinitypodaffinitypreferredduringschedulingignoredduringexecutionpodaffinityterm"}
+### .spec.config.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm {id="_spec_config_affinity_podaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm"}
 
 Description
 :   Required. A pod affinity term, associated with the corresponding weight.
@@ -403,18 +403,18 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `labelSelector` | `object` | A label query over a set of resources, in this case pods. If it’s null, this PodAffinityTerm matches with no Pods. |
-| `matchLabelKeys` | `array (string)` | MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod’s pod (anti) affinity. Keys that don’t exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn’t set. |
-| `mismatchLabelKeys` | `array (string)` | MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod’s pod (anti) affinity. Keys that don’t exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn’t set. |
-| `namespaceSelector` | `object` | A label query over the set of namespaces that the term applies to. The term is applied to the union of the namespaces selected by this field and the ones listed in the namespaces field. null selector and null or empty namespaces list means "this pod’s namespace". An empty selector ({}) matches all namespaces. |
-| `namespaces` | `array (string)` | namespaces specifies a static list of namespace names that the term applies to. The term is applied to the union of the namespaces listed in this field and the ones selected by namespaceSelector. null or empty namespaces list and null namespaceSelector means "this pod’s namespace". |
+| `labelSelector` | `object` | A label query over a set of resources, in this case pods. If it's null, this PodAffinityTerm matches with no Pods. |
+| `matchLabelKeys` | `array (string)` | MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set. |
+| `mismatchLabelKeys` | `array (string)` | MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set. |
+| `namespaceSelector` | `object` | A label query over the set of namespaces that the term applies to. The term is applied to the union of the namespaces selected by this field and the ones listed in the namespaces field. null selector and null or empty namespaces list means "this pod's namespace". An empty selector ({}) matches all namespaces. |
+| `namespaces` | `array (string)` | namespaces specifies a static list of namespace names that the term applies to. The term is applied to the union of the namespaces listed in this field and the ones selected by namespaceSelector. null or empty namespaces list and null namespaceSelector means "this pod's namespace". |
 | `topologyKey` | `string` | This pod should be co-located (affinity) or not co-located (anti-affinity) with the pods matching the labelSelector in the specified namespaces, where co-located is defined as running on a node whose value of the label with key topologyKey matches that of any node on which any of the selected pods is running. Empty topologyKey is not allowed. |
 
-### .spec.config.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.labelSelector {id="_specconfigaffinitypodaffinitypreferredduringschedulingignoredduringexecutionpodaffinitytermlabelselector"}
+### .spec.config.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.labelSelector {id="_spec_config_affinity_podaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm_labelselector"}
 
 Description
 :   A label query over a set of resources, in this case pods.
-    If it’s null, this PodAffinityTerm matches with no Pods.
+    If it's null, this PodAffinityTerm matches with no Pods.
 
 
 Type
@@ -426,7 +426,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.config.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.labelSelector.matchExpressions {id="_specconfigaffinitypodaffinitypreferredduringschedulingignoredduringexecutionpodaffinitytermlabelselectormatchexpressions"}
+### .spec.config.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.labelSelector.matchExpressions {id="_spec_config_affinity_podaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm_labelselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -435,7 +435,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.labelSelector.matchExpressions[] {id="_specconfigaffinitypodaffinitypreferredduringschedulingignoredduringexecutionpodaffinitytermlabelselectormatchexpressions"}
+### .spec.config.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.labelSelector.matchExpressions[] {id="_spec_config_affinity_podaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm_labelselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -453,16 +453,16 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.config.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.namespaceSelector {id="_specconfigaffinitypodaffinitypreferredduringschedulingignoredduringexecutionpodaffinitytermnamespaceselector"}
+### .spec.config.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.namespaceSelector {id="_spec_config_affinity_podaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm_namespaceselector"}
 
 Description
 :   A label query over the set of namespaces that the term applies to.
     The term is applied to the union of the namespaces selected by this field
     and the ones listed in the namespaces field.
-    null selector and null or empty namespaces list means "this pod’s namespace".
+    null selector and null or empty namespaces list means "this pod's namespace".
     An empty selector ({}) matches all namespaces.
 
 
@@ -475,7 +475,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.config.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.namespaceSelector.matchExpressions {id="_specconfigaffinitypodaffinitypreferredduringschedulingignoredduringexecutionpodaffinitytermnamespaceselectormatchexpressions"}
+### .spec.config.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.namespaceSelector.matchExpressions {id="_spec_config_affinity_podaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm_namespaceselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -484,7 +484,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.namespaceSelector.matchExpressions[] {id="_specconfigaffinitypodaffinitypreferredduringschedulingignoredduringexecutionpodaffinitytermnamespaceselectormatchexpressions"}
+### .spec.config.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.namespaceSelector.matchExpressions[] {id="_spec_config_affinity_podaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm_namespaceselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -502,10 +502,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.config.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution {id="_specconfigaffinitypodaffinityrequiredduringschedulingignoredduringexecution"}
+### .spec.config.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution {id="_spec_config_affinity_podaffinity_requiredduringschedulingignoredduringexecution"}
 
 Description
 :   If the affinity requirements specified by this field are not met at
@@ -520,7 +520,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[] {id="_specconfigaffinitypodaffinityrequiredduringschedulingignoredduringexecution"}
+### .spec.config.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[] {id="_spec_config_affinity_podaffinity_requiredduringschedulingignoredduringexecution_2"}
 
 Description
 :   Defines a set of pods (namely those matching the labelSelector
@@ -540,18 +540,18 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `labelSelector` | `object` | A label query over a set of resources, in this case pods. If it’s null, this PodAffinityTerm matches with no Pods. |
-| `matchLabelKeys` | `array (string)` | MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod’s pod (anti) affinity. Keys that don’t exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn’t set. |
-| `mismatchLabelKeys` | `array (string)` | MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod’s pod (anti) affinity. Keys that don’t exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn’t set. |
-| `namespaceSelector` | `object` | A label query over the set of namespaces that the term applies to. The term is applied to the union of the namespaces selected by this field and the ones listed in the namespaces field. null selector and null or empty namespaces list means "this pod’s namespace". An empty selector ({}) matches all namespaces. |
-| `namespaces` | `array (string)` | namespaces specifies a static list of namespace names that the term applies to. The term is applied to the union of the namespaces listed in this field and the ones selected by namespaceSelector. null or empty namespaces list and null namespaceSelector means "this pod’s namespace". |
+| `labelSelector` | `object` | A label query over a set of resources, in this case pods. If it's null, this PodAffinityTerm matches with no Pods. |
+| `matchLabelKeys` | `array (string)` | MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set. |
+| `mismatchLabelKeys` | `array (string)` | MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set. |
+| `namespaceSelector` | `object` | A label query over the set of namespaces that the term applies to. The term is applied to the union of the namespaces selected by this field and the ones listed in the namespaces field. null selector and null or empty namespaces list means "this pod's namespace". An empty selector ({}) matches all namespaces. |
+| `namespaces` | `array (string)` | namespaces specifies a static list of namespace names that the term applies to. The term is applied to the union of the namespaces listed in this field and the ones selected by namespaceSelector. null or empty namespaces list and null namespaceSelector means "this pod's namespace". |
 | `topologyKey` | `string` | This pod should be co-located (affinity) or not co-located (anti-affinity) with the pods matching the labelSelector in the specified namespaces, where co-located is defined as running on a node whose value of the label with key topologyKey matches that of any node on which any of the selected pods is running. Empty topologyKey is not allowed. |
 
-### .spec.config.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[].labelSelector {id="_specconfigaffinitypodaffinityrequiredduringschedulingignoredduringexecutionlabelselector"}
+### .spec.config.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[].labelSelector {id="_spec_config_affinity_podaffinity_requiredduringschedulingignoredduringexecution_labelselector"}
 
 Description
 :   A label query over a set of resources, in this case pods.
-    If it’s null, this PodAffinityTerm matches with no Pods.
+    If it's null, this PodAffinityTerm matches with no Pods.
 
 
 Type
@@ -563,7 +563,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.config.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[].labelSelector.matchExpressions {id="_specconfigaffinitypodaffinityrequiredduringschedulingignoredduringexecutionlabelselectormatchexpressions"}
+### .spec.config.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[].labelSelector.matchExpressions {id="_spec_config_affinity_podaffinity_requiredduringschedulingignoredduringexecution_labelselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -572,7 +572,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[].labelSelector.matchExpressions[] {id="_specconfigaffinitypodaffinityrequiredduringschedulingignoredduringexecutionlabelselectormatchexpressions"}
+### .spec.config.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[].labelSelector.matchExpressions[] {id="_spec_config_affinity_podaffinity_requiredduringschedulingignoredduringexecution_labelselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -590,16 +590,16 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.config.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[].namespaceSelector {id="_specconfigaffinitypodaffinityrequiredduringschedulingignoredduringexecutionnamespaceselector"}
+### .spec.config.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[].namespaceSelector {id="_spec_config_affinity_podaffinity_requiredduringschedulingignoredduringexecution_namespaceselector"}
 
 Description
 :   A label query over the set of namespaces that the term applies to.
     The term is applied to the union of the namespaces selected by this field
     and the ones listed in the namespaces field.
-    null selector and null or empty namespaces list means "this pod’s namespace".
+    null selector and null or empty namespaces list means "this pod's namespace".
     An empty selector ({}) matches all namespaces.
 
 
@@ -612,7 +612,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.config.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[].namespaceSelector.matchExpressions {id="_specconfigaffinitypodaffinityrequiredduringschedulingignoredduringexecutionnamespaceselectormatchexpressions"}
+### .spec.config.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[].namespaceSelector.matchExpressions {id="_spec_config_affinity_podaffinity_requiredduringschedulingignoredduringexecution_namespaceselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -621,7 +621,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[].namespaceSelector.matchExpressions[] {id="_specconfigaffinitypodaffinityrequiredduringschedulingignoredduringexecutionnamespaceselectormatchexpressions"}
+### .spec.config.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[].namespaceSelector.matchExpressions[] {id="_spec_config_affinity_podaffinity_requiredduringschedulingignoredduringexecution_namespaceselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -639,10 +639,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.config.affinity.podAntiAffinity {id="_specconfigaffinitypodantiaffinity"}
+### .spec.config.affinity.podAntiAffinity {id="_spec_config_affinity_podantiaffinity"}
 
 Description
 :   Describes pod anti-affinity scheduling rules (e.g. avoid putting this pod in the same node, zone, etc. as some other pod(s)).
@@ -658,7 +658,7 @@ Type
 | `requiredDuringSchedulingIgnoredDuringExecution` | `array` | If the anti-affinity requirements specified by this field are not met at scheduling time, the pod will not be scheduled onto the node. If the anti-affinity requirements specified by this field cease to be met at some point during pod execution (e.g. due to a pod label update), the system may or may not try to eventually evict the pod from its node. When there are multiple elements, the lists of nodes corresponding to each podAffinityTerm are intersected, i.e. all terms must be satisfied. |
 | `requiredDuringSchedulingIgnoredDuringExecution[]` | `object` | Defines a set of pods (namely those matching the labelSelector relative to the given namespace(s)) that this pod should be co-located (affinity) or not co-located (anti-affinity) with, where co-located is defined as running on a node whose value of the label with key &lt;topologyKey> matches that of any node on which a pod of the set of pods is running |
 
-### .spec.config.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution {id="_specconfigaffinitypodantiaffinitypreferredduringschedulingignoredduringexecution"}
+### .spec.config.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution {id="_spec_config_affinity_podantiaffinity_preferredduringschedulingignoredduringexecution"}
 
 Description
 :   The scheduler will prefer to schedule pods to nodes that satisfy
@@ -675,7 +675,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[] {id="_specconfigaffinitypodantiaffinitypreferredduringschedulingignoredduringexecution"}
+### .spec.config.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[] {id="_spec_config_affinity_podantiaffinity_preferredduringschedulingignoredduringexecution_2"}
 
 Description
 :   The weights of all of the matched WeightedPodAffinityTerm fields are added per-node to find the most preferred node(s)
@@ -694,7 +694,7 @@ Required
 | `podAffinityTerm` | `object` | Required. A pod affinity term, associated with the corresponding weight. |
 | `weight` | `integer` | weight associated with matching the corresponding podAffinityTerm, in the range 1-100. |
 
-### .spec.config.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm {id="_specconfigaffinitypodantiaffinitypreferredduringschedulingignoredduringexecutionpodaffinityterm"}
+### .spec.config.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm {id="_spec_config_affinity_podantiaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm"}
 
 Description
 :   Required. A pod affinity term, associated with the corresponding weight.
@@ -709,18 +709,18 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `labelSelector` | `object` | A label query over a set of resources, in this case pods. If it’s null, this PodAffinityTerm matches with no Pods. |
-| `matchLabelKeys` | `array (string)` | MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod’s pod (anti) affinity. Keys that don’t exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn’t set. |
-| `mismatchLabelKeys` | `array (string)` | MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod’s pod (anti) affinity. Keys that don’t exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn’t set. |
-| `namespaceSelector` | `object` | A label query over the set of namespaces that the term applies to. The term is applied to the union of the namespaces selected by this field and the ones listed in the namespaces field. null selector and null or empty namespaces list means "this pod’s namespace". An empty selector ({}) matches all namespaces. |
-| `namespaces` | `array (string)` | namespaces specifies a static list of namespace names that the term applies to. The term is applied to the union of the namespaces listed in this field and the ones selected by namespaceSelector. null or empty namespaces list and null namespaceSelector means "this pod’s namespace". |
+| `labelSelector` | `object` | A label query over a set of resources, in this case pods. If it's null, this PodAffinityTerm matches with no Pods. |
+| `matchLabelKeys` | `array (string)` | MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set. |
+| `mismatchLabelKeys` | `array (string)` | MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set. |
+| `namespaceSelector` | `object` | A label query over the set of namespaces that the term applies to. The term is applied to the union of the namespaces selected by this field and the ones listed in the namespaces field. null selector and null or empty namespaces list means "this pod's namespace". An empty selector ({}) matches all namespaces. |
+| `namespaces` | `array (string)` | namespaces specifies a static list of namespace names that the term applies to. The term is applied to the union of the namespaces listed in this field and the ones selected by namespaceSelector. null or empty namespaces list and null namespaceSelector means "this pod's namespace". |
 | `topologyKey` | `string` | This pod should be co-located (affinity) or not co-located (anti-affinity) with the pods matching the labelSelector in the specified namespaces, where co-located is defined as running on a node whose value of the label with key topologyKey matches that of any node on which any of the selected pods is running. Empty topologyKey is not allowed. |
 
-### .spec.config.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.labelSelector {id="_specconfigaffinitypodantiaffinitypreferredduringschedulingignoredduringexecutionpodaffinitytermlabelselector"}
+### .spec.config.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.labelSelector {id="_spec_config_affinity_podantiaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm_labelselector"}
 
 Description
 :   A label query over a set of resources, in this case pods.
-    If it’s null, this PodAffinityTerm matches with no Pods.
+    If it's null, this PodAffinityTerm matches with no Pods.
 
 
 Type
@@ -732,7 +732,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.config.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.labelSelector.matchExpressions {id="_specconfigaffinitypodantiaffinitypreferredduringschedulingignoredduringexecutionpodaffinitytermlabelselectormatchexpressions"}
+### .spec.config.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.labelSelector.matchExpressions {id="_spec_config_affinity_podantiaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm_labelselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -741,7 +741,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.labelSelector.matchExpressions[] {id="_specconfigaffinitypodantiaffinitypreferredduringschedulingignoredduringexecutionpodaffinitytermlabelselectormatchexpressions"}
+### .spec.config.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.labelSelector.matchExpressions[] {id="_spec_config_affinity_podantiaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm_labelselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -759,16 +759,16 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.config.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.namespaceSelector {id="_specconfigaffinitypodantiaffinitypreferredduringschedulingignoredduringexecutionpodaffinitytermnamespaceselector"}
+### .spec.config.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.namespaceSelector {id="_spec_config_affinity_podantiaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm_namespaceselector"}
 
 Description
 :   A label query over the set of namespaces that the term applies to.
     The term is applied to the union of the namespaces selected by this field
     and the ones listed in the namespaces field.
-    null selector and null or empty namespaces list means "this pod’s namespace".
+    null selector and null or empty namespaces list means "this pod's namespace".
     An empty selector ({}) matches all namespaces.
 
 
@@ -781,7 +781,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.config.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.namespaceSelector.matchExpressions {id="_specconfigaffinitypodantiaffinitypreferredduringschedulingignoredduringexecutionpodaffinitytermnamespaceselectormatchexpressions"}
+### .spec.config.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.namespaceSelector.matchExpressions {id="_spec_config_affinity_podantiaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm_namespaceselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -790,7 +790,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.namespaceSelector.matchExpressions[] {id="_specconfigaffinitypodantiaffinitypreferredduringschedulingignoredduringexecutionpodaffinitytermnamespaceselectormatchexpressions"}
+### .spec.config.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.namespaceSelector.matchExpressions[] {id="_spec_config_affinity_podantiaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm_namespaceselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -808,10 +808,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.config.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution {id="_specconfigaffinitypodantiaffinityrequiredduringschedulingignoredduringexecution"}
+### .spec.config.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution {id="_spec_config_affinity_podantiaffinity_requiredduringschedulingignoredduringexecution"}
 
 Description
 :   If the anti-affinity requirements specified by this field are not met at
@@ -826,7 +826,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[] {id="_specconfigaffinitypodantiaffinityrequiredduringschedulingignoredduringexecution"}
+### .spec.config.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[] {id="_spec_config_affinity_podantiaffinity_requiredduringschedulingignoredduringexecution_2"}
 
 Description
 :   Defines a set of pods (namely those matching the labelSelector
@@ -846,18 +846,18 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `labelSelector` | `object` | A label query over a set of resources, in this case pods. If it’s null, this PodAffinityTerm matches with no Pods. |
-| `matchLabelKeys` | `array (string)` | MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod’s pod (anti) affinity. Keys that don’t exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn’t set. |
-| `mismatchLabelKeys` | `array (string)` | MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod’s pod (anti) affinity. Keys that don’t exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn’t set. |
-| `namespaceSelector` | `object` | A label query over the set of namespaces that the term applies to. The term is applied to the union of the namespaces selected by this field and the ones listed in the namespaces field. null selector and null or empty namespaces list means "this pod’s namespace". An empty selector ({}) matches all namespaces. |
-| `namespaces` | `array (string)` | namespaces specifies a static list of namespace names that the term applies to. The term is applied to the union of the namespaces listed in this field and the ones selected by namespaceSelector. null or empty namespaces list and null namespaceSelector means "this pod’s namespace". |
+| `labelSelector` | `object` | A label query over a set of resources, in this case pods. If it's null, this PodAffinityTerm matches with no Pods. |
+| `matchLabelKeys` | `array (string)` | MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set. |
+| `mismatchLabelKeys` | `array (string)` | MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set. |
+| `namespaceSelector` | `object` | A label query over the set of namespaces that the term applies to. The term is applied to the union of the namespaces selected by this field and the ones listed in the namespaces field. null selector and null or empty namespaces list means "this pod's namespace". An empty selector ({}) matches all namespaces. |
+| `namespaces` | `array (string)` | namespaces specifies a static list of namespace names that the term applies to. The term is applied to the union of the namespaces listed in this field and the ones selected by namespaceSelector. null or empty namespaces list and null namespaceSelector means "this pod's namespace". |
 | `topologyKey` | `string` | This pod should be co-located (affinity) or not co-located (anti-affinity) with the pods matching the labelSelector in the specified namespaces, where co-located is defined as running on a node whose value of the label with key topologyKey matches that of any node on which any of the selected pods is running. Empty topologyKey is not allowed. |
 
-### .spec.config.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[].labelSelector {id="_specconfigaffinitypodantiaffinityrequiredduringschedulingignoredduringexecutionlabelselector"}
+### .spec.config.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[].labelSelector {id="_spec_config_affinity_podantiaffinity_requiredduringschedulingignoredduringexecution_labelselector"}
 
 Description
 :   A label query over a set of resources, in this case pods.
-    If it’s null, this PodAffinityTerm matches with no Pods.
+    If it's null, this PodAffinityTerm matches with no Pods.
 
 
 Type
@@ -869,7 +869,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.config.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[].labelSelector.matchExpressions {id="_specconfigaffinitypodantiaffinityrequiredduringschedulingignoredduringexecutionlabelselectormatchexpressions"}
+### .spec.config.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[].labelSelector.matchExpressions {id="_spec_config_affinity_podantiaffinity_requiredduringschedulingignoredduringexecution_labelselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -878,7 +878,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[].labelSelector.matchExpressions[] {id="_specconfigaffinitypodantiaffinityrequiredduringschedulingignoredduringexecutionlabelselectormatchexpressions"}
+### .spec.config.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[].labelSelector.matchExpressions[] {id="_spec_config_affinity_podantiaffinity_requiredduringschedulingignoredduringexecution_labelselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -896,16 +896,16 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.config.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[].namespaceSelector {id="_specconfigaffinitypodantiaffinityrequiredduringschedulingignoredduringexecutionnamespaceselector"}
+### .spec.config.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[].namespaceSelector {id="_spec_config_affinity_podantiaffinity_requiredduringschedulingignoredduringexecution_namespaceselector"}
 
 Description
 :   A label query over the set of namespaces that the term applies to.
     The term is applied to the union of the namespaces selected by this field
     and the ones listed in the namespaces field.
-    null selector and null or empty namespaces list means "this pod’s namespace".
+    null selector and null or empty namespaces list means "this pod's namespace".
     An empty selector ({}) matches all namespaces.
 
 
@@ -918,7 +918,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.config.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[].namespaceSelector.matchExpressions {id="_specconfigaffinitypodantiaffinityrequiredduringschedulingignoredduringexecutionnamespaceselectormatchexpressions"}
+### .spec.config.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[].namespaceSelector.matchExpressions {id="_spec_config_affinity_podantiaffinity_requiredduringschedulingignoredduringexecution_namespaceselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -927,7 +927,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[].namespaceSelector.matchExpressions[] {id="_specconfigaffinitypodantiaffinityrequiredduringschedulingignoredduringexecutionnamespaceselectormatchexpressions"}
+### .spec.config.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[].namespaceSelector.matchExpressions[] {id="_spec_config_affinity_podantiaffinity_requiredduringschedulingignoredduringexecution_namespaceselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -945,10 +945,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.config.env {id="_specconfigenv"}
+### .spec.config.env {id="_spec_config_env"}
 
 Description
 :   Env is a list of environment variables to set in the container.
@@ -958,7 +958,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.env[] {id="_specconfigenv"}
+### .spec.config.env[] {id="_spec_config_env_2"}
 
 Description
 :   EnvVar represents an environment variable present in a Container.
@@ -975,12 +975,12 @@ Required
 | --- | --- | --- |
 | `name` | `string` | Name of the environment variable. May consist of any printable ASCII characters except '='. |
 | `value` | `string` | Variable references $(VAR_NAME) are expanded using the previously defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Defaults to "". |
-| `valueFrom` | `object` | Source for the environment variable’s value. Cannot be used if value is not empty. |
+| `valueFrom` | `object` | Source for the environment variable's value. Cannot be used if value is not empty. |
 
-### .spec.config.env[].valueFrom {id="_specconfigenvvaluefrom"}
+### .spec.config.env[].valueFrom {id="_spec_config_env_valuefrom"}
 
 Description
-:   Source for the environment variable’s value. Cannot be used if value is not empty.
+:   Source for the environment variable's value. Cannot be used if value is not empty.
 
 
 Type
@@ -992,9 +992,9 @@ Type
 | `fieldRef` | `object` | Selects a field of the pod: supports metadata.name, metadata.namespace, `metadata.labels['<KEY>']`, `metadata.annotations['<KEY>']`, spec.nodeName, spec.serviceAccountName, status.hostIP, status.podIP, status.podIPs. |
 | `fileKeyRef` | `object` | FileKeyRef selects a key of the env file. Requires the EnvFiles feature gate to be enabled. |
 | `resourceFieldRef` | `object` | Selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, limits.ephemeral-storage, requests.cpu, requests.memory and requests.ephemeral-storage) are currently supported. |
-| `secretKeyRef` | `object` | Selects a key of a secret in the pod’s namespace |
+| `secretKeyRef` | `object` | Selects a key of a secret in the pod's namespace |
 
-### .spec.config.env[].valueFrom.configMapKeyRef {id="_specconfigenvvaluefromconfigmapkeyref"}
+### .spec.config.env[].valueFrom.configMapKeyRef {id="_spec_config_env_valuefrom_configmapkeyref"}
 
 Description
 :   Selects a key of a ConfigMap.
@@ -1013,7 +1013,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the ConfigMap or its key must be defined |
 
-### .spec.config.env[].valueFrom.fieldRef {id="_specconfigenvvaluefromfieldref"}
+### .spec.config.env[].valueFrom.fieldRef {id="_spec_config_env_valuefrom_fieldref"}
 
 Description
 :   Selects a field of the pod: supports metadata.name, metadata.namespace, `metadata.labels['<KEY>']`, `metadata.annotations['<KEY>']`,
@@ -1032,7 +1032,7 @@ Required
 | `apiVersion` | `string` | Version of the schema the FieldPath is written in terms of, defaults to "v1". |
 | `fieldPath` | `string` | Path of the field to select in the specified API version. |
 
-### .spec.config.env[].valueFrom.fileKeyRef {id="_specconfigenvvaluefromfilekeyref"}
+### .spec.config.env[].valueFrom.fileKeyRef {id="_spec_config_env_valuefrom_filekeyref"}
 
 Description
 :   FileKeyRef selects a key of the env file.
@@ -1051,11 +1051,11 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | The key within the env file. An invalid key will prevent the pod from starting. The keys defined within a source may consist of any printable ASCII characters except '='. During Alpha stage of the EnvFiles feature gate, the key size is limited to 128 characters. |
-| `optional` | `boolean` | Specify whether the file or its key must be defined. If the file or key does not exist, then the env var is not published. If optional is set to true and the specified key does not exist, the environment variable will not be set in the Pod’s containers.<br>If optional is set to false and the specified key does not exist, an error will be returned during Pod creation. |
+| `optional` | `boolean` | Specify whether the file or its key must be defined. If the file or key does not exist, then the env var is not published. If optional is set to true and the specified key does not exist, the environment variable will not be set in the Pod's containers.<br>If optional is set to false and the specified key does not exist, an error will be returned during Pod creation. |
 | `path` | `string` | The path within the volume from which to select the file. Must be relative and may not contain the '..' path or start with '..'. |
 | `volumeName` | `string` | The name of the volume mount containing the env file. |
 
-### .spec.config.env[].valueFrom.resourceFieldRef {id="_specconfigenvvaluefromresourcefieldref"}
+### .spec.config.env[].valueFrom.resourceFieldRef {id="_spec_config_env_valuefrom_resourcefieldref"}
 
 Description
 :   Selects a resource of the container: only resources limits and requests
@@ -1075,10 +1075,10 @@ Required
 | `divisor` | `integer-or-string` | Specifies the output format of the exposed resources, defaults to "1" |
 | `resource` | `string` | Required: resource to select |
 
-### .spec.config.env[].valueFrom.secretKeyRef {id="_specconfigenvvaluefromsecretkeyref"}
+### .spec.config.env[].valueFrom.secretKeyRef {id="_spec_config_env_valuefrom_secretkeyref"}
 
 Description
-:   Selects a key of a secret in the pod’s namespace
+:   Selects a key of a secret in the pod's namespace
 
 
 Type
@@ -1094,7 +1094,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.config.envFrom {id="_specconfigenvfrom"}
+### .spec.config.envFrom {id="_spec_config_envfrom"}
 
 Description
 :   EnvFrom is a list of sources to populate environment variables in the container.
@@ -1108,7 +1108,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.envFrom[] {id="_specconfigenvfrom"}
+### .spec.config.envFrom[] {id="_spec_config_envfrom_2"}
 
 Description
 :   EnvFromSource represents the source of a set of ConfigMaps or Secrets
@@ -1123,7 +1123,7 @@ Type
 | `prefix` | `string` | Optional text to prepend to the name of each environment variable. May consist of any printable ASCII characters except '='. |
 | `secretRef` | `object` | The Secret to select from |
 
-### .spec.config.envFrom[].configMapRef {id="_specconfigenvfromconfigmapref"}
+### .spec.config.envFrom[].configMapRef {id="_spec_config_envfrom_configmapref"}
 
 Description
 :   The ConfigMap to select from
@@ -1137,7 +1137,7 @@ Type
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the ConfigMap must be defined |
 
-### .spec.config.envFrom[].secretRef {id="_specconfigenvfromsecretref"}
+### .spec.config.envFrom[].secretRef {id="_spec_config_envfrom_secretref"}
 
 Description
 :   The Secret to select from
@@ -1151,7 +1151,7 @@ Type
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret must be defined |
 
-### .spec.config.resources {id="_specconfigresources"}
+### .spec.config.resources {id="_spec_config_resources"}
 
 Description
 :   Resources represents compute resources required by this container.
@@ -1169,7 +1169,7 @@ Type
 | `limits` | `integer-or-string` | Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/ |
 | `requests` | `integer-or-string` | Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/ |
 
-### .spec.config.resources.claims {id="_specconfigresourcesclaims"}
+### .spec.config.resources.claims {id="_spec_config_resources_claims"}
 
 Description
 :   Claims lists the names of resources, defined in spec.resourceClaims,
@@ -1186,7 +1186,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.resources.claims[] {id="_specconfigresourcesclaims"}
+### .spec.config.resources.claims[] {id="_spec_config_resources_claims_2"}
 
 Description
 :   ResourceClaim references one entry in PodSpec.ResourceClaims.
@@ -1204,13 +1204,13 @@ Required
 | `name` | `string` | Name must match the name of one entry in pod.spec.resourceClaims of the Pod where this field is used. It makes that resource available inside a container. |
 | `request` | `string` | Request is the name chosen for a request in the referenced claim. If empty, everything from the claim is made available, otherwise only the result of this request. |
 
-### .spec.config.selector {id="_specconfigselector"}
+### .spec.config.selector {id="_spec_config_selector"}
 
 Description
 :   Selector is the label selector for pods to be configured.
     Existing ReplicaSets whose pods are
     selected by this will be the ones affected by this deployment.
-    It must match the pod template’s labels.
+    It must match the pod template's labels.
 
 
 Type
@@ -1222,7 +1222,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.config.selector.matchExpressions {id="_specconfigselectormatchexpressions"}
+### .spec.config.selector.matchExpressions {id="_spec_config_selector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -1231,7 +1231,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.selector.matchExpressions[] {id="_specconfigselectormatchexpressions"}
+### .spec.config.selector.matchExpressions[] {id="_spec_config_selector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -1249,19 +1249,19 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.config.tolerations {id="_specconfigtolerations"}
+### .spec.config.tolerations {id="_spec_config_tolerations"}
 
 Description
-:   Tolerations are the pod’s tolerations.
+:   Tolerations are the pod's tolerations.
 
 
 Type
 :     `array`
 
-### .spec.config.tolerations[] {id="_specconfigtolerations"}
+### .spec.config.tolerations[] {id="_spec_config_tolerations_2"}
 
 Description
 :   The pod this Toleration is attached to tolerates any taint that matches
@@ -1275,11 +1275,11 @@ Type
 | --- | --- | --- |
 | `effect` | `string` | Effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule, PreferNoSchedule and NoExecute. |
 | `key` | `string` | Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. |
-| `operator` | `string` | Operator represents a key’s relationship to the value. Valid operators are Exists, Equal, Lt, and Gt. Defaults to Equal. Exists is equivalent to wildcard for value, so that a pod can tolerate all taints of a particular category. Lt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators). |
+| `operator` | `string` | Operator represents a key's relationship to the value. Valid operators are Exists, Equal, Lt, and Gt. Defaults to Equal. Exists is equivalent to wildcard for value, so that a pod can tolerate all taints of a particular category. Lt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators). |
 | `tolerationSeconds` | `integer` | TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. |
 | `value` | `string` | Value is the taint value the toleration matches to. If the operator is Exists, the value should be empty, otherwise just a regular string. |
 
-### .spec.config.volumeMounts {id="_specconfigvolumemounts"}
+### .spec.config.volumeMounts {id="_spec_config_volumemounts"}
 
 Description
 :   List of VolumeMounts to set in the container.
@@ -1288,7 +1288,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.volumeMounts[] {id="_specconfigvolumemounts"}
+### .spec.config.volumeMounts[] {id="_spec_config_volumemounts_2"}
 
 Description
 :   VolumeMount describes a mounting of a Volume within a container.
@@ -1309,10 +1309,10 @@ Required
 | `name` | `string` | This must match the Name of a Volume. |
 | `readOnly` | `boolean` | Mounted read-only if true, read-write otherwise (false or unspecified). Defaults to false. |
 | `recursiveReadOnly` | `string` | RecursiveReadOnly specifies whether read-only mounts should be handled recursively.<br>If ReadOnly is false, this field has no meaning and must be unspecified.<br>If ReadOnly is true, and this field is set to Disabled, the mount is not made recursively read-only.  If this field is set to IfPossible, the mount is made recursively read-only, if it is supported by the container runtime.  If this field is set to Enabled, the mount is made recursively read-only if it is supported by the container runtime, otherwise the pod will not be started and an error will be generated to indicate the reason.<br>If this field is set to IfPossible or Enabled, MountPropagation must be set to None (or be unspecified, which defaults to None).<br>If this field is not specified, it is treated as an equivalent of Disabled. |
-| `subPath` | `string` | Path within the volume from which the container’s volume should be mounted. Defaults to "" (volume’s root). |
-| `subPathExpr` | `string` | Expanded path within the volume from which the container’s volume should be mounted. Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container’s environment. Defaults to "" (volume’s root). SubPathExpr and SubPath are mutually exclusive. |
+| `subPath` | `string` | Path within the volume from which the container's volume should be mounted. Defaults to "" (volume's root). |
+| `subPathExpr` | `string` | Expanded path within the volume from which the container's volume should be mounted. Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container's environment. Defaults to "" (volume's root). SubPathExpr and SubPath are mutually exclusive. |
 
-### .spec.config.volumes {id="_specconfigvolumes"}
+### .spec.config.volumes {id="_spec_config_volumes"}
 
 Description
 :   List of Volumes to set in the podSpec.
@@ -1321,7 +1321,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.volumes[] {id="_specconfigvolumes"}
+### .spec.config.volumes[] {id="_spec_config_volumes_2"}
 
 Description
 :   Volume represents a named volume in a pod that may be accessed by any container in the pod.
@@ -1336,43 +1336,43 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `awsElasticBlockStore` | `object` | awsElasticBlockStore represents an AWS Disk resource that is attached to a kubelet’s host machine and then exposed to the pod. Deprecated: AWSElasticBlockStore is deprecated. All operations for the in-tree awsElasticBlockStore type are redirected to the ebs.csi.aws.com CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore |
+| `awsElasticBlockStore` | `object` | awsElasticBlockStore represents an AWS Disk resource that is attached to a kubelet's host machine and then exposed to the pod. Deprecated: AWSElasticBlockStore is deprecated. All operations for the in-tree awsElasticBlockStore type are redirected to the ebs.csi.aws.com CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore |
 | `azureDisk` | `object` | azureDisk represents an Azure Data Disk mount on the host and bind mount to the pod. Deprecated: AzureDisk is deprecated. All operations for the in-tree azureDisk type are redirected to the disk.csi.azure.com CSI driver. |
 | `azureFile` | `object` | azureFile represents an Azure File Service mount on the host and bind mount to the pod. Deprecated: AzureFile is deprecated. All operations for the in-tree azureFile type are redirected to the file.csi.azure.com CSI driver. |
-| `cephfs` | `object` | cephFS represents a Ceph FS mount on the host that shares a pod’s lifetime. Deprecated: CephFS is deprecated and the in-tree cephfs type is no longer supported. |
+| `cephfs` | `object` | cephFS represents a Ceph FS mount on the host that shares a pod's lifetime. Deprecated: CephFS is deprecated and the in-tree cephfs type is no longer supported. |
 | `cinder` | `object` | cinder represents a cinder volume attached and mounted on kubelets host machine. Deprecated: Cinder is deprecated. All operations for the in-tree cinder type are redirected to the cinder.csi.openstack.org CSI driver. More info: https://examples.k8s.io/mysql-cinder-pd/README.md |
 | `configMap` | `object` | configMap represents a configMap that should populate this volume |
 | `csi` | `object` | csi (Container Storage Interface) represents ephemeral storage that is handled by certain external CSI drivers. |
 | `downwardAPI` | `object` | downwardAPI represents downward API about the pod that should populate this volume |
-| `emptyDir` | `object` | emptyDir represents a temporary directory that shares a pod’s lifetime. More info: https://kubernetes.io/docs/concepts/storage/volumes#emptydir |
-| `ephemeral` | `object` | ephemeral represents a volume that is handled by a cluster storage driver. The volume’s lifecycle is tied to the pod that defines it - it will be created before the pod starts, and deleted when the pod is removed.<br>Use this if: a) the volume is only needed while the pod runs, b) features of normal volumes like restoring from snapshot or capacity    tracking are needed, c) the storage driver is specified through a storage class, and d) the storage driver supports dynamic volume provisioning through    a PersistentVolumeClaim (see EphemeralVolumeSource for more    information on the connection between this volume type    and PersistentVolumeClaim).<br>Use PersistentVolumeClaim or one of the vendor-specific APIs for volumes that persist for longer than the lifecycle of an individual pod.<br>Use CSI for light-weight local ephemeral volumes if the CSI driver is meant to be used that way - see the documentation of the driver for more information.<br>A pod can use both types of ephemeral volumes and persistent volumes at the same time. |
-| `fc` | `object` | fc represents a Fibre Channel resource that is attached to a kubelet’s host machine and then exposed to the pod. |
+| `emptyDir` | `object` | emptyDir represents a temporary directory that shares a pod's lifetime. More info: https://kubernetes.io/docs/concepts/storage/volumes#emptydir |
+| `ephemeral` | `object` | ephemeral represents a volume that is handled by a cluster storage driver. The volume's lifecycle is tied to the pod that defines it - it will be created before the pod starts, and deleted when the pod is removed.<br>Use this if: a) the volume is only needed while the pod runs, b) features of normal volumes like restoring from snapshot or capacity    tracking are needed, c) the storage driver is specified through a storage class, and d) the storage driver supports dynamic volume provisioning through    a PersistentVolumeClaim (see EphemeralVolumeSource for more    information on the connection between this volume type    and PersistentVolumeClaim).<br>Use PersistentVolumeClaim or one of the vendor-specific APIs for volumes that persist for longer than the lifecycle of an individual pod.<br>Use CSI for light-weight local ephemeral volumes if the CSI driver is meant to be used that way - see the documentation of the driver for more information.<br>A pod can use both types of ephemeral volumes and persistent volumes at the same time. |
+| `fc` | `object` | fc represents a Fibre Channel resource that is attached to a kubelet's host machine and then exposed to the pod. |
 | `flexVolume` | `object` | flexVolume represents a generic volume resource that is provisioned/attached using an exec based plugin. Deprecated: FlexVolume is deprecated. Consider using a CSIDriver instead. |
-| `flocker` | `object` | flocker represents a Flocker volume attached to a kubelet’s host machine. This depends on the Flocker control service being running. Deprecated: Flocker is deprecated and the in-tree flocker type is no longer supported. |
-| `gcePersistentDisk` | `object` | gcePersistentDisk represents a GCE Disk resource that is attached to a kubelet’s host machine and then exposed to the pod. Deprecated: GCEPersistentDisk is deprecated. All operations for the in-tree gcePersistentDisk type are redirected to the pd.csi.storage.gke.io CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk |
-| `gitRepo` | `object` | gitRepo represents a git repository at a particular revision. Deprecated: GitRepo is deprecated. To provision a container with a git repo, mount an EmptyDir into an InitContainer that clones the repo using git, then mount the EmptyDir into the Pod’s container. |
-| `glusterfs` | `object` | glusterfs represents a Glusterfs mount on the host that shares a pod’s lifetime. Deprecated: Glusterfs is deprecated and the in-tree glusterfs type is no longer supported. |
+| `flocker` | `object` | flocker represents a Flocker volume attached to a kubelet's host machine. This depends on the Flocker control service being running. Deprecated: Flocker is deprecated and the in-tree flocker type is no longer supported. |
+| `gcePersistentDisk` | `object` | gcePersistentDisk represents a GCE Disk resource that is attached to a kubelet's host machine and then exposed to the pod. Deprecated: GCEPersistentDisk is deprecated. All operations for the in-tree gcePersistentDisk type are redirected to the pd.csi.storage.gke.io CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk |
+| `gitRepo` | `object` | gitRepo represents a git repository at a particular revision. Deprecated: GitRepo is deprecated. To provision a container with a git repo, mount an EmptyDir into an InitContainer that clones the repo using git, then mount the EmptyDir into the Pod's container. |
+| `glusterfs` | `object` | glusterfs represents a Glusterfs mount on the host that shares a pod's lifetime. Deprecated: Glusterfs is deprecated and the in-tree glusterfs type is no longer supported. |
 | `hostPath` | `object` | hostPath represents a pre-existing file or directory on the host machine that is directly exposed to the container. This is generally used for system agents or other privileged things that are allowed to see the host machine. Most containers will NOT need this. More info: https://kubernetes.io/docs/concepts/storage/volumes#hostpath |
-| `image` | `object` | image represents an OCI object (a container image or artifact) pulled and mounted on the kubelet’s host machine. The volume is resolved at pod startup depending on which PullPolicy value is provided:<br>- Always: the kubelet always attempts to pull the reference. Container creation will fail If the pull fails. - Never: the kubelet never pulls the reference and only uses a local image or artifact. Container creation will fail if the reference isn’t present. - IfNotPresent: the kubelet pulls if the reference isn’t already present on disk. Container creation will fail if the reference isn’t present and the pull fails.<br>The volume gets re-resolved if the pod gets deleted and recreated, which means that new remote content will become available on pod recreation. A failure to resolve or pull the image during pod startup will block containers from starting and may add significant latency. Failures will be retried using normal volume backoff and will be reported on the pod reason and message. The types of objects that may be mounted by this volume are defined by the container runtime implementation on a host machine and at minimum must include all valid types supported by the container image field. The OCI object gets mounted in a single directory (spec.containers[*].volumeMounts.mountPath) by merging the manifest layers in the same way as for container images. The volume will be mounted read-only (ro) and non-executable files (noexec). Sub path mounts for containers are not supported (spec.containers[*].volumeMounts.subpath) before 1.33. The field spec.securityContext.fsGroupChangePolicy has no effect on this volume type. |
-| `iscsi` | `object` | iscsi represents an ISCSI Disk resource that is attached to a kubelet’s host machine and then exposed to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes/#iscsi |
+| `image` | `object` | image represents an OCI object (a container image or artifact) pulled and mounted on the kubelet's host machine. The volume is resolved at pod startup depending on which PullPolicy value is provided:<br>- Always: the kubelet always attempts to pull the reference. Container creation will fail If the pull fails. - Never: the kubelet never pulls the reference and only uses a local image or artifact. Container creation will fail if the reference isn't present. - IfNotPresent: the kubelet pulls if the reference isn't already present on disk. Container creation will fail if the reference isn't present and the pull fails.<br>The volume gets re-resolved if the pod gets deleted and recreated, which means that new remote content will become available on pod recreation. A failure to resolve or pull the image during pod startup will block containers from starting and may add significant latency. Failures will be retried using normal volume backoff and will be reported on the pod reason and message. The types of objects that may be mounted by this volume are defined by the container runtime implementation on a host machine and at minimum must include all valid types supported by the container image field. The OCI object gets mounted in a single directory (spec.containers[*].volumeMounts.mountPath) by merging the manifest layers in the same way as for container images. The volume will be mounted read-only (ro) and non-executable files (noexec). Sub path mounts for containers are not supported (spec.containers[*].volumeMounts.subpath) before 1.33. The field spec.securityContext.fsGroupChangePolicy has no effect on this volume type. |
+| `iscsi` | `object` | iscsi represents an ISCSI Disk resource that is attached to a kubelet's host machine and then exposed to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes/#iscsi |
 | `name` | `string` | name of the volume. Must be a DNS_LABEL and unique within the pod. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
-| `nfs` | `object` | nfs represents an NFS mount on the host that shares a pod’s lifetime More info: https://kubernetes.io/docs/concepts/storage/volumes#nfs |
+| `nfs` | `object` | nfs represents an NFS mount on the host that shares a pod's lifetime More info: https://kubernetes.io/docs/concepts/storage/volumes#nfs |
 | `persistentVolumeClaim` | `object` | persistentVolumeClaimVolumeSource represents a reference to a PersistentVolumeClaim in the same namespace. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#persistentvolumeclaims |
 | `photonPersistentDisk` | `object` | photonPersistentDisk represents a PhotonController persistent disk attached and mounted on kubelets host machine. Deprecated: PhotonPersistentDisk is deprecated and the in-tree photonPersistentDisk type is no longer supported. |
 | `portworxVolume` | `object` | portworxVolume represents a portworx volume attached and mounted on kubelets host machine. Deprecated: PortworxVolume is deprecated. All operations for the in-tree portworxVolume type are redirected to the pxd.portworx.com CSI driver when the CSIMigrationPortworx feature-gate is on. |
 | `projected` | `object` | projected items for all in one resources secrets, configmaps, and downward API |
-| `quobyte` | `object` | quobyte represents a Quobyte mount on the host that shares a pod’s lifetime. Deprecated: Quobyte is deprecated and the in-tree quobyte type is no longer supported. |
-| `rbd` | `object` | rbd represents a Rados Block Device mount on the host that shares a pod’s lifetime. Deprecated: RBD is deprecated and the in-tree rbd type is no longer supported. |
+| `quobyte` | `object` | quobyte represents a Quobyte mount on the host that shares a pod's lifetime. Deprecated: Quobyte is deprecated and the in-tree quobyte type is no longer supported. |
+| `rbd` | `object` | rbd represents a Rados Block Device mount on the host that shares a pod's lifetime. Deprecated: RBD is deprecated and the in-tree rbd type is no longer supported. |
 | `scaleIO` | `object` | scaleIO represents a ScaleIO persistent volume attached and mounted on Kubernetes nodes. Deprecated: ScaleIO is deprecated and the in-tree scaleIO type is no longer supported. |
 | `secret` | `object` | secret represents a secret that should populate this volume. More info: https://kubernetes.io/docs/concepts/storage/volumes#secret |
 | `storageos` | `object` | storageOS represents a StorageOS volume attached and mounted on Kubernetes nodes. Deprecated: StorageOS is deprecated and the in-tree storageos type is no longer supported. |
 | `vsphereVolume` | `object` | vsphereVolume represents a vSphere volume attached and mounted on kubelets host machine. Deprecated: VsphereVolume is deprecated. All operations for the in-tree vsphereVolume type are redirected to the csi.vsphere.vmware.com CSI driver. |
 
-### .spec.config.volumes[].awsElasticBlockStore {id="_specconfigvolumesawselasticblockstore"}
+### .spec.config.volumes[].awsElasticBlockStore {id="_spec_config_volumes_awselasticblockstore"}
 
 Description
 :   awsElasticBlockStore represents an AWS Disk resource that is attached to a
-    kubelet’s host machine and then exposed to the pod.
+    kubelet's host machine and then exposed to the pod.
     Deprecated: AWSElasticBlockStore is deprecated. All operations for the in-tree
     awsElasticBlockStore type are redirected to the ebs.csi.aws.com CSI driver.
     More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore
@@ -1392,7 +1392,7 @@ Required
 | `readOnly` | `boolean` | readOnly value true will force the readOnly setting in VolumeMounts. More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore |
 | `volumeID` | `string` | volumeID is unique ID of the persistent disk resource in AWS (Amazon EBS volume). More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore |
 
-### .spec.config.volumes[].azureDisk {id="_specconfigvolumesazuredisk"}
+### .spec.config.volumes[].azureDisk {id="_spec_config_volumes_azuredisk"}
 
 Description
 :   azureDisk represents an Azure Data Disk mount on the host and bind mount to the pod.
@@ -1417,7 +1417,7 @@ Required
 | `kind` | `string` | kind expected values are Shared: multiple blob disks per storage account  Dedicated: single blob disk per storage account  Managed: azure managed data disk (only in managed availability set). defaults to shared |
 | `readOnly` | `boolean` | readOnly Defaults to false (read/write). ReadOnly here will force the ReadOnly setting in VolumeMounts. |
 
-### .spec.config.volumes[].azureFile {id="_specconfigvolumesazurefile"}
+### .spec.config.volumes[].azureFile {id="_spec_config_volumes_azurefile"}
 
 Description
 :   azureFile represents an Azure File Service mount on the host and bind mount to the pod.
@@ -1439,10 +1439,10 @@ Required
 | `secretName` | `string` | secretName is the  name of secret that contains Azure Storage Account Name and Key |
 | `shareName` | `string` | shareName is the azure share Name |
 
-### .spec.config.volumes[].cephfs {id="_specconfigvolumescephfs"}
+### .spec.config.volumes[].cephfs {id="_spec_config_volumes_cephfs"}
 
 Description
-:   cephFS represents a Ceph FS mount on the host that shares a pod’s lifetime.
+:   cephFS represents a Ceph FS mount on the host that shares a pod's lifetime.
     Deprecated: CephFS is deprecated and the in-tree cephfs type is no longer supported.
 
 
@@ -1462,7 +1462,7 @@ Required
 | `secretRef` | `object` | secretRef is Optional: SecretRef is reference to the authentication secret for User, default is empty. More info: https://examples.k8s.io/volumes/cephfs/README.md#how-to-use-it |
 | `user` | `string` | user is optional: User is the rados user name, default is admin More info: https://examples.k8s.io/volumes/cephfs/README.md#how-to-use-it |
 
-### .spec.config.volumes[].cephfs.secretRef {id="_specconfigvolumescephfssecretref"}
+### .spec.config.volumes[].cephfs.secretRef {id="_spec_config_volumes_cephfs_secretref"}
 
 Description
 :   secretRef is Optional: SecretRef is reference to the authentication secret for User, default is empty.
@@ -1476,7 +1476,7 @@ Type
 | --- | --- | --- |
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 
-### .spec.config.volumes[].cinder {id="_specconfigvolumescinder"}
+### .spec.config.volumes[].cinder {id="_spec_config_volumes_cinder"}
 
 Description
 :   cinder represents a cinder volume attached and mounted on kubelets host machine.
@@ -1499,7 +1499,7 @@ Required
 | `secretRef` | `object` | secretRef is optional: points to a secret object containing parameters used to connect to OpenStack. |
 | `volumeID` | `string` | volumeID used to identify the volume in cinder. More info: https://examples.k8s.io/mysql-cinder-pd/README.md |
 
-### .spec.config.volumes[].cinder.secretRef {id="_specconfigvolumescindersecretref"}
+### .spec.config.volumes[].cinder.secretRef {id="_spec_config_volumes_cinder_secretref"}
 
 Description
 :   secretRef is optional: points to a secret object containing parameters used to connect
@@ -1513,7 +1513,7 @@ Type
 | --- | --- | --- |
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 
-### .spec.config.volumes[].configMap {id="_specconfigvolumesconfigmap"}
+### .spec.config.volumes[].configMap {id="_spec_config_volumes_configmap"}
 
 Description
 :   configMap represents a configMap that should populate this volume
@@ -1530,7 +1530,7 @@ Type
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | optional specify whether the ConfigMap or its keys must be defined |
 
-### .spec.config.volumes[].configMap.items {id="_specconfigvolumesconfigmapitems"}
+### .spec.config.volumes[].configMap.items {id="_spec_config_volumes_configmap_items"}
 
 Description
 :   items if unspecified, each key-value pair in the Data field of the referenced
@@ -1545,7 +1545,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.volumes[].configMap.items[] {id="_specconfigvolumesconfigmapitems"}
+### .spec.config.volumes[].configMap.items[] {id="_spec_config_volumes_configmap_items_2"}
 
 Description
 :   Maps a string key to a path within a volume.
@@ -1565,7 +1565,7 @@ Required
 | `mode` | `integer` | mode is Optional: mode bits used to set permissions on this file. Must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. If not specified, the volume defaultMode will be used. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set. |
 | `path` | `string` | path is the relative path of the file to map the key to. May not be an absolute path. May not contain the path element '..'. May not start with the string '..'. |
 
-### .spec.config.volumes[].csi {id="_specconfigvolumescsi"}
+### .spec.config.volumes[].csi {id="_spec_config_volumes_csi"}
 
 Description
 :   csi (Container Storage Interface) represents ephemeral storage that is handled by certain external CSI drivers.
@@ -1584,9 +1584,9 @@ Required
 | `fsType` | `string` | fsType to mount. Ex. "ext4", "xfs", "ntfs". If not provided, the empty value is passed to the associated CSI driver which will determine the default filesystem to apply. |
 | `nodePublishSecretRef` | `object` | nodePublishSecretRef is a reference to the secret object containing sensitive information to pass to the CSI driver to complete the CSI NodePublishVolume and NodeUnpublishVolume calls. This field is optional, and  may be empty if no secret is required. If the secret object contains more than one secret, all secret references are passed. |
 | `readOnly` | `boolean` | readOnly specifies a read-only configuration for the volume. Defaults to false (read/write). |
-| `volumeAttributes` | `object (string)` | volumeAttributes stores driver-specific properties that are passed to the CSI driver. Consult your driver’s documentation for supported values. |
+| `volumeAttributes` | `object (string)` | volumeAttributes stores driver-specific properties that are passed to the CSI driver. Consult your driver's documentation for supported values. |
 
-### .spec.config.volumes[].csi.nodePublishSecretRef {id="_specconfigvolumescsinodepublishsecretref"}
+### .spec.config.volumes[].csi.nodePublishSecretRef {id="_spec_config_volumes_csi_nodepublishsecretref"}
 
 Description
 :   nodePublishSecretRef is a reference to the secret object containing
@@ -1603,7 +1603,7 @@ Type
 | --- | --- | --- |
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 
-### .spec.config.volumes[].downwardAPI {id="_specconfigvolumesdownwardapi"}
+### .spec.config.volumes[].downwardAPI {id="_spec_config_volumes_downwardapi"}
 
 Description
 :   downwardAPI represents downward API about the pod that should populate this volume
@@ -1618,7 +1618,7 @@ Type
 | `items` | `array` | Items is a list of downward API volume file |
 | `items[]` | `object` | DownwardAPIVolumeFile represents information to create the file containing the pod field |
 
-### .spec.config.volumes[].downwardAPI.items {id="_specconfigvolumesdownwardapiitems"}
+### .spec.config.volumes[].downwardAPI.items {id="_spec_config_volumes_downwardapi_items"}
 
 Description
 :   Items is a list of downward API volume file
@@ -1627,7 +1627,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.volumes[].downwardAPI.items[] {id="_specconfigvolumesdownwardapiitems"}
+### .spec.config.volumes[].downwardAPI.items[] {id="_spec_config_volumes_downwardapi_items_2"}
 
 Description
 :   DownwardAPIVolumeFile represents information to create the file containing the pod field
@@ -1647,7 +1647,7 @@ Required
 | `path` | `string` | Required: Path is  the relative path name of the file to be created. Must not be absolute or contain the '..' path. Must be utf-8 encoded. The first item of the relative path must not start with '..' |
 | `resourceFieldRef` | `object` | Selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, requests.cpu and requests.memory) are currently supported. |
 
-### .spec.config.volumes[].downwardAPI.items[].fieldRef {id="_specconfigvolumesdownwardapiitemsfieldref"}
+### .spec.config.volumes[].downwardAPI.items[].fieldRef {id="_spec_config_volumes_downwardapi_items_fieldref"}
 
 Description
 :   Required: Selects a field of the pod: only annotations, labels, name, namespace and uid are supported.
@@ -1665,7 +1665,7 @@ Required
 | `apiVersion` | `string` | Version of the schema the FieldPath is written in terms of, defaults to "v1". |
 | `fieldPath` | `string` | Path of the field to select in the specified API version. |
 
-### .spec.config.volumes[].downwardAPI.items[].resourceFieldRef {id="_specconfigvolumesdownwardapiitemsresourcefieldref"}
+### .spec.config.volumes[].downwardAPI.items[].resourceFieldRef {id="_spec_config_volumes_downwardapi_items_resourcefieldref"}
 
 Description
 :   Selects a resource of the container: only resources limits and requests
@@ -1685,10 +1685,10 @@ Required
 | `divisor` | `integer-or-string` | Specifies the output format of the exposed resources, defaults to "1" |
 | `resource` | `string` | Required: resource to select |
 
-### .spec.config.volumes[].emptyDir {id="_specconfigvolumesemptydir"}
+### .spec.config.volumes[].emptyDir {id="_spec_config_volumes_emptydir"}
 
 Description
-:   emptyDir represents a temporary directory that shares a pod’s lifetime.
+:   emptyDir represents a temporary directory that shares a pod's lifetime.
     More info: https://kubernetes.io/docs/concepts/storage/volumes#emptydir
 
 
@@ -1697,14 +1697,14 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `medium` | `string` | medium represents what type of storage medium should back this directory. The default is "" which means to use the node’s default medium. Must be an empty string (default) or Memory. More info: https://kubernetes.io/docs/concepts/storage/volumes#emptydir |
+| `medium` | `string` | medium represents what type of storage medium should back this directory. The default is "" which means to use the node's default medium. Must be an empty string (default) or Memory. More info: https://kubernetes.io/docs/concepts/storage/volumes#emptydir |
 | `sizeLimit` | `integer-or-string` | sizeLimit is the total amount of local storage required for this EmptyDir volume. The size limit is also applicable for memory medium. The maximum usage on memory medium EmptyDir would be the minimum value between the SizeLimit specified here and the sum of memory limits of all containers in a pod. The default is nil which means that the limit is undefined. More info: https://kubernetes.io/docs/concepts/storage/volumes#emptydir |
 
-### .spec.config.volumes[].ephemeral {id="_specconfigvolumesephemeral"}
+### .spec.config.volumes[].ephemeral {id="_spec_config_volumes_ephemeral"}
 
 Description
 :   ephemeral represents a volume that is handled by a cluster storage driver.
-    The volume’s lifecycle is tied to the pod that defines it - it will be created before the pod starts,
+    The volume's lifecycle is tied to the pod that defines it - it will be created before the pod starts,
     and deleted when the pod is removed.
 
 
@@ -1740,7 +1740,7 @@ Type
 | --- | --- | --- |
 | `volumeClaimTemplate` | `object` | Will be used to create a stand-alone PVC to provision the volume. The pod in which this EphemeralVolumeSource is embedded will be the owner of the PVC, i.e. the PVC will be deleted together with the pod.  The name of the PVC will be `<pod name>-<volume name>` where `<volume name>` is the name from the `PodSpec.Volumes` array entry. Pod validation will reject the pod if the concatenated name is not valid for a PVC (for example, too long).<br>An existing PVC with that name that is not owned by the pod will **not** be used for the pod to avoid using an unrelated volume by mistake. Starting the pod is then blocked until the unrelated PVC is removed. If such a pre-created PVC is meant to be used by the pod, the PVC has to updated with an owner reference to the pod once the pod exists. Normally this should not be necessary, but it may be useful when manually reconstructing a broken cluster.<br>This field is read-only and no changes will be made by Kubernetes to the PVC after it has been created.<br>Required, must not be nil. |
 
-### .spec.config.volumes[].ephemeral.volumeClaimTemplate {id="_specconfigvolumesephemeralvolumeclaimtemplate"}
+### .spec.config.volumes[].ephemeral.volumeClaimTemplate {id="_spec_config_volumes_ephemeral_volumeclaimtemplate"}
 
 Description
 :   Will be used to create a stand-alone PVC to provision the volume.
@@ -1781,7 +1781,7 @@ Required
 | `metadata` | `object` | May contain labels and annotations that will be copied into the PVC when creating it. No other fields are allowed and will be rejected during validation. |
 | `spec` | `object` | The specification for the PersistentVolumeClaim. The entire content is copied unchanged into the PVC that gets created from this template. The same fields as in a PersistentVolumeClaim are also valid here. |
 
-### .spec.config.volumes[].ephemeral.volumeClaimTemplate.metadata {id="_specconfigvolumesephemeralvolumeclaimtemplatemetadata"}
+### .spec.config.volumes[].ephemeral.volumeClaimTemplate.metadata {id="_spec_config_volumes_ephemeral_volumeclaimtemplate_metadata"}
 
 Description
 :   May contain labels and annotations that will be copied into the PVC
@@ -1792,7 +1792,7 @@ Description
 Type
 :     `object`
 
-### .spec.config.volumes[].ephemeral.volumeClaimTemplate.spec {id="_specconfigvolumesephemeralvolumeclaimtemplatespec"}
+### .spec.config.volumes[].ephemeral.volumeClaimTemplate.spec {id="_spec_config_volumes_ephemeral_volumeclaimtemplate_spec"}
 
 Description
 :   The specification for the PersistentVolumeClaim. The entire content is
@@ -1808,7 +1808,7 @@ Type
 | --- | --- | --- |
 | `accessModes` | `array (string)` | accessModes contains the desired access modes the volume should have. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#access-modes-1 |
 | `dataSource` | `object` | dataSource field can be used to specify either: * An existing VolumeSnapshot object (snapshot.storage.k8s.io/VolumeSnapshot) * An existing PVC (PersistentVolumeClaim) If the provisioner or an external controller can support the specified data source, it will create a new volume based on the contents of the specified data source. When the AnyVolumeDataSource feature gate is enabled, dataSource contents will be copied to dataSourceRef, and dataSourceRef contents will be copied to dataSource when dataSourceRef.namespace is not specified. If the namespace is specified, then dataSourceRef will not be copied to dataSource. |
-| `dataSourceRef` | `object` | dataSourceRef specifies the object from which to populate the volume with data, if a non-empty volume is desired. This may be any object from a non-empty API group (non core object) or a PersistentVolumeClaim object. When this field is specified, volume binding will only succeed if the type of the specified object matches some installed volume populator or dynamic provisioner. This field will replace the functionality of the dataSource field and as such if both fields are non-empty, they must have the same value. For backwards compatibility, when namespace isn’t specified in dataSourceRef, both fields (dataSource and dataSourceRef) will be set to the same value automatically if one of them is empty and the other is non-empty. When namespace is specified in dataSourceRef, dataSource isn’t set to the same value and must be empty. There are three important differences between dataSource and dataSourceRef: * While dataSource only allows two specific types of objects, dataSourceRef   allows any non-core object, as well as PersistentVolumeClaim objects. * While dataSource ignores disallowed values (dropping them), dataSourceRef   preserves all values, and generates an error if a disallowed value is   specified. * While dataSource only allows local objects, dataSourceRef allows objects   in any namespaces. (Beta) Using this field requires the AnyVolumeDataSource feature gate to be enabled. (Alpha) Using the namespace field of dataSourceRef requires the CrossNamespaceVolumeDataSource feature gate to be enabled. |
+| `dataSourceRef` | `object` | dataSourceRef specifies the object from which to populate the volume with data, if a non-empty volume is desired. This may be any object from a non-empty API group (non core object) or a PersistentVolumeClaim object. When this field is specified, volume binding will only succeed if the type of the specified object matches some installed volume populator or dynamic provisioner. This field will replace the functionality of the dataSource field and as such if both fields are non-empty, they must have the same value. For backwards compatibility, when namespace isn't specified in dataSourceRef, both fields (dataSource and dataSourceRef) will be set to the same value automatically if one of them is empty and the other is non-empty. When namespace is specified in dataSourceRef, dataSource isn't set to the same value and must be empty. There are three important differences between dataSource and dataSourceRef: * While dataSource only allows two specific types of objects, dataSourceRef   allows any non-core object, as well as PersistentVolumeClaim objects. * While dataSource ignores disallowed values (dropping them), dataSourceRef   preserves all values, and generates an error if a disallowed value is   specified. * While dataSource only allows local objects, dataSourceRef allows objects   in any namespaces. (Beta) Using this field requires the AnyVolumeDataSource feature gate to be enabled. (Alpha) Using the namespace field of dataSourceRef requires the CrossNamespaceVolumeDataSource feature gate to be enabled. |
 | `resources` | `object` | resources represents the minimum resources the volume should have. Users are allowed to specify resource requirements that are lower than previous value but must still be higher than capacity recorded in the status field of the claim. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#resources |
 | `selector` | `object` | selector is a label query over volumes to consider for binding. |
 | `storageClassName` | `string` | storageClassName is the name of the StorageClass required by the claim. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#class-1 |
@@ -1816,7 +1816,7 @@ Type
 | `volumeMode` | `string` | volumeMode defines what type of volume is required by the claim. Value of Filesystem is implied when not included in claim spec. |
 | `volumeName` | `string` | volumeName is the binding reference to the PersistentVolume backing this claim. |
 
-### .spec.config.volumes[].ephemeral.volumeClaimTemplate.spec.dataSource {id="_specconfigvolumesephemeralvolumeclaimtemplatespecdatasource"}
+### .spec.config.volumes[].ephemeral.volumeClaimTemplate.spec.dataSource {id="_spec_config_volumes_ephemeral_volumeclaimtemplate_spec_datasource"}
 
 Description
 :   dataSource field can be used to specify either:
@@ -1843,7 +1843,7 @@ Required
 | `kind` | `string` | Kind is the type of resource being referenced |
 | `name` | `string` | Name is the name of resource being referenced |
 
-### .spec.config.volumes[].ephemeral.volumeClaimTemplate.spec.dataSourceRef {id="_specconfigvolumesephemeralvolumeclaimtemplatespecdatasourceref"}
+### .spec.config.volumes[].ephemeral.volumeClaimTemplate.spec.dataSourceRef {id="_spec_config_volumes_ephemeral_volumeclaimtemplate_spec_datasourceref"}
 
 Description
 :   dataSourceRef specifies the object from which to populate the volume with data, if a non-empty
@@ -1854,11 +1854,11 @@ Description
     provisioner.
     This field will replace the functionality of the dataSource field and as such
     if both fields are non-empty, they must have the same value. For backwards
-    compatibility, when namespace isn’t specified in dataSourceRef,
+    compatibility, when namespace isn't specified in dataSourceRef,
     both fields (dataSource and dataSourceRef) will be set to the same
     value automatically if one of them is empty and the other is non-empty.
     When namespace is specified in dataSourceRef,
-    dataSource isn’t set to the same value and must be empty.
+    dataSource isn't set to the same value and must be empty.
     There are three important differences between dataSource and dataSourceRef:
     *   While dataSource only allows two specific types of objects, dataSourceRef
       allows any non-core object, as well as PersistentVolumeClaim objects.
@@ -1884,9 +1884,9 @@ Required
 | `apiGroup` | `string` | APIGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required. |
 | `kind` | `string` | Kind is the type of resource being referenced |
 | `name` | `string` | Name is the name of resource being referenced |
-| `namespace` | `string` | Namespace is the namespace of resource being referenced Note that when a namespace is specified, a gateway.networking.k8s.io/ReferenceGrant object is required in the referent namespace to allow that namespace’s owner to accept the reference. See the ReferenceGrant documentation for details. (Alpha) This field requires the CrossNamespaceVolumeDataSource feature gate to be enabled. |
+| `namespace` | `string` | Namespace is the namespace of resource being referenced Note that when a namespace is specified, a gateway.networking.k8s.io/ReferenceGrant object is required in the referent namespace to allow that namespace's owner to accept the reference. See the ReferenceGrant documentation for details. (Alpha) This field requires the CrossNamespaceVolumeDataSource feature gate to be enabled. |
 
-### .spec.config.volumes[].ephemeral.volumeClaimTemplate.spec.resources {id="_specconfigvolumesephemeralvolumeclaimtemplatespecresources"}
+### .spec.config.volumes[].ephemeral.volumeClaimTemplate.spec.resources {id="_spec_config_volumes_ephemeral_volumeclaimtemplate_spec_resources"}
 
 Description
 :   resources represents the minimum resources the volume should have.
@@ -1904,7 +1904,7 @@ Type
 | `limits` | `integer-or-string` | Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/ |
 | `requests` | `integer-or-string` | Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/ |
 
-### .spec.config.volumes[].ephemeral.volumeClaimTemplate.spec.selector {id="_specconfigvolumesephemeralvolumeclaimtemplatespecselector"}
+### .spec.config.volumes[].ephemeral.volumeClaimTemplate.spec.selector {id="_spec_config_volumes_ephemeral_volumeclaimtemplate_spec_selector"}
 
 Description
 :   selector is a label query over volumes to consider for binding.
@@ -1919,7 +1919,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.config.volumes[].ephemeral.volumeClaimTemplate.spec.selector.matchExpressions {id="_specconfigvolumesephemeralvolumeclaimtemplatespecselectormatchexpressions"}
+### .spec.config.volumes[].ephemeral.volumeClaimTemplate.spec.selector.matchExpressions {id="_spec_config_volumes_ephemeral_volumeclaimtemplate_spec_selector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -1928,7 +1928,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.volumes[].ephemeral.volumeClaimTemplate.spec.selector.matchExpressions[] {id="_specconfigvolumesephemeralvolumeclaimtemplatespecselectormatchexpressions"}
+### .spec.config.volumes[].ephemeral.volumeClaimTemplate.spec.selector.matchExpressions[] {id="_spec_config_volumes_ephemeral_volumeclaimtemplate_spec_selector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -1946,13 +1946,13 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.config.volumes[].fc {id="_specconfigvolumesfc"}
+### .spec.config.volumes[].fc {id="_spec_config_volumes_fc"}
 
 Description
-:   fc represents a Fibre Channel resource that is attached to a kubelet’s host machine and then exposed to the pod.
+:   fc represents a Fibre Channel resource that is attached to a kubelet's host machine and then exposed to the pod.
 
 
 Type
@@ -1966,7 +1966,7 @@ Type
 | `targetWWNs` | `array (string)` | targetWWNs is Optional: FC target worldwide names (WWNs) |
 | `wwids` | `array (string)` | wwids Optional: FC volume world wide identifiers (wwids) Either wwids or combination of targetWWNs and lun must be set, but not both simultaneously. |
 
-### .spec.config.volumes[].flexVolume {id="_specconfigvolumesflexvolume"}
+### .spec.config.volumes[].flexVolume {id="_spec_config_volumes_flexvolume"}
 
 Description
 :   flexVolume represents a generic volume resource that is
@@ -1989,7 +1989,7 @@ Required
 | `readOnly` | `boolean` | readOnly is Optional: defaults to false (read/write). ReadOnly here will force the ReadOnly setting in VolumeMounts. |
 | `secretRef` | `object` | secretRef is Optional: secretRef is reference to the secret object containing sensitive information to pass to the plugin scripts. This may be empty if no secret object is specified. If the secret object contains more than one secret, all secrets are passed to the plugin scripts. |
 
-### .spec.config.volumes[].flexVolume.secretRef {id="_specconfigvolumesflexvolumesecretref"}
+### .spec.config.volumes[].flexVolume.secretRef {id="_spec_config_volumes_flexvolume_secretref"}
 
 Description
 :   secretRef is Optional: secretRef is reference to the secret object containing
@@ -2006,10 +2006,10 @@ Type
 | --- | --- | --- |
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 
-### .spec.config.volumes[].flocker {id="_specconfigvolumesflocker"}
+### .spec.config.volumes[].flocker {id="_spec_config_volumes_flocker"}
 
 Description
-:   flocker represents a Flocker volume attached to a kubelet’s host machine. This depends on the Flocker control service being running.
+:   flocker represents a Flocker volume attached to a kubelet's host machine. This depends on the Flocker control service being running.
     Deprecated: Flocker is deprecated and the in-tree flocker type is no longer supported.
 
 
@@ -2018,14 +2018,14 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `datasetName` | `string` | datasetName is Name of the dataset stored as metadata → name on the dataset for Flocker should be considered as deprecated |
+| `datasetName` | `string` | datasetName is Name of the dataset stored as metadata -> name on the dataset for Flocker should be considered as deprecated |
 | `datasetUUID` | `string` | datasetUUID is the UUID of the dataset. This is unique identifier of a Flocker dataset |
 
-### .spec.config.volumes[].gcePersistentDisk {id="_specconfigvolumesgcepersistentdisk"}
+### .spec.config.volumes[].gcePersistentDisk {id="_spec_config_volumes_gcepersistentdisk"}
 
 Description
 :   gcePersistentDisk represents a GCE Disk resource that is attached to a
-    kubelet’s host machine and then exposed to the pod.
+    kubelet's host machine and then exposed to the pod.
     Deprecated: GCEPersistentDisk is deprecated. All operations for the in-tree
     gcePersistentDisk type are redirected to the pd.csi.storage.gke.io CSI driver.
     More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk
@@ -2045,13 +2045,13 @@ Required
 | `pdName` | `string` | pdName is unique name of the PD resource in GCE. Used to identify the disk in GCE. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk |
 | `readOnly` | `boolean` | readOnly here will force the ReadOnly setting in VolumeMounts. Defaults to false. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk |
 
-### .spec.config.volumes[].gitRepo {id="_specconfigvolumesgitrepo"}
+### .spec.config.volumes[].gitRepo {id="_spec_config_volumes_gitrepo"}
 
 Description
 :   gitRepo represents a git repository at a particular revision.
     Deprecated: GitRepo is deprecated. To provision a container with a git repo, mount an
     EmptyDir into an InitContainer that clones the repo using git, then mount the EmptyDir
-    into the Pod’s container.
+    into the Pod's container.
 
 
 Type
@@ -2067,10 +2067,10 @@ Required
 | `repository` | `string` | repository is the URL |
 | `revision` | `string` | revision is the commit hash for the specified revision. |
 
-### .spec.config.volumes[].glusterfs {id="_specconfigvolumesglusterfs"}
+### .spec.config.volumes[].glusterfs {id="_spec_config_volumes_glusterfs"}
 
 Description
-:   glusterfs represents a Glusterfs mount on the host that shares a pod’s lifetime.
+:   glusterfs represents a Glusterfs mount on the host that shares a pod's lifetime.
     Deprecated: Glusterfs is deprecated and the in-tree glusterfs type is no longer supported.
 
 
@@ -2088,7 +2088,7 @@ Required
 | `path` | `string` | path is the Glusterfs volume path. More info: https://examples.k8s.io/volumes/glusterfs/README.md#create-a-pod |
 | `readOnly` | `boolean` | readOnly here will force the Glusterfs volume to be mounted with read-only permissions. Defaults to false. More info: https://examples.k8s.io/volumes/glusterfs/README.md#create-a-pod |
 
-### .spec.config.volumes[].hostPath {id="_specconfigvolumeshostpath"}
+### .spec.config.volumes[].hostPath {id="_spec_config_volumes_hostpath"}
 
 Description
 :   hostPath represents a pre-existing file or directory on the host
@@ -2110,15 +2110,15 @@ Required
 | `path` | `string` | path of the directory on the host. If the path is a symlink, it will follow the link to the real path. More info: https://kubernetes.io/docs/concepts/storage/volumes#hostpath |
 | `type` | `string` | type for HostPath Volume Defaults to "" More info: https://kubernetes.io/docs/concepts/storage/volumes#hostpath |
 
-### .spec.config.volumes[].image {id="_specconfigvolumesimage"}
+### .spec.config.volumes[].image {id="_spec_config_volumes_image"}
 
 Description
-:   image represents an OCI object (a container image or artifact) pulled and mounted on the kubelet’s host machine.
+:   image represents an OCI object (a container image or artifact) pulled and mounted on the kubelet's host machine.
     The volume is resolved at pod startup depending on which PullPolicy value is provided:
 
     *   Always: the kubelet always attempts to pull the reference. Container creation will fail If the pull fails.
-    *   Never: the kubelet never pulls the reference and only uses a local image or artifact. Container creation will fail if the reference isn’t present.
-    *   IfNotPresent: the kubelet pulls if the reference isn’t already present on disk. Container creation will fail if the reference isn’t present and the pull fails.
+    *   Never: the kubelet never pulls the reference and only uses a local image or artifact. Container creation will fail if the reference isn't present.
+    *   IfNotPresent: the kubelet pulls if the reference isn't already present on disk. Container creation will fail if the reference isn't present and the pull fails.
 
 
     The volume gets re-resolved if the pod gets deleted and recreated, which means that new remote content will become available on pod recreation.
@@ -2135,14 +2135,14 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `pullPolicy` | `string` | Policy for pulling OCI objects. Possible values are: Always: the kubelet always attempts to pull the reference. Container creation will fail If the pull fails. Never: the kubelet never pulls the reference and only uses a local image or artifact. Container creation will fail if the reference isn’t present. IfNotPresent: the kubelet pulls if the reference isn’t already present on disk. Container creation will fail if the reference isn’t present and the pull fails. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. |
+| `pullPolicy` | `string` | Policy for pulling OCI objects. Possible values are: Always: the kubelet always attempts to pull the reference. Container creation will fail If the pull fails. Never: the kubelet never pulls the reference and only uses a local image or artifact. Container creation will fail if the reference isn't present. IfNotPresent: the kubelet pulls if the reference isn't already present on disk. Container creation will fail if the reference isn't present and the pull fails. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. |
 | `reference` | `string` | Required: Image or artifact reference to be used. Behaves in the same way as pod.spec.containers[*].image. Pull secrets will be assembled in the same way as for the container image by looking up node credentials, SA image pull secrets, and pod spec image pull secrets. More info: https://kubernetes.io/docs/concepts/containers/images This field is optional to allow higher level config management to default or override container images in workload controllers like Deployments and StatefulSets. |
 
-### .spec.config.volumes[].iscsi {id="_specconfigvolumesiscsi"}
+### .spec.config.volumes[].iscsi {id="_spec_config_volumes_iscsi"}
 
 Description
 :   iscsi represents an ISCSI Disk resource that is attached to a
-    kubelet’s host machine and then exposed to the pod.
+    kubelet's host machine and then exposed to the pod.
     More info: https://kubernetes.io/docs/concepts/storage/volumes/#iscsi
 
 
@@ -2169,7 +2169,7 @@ Required
 | `secretRef` | `object` | secretRef is the CHAP Secret for iSCSI target and initiator authentication |
 | `targetPortal` | `string` | targetPortal is iSCSI Target Portal. The Portal is either an IP or ip_addr:port if the port is other than default (typically TCP ports 860 and 3260). |
 
-### .spec.config.volumes[].iscsi.secretRef {id="_specconfigvolumesiscsisecretref"}
+### .spec.config.volumes[].iscsi.secretRef {id="_spec_config_volumes_iscsi_secretref"}
 
 Description
 :   secretRef is the CHAP Secret for iSCSI target and initiator authentication
@@ -2182,10 +2182,10 @@ Type
 | --- | --- | --- |
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 
-### .spec.config.volumes[].nfs {id="_specconfigvolumesnfs"}
+### .spec.config.volumes[].nfs {id="_spec_config_volumes_nfs"}
 
 Description
-:   nfs represents an NFS mount on the host that shares a pod’s lifetime
+:   nfs represents an NFS mount on the host that shares a pod's lifetime
     More info: https://kubernetes.io/docs/concepts/storage/volumes#nfs
 
 
@@ -2203,7 +2203,7 @@ Required
 | `readOnly` | `boolean` | readOnly here will force the NFS export to be mounted with read-only permissions. Defaults to false. More info: https://kubernetes.io/docs/concepts/storage/volumes#nfs |
 | `server` | `string` | server is the hostname or IP address of the NFS server. More info: https://kubernetes.io/docs/concepts/storage/volumes#nfs |
 
-### .spec.config.volumes[].persistentVolumeClaim {id="_specconfigvolumespersistentvolumeclaim"}
+### .spec.config.volumes[].persistentVolumeClaim {id="_spec_config_volumes_persistentvolumeclaim"}
 
 Description
 :   persistentVolumeClaimVolumeSource represents a reference to a
@@ -2223,7 +2223,7 @@ Required
 | `claimName` | `string` | claimName is the name of a PersistentVolumeClaim in the same namespace as the pod using this volume. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#persistentvolumeclaims |
 | `readOnly` | `boolean` | readOnly Will force the ReadOnly setting in VolumeMounts. Default false. |
 
-### .spec.config.volumes[].photonPersistentDisk {id="_specconfigvolumesphotonpersistentdisk"}
+### .spec.config.volumes[].photonPersistentDisk {id="_spec_config_volumes_photonpersistentdisk"}
 
 Description
 :   photonPersistentDisk represents a PhotonController persistent disk attached and mounted on kubelets host machine.
@@ -2242,7 +2242,7 @@ Required
 | `fsType` | `string` | fsType is the filesystem type to mount. Must be a filesystem type supported by the host operating system. Ex. "ext4", "xfs", "ntfs". Implicitly inferred to be "ext4" if unspecified. |
 | `pdID` | `string` | pdID is the ID that identifies Photon Controller persistent disk |
 
-### .spec.config.volumes[].portworxVolume {id="_specconfigvolumesportworxvolume"}
+### .spec.config.volumes[].portworxVolume {id="_spec_config_volumes_portworxvolume"}
 
 Description
 :   portworxVolume represents a portworx volume attached and mounted on kubelets host machine.
@@ -2264,7 +2264,7 @@ Required
 | `readOnly` | `boolean` | readOnly defaults to false (read/write). ReadOnly here will force the ReadOnly setting in VolumeMounts. |
 | `volumeID` | `string` | volumeID uniquely identifies a Portworx volume |
 
-### .spec.config.volumes[].projected {id="_specconfigvolumesprojected"}
+### .spec.config.volumes[].projected {id="_spec_config_volumes_projected"}
 
 Description
 :   projected items for all in one resources secrets, configmaps, and downward API
@@ -2279,7 +2279,7 @@ Type
 | `sources` | `array` | sources is the list of volume projections. Each entry in this list handles one source. |
 | `sources[]` | `object` | Projection that may be projected along with other supported volume types. Exactly one of these fields must be set. |
 
-### .spec.config.volumes[].projected.sources {id="_specconfigvolumesprojectedsources"}
+### .spec.config.volumes[].projected.sources {id="_spec_config_volumes_projected_sources"}
 
 Description
 :   sources is the list of volume projections. Each entry in this list
@@ -2289,7 +2289,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.volumes[].projected.sources[] {id="_specconfigvolumesprojectedsources"}
+### .spec.config.volumes[].projected.sources[] {id="_spec_config_volumes_projected_sources_2"}
 
 Description
 :   Projection that may be projected along with other supported volume types.
@@ -2304,11 +2304,11 @@ Type
 | `clusterTrustBundle` | `object` | ClusterTrustBundle allows a pod to access the `.spec.trustBundle` field of ClusterTrustBundle objects in an auto-updating file.<br>Alpha, gated by the ClusterTrustBundleProjection feature gate.<br>ClusterTrustBundle objects can either be selected by name, or by the combination of signer name and a label selector.<br>Kubelet performs aggressive normalization of the PEM contents written into the pod filesystem.  Esoteric PEM features such as inter-block comments and block headers are stripped.  Certificates are deduplicated. The ordering of certificates within the file is arbitrary, and Kubelet may change the order over time. |
 | `configMap` | `object` | configMap information about the configMap data to project |
 | `downwardAPI` | `object` | downwardAPI information about the downwardAPI data to project |
-| `podCertificate` | `object` | Projects an auto-rotating credential bundle (private key and certificate chain) that the pod can use either as a TLS client or server.<br>Kubelet generates a private key and uses it to send a PodCertificateRequest to the named signer.  Once the signer approves the request and issues a certificate chain, Kubelet writes the key and certificate chain to the pod filesystem.  The pod does not start until certificates have been issued for each podCertificate projected volume source in its spec.<br>Kubelet will begin trying to rotate the certificate at the time indicated by the signer using the PodCertificateRequest.Status.BeginRefreshAt timestamp.<br>Kubelet can write a single file, indicated by the credentialBundlePath field, or separate files, indicated by the keyPath and certificateChainPath fields.<br>The credential bundle is a single file in PEM format.  The first PEM entry is the private key (in PKCS#8 format), and the remaining PEM entries are the certificate chain issued by the signer (typically, signers will return their certificate chain in leaf-to-root order).<br>Prefer using the credential bundle format, since your application code can read it atomically.  If you use keyPath and certificateChainPath, your application must make two separate file reads. If these coincide with a certificate rotation, it is possible that the private key and leaf certificate you read may not correspond to each other.  Your application will need to check for this condition, and re-read until they are consistent.<br>The named signer controls chooses the format of the certificate it issues; consult the signer implementation’s documentation to learn how to use the certificates it issues. |
+| `podCertificate` | `object` | Projects an auto-rotating credential bundle (private key and certificate chain) that the pod can use either as a TLS client or server.<br>Kubelet generates a private key and uses it to send a PodCertificateRequest to the named signer.  Once the signer approves the request and issues a certificate chain, Kubelet writes the key and certificate chain to the pod filesystem.  The pod does not start until certificates have been issued for each podCertificate projected volume source in its spec.<br>Kubelet will begin trying to rotate the certificate at the time indicated by the signer using the PodCertificateRequest.Status.BeginRefreshAt timestamp.<br>Kubelet can write a single file, indicated by the credentialBundlePath field, or separate files, indicated by the keyPath and certificateChainPath fields.<br>The credential bundle is a single file in PEM format.  The first PEM entry is the private key (in PKCS#8 format), and the remaining PEM entries are the certificate chain issued by the signer (typically, signers will return their certificate chain in leaf-to-root order).<br>Prefer using the credential bundle format, since your application code can read it atomically.  If you use keyPath and certificateChainPath, your application must make two separate file reads. If these coincide with a certificate rotation, it is possible that the private key and leaf certificate you read may not correspond to each other.  Your application will need to check for this condition, and re-read until they are consistent.<br>The named signer controls chooses the format of the certificate it issues; consult the signer implementation's documentation to learn how to use the certificates it issues. |
 | `secret` | `object` | secret information about the secret data to project |
 | `serviceAccountToken` | `object` | serviceAccountToken is information about the serviceAccountToken data to project |
 
-### .spec.config.volumes[].projected.sources[].clusterTrustBundle {id="_specconfigvolumesprojectedsourcesclustertrustbundle"}
+### .spec.config.volumes[].projected.sources[].clusterTrustBundle {id="_spec_config_volumes_projected_sources_clustertrustbundle"}
 
 Description
 :   ClusterTrustBundle allows a pod to access the `.spec.trustBundle` field
@@ -2340,11 +2340,11 @@ Required
 | --- | --- | --- |
 | `labelSelector` | `object` | Select all ClusterTrustBundles that match this label selector.  Only has effect if signerName is set.  Mutually-exclusive with name.  If unset, interpreted as "match nothing".  If set but empty, interpreted as "match everything". |
 | `name` | `string` | Select a single ClusterTrustBundle by object name.  Mutually-exclusive with signerName and labelSelector. |
-| `optional` | `boolean` | If true, don’t block pod startup if the referenced ClusterTrustBundle(s) aren’t available.  If using name, then the named ClusterTrustBundle is allowed not to exist.  If using signerName, then the combination of signerName and labelSelector is allowed to match zero ClusterTrustBundles. |
+| `optional` | `boolean` | If true, don't block pod startup if the referenced ClusterTrustBundle(s) aren't available.  If using name, then the named ClusterTrustBundle is allowed not to exist.  If using signerName, then the combination of signerName and labelSelector is allowed to match zero ClusterTrustBundles. |
 | `path` | `string` | Relative path from the volume root to write the bundle. |
 | `signerName` | `string` | Select all ClusterTrustBundles that match this signer name. Mutually-exclusive with name.  The contents of all selected ClusterTrustBundles will be unified and deduplicated. |
 
-### .spec.config.volumes[].projected.sources[].clusterTrustBundle.labelSelector {id="_specconfigvolumesprojectedsourcesclustertrustbundlelabelselector"}
+### .spec.config.volumes[].projected.sources[].clusterTrustBundle.labelSelector {id="_spec_config_volumes_projected_sources_clustertrustbundle_labelselector"}
 
 Description
 :   Select all ClusterTrustBundles that match this label selector.  Only has
@@ -2362,7 +2362,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.config.volumes[].projected.sources[].clusterTrustBundle.labelSelector.matchExpressions {id="_specconfigvolumesprojectedsourcesclustertrustbundlelabelselectormatchexpressions"}
+### .spec.config.volumes[].projected.sources[].clusterTrustBundle.labelSelector.matchExpressions {id="_spec_config_volumes_projected_sources_clustertrustbundle_labelselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -2371,7 +2371,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.volumes[].projected.sources[].clusterTrustBundle.labelSelector.matchExpressions[] {id="_specconfigvolumesprojectedsourcesclustertrustbundlelabelselectormatchexpressions"}
+### .spec.config.volumes[].projected.sources[].clusterTrustBundle.labelSelector.matchExpressions[] {id="_spec_config_volumes_projected_sources_clustertrustbundle_labelselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -2389,10 +2389,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.config.volumes[].projected.sources[].configMap {id="_specconfigvolumesprojectedsourcesconfigmap"}
+### .spec.config.volumes[].projected.sources[].configMap {id="_spec_config_volumes_projected_sources_configmap"}
 
 Description
 :   configMap information about the configMap data to project
@@ -2408,7 +2408,7 @@ Type
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | optional specify whether the ConfigMap or its keys must be defined |
 
-### .spec.config.volumes[].projected.sources[].configMap.items {id="_specconfigvolumesprojectedsourcesconfigmapitems"}
+### .spec.config.volumes[].projected.sources[].configMap.items {id="_spec_config_volumes_projected_sources_configmap_items"}
 
 Description
 :   items if unspecified, each key-value pair in the Data field of the referenced
@@ -2423,7 +2423,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.volumes[].projected.sources[].configMap.items[] {id="_specconfigvolumesprojectedsourcesconfigmapitems"}
+### .spec.config.volumes[].projected.sources[].configMap.items[] {id="_spec_config_volumes_projected_sources_configmap_items_2"}
 
 Description
 :   Maps a string key to a path within a volume.
@@ -2443,7 +2443,7 @@ Required
 | `mode` | `integer` | mode is Optional: mode bits used to set permissions on this file. Must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. If not specified, the volume defaultMode will be used. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set. |
 | `path` | `string` | path is the relative path of the file to map the key to. May not be an absolute path. May not contain the path element '..'. May not start with the string '..'. |
 
-### .spec.config.volumes[].projected.sources[].downwardAPI {id="_specconfigvolumesprojectedsourcesdownwardapi"}
+### .spec.config.volumes[].projected.sources[].downwardAPI {id="_spec_config_volumes_projected_sources_downwardapi"}
 
 Description
 :   downwardAPI information about the downwardAPI data to project
@@ -2457,7 +2457,7 @@ Type
 | `items` | `array` | Items is a list of DownwardAPIVolume file |
 | `items[]` | `object` | DownwardAPIVolumeFile represents information to create the file containing the pod field |
 
-### .spec.config.volumes[].projected.sources[].downwardAPI.items {id="_specconfigvolumesprojectedsourcesdownwardapiitems"}
+### .spec.config.volumes[].projected.sources[].downwardAPI.items {id="_spec_config_volumes_projected_sources_downwardapi_items"}
 
 Description
 :   Items is a list of DownwardAPIVolume file
@@ -2466,7 +2466,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.volumes[].projected.sources[].downwardAPI.items[] {id="_specconfigvolumesprojectedsourcesdownwardapiitems"}
+### .spec.config.volumes[].projected.sources[].downwardAPI.items[] {id="_spec_config_volumes_projected_sources_downwardapi_items_2"}
 
 Description
 :   DownwardAPIVolumeFile represents information to create the file containing the pod field
@@ -2486,7 +2486,7 @@ Required
 | `path` | `string` | Required: Path is  the relative path name of the file to be created. Must not be absolute or contain the '..' path. Must be utf-8 encoded. The first item of the relative path must not start with '..' |
 | `resourceFieldRef` | `object` | Selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, requests.cpu and requests.memory) are currently supported. |
 
-### .spec.config.volumes[].projected.sources[].downwardAPI.items[].fieldRef {id="_specconfigvolumesprojectedsourcesdownwardapiitemsfieldref"}
+### .spec.config.volumes[].projected.sources[].downwardAPI.items[].fieldRef {id="_spec_config_volumes_projected_sources_downwardapi_items_fieldref"}
 
 Description
 :   Required: Selects a field of the pod: only annotations, labels, name, namespace and uid are supported.
@@ -2504,7 +2504,7 @@ Required
 | `apiVersion` | `string` | Version of the schema the FieldPath is written in terms of, defaults to "v1". |
 | `fieldPath` | `string` | Path of the field to select in the specified API version. |
 
-### .spec.config.volumes[].projected.sources[].downwardAPI.items[].resourceFieldRef {id="_specconfigvolumesprojectedsourcesdownwardapiitemsresourcefieldref"}
+### .spec.config.volumes[].projected.sources[].downwardAPI.items[].resourceFieldRef {id="_spec_config_volumes_projected_sources_downwardapi_items_resourcefieldref"}
 
 Description
 :   Selects a resource of the container: only resources limits and requests
@@ -2524,7 +2524,7 @@ Required
 | `divisor` | `integer-or-string` | Specifies the output format of the exposed resources, defaults to "1" |
 | `resource` | `string` | Required: resource to select |
 
-### .spec.config.volumes[].projected.sources[].podCertificate {id="_specconfigvolumesprojectedsourcespodcertificate"}
+### .spec.config.volumes[].projected.sources[].podCertificate {id="_spec_config_volumes_projected_sources_podcertificate"}
 
 Description
 :   Projects an auto-rotating credential bundle (private key and certificate
@@ -2565,7 +2565,7 @@ Description
 
 
     The named signer controls chooses the format of the certificate it
-    issues; consult the signer implementation’s documentation to learn how to
+    issues; consult the signer implementation's documentation to learn how to
     use the certificates it issues.
 
 
@@ -2580,14 +2580,14 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `certificateChainPath` | `string` | Write the certificate chain at this path in the projected volume.<br>Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation. |
-| `credentialBundlePath` | `string` | Write the credential bundle at this path in the projected volume.<br>The credential bundle is a single file that contains multiple PEM blocks. The first PEM block is a PRIVATE KEY block, containing a PKCS#8 private key.<br>The remaining blocks are CERTIFICATE blocks, containing the issued certificate chain from the signer (leaf and any intermediates).<br>Using credentialBundlePath lets your Pod’s application code make a single atomic read that retrieves a consistent key and certificate chain.  If you project them to separate files, your application code will need to additionally check that the leaf certificate was issued to the key. |
+| `credentialBundlePath` | `string` | Write the credential bundle at this path in the projected volume.<br>The credential bundle is a single file that contains multiple PEM blocks. The first PEM block is a PRIVATE KEY block, containing a PKCS#8 private key.<br>The remaining blocks are CERTIFICATE blocks, containing the issued certificate chain from the signer (leaf and any intermediates).<br>Using credentialBundlePath lets your Pod's application code make a single atomic read that retrieves a consistent key and certificate chain.  If you project them to separate files, your application code will need to additionally check that the leaf certificate was issued to the key. |
 | `keyPath` | `string` | Write the key at this path in the projected volume.<br>Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation. |
 | `keyType` | `string` | The type of keypair Kubelet will generate for the pod.<br>Valid values are "RSA3072", "RSA4096", "ECDSAP256", "ECDSAP384", "ECDSAP521", and "ED25519". |
 | `maxExpirationSeconds` | `integer` | maxExpirationSeconds is the maximum lifetime permitted for the certificate.<br>Kubelet copies this value verbatim into the PodCertificateRequests it generates for this projection.<br>If omitted, kube-apiserver will set it to 86400(24 hours). kube-apiserver will reject values shorter than 3600 (1 hour).  The maximum allowable value is 7862400 (91 days).<br>The signer implementation is then free to issue a certificate with any lifetime **shorter** than MaxExpirationSeconds, but no shorter than 3600 seconds (1 hour).  This constraint is enforced by kube-apiserver. `kubernetes.io` signers will never issue certificates with a lifetime longer than 24 hours. |
-| `signerName` | `string` | Kubelet’s generated CSRs will be addressed to this signer. |
+| `signerName` | `string` | Kubelet's generated CSRs will be addressed to this signer. |
 | `userAnnotations` | `object (string)` | userAnnotations allow pod authors to pass additional information to the signer implementation.  Kubernetes does not restrict or validate this metadata in any way.<br>These values are copied verbatim into the `spec.unverifiedUserAnnotations` field of the PodCertificateRequest objects that Kubelet creates.<br>Entries are subject to the same validation as object metadata annotations, with the addition that all keys must be domain-prefixed. No restrictions are placed on values, except an overall size limitation on the entire field.<br>Signers should document the keys and values they support. Signers should deny requests that contain keys they do not recognize. |
 
-### .spec.config.volumes[].projected.sources[].secret {id="_specconfigvolumesprojectedsourcessecret"}
+### .spec.config.volumes[].projected.sources[].secret {id="_spec_config_volumes_projected_sources_secret"}
 
 Description
 :   secret information about the secret data to project
@@ -2603,7 +2603,7 @@ Type
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | optional field specify whether the Secret or its key must be defined |
 
-### .spec.config.volumes[].projected.sources[].secret.items {id="_specconfigvolumesprojectedsourcessecretitems"}
+### .spec.config.volumes[].projected.sources[].secret.items {id="_spec_config_volumes_projected_sources_secret_items"}
 
 Description
 :   items if unspecified, each key-value pair in the Data field of the referenced
@@ -2618,7 +2618,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.volumes[].projected.sources[].secret.items[] {id="_specconfigvolumesprojectedsourcessecretitems"}
+### .spec.config.volumes[].projected.sources[].secret.items[] {id="_spec_config_volumes_projected_sources_secret_items_2"}
 
 Description
 :   Maps a string key to a path within a volume.
@@ -2638,7 +2638,7 @@ Required
 | `mode` | `integer` | mode is Optional: mode bits used to set permissions on this file. Must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. If not specified, the volume defaultMode will be used. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set. |
 | `path` | `string` | path is the relative path of the file to map the key to. May not be an absolute path. May not contain the path element '..'. May not start with the string '..'. |
 
-### .spec.config.volumes[].projected.sources[].serviceAccountToken {id="_specconfigvolumesprojectedsourcesserviceaccounttoken"}
+### .spec.config.volumes[].projected.sources[].serviceAccountToken {id="_spec_config_volumes_projected_sources_serviceaccounttoken"}
 
 Description
 :   serviceAccountToken is information about the serviceAccountToken data to project
@@ -2657,10 +2657,10 @@ Required
 | `expirationSeconds` | `integer` | expirationSeconds is the requested duration of validity of the service account token. As the token approaches expiration, the kubelet volume plugin will proactively rotate the service account token. The kubelet will start trying to rotate the token if the token is older than 80 percent of its time to live or if the token is older than 24 hours.Defaults to 1 hour and must be at least 10 minutes. |
 | `path` | `string` | path is the path relative to the mount point of the file to project the token into. |
 
-### .spec.config.volumes[].quobyte {id="_specconfigvolumesquobyte"}
+### .spec.config.volumes[].quobyte {id="_spec_config_volumes_quobyte"}
 
 Description
-:   quobyte represents a Quobyte mount on the host that shares a pod’s lifetime.
+:   quobyte represents a Quobyte mount on the host that shares a pod's lifetime.
     Deprecated: Quobyte is deprecated and the in-tree quobyte type is no longer supported.
 
 
@@ -2681,10 +2681,10 @@ Required
 | `user` | `string` | user to map volume access to Defaults to serivceaccount user |
 | `volume` | `string` | volume is a string that references an already created Quobyte volume by name. |
 
-### .spec.config.volumes[].rbd {id="_specconfigvolumesrbd"}
+### .spec.config.volumes[].rbd {id="_spec_config_volumes_rbd"}
 
 Description
-:   rbd represents a Rados Block Device mount on the host that shares a pod’s lifetime.
+:   rbd represents a Rados Block Device mount on the host that shares a pod's lifetime.
     Deprecated: RBD is deprecated and the in-tree rbd type is no longer supported.
 
 
@@ -2707,7 +2707,7 @@ Required
 | `secretRef` | `object` | secretRef is name of the authentication secret for RBDUser. If provided overrides keyring. Default is nil. More info: https://examples.k8s.io/volumes/rbd/README.md#how-to-use-it |
 | `user` | `string` | user is the rados user name. Default is admin. More info: https://examples.k8s.io/volumes/rbd/README.md#how-to-use-it |
 
-### .spec.config.volumes[].rbd.secretRef {id="_specconfigvolumesrbdsecretref"}
+### .spec.config.volumes[].rbd.secretRef {id="_spec_config_volumes_rbd_secretref"}
 
 Description
 :   secretRef is name of the authentication secret for RBDUser. If provided
@@ -2723,7 +2723,7 @@ Type
 | --- | --- | --- |
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 
-### .spec.config.volumes[].scaleIO {id="_specconfigvolumesscaleio"}
+### .spec.config.volumes[].scaleIO {id="_spec_config_volumes_scaleio"}
 
 Description
 :   scaleIO represents a ScaleIO persistent volume attached and mounted on Kubernetes nodes.
@@ -2752,7 +2752,7 @@ Required
 | `system` | `string` | system is the name of the storage system as configured in ScaleIO. |
 | `volumeName` | `string` | volumeName is the name of a volume already created in the ScaleIO system that is associated with this volume source. |
 
-### .spec.config.volumes[].scaleIO.secretRef {id="_specconfigvolumesscaleiosecretref"}
+### .spec.config.volumes[].scaleIO.secretRef {id="_spec_config_volumes_scaleio_secretref"}
 
 Description
 :   secretRef references to the secret for ScaleIO user and other
@@ -2766,7 +2766,7 @@ Type
 | --- | --- | --- |
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 
-### .spec.config.volumes[].secret {id="_specconfigvolumessecret"}
+### .spec.config.volumes[].secret {id="_spec_config_volumes_secret"}
 
 Description
 :   secret represents a secret that should populate this volume.
@@ -2782,9 +2782,9 @@ Type
 | `items` | `array` | items If unspecified, each key-value pair in the Data field of the referenced Secret will be projected into the volume as a file whose name is the key and content is the value. If specified, the listed keys will be projected into the specified paths, and unlisted keys will not be present. If a key is specified which is not present in the Secret, the volume setup will error unless it is marked optional. Paths must be relative and may not contain the '..' path or start with '..'. |
 | `items[]` | `object` | Maps a string key to a path within a volume. |
 | `optional` | `boolean` | optional field specify whether the Secret or its keys must be defined |
-| `secretName` | `string` | secretName is the name of the secret in the pod’s namespace to use. More info: https://kubernetes.io/docs/concepts/storage/volumes#secret |
+| `secretName` | `string` | secretName is the name of the secret in the pod's namespace to use. More info: https://kubernetes.io/docs/concepts/storage/volumes#secret |
 
-### .spec.config.volumes[].secret.items {id="_specconfigvolumessecretitems"}
+### .spec.config.volumes[].secret.items {id="_spec_config_volumes_secret_items"}
 
 Description
 :   items If unspecified, each key-value pair in the Data field of the referenced
@@ -2799,7 +2799,7 @@ Description
 Type
 :     `array`
 
-### .spec.config.volumes[].secret.items[] {id="_specconfigvolumessecretitems"}
+### .spec.config.volumes[].secret.items[] {id="_spec_config_volumes_secret_items_2"}
 
 Description
 :   Maps a string key to a path within a volume.
@@ -2819,7 +2819,7 @@ Required
 | `mode` | `integer` | mode is Optional: mode bits used to set permissions on this file. Must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. If not specified, the volume defaultMode will be used. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set. |
 | `path` | `string` | path is the relative path of the file to map the key to. May not be an absolute path. May not contain the path element '..'. May not start with the string '..'. |
 
-### .spec.config.volumes[].storageos {id="_specconfigvolumesstorageos"}
+### .spec.config.volumes[].storageos {id="_spec_config_volumes_storageos"}
 
 Description
 :   storageOS represents a StorageOS volume attached and mounted on Kubernetes nodes.
@@ -2835,9 +2835,9 @@ Type
 | `readOnly` | `boolean` | readOnly defaults to false (read/write). ReadOnly here will force the ReadOnly setting in VolumeMounts. |
 | `secretRef` | `object` | secretRef specifies the secret to use for obtaining the StorageOS API credentials.  If not specified, default values will be attempted. |
 | `volumeName` | `string` | volumeName is the human-readable name of the StorageOS volume.  Volume names are only unique within a namespace. |
-| `volumeNamespace` | `string` | volumeNamespace specifies the scope of the volume within StorageOS.  If no namespace is specified then the Pod’s namespace will be used.  This allows the Kubernetes name scoping to be mirrored within StorageOS for tighter integration. Set VolumeName to any name to override the default behaviour. Set to "default" if you are not using namespaces within StorageOS. Namespaces that do not pre-exist within StorageOS will be created. |
+| `volumeNamespace` | `string` | volumeNamespace specifies the scope of the volume within StorageOS.  If no namespace is specified then the Pod's namespace will be used.  This allows the Kubernetes name scoping to be mirrored within StorageOS for tighter integration. Set VolumeName to any name to override the default behaviour. Set to "default" if you are not using namespaces within StorageOS. Namespaces that do not pre-exist within StorageOS will be created. |
 
-### .spec.config.volumes[].storageos.secretRef {id="_specconfigvolumesstorageossecretref"}
+### .spec.config.volumes[].storageos.secretRef {id="_spec_config_volumes_storageos_secretref"}
 
 Description
 :   secretRef specifies the secret to use for obtaining the StorageOS API
@@ -2851,7 +2851,7 @@ Type
 | --- | --- | --- |
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 
-### .spec.config.volumes[].vsphereVolume {id="_specconfigvolumesvspherevolume"}
+### .spec.config.volumes[].vsphereVolume {id="_spec_config_volumes_vspherevolume"}
 
 Description
 :   vsphereVolume represents a vSphere volume attached and mounted on kubelets host machine.
@@ -2887,30 +2887,30 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `catalogHealth` | `array` | CatalogHealth contains the Subscription’s view of its relevant CatalogSources' status. It is used to determine SubscriptionStatusConditions related to CatalogSources. |
+| `catalogHealth` | `array` | CatalogHealth contains the Subscription's view of its relevant CatalogSources' status. It is used to determine SubscriptionStatusConditions related to CatalogSources. |
 | `catalogHealth[]` | `object` | SubscriptionCatalogHealth describes the health of a CatalogSource the Subscription knows about. |
-| `conditions` | `array` | Conditions is a list of the latest available observations about a Subscription’s current state. |
-| `conditions[]` | `object` | SubscriptionCondition represents the latest available observations of a Subscription’s state. |
+| `conditions` | `array` | Conditions is a list of the latest available observations about a Subscription's current state. |
+| `conditions[]` | `object` | SubscriptionCondition represents the latest available observations of a Subscription's state. |
 | `currentCSV` | `string` | CurrentCSV is the CSV the Subscription is progressing to. |
 | `installPlanGeneration` | `integer` | InstallPlanGeneration is the current generation of the installplan |
-| `installPlanRef` | `object` | InstallPlanRef is a reference to the latest InstallPlan that contains the Subscription’s current CSV. |
+| `installPlanRef` | `object` | InstallPlanRef is a reference to the latest InstallPlan that contains the Subscription's current CSV. |
 | `installedCSV` | `string` | InstalledCSV is the CSV currently installed by the Subscription. |
 | `installplan` | `object` | Install is a reference to the latest InstallPlan generated for the Subscription. DEPRECATED: InstallPlanRef |
 | `lastUpdated` | `string` | LastUpdated represents the last time that the Subscription status was updated. |
 | `reason` | `string` | Reason is the reason the Subscription was transitioned to its current state. |
 | `state` | `string` | State represents the current state of the Subscription |
 
-### .status.catalogHealth {id="_statuscataloghealth"}
+### .status.catalogHealth {id="_status_cataloghealth"}
 
 Description
-:   CatalogHealth contains the Subscription’s view of its relevant CatalogSources' status.
+:   CatalogHealth contains the Subscription's view of its relevant CatalogSources' status.
     It is used to determine SubscriptionStatusConditions related to CatalogSources.
 
 
 Type
 :     `array`
 
-### .status.catalogHealth[] {id="_statuscataloghealth"}
+### .status.catalogHealth[] {id="_status_cataloghealth_2"}
 
 Description
 :   SubscriptionCatalogHealth describes the health of a CatalogSource the Subscription knows about.
@@ -2931,7 +2931,7 @@ Required
 | `healthy` | `boolean` | Healthy is true if the CatalogSource is healthy; false otherwise. |
 | `lastUpdated` | `string` | LastUpdated represents the last time that the CatalogSourceHealth changed |
 
-### .status.catalogHealth[].catalogSourceRef {id="_statuscataloghealthcatalogsourceref"}
+### .status.catalogHealth[].catalogSourceRef {id="_status_cataloghealth_catalogsourceref"}
 
 Description
 :   CatalogSourceRef is a reference to a CatalogSource.
@@ -2950,19 +2950,19 @@ Type
 | `resourceVersion` | `string` | Specific resourceVersion to which this reference is made, if any. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency |
 | `uid` | `string` | UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
-:   Conditions is a list of the latest available observations about a Subscription’s current state.
+:   Conditions is a list of the latest available observations about a Subscription's current state.
 
 
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
-:   SubscriptionCondition represents the latest available observations of a Subscription’s state.
+:   SubscriptionCondition represents the latest available observations of a Subscription's state.
 
 
 Type
@@ -2978,14 +2978,14 @@ Required
 | `lastHeartbeatTime` | `string` | LastHeartbeatTime is the last time we got an update on a given condition |
 | `lastTransitionTime` | `string` | LastTransitionTime is the last time the condition transit from one status to another |
 | `message` | `string` | Message is a human-readable message indicating details about last transition. |
-| `reason` | `string` | Reason is a one-word CamelCase reason for the condition’s last transition. |
+| `reason` | `string` | Reason is a one-word CamelCase reason for the condition's last transition. |
 | `status` | `string` | Status is the status of the condition, one of True, False, Unknown. |
 | `type` | `string` | Type is the type of Subscription condition. |
 
-### .status.installPlanRef {id="_statusinstallplanref"}
+### .status.installPlanRef {id="_status_installplanref"}
 
 Description
-:   InstallPlanRef is a reference to the latest InstallPlan that contains the Subscription’s current CSV.
+:   InstallPlanRef is a reference to the latest InstallPlan that contains the Subscription's current CSV.
 
 
 Type
@@ -3001,7 +3001,7 @@ Type
 | `resourceVersion` | `string` | Specific resourceVersion to which this reference is made, if any. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency |
 | `uid` | `string` | UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids |
 
-### .status.installplan {id="_statusinstallplan"}
+### .status.installplan {id="_status_installplan"}
 
 Description
 :   Install is a reference to the latest InstallPlan generated for the Subscription.
@@ -3023,7 +3023,7 @@ Required
 | `apiVersion` | `string` |  |
 | `kind` | `string` |  |
 | `name` | `string` |  |
-| `uuid` | `string` | UID is a type that holds unique ID values, including UUIDs.  Because we don’t ONLY use UUIDs, this is an alias to string.  Being a type captures intent and helps make sure that UIDs and names do not get conflated. |
+| `uuid` | `string` | UID is a type that holds unique ID values, including UUIDs.  Because we don't ONLY use UUIDs, this is an alias to string.  Being a type captures intent and helps make sure that UIDs and names do not get conflated. |
 
 ## API endpoints {id="_api_endpoints"}
 
@@ -3045,7 +3045,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified Subscription
     *   `PUT`: replace status of the specified Subscription
 
-### /apis/operators.coreos.com/v1alpha1/subscriptions {id="_apisoperatorscoreoscomv1alpha1subscriptions"}
+### /apis/operators.coreos.com/v1alpha1/subscriptions {id="_apisoperators_coreos_comv1alpha1subscriptions"}
 
 
 HTTP method
@@ -3062,7 +3062,7 @@ Description
 | 200 - OK | [`SubscriptionList`](/rest_api/objects/index#com-coreos-operators-v1alpha1-SubscriptionList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operators.coreos.com/v1alpha1/namespaces/{{ namespace }}/subscriptions {id="_apisoperatorscoreoscomv1alpha1namespaces_namespace_subscriptions"}
+### /apis/operators.coreos.com/v1alpha1/namespaces/{{ namespace }}/subscriptions {asciidoc-title="/apis/operators.coreos.com/v1alpha1/namespaces/{{ namespace }}/subscriptions"}
 
 
 HTTP method
@@ -3124,7 +3124,7 @@ Description
 | 202 - Accepted | [`Subscription`](/rest_api/operatorhub_apis/subscription-operators-coreos-com-v1alpha1#subscription-operators-coreos-com-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operators.coreos.com/v1alpha1/namespaces/{{ namespace }}/subscriptions/{{ name }} {id="_apisoperatorscoreoscomv1alpha1namespaces_namespace_subscriptions_name"}
+### /apis/operators.coreos.com/v1alpha1/namespaces/{{ namespace }}/subscriptions/{{ name }} {asciidoc-title="/apis/operators.coreos.com/v1alpha1/namespaces/{{ namespace }}/subscriptions/{{ name }}"}
 
 **Global path parameters**
 
@@ -3220,7 +3220,7 @@ Description
 | 201 - Created | [`Subscription`](/rest_api/operatorhub_apis/subscription-operators-coreos-com-v1alpha1#subscription-operators-coreos-com-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operators.coreos.com/v1alpha1/namespaces/{{ namespace }}/subscriptions/{{ name }}/status {id="_apisoperatorscoreoscomv1alpha1namespaces_namespace_subscriptions_name_status"}
+### /apis/operators.coreos.com/v1alpha1/namespaces/{{ namespace }}/subscriptions/{{ name }}/status {asciidoc-title="/apis/operators.coreos.com/v1alpha1/namespaces/{{ namespace }}/subscriptions/{{ name }}/status"}
 
 **Global path parameters**
 

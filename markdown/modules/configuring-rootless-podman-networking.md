@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Configure rootless Podman networking {id="configuring-rootless-podman_{{ context }}"}
 
-To restore rootless Podman networking when the default `pasta` stack fails on {{ product_title }} mirror or install hosts, you can set the default rootless network back to `slirp4netns` in the `/etc/containers/containers.conf` file, or in the user’s `~/.config/containers/container.conf` file.  {._abstract}
+To restore rootless Podman networking when the default `pasta` stack fails on {{ product_title }} mirror or install hosts, you can set the default rootless network back to `slirp4netns` in the `/etc/containers/containers.conf` file, or in the user's `~/.config/containers/container.conf` file.  {._abstract}
 
 You might need to configure rootless Podman networking after upgrading to {{ op_system_base }} 9.5 or Podman 5.0. In these versions, the default networking stack changed from `slirp4netns` to `pasta`. As a result, systems that previously operated without a default route might no longer be able to establish network connectivity and could display the following error:
 

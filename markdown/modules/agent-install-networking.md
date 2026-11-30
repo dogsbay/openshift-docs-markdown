@@ -120,7 +120,7 @@ where:
 :   Specifies the static IP address of the target bare-metal host.
 
 `ipv4.address.prefix-length`
-:   Specifies the static IP address’s subnet prefix for the target bare-metal host.
+:   Specifies the static IP address's subnet prefix for the target bare-metal host.
 
 `dns-resolver.config.server`
 :   Specifies the DNS server for the target bare-metal host.
@@ -172,7 +172,7 @@ where:
 :   Specifies the static IP address of the target bare-metal host.
 
 `ipv4.address.prefix-length`
-:   Specifies the static IP address’s subnet prefix for the target bare-metal host.
+:   Specifies the static IP address's subnet prefix for the target bare-metal host.
 
 `dns-resolver.config.server`
 :   Specifies the DNS server for the target bare-metal host.

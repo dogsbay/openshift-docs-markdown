@@ -42,12 +42,12 @@ Two physical x86 servers host the NVIDIA BlueField-3 DPUs and act as worker node
 
 :::note
 
-As part of the installation process, a Linux bridge named `br-ex` is automatically created on the worker node’s physical management port by using a `MachineConfig` custom resource to facilitate control-plane traffic from the DPU through the host server.
+As part of the installation process, a Linux bridge named `br-ex` is automatically created on the worker node's physical management port by using a `MachineConfig` custom resource to facilitate control-plane traffic from the DPU through the host server.
 
 :::
 
 
-## NVIDIA BlueField-3 DPUs {id="_nvidia_bluefield-3_dpus"}
+## NVIDIA BlueField-3 DPUs {id="_nvidia_bluefield_3_dpus"}
 
 One NVIDIA BlueField-3 DPU is required per worker node.
 

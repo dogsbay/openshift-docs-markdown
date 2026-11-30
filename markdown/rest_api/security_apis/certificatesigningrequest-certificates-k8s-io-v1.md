@@ -63,7 +63,7 @@ Required
 | `usages` | `array (string)` | usages specifies a set of key usages requested in the issued certificate.<br>Requests for TLS client certificates typically request: "digital signature", "key encipherment", "client auth".<br>Requests for TLS serving certificates typically request: "key encipherment", "digital signature", "server auth".<br>Valid values are:  "signing", "digital signature", "content commitment",  "key encipherment", "key agreement", "data encipherment",  "cert sign", "crl sign", "encipher only", "decipher only", "any",  "server auth", "client auth",  "code signing", "email protection", "s/mime",  "ipsec end system", "ipsec tunnel", "ipsec user",  "timestamping", "ocsp signing", "microsoft sgc", "netscape sgc" |
 | `username` | `string` | username contains the name of the user that created the CertificateSigningRequest. Populated by the API server on creation and immutable. |
 
-### .spec.extra {id="_specextra"}
+### .spec.extra {id="_spec_extra"}
 
 Description
 :   extra contains extra attributes of the user that created the CertificateSigningRequest. Populated by the API server on creation and immutable.
@@ -87,7 +87,7 @@ Type
 | `conditions` | `array` | conditions applied to the request. Known conditions are "Approved", "Denied", and "Failed". |
 | `conditions[]` | `object` | CertificateSigningRequestCondition describes a condition of a CertificateSigningRequest object |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   conditions applied to the request. Known conditions are "Approved", "Denied", and "Failed".
@@ -96,7 +96,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   CertificateSigningRequestCondition describes a condition of a CertificateSigningRequest object
@@ -112,7 +112,7 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `lastTransitionTime` | [`Time`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | lastTransitionTime is the time the condition last transitioned from one status to another. If unset, when a new condition type is added or an existing condition’s status is changed, the server defaults this to the current time. |
+| `lastTransitionTime` | [`Time`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | lastTransitionTime is the time the condition last transitioned from one status to another. If unset, when a new condition type is added or an existing condition's status is changed, the server defaults this to the current time. |
 | `lastUpdateTime` | [`Time`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | lastUpdateTime is the time of the last update to this condition |
 | `message` | `string` | message contains a human readable message with details about the request state |
 | `reason` | `string` | reason indicates a brief reason for the request state |
@@ -145,7 +145,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update approval of the specified CertificateSigningRequest
     *   `PUT`: replace approval of the specified CertificateSigningRequest
 
-### /apis/certificates.k8s.io/v1/certificatesigningrequests {id="_apiscertificatesk8siov1certificatesigningrequests"}
+### /apis/certificates.k8s.io/v1/certificatesigningrequests {id="_apiscertificates_k8s_iov1certificatesigningrequests"}
 
 
 HTTP method
@@ -213,7 +213,7 @@ Description
 | 202 - Accepted | [`CertificateSigningRequest`](/rest_api/security_apis/certificatesigningrequest-certificates-k8s-io-v1#certificatesigningrequest-certificates-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/certificates.k8s.io/v1/watch/certificatesigningrequests {id="_apiscertificatesk8siov1watchcertificatesigningrequests"}
+### /apis/certificates.k8s.io/v1/watch/certificatesigningrequests {id="_apiscertificates_k8s_iov1watchcertificatesigningrequests"}
 
 
 HTTP method
@@ -230,7 +230,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/certificates.k8s.io/v1/certificatesigningrequests/{{ name }} {id="_apiscertificatesk8siov1certificatesigningrequests_name"}
+### /apis/certificates.k8s.io/v1/certificatesigningrequests/{{ name }} {asciidoc-title="/apis/certificates.k8s.io/v1/certificatesigningrequests/{{ name }}"}
 
 **Global path parameters**
 
@@ -327,7 +327,7 @@ Description
 | 201 - Created | [`CertificateSigningRequest`](/rest_api/security_apis/certificatesigningrequest-certificates-k8s-io-v1#certificatesigningrequest-certificates-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/certificates.k8s.io/v1/watch/certificatesigningrequests/{{ name }} {id="_apiscertificatesk8siov1watchcertificatesigningrequests_name"}
+### /apis/certificates.k8s.io/v1/watch/certificatesigningrequests/{{ name }} {asciidoc-title="/apis/certificates.k8s.io/v1/watch/certificatesigningrequests/{{ name }}"}
 
 **Global path parameters**
 
@@ -350,7 +350,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/certificates.k8s.io/v1/certificatesigningrequests/{{ name }}/status {id="_apiscertificatesk8siov1certificatesigningrequests_name_status"}
+### /apis/certificates.k8s.io/v1/certificatesigningrequests/{{ name }}/status {asciidoc-title="/apis/certificates.k8s.io/v1/certificatesigningrequests/{{ name }}/status"}
 
 **Global path parameters**
 
@@ -425,7 +425,7 @@ Description
 | 201 - Created | [`CertificateSigningRequest`](/rest_api/security_apis/certificatesigningrequest-certificates-k8s-io-v1#certificatesigningrequest-certificates-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/certificates.k8s.io/v1/certificatesigningrequests/{{ name }}/approval {id="_apiscertificatesk8siov1certificatesigningrequests_name_approval"}
+### /apis/certificates.k8s.io/v1/certificatesigningrequests/{{ name }}/approval {asciidoc-title="/apis/certificates.k8s.io/v1/certificatesigningrequests/{{ name }}/approval"}
 
 **Global path parameters**
 

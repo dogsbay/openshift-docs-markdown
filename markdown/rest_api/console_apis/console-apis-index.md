@@ -7,7 +7,7 @@ title: Console APIs
 {%- set toc = "macro" -%}
 {%- set toc_title = true %}
 
-## ConsoleCLIDownload [console.openshift.io/v1] {id="_consoleclidownload_consoleopenshiftiov1"}
+## ConsoleCLIDownload [console.openshift.io/v1] {id="_consoleclidownload_console_openshift_iov1"}
 
 
 Description
@@ -20,7 +20,7 @@ Description
 Type
 :     `object`
 
-## ConsoleExternalLogLink [console.openshift.io/v1] {id="_consoleexternalloglink_consoleopenshiftiov1"}
+## ConsoleExternalLogLink [console.openshift.io/v1] {id="_consoleexternalloglink_console_openshift_iov1"}
 
 
 Description
@@ -33,7 +33,7 @@ Description
 Type
 :     `object`
 
-## ConsoleLink [console.openshift.io/v1] {id="_consolelink_consoleopenshiftiov1"}
+## ConsoleLink [console.openshift.io/v1] {id="_consolelink_console_openshift_iov1"}
 
 
 Description
@@ -46,7 +46,7 @@ Description
 Type
 :     `object`
 
-## ConsoleNotification [console.openshift.io/v1] {id="_consolenotification_consoleopenshiftiov1"}
+## ConsoleNotification [console.openshift.io/v1] {id="_consolenotification_console_openshift_iov1"}
 
 
 Description
@@ -59,7 +59,7 @@ Description
 Type
 :     `object`
 
-## ConsolePlugin [console.openshift.io/v1] {id="_consoleplugin_consoleopenshiftiov1"}
+## ConsolePlugin [console.openshift.io/v1] {id="_consoleplugin_console_openshift_iov1"}
 
 
 Description
@@ -73,7 +73,7 @@ Description
 Type
 :     `object`
 
-## ConsoleQuickStart [console.openshift.io/v1] {id="_consolequickstart_consoleopenshiftiov1"}
+## ConsoleQuickStart [console.openshift.io/v1] {id="_consolequickstart_console_openshift_iov1"}
 
 
 Description
@@ -87,7 +87,7 @@ Description
 Type
 :     `object`
 
-## ConsoleSample [console.openshift.io/v1] {id="_consolesample_consoleopenshiftiov1"}
+## ConsoleSample [console.openshift.io/v1] {id="_consolesample_console_openshift_iov1"}
 
 
 Description
@@ -100,7 +100,7 @@ Description
 Type
 :     `object`
 
-## ConsoleYAMLSample [console.openshift.io/v1] {id="_consoleyamlsample_consoleopenshiftiov1"}
+## ConsoleYAMLSample [console.openshift.io/v1] {id="_consoleyamlsample_console_openshift_iov1"}
 
 
 Description

@@ -17,7 +17,7 @@ To prepare for an image-based installation for {{ sno }} clusters, you must comp
 
 *   [Software prerequisites for an image-based installation and deployment](/edge_computing/image_base_install/ibi-understanding-image-based-install#ztp-image-based-upgrade-prereqs_ibi-understanding-image-based-install)
 
-## Installing the {{ lcao }} {id="_installing_the_lcao" ._additional-resources}
+## Installing the {{ lcao }} {asciidoc-title="Installing the {{ lcao }}" ._additional-resources}
 
 Use the {{ lcao }} to generate a seed image from a seed cluster. You can install the {{ lcao }} using the {{ oc_first }} or the web console.
 

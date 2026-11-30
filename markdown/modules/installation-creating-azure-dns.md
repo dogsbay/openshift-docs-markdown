@@ -41,7 +41,7 @@ support with your installation logs.
 **Procedure**
 
 1.  Copy the template from the **ARM template for the network and load balancers**
-section of this topic and save it as `03_infra.json` in your cluster’s installation directory. This
+section of this topic and save it as `03_infra.json` in your cluster's installation directory. This
 template describes the networking and load balancing objects that your cluster
 requires.
 1.  Create the deployment by using the `az` CLI:
@@ -59,7 +59,7 @@ requires.
     :   Specifies the name of the private DNS zone.
 
     `baseName`
-    :   Specifies the base name to be used in resource names; this is usually the cluster’s infrastructure ID.
+    :   Specifies the base name to be used in resource names; this is usually the cluster's infrastructure ID.
 {% endif %}
 {% if ash %}
     ```terminal
@@ -68,7 +68,7 @@ requires.
       --parameters baseName="${INFRA_ID}"
     ```
 
-    The `baseName` specifies the base name to be used in resource names; this is usually the cluster’s infrastructure ID.
+    The `baseName` specifies the base name to be used in resource names; this is usually the cluster's infrastructure ID.
 {% endif %}
 
 {% if azure %}

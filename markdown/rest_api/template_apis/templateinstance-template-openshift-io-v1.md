@@ -28,7 +28,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | TemplateInstanceSpec describes the desired state of a TemplateInstance. |
 | `status` | `object` | TemplateInstanceStatus describes the current state of a TemplateInstance. |
 
@@ -51,7 +51,7 @@ Required
 | `secret` | `LocalObjectReference` | secret is a reference to a Secret object containing the necessary template parameters. |
 | `template` | `object` | Template contains the inputs needed to produce a Config.<br>Compatibility level 1: Stable within a major release for a minimum of 12 months or 3 minor releases (whichever is longer). |
 
-### .spec.requester {id="_specrequester"}
+### .spec.requester {id="_spec_requester"}
 
 Description
 :   TemplateInstanceRequester holds the identity of an agent requesting a template instantiation.
@@ -68,7 +68,7 @@ Type
 | `uid` | `string` | uid is a unique value that identifies this user across time; if this user is deleted and another user by the same name is added, they will have different UIDs. |
 | `username` | `string` | username uniquely identifies this user among all active users. |
 
-### .spec.requester.extra {id="_specrequesterextra"}
+### .spec.requester.extra {id="_spec_requester_extra"}
 
 Description
 :   extra holds additional information provided by the authenticator.
@@ -77,7 +77,7 @@ Description
 Type
 :     `object`
 
-### .spec.template {id="_spectemplate"}
+### .spec.template {id="_spec_template"}
 
 Description
 :   Template contains the inputs needed to produce a Config.
@@ -99,12 +99,12 @@ Required
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
 | `labels` | `object (string)` | labels is a optional set of labels that are applied to every object during the Template to Config transformation. |
 | `message` | `string` | message is an optional instructional message that will be displayed when this template is instantiated. This field should inform the user how to utilize the newly created resources. Parameter substitution will be performed on the message before being displayed so that generated credentials and other parameters can be included in the output. |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `objects` | [`array (RawExtension)`](/rest_api/objects/index#io-k8s-apimachinery-pkg-runtime-RawExtension) | objects is an array of resources to include in this template. If a namespace value is hardcoded in the object, it will be removed during template instantiation, however if the namespace value is, or contains, a ${{ PARAMETER_REFERENCE }}, the resolved value after parameter substitution will be respected and the object will be created in that namespace. |
 | `parameters` | `array` | parameters is an optional array of Parameters used during the Template to Config transformation. |
 | `parameters[]` | `object` | Parameter defines a name/value variable that is to be processed during the Template to Config transformation. |
 
-### .spec.template.parameters {id="_spectemplateparameters"}
+### .spec.template.parameters {id="_spec_template_parameters"}
 
 Description
 :   parameters is an optional array of Parameters used during the Template to Config transformation.
@@ -113,7 +113,7 @@ Description
 Type
 :     `array`
 
-### .spec.template.parameters[] {id="_spectemplateparameters"}
+### .spec.template.parameters[] {id="_spec_template_parameters_2"}
 
 Description
 :   Parameter defines a name/value variable that is to be processed during the Template to Config transformation.
@@ -147,21 +147,21 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `conditions` | `array` | conditions represent the latest available observations of a TemplateInstance’s current state. |
+| `conditions` | `array` | conditions represent the latest available observations of a TemplateInstance's current state. |
 | `conditions[]` | `object` | TemplateInstanceCondition contains condition information for a TemplateInstance. |
 | `objects` | `array` | objects references the objects created by the TemplateInstance. |
 | `objects[]` | `object` | TemplateInstanceObject references an object created by a TemplateInstance. |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
-:   conditions represent the latest available observations of a TemplateInstance’s current state.
+:   conditions represent the latest available observations of a TemplateInstance's current state.
 
 
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   TemplateInstanceCondition contains condition information for a TemplateInstance.
@@ -182,11 +182,11 @@ Required
 | --- | --- | --- |
 | `lastTransitionTime` | [`Time`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | lastTransitionTime is the last time a condition status transitioned from one state to another. |
 | `message` | `string` | message is a human readable description of the details of the last transition, complementing reason. |
-| `reason` | `string` | reason is a brief machine readable explanation for the condition’s last transition. |
+| `reason` | `string` | reason is a brief machine readable explanation for the condition's last transition. |
 | `status` | `string` | status of the condition, one of True, False or Unknown. |
 | `type` | `string` | type of the condition, currently Ready or InstantiateFailure. |
 
-### .status.objects {id="_statusobjects"}
+### .status.objects {id="_status_objects"}
 
 Description
 :   objects references the objects created by the TemplateInstance.
@@ -195,7 +195,7 @@ Description
 Type
 :     `array`
 
-### .status.objects[] {id="_statusobjects"}
+### .status.objects[] {id="_status_objects_2"}
 
 Description
 :   TemplateInstanceObject references an object created by a TemplateInstance.
@@ -234,7 +234,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified TemplateInstance
     *   `PUT`: replace status of the specified TemplateInstance
 
-### /apis/template.openshift.io/v1/templateinstances {id="_apistemplateopenshiftiov1templateinstances"}
+### /apis/template.openshift.io/v1/templateinstances {id="_apistemplate_openshift_iov1templateinstances"}
 
 
 HTTP method
@@ -251,7 +251,7 @@ Description
 | 200 - OK | [`TemplateInstanceList`](/rest_api/objects/index#com-github-openshift-api-template-v1-TemplateInstanceList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/template.openshift.io/v1/watch/templateinstances {id="_apistemplateopenshiftiov1watchtemplateinstances"}
+### /apis/template.openshift.io/v1/watch/templateinstances {id="_apistemplate_openshift_iov1watchtemplateinstances"}
 
 
 HTTP method
@@ -268,7 +268,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/template.openshift.io/v1/namespaces/{{ namespace }}/templateinstances {id="_apistemplateopenshiftiov1namespaces_namespace_templateinstances"}
+### /apis/template.openshift.io/v1/namespaces/{{ namespace }}/templateinstances {asciidoc-title="/apis/template.openshift.io/v1/namespaces/{{ namespace }}/templateinstances"}
 
 
 HTTP method
@@ -336,7 +336,7 @@ Description
 | 202 - Accepted | [`TemplateInstance`](/rest_api/template_apis/templateinstance-template-openshift-io-v1#templateinstance-template-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/template.openshift.io/v1/watch/namespaces/{{ namespace }}/templateinstances {id="_apistemplateopenshiftiov1watchnamespaces_namespace_templateinstances"}
+### /apis/template.openshift.io/v1/watch/namespaces/{{ namespace }}/templateinstances {asciidoc-title="/apis/template.openshift.io/v1/watch/namespaces/{{ namespace }}/templateinstances"}
 
 
 HTTP method
@@ -353,7 +353,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/template.openshift.io/v1/namespaces/{{ namespace }}/templateinstances/{{ name }} {id="_apistemplateopenshiftiov1namespaces_namespace_templateinstances_name"}
+### /apis/template.openshift.io/v1/namespaces/{{ namespace }}/templateinstances/{{ name }} {asciidoc-title="/apis/template.openshift.io/v1/namespaces/{{ namespace }}/templateinstances/{{ name }}"}
 
 **Global path parameters**
 
@@ -450,7 +450,7 @@ Description
 | 201 - Created | [`TemplateInstance`](/rest_api/template_apis/templateinstance-template-openshift-io-v1#templateinstance-template-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/template.openshift.io/v1/watch/namespaces/{{ namespace }}/templateinstances/{{ name }} {id="_apistemplateopenshiftiov1watchnamespaces_namespace_templateinstances_name"}
+### /apis/template.openshift.io/v1/watch/namespaces/{{ namespace }}/templateinstances/{{ name }} {asciidoc-title="/apis/template.openshift.io/v1/watch/namespaces/{{ namespace }}/templateinstances/{{ name }}"}
 
 **Global path parameters**
 
@@ -473,7 +473,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/template.openshift.io/v1/namespaces/{{ namespace }}/templateinstances/{{ name }}/status {id="_apistemplateopenshiftiov1namespaces_namespace_templateinstances_name_status"}
+### /apis/template.openshift.io/v1/namespaces/{{ namespace }}/templateinstances/{{ name }}/status {asciidoc-title="/apis/template.openshift.io/v1/namespaces/{{ namespace }}/templateinstances/{{ name }}/status"}
 
 **Global path parameters**
 

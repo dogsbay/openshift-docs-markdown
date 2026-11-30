@@ -28,7 +28,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | ConsoleLinkSpec is the desired console link configuration. |
 
 ### .spec {id="_spec"}
@@ -54,7 +54,7 @@ Required
 | `namespaceDashboard` | `object` | namespaceDashboard holds information about namespaces in which the dashboard link should appear, and it is applicable only when location is set to NamespaceDashboard. If not specified, the link will appear in all namespaces. |
 | `text` | `string` | text is the display text for the link |
 
-### .spec.applicationMenu {id="_specapplicationmenu"}
+### .spec.applicationMenu {id="_spec_applicationmenu"}
 
 Description
 :   applicationMenu holds information about section and icon used for the link in the
@@ -73,7 +73,7 @@ Required
 | `imageURL` | `string` | imageURL is the URL for the icon used in front of the link in the application menu. The URL must be an HTTPS URL or a Data URI. The image should be square and will be shown at 24x24 pixels. |
 | `section` | `string` | section is the section of the application menu in which the link should appear. This can be any text that will appear as a subheading in the application menu dropdown. A new section will be created if the text does not match text of an existing section. |
 
-### .spec.namespaceDashboard {id="_specnamespacedashboard"}
+### .spec.namespaceDashboard {id="_spec_namespacedashboard"}
 
 Description
 :   namespaceDashboard holds information about namespaces in which the dashboard link should
@@ -89,7 +89,7 @@ Type
 | `namespaceSelector` | `object` | namespaceSelector is used to select the Namespaces that should contain dashboard link by label. If the namespace labels match, dashboard link will be shown for the namespaces. |
 | `namespaces` | `array (string)` | namespaces is an array of namespace names in which the dashboard link should appear. |
 
-### .spec.namespaceDashboard.namespaceSelector {id="_specnamespacedashboardnamespaceselector"}
+### .spec.namespaceDashboard.namespaceSelector {id="_spec_namespacedashboard_namespaceselector"}
 
 Description
 :   namespaceSelector is used to select the Namespaces that should contain dashboard link by label.
@@ -105,7 +105,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.namespaceDashboard.namespaceSelector.matchExpressions {id="_specnamespacedashboardnamespaceselectormatchexpressions"}
+### .spec.namespaceDashboard.namespaceSelector.matchExpressions {id="_spec_namespacedashboard_namespaceselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -114,7 +114,7 @@ Description
 Type
 :     `array`
 
-### .spec.namespaceDashboard.namespaceSelector.matchExpressions[] {id="_specnamespacedashboardnamespaceselectormatchexpressions"}
+### .spec.namespaceDashboard.namespaceSelector.matchExpressions[] {id="_spec_namespacedashboard_namespaceselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -132,7 +132,7 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
 ## API endpoints {id="_api_endpoints"}
@@ -153,7 +153,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified ConsoleLink
     *   `PUT`: replace status of the specified ConsoleLink
 
-### /apis/console.openshift.io/v1/consolelinks {id="_apisconsoleopenshiftiov1consolelinks"}
+### /apis/console.openshift.io/v1/consolelinks {id="_apisconsole_openshift_iov1consolelinks"}
 
 
 HTTP method
@@ -215,7 +215,7 @@ Description
 | 202 - Accepted | [`ConsoleLink`](/rest_api/console_apis/consolelink-console-openshift-io-v1#consolelink-console-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/console.openshift.io/v1/consolelinks/{{ name }} {id="_apisconsoleopenshiftiov1consolelinks_name"}
+### /apis/console.openshift.io/v1/consolelinks/{{ name }} {asciidoc-title="/apis/console.openshift.io/v1/consolelinks/{{ name }}"}
 
 **Global path parameters**
 
@@ -311,7 +311,7 @@ Description
 | 201 - Created | [`ConsoleLink`](/rest_api/console_apis/consolelink-console-openshift-io-v1#consolelink-console-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/console.openshift.io/v1/consolelinks/{{ name }}/status {id="_apisconsoleopenshiftiov1consolelinks_name_status"}
+### /apis/console.openshift.io/v1/consolelinks/{{ name }}/status {asciidoc-title="/apis/console.openshift.io/v1/consolelinks/{{ name }}/status"}
 
 **Global path parameters**
 

@@ -12,7 +12,7 @@ The cryptographic mechanism to recreate the encryption key is based on the _blin
 
 :::note
 
-To protect against the possibility of an attacker who has obtained both the Tang server private key and the node’s encrypted disk, periodic rekeying is advisable.
+To protect against the possibility of an attacker who has obtained both the Tang server private key and the node's encrypted disk, periodic rekeying is advisable.
 
 You must perform the rekeying operation for every node before you can delete the old key from the Tang server.
 

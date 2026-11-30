@@ -26,7 +26,7 @@ If the `tkn pac` CLI plugin is not installed, you can create the GitHub App manu
 To create and configure a GitHub App manually for {{ pac }}, perform the following steps:
 
 1.  Sign in to your GitHub account.
-1.  Go to **Settings** → **Developer settings** → **GitHub Apps**, and click **New GitHub App**.
+1.  Go to **Settings** -> **Developer settings** -> **GitHub Apps**, and click **New GitHub App**.
 1.  Provide the following information in the GitHub App form:
     *   **GitHub Application Name**: `{{ pipelines_shortname }}`{minja}
     *   **Homepage URL**: OpenShift Console URL

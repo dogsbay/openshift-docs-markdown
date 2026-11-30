@@ -468,6 +468,6 @@ To ensure that the `ClusterGroupUpgrade` configuration is functional, you can do
 
     :::warning
 
-    After you set the `spec.enable` field to `true` in the `ClusterUpgradeGroup` CR, the update procedure starts and you cannot edit the CR’s `spec` fields anymore.
+    After you set the `spec.enable` field to `true` in the `ClusterUpgradeGroup` CR, the update procedure starts and you cannot edit the CR's `spec` fields anymore.
     
     :::

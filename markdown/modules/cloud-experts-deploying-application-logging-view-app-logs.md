@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Viewing the application logs {id="cloud-experts-deploying-application-logging-view-app-logs_{{ context }}"}
 
-You can view your application’s logs by using the `oc` command. {._abstract}
+You can view your application's logs by using the `oc` command. {._abstract}
 
 **Procedure**
 

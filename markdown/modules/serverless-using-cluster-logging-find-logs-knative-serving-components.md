@@ -11,7 +11,7 @@
     ```terminal
     $ oc -n openshift-logging get route kibana
     ```
-1.  Use the route’s URL to navigate to the Kibana dashboard and log in.
+1.  Use the route's URL to navigate to the Kibana dashboard and log in.
 1.  Check that the index is set to **.all**. If the index is not set to **.all**, only the {{ product_title }} system logs will be listed.
 1.  Filter the logs by using the `knative-serving` namespace. Enter `kubernetes.namespace_name:knative-serving` in the search box to filter results.
 

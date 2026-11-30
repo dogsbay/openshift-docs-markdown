@@ -18,7 +18,7 @@ $ oc adm release info 4.22.21 --pullspecs
 The following issues are fixed for this release:
 
 *   Before this update, an infinite boot loop occurred during Lenovo SR645 V3 hardware provisioning. As a consequence, the host stalled on a boot option restoration screen and could not complete the provisioning. With this release, the `ironic` resource skips setting the boot device. As a result, NVRAM loss does not occur, and provisioning succeeds. ([OCPBUGS-129569](https://issues.redhat.com/browse/OCPBUGS-129569))
-*   Before this update, on the **Observe** → **Metrics** page, multiple queries previously restarted their color index at `0`. As a consequence, series color squares were misaligned with graph lines. With this release, the color index is correctly offset by counting series from earlier queries. As a result, each color square matches its corresponding graph line. ([OCPBUGS-132931](https://issues.redhat.com/browse/OCPBUGS-132931))
+*   Before this update, on the **Observe** -> **Metrics** page, multiple queries previously restarted their color index at `0`. As a consequence, series color squares were misaligned with graph lines. With this release, the color index is correctly offset by counting series from earlier queries. As a result, each color square matches its corresponding graph line. ([OCPBUGS-132931](https://issues.redhat.com/browse/OCPBUGS-132931))
 
 ## Updating {id="zstream-4-22-21-updating_{{ context }}"}
 

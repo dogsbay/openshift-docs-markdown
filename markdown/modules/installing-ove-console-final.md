@@ -10,7 +10,7 @@ Before you can finally initiate the cluster installation, you must verify host d
     :::important
 
     You can add as many hosts as you want to your cluster.
-    However, at this stage, you must at least have enough available hosts to match the value you specified in the **Number of control plane nodes** field of the installation console’s **Cluster details** page.
+    However, at this stage, you must at least have enough available hosts to match the value you specified in the **Number of control plane nodes** field of the installation console's **Cluster details** page.
     
     :::
 
@@ -54,6 +54,6 @@ Before you can finally initiate the cluster installation, you must verify host d
 1.  On the **Review and create** page, review all of the cluster details and click **Install cluster** to initiate the cluster installation.
 
     During the installation process, the rendezvous node reboots and the console you used to configure the installation is no longer accessible.
-    At that point, the URL of the deployed cluster’s web console is provided, although this console is not accessible until the cluster installation is completed.
+    At that point, the URL of the deployed cluster's web console is provided, although this console is not accessible until the cluster installation is completed.
 
     Once the cluster is installed, you can visit this URL and sign in to the web console with your downloaded credentials.

@@ -18,7 +18,7 @@ You can add or remove projects from an existing {{ SMProductShortName }} `Servic
 **Procedure**
 
 1.  Log in to the {{ product_title }} web console.
-1.  Navigate to **Ecosystem** → **Installed Operators**.
+1.  Navigate to **Ecosystem** -> **Installed Operators**.
 1.  Click the **Project** menu and choose the project where your `ServiceMeshControlPlane` resource is deployed from the list, for example `istio-system`.
 1.  Click the {{ SMProductName }} Operator.
 1.  Click the **Istio Service Mesh Member Roll** tab.

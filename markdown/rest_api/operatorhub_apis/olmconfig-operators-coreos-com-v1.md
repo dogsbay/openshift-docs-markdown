@@ -25,7 +25,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | OLMConfigSpec is the spec for an OLMConfig resource. |
 | `status` | `object` | OLMConfigStatus is the status for an OLMConfig resource. |
 
@@ -42,7 +42,7 @@ Type
 | --- | --- | --- |
 | `features` | `object` | Features contains the list of configurable OLM features. |
 
-### .spec.features {id="_specfeatures"}
+### .spec.features {id="_spec_features"}
 
 Description
 :   Features contains the list of configurable OLM features.
@@ -53,7 +53,7 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `disableCopiedCSVs` | `boolean` | DisableCopiedCSVs is used to disable OLM’s "Copied CSV" feature for operators installed at the cluster scope, where a cluster scoped operator is one that has been installed in an OperatorGroup that targets all namespaces. When reenabled, OLM will recreate the "Copied CSVs" for each cluster scoped operator. |
+| `disableCopiedCSVs` | `boolean` | DisableCopiedCSVs is used to disable OLM's "Copied CSV" feature for operators installed at the cluster scope, where a cluster scoped operator is one that has been installed in an OperatorGroup that targets all namespaces. When reenabled, OLM will recreate the "Copied CSVs" for each cluster scoped operator. |
 | `packageServerSyncInterval` | `string` | PackageServerSyncInterval is used to define the sync interval for packagerserver pods. Packageserver pods periodically check the status of CatalogSources; this specifies the period using duration format (e.g. "60m"). For this parameter, only hours ("h"), minutes ("m"), and seconds ("s") may be specified. When not specified, the period defaults to the value specified within the packageserver. |
 
 ### .status {id="_status"}
@@ -70,7 +70,7 @@ Type
 | `conditions` | `array` |  |
 | `conditions[]` | `object` | Condition contains details for one aspect of the current state of this API Resource. |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 
@@ -78,7 +78,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   Condition contains details for one aspect of the current state of this API Resource.
@@ -100,7 +100,7 @@ Required
 | `lastTransitionTime` | `string` | lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable. |
 | `message` | `string` | message is a human readable message indicating details about the transition. This may be an empty string. |
 | `observedGeneration` | `integer` | observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. |
-| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition’s last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
+| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
@@ -122,7 +122,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified OLMConfig
     *   `PUT`: replace status of the specified OLMConfig
 
-### /apis/operators.coreos.com/v1/olmconfigs {id="_apisoperatorscoreoscomv1olmconfigs"}
+### /apis/operators.coreos.com/v1/olmconfigs {id="_apisoperators_coreos_comv1olmconfigs"}
 
 
 HTTP method
@@ -184,7 +184,7 @@ Description
 | 202 - Accepted | [`OLMConfig`](/rest_api/operatorhub_apis/olmconfig-operators-coreos-com-v1#olmconfig-operators-coreos-com-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operators.coreos.com/v1/olmconfigs/{{ name }} {id="_apisoperatorscoreoscomv1olmconfigs_name"}
+### /apis/operators.coreos.com/v1/olmconfigs/{{ name }} {asciidoc-title="/apis/operators.coreos.com/v1/olmconfigs/{{ name }}"}
 
 **Global path parameters**
 
@@ -280,7 +280,7 @@ Description
 | 201 - Created | [`OLMConfig`](/rest_api/operatorhub_apis/olmconfig-operators-coreos-com-v1#olmconfig-operators-coreos-com-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operators.coreos.com/v1/olmconfigs/{{ name }}/status {id="_apisoperatorscoreoscomv1olmconfigs_name_status"}
+### /apis/operators.coreos.com/v1/olmconfigs/{{ name }}/status {asciidoc-title="/apis/operators.coreos.com/v1/olmconfigs/{{ name }}/status"}
 
 **Global path parameters**
 

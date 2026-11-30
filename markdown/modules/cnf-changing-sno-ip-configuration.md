@@ -89,7 +89,7 @@ You can change the network configuration of a {{ sno }} cluster by editing the `
 
     :::note
 
-    After triggering the network reconfiguration, update your external DNS servers to resolve the cluster’s new API and ingress endpoints.
+    After triggering the network reconfiguration, update your external DNS servers to resolve the cluster's new API and ingress endpoints.
     
     :::
 

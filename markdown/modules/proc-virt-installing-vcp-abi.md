@@ -213,7 +213,7 @@ When configuring the Agent-based Installer, the `platform` parameter in `install
 1.  Host the generated `agent.x86_64.iso` on an HTTP server accessible from your hosting cluster.
 1.  Boot each node from the agent ISO:
     1.  For virtualized control plane nodes, use KubeVirt Redfish to mount the ISO and power on the VMs.
-    1.  For baremetal worker nodes, use the server’s BMC interface to mount the ISO and boot.
+    1.  For baremetal worker nodes, use the server's BMC interface to mount the ISO and boot.
 1.  Monitor the installation progress by running the following command:
     ```terminal
     $ openshift-install agent wait-for install-complete --dir <installation_directory>

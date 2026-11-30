@@ -29,7 +29,7 @@ For the ppc64le platform:
 
 :::note
 
-See "Customizing nodes" in the _Installing → Installation configuration_ section for more information and examples on how to use Ignition configs.
+See "Customizing nodes" in the _Installing -> Installation configuration_ section for more information and examples on how to use Ignition configs.
 
 :::
 

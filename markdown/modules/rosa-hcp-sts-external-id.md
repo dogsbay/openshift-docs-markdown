@@ -5,7 +5,7 @@ An external ID functions as a unique, separate, identifier embedded within your 
 
 During cluster creation, you might be asked to supply an external ID. This serves as an additional safeguard that prevents cross-account identity spoofing, ensuring that no one else can trigger automation against your AWS infrastructure.
 
-When Red&#160;Hat’s automation plane issues an `sts:AssumeRole` API call to your account to manage cluster resources, it must present this exact identifier. If the string does not match the condition block defined in your AWS IAM trust relationship, AWS automatically blocks the request. This ensures Red&#160;Hat’s automation can only access your environment when explicitly acting on behalf of your organization.
+When Red&#160;Hat's automation plane issues an `sts:AssumeRole` API call to your account to manage cluster resources, it must present this exact identifier. If the string does not match the condition block defined in your AWS IAM trust relationship, AWS automatically blocks the request. This ensures Red&#160;Hat's automation can only access your environment when explicitly acting on behalf of your organization.
 
 When you assign an external ID, it is applied to both the Support IAM role and the Installer IAM role, through their associated trust policies:
 

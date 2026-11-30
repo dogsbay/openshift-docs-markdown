@@ -26,7 +26,7 @@ You can expose the route by using `DefaultRoute` parameter in the `configs.image
     $ podman login -u kubeadmin -p $(oc whoami -t) --tls-verify=false $HOST
     ```
     *   `--tls-verify=false`: Set this parameter to `false` if the default certificate of the cluster for routes is untrusted. You can set a custom, trusted certificate as the default certificate with the Ingress Operator.
-1.  To expose the registry using custom routes, create a secret with your route’s TLS keys. This step is optional. If you do not create a secret, the route uses the default TLS configuration from the Ingress Operator.
+1.  To expose the registry using custom routes, create a secret with your route's TLS keys. This step is optional. If you do not create a secret, the route uses the default TLS configuration from the Ingress Operator.
     ```terminal
     $ oc create secret tls public-route-tls \
         -n openshift-image-registry \

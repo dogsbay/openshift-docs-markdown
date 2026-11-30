@@ -30,7 +30,7 @@ Use these procedures if the following issues occur:
 {% leveloffset +1 %}{% include "./modules/monitoring-determining-why-prometheus-is-consuming-disk-space.md" %}{% endleveloffset %}
 
 {%- if not openshift_rosa_hcp %}
-## Additional resources {id="_additional_resources" ._additional-resources}
+## Additional resources {id="_additional_resources_2" ._additional-resources}
 *   [Setting scrape intervals, evaluation intervals, and enforced limits for user-defined projects](https://docs.redhat.com/en/documentation/monitoring_stack_for_red_hat_openshift/latest/html/configuring_user_workload_monitoring/configuring-performance-and-scalability-uwm#setting-scrape-and-evaluation-intervals-limits-for-user-defined-projects_configuring-performance-and-scalability-uwm)
 {%- endif %}
 

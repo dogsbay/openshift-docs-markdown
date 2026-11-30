@@ -9,7 +9,7 @@ gracefully ignored) by the old version of the code. This is sometimes called
 _schema evolution_ and is a complex problem.
 
 This can take many forms: data stored on disk, in a database, in a temporary
-cache, or that is part of a user’s browser session. While most web applications
+cache, or that is part of a user's browser session. While most web applications
 can support rolling deployments, it is important to test and design your
 application to handle it.
 

@@ -71,7 +71,7 @@ To enable distributed tracing using Jaeger, you must install and configure Jaege
 
 You can access the Jaeger web console to see tracing data, by using the `jaeger` route.
 
-1.  Get the `jaeger` route’s hostname by entering the following command:
+1.  Get the `jaeger` route's hostname by entering the following command:
     ```terminal
     $ oc get route jaeger -n default
     ```

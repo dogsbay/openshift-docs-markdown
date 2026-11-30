@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | IPPoolSpec defines the desired state of IPPool |
 
 ### .spec {id="_spec"}
@@ -40,21 +40,21 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `allocations` | `object` | Allocations is the set of allocated IPs for the given range. Its` indices are a direct mapping to the IP with the same index/offset for the pool’s range. |
+| `allocations` | `object` | Allocations is the set of allocated IPs for the given range. Its` indices are a direct mapping to the IP with the same index/offset for the pool's range. |
 | `allocations{}` | `object` | IPAllocation represents metadata about the pod/container owner of a specific IP |
 | `range` | `string` | Range is a RFC 4632/4291-style string that represents an IP address and prefix length in CIDR notation |
 
-### .spec.allocations {id="_specallocations"}
+### .spec.allocations {id="_spec_allocations"}
 
 Description
 :   Allocations is the set of allocated IPs for the given range. Its` indices are a direct mapping to the
-    IP with the same index/offset for the pool’s range.
+    IP with the same index/offset for the pool's range.
 
 
 Type
 :     `object`
 
-### .spec.allocations{} {id="_specallocations"}
+### .spec.allocations{} {id="_spec_allocations_2"}
 
 Description
 :   IPAllocation represents metadata about the pod/container owner of a specific IP
@@ -90,7 +90,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update the specified IPPool
     *   `PUT`: replace the specified IPPool
 
-### /apis/whereabouts.cni.cncf.io/v1alpha1/ippools {id="_apiswhereaboutscnicncfiov1alpha1ippools"}
+### /apis/whereabouts.cni.cncf.io/v1alpha1/ippools {id="_apiswhereabouts_cni_cncf_iov1alpha1ippools"}
 
 
 HTTP method
@@ -107,7 +107,7 @@ Description
 | 200 - OK | [`IPPoolList`](/rest_api/objects/index#io-cncf-cni-whereabouts-v1alpha1-IPPoolList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/whereabouts.cni.cncf.io/v1alpha1/namespaces/{{ namespace }}/ippools {id="_apiswhereaboutscnicncfiov1alpha1namespaces_namespace_ippools"}
+### /apis/whereabouts.cni.cncf.io/v1alpha1/namespaces/{{ namespace }}/ippools {asciidoc-title="/apis/whereabouts.cni.cncf.io/v1alpha1/namespaces/{{ namespace }}/ippools"}
 
 
 HTTP method
@@ -169,7 +169,7 @@ Description
 | 202 - Accepted | [`IPPool`](/rest_api/network_apis/ippool-whereabouts-cni-cncf-io-v1alpha1#ippool-whereabouts-cni-cncf-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/whereabouts.cni.cncf.io/v1alpha1/namespaces/{{ namespace }}/ippools/{{ name }} {id="_apiswhereaboutscnicncfiov1alpha1namespaces_namespace_ippools_name"}
+### /apis/whereabouts.cni.cncf.io/v1alpha1/namespaces/{{ namespace }}/ippools/{{ name }} {asciidoc-title="/apis/whereabouts.cni.cncf.io/v1alpha1/namespaces/{{ namespace }}/ippools/{{ name }}"}
 
 **Global path parameters**
 

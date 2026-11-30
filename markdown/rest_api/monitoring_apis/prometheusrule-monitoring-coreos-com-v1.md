@@ -28,7 +28,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec defines the specification of desired alerting rule definitions for Prometheus. |
 | `status` | `object` | status defines the status subresource. It is under active development and is updated only when the "StatusForConfigurationResources" feature gate is enabled.<br>Most recent observed status of the PrometheusRule. Read-only. More info: https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api-conventions.md#spec-and-status |
 
@@ -46,7 +46,7 @@ Type
 | `groups` | `array` | groups defines the content of Prometheus rule file |
 | `groups[]` | `object` | RuleGroup is a list of sequentially evaluated recording and alerting rules. |
 
-### .spec.groups {id="_specgroups"}
+### .spec.groups {id="_spec_groups"}
 
 Description
 :   groups defines the content of Prometheus rule file
@@ -55,7 +55,7 @@ Description
 Type
 :     `array`
 
-### .spec.groups[] {id="_specgroups"}
+### .spec.groups[] {id="_spec_groups_2"}
 
 Description
 :   RuleGroup is a list of sequentially evaluated recording and alerting rules.
@@ -79,7 +79,7 @@ Required
 | `rules` | `array` | rules defines the list of alerting and recording rules. |
 | `rules[]` | `object` | Rule describes an alerting or recording rule See Prometheus documentation: [alerting](https://www.prometheus.io/docs/prometheus/latest/configuration/alerting_rules/) or [recording](https://www.prometheus.io/docs/prometheus/latest/configuration/recording_rules/#recording-rules) rule |
 
-### .spec.groups[].rules {id="_specgroupsrules"}
+### .spec.groups[].rules {id="_spec_groups_rules"}
 
 Description
 :   rules defines the list of alerting and recording rules.
@@ -88,7 +88,7 @@ Description
 Type
 :     `array`
 
-### .spec.groups[].rules[] {id="_specgroupsrules"}
+### .spec.groups[].rules[] {id="_spec_groups_rules_2"}
 
 Description
 :   Rule describes an alerting or recording rule
@@ -132,7 +132,7 @@ Type
 | `bindings` | `array` | bindings defines the list of workload resources (Prometheus, PrometheusAgent, ThanosRuler or Alertmanager) which select the configuration resource. |
 | `bindings[]` | `object` | WorkloadBinding is a link between a configuration resource and a workload resource. |
 
-### .status.bindings {id="_statusbindings"}
+### .status.bindings {id="_status_bindings"}
 
 Description
 :   bindings defines the list of workload resources (Prometheus, PrometheusAgent, ThanosRuler or Alertmanager) which select the configuration resource.
@@ -141,7 +141,7 @@ Description
 Type
 :     `array`
 
-### .status.bindings[] {id="_statusbindings"}
+### .status.bindings[] {id="_status_bindings_2"}
 
 Description
 :   WorkloadBinding is a link between a configuration resource and a workload resource.
@@ -166,7 +166,7 @@ Required
 | `namespace` | `string` | namespace defines the namespace of the referenced object. |
 | `resource` | `string` | resource defines the type of resource being referenced (e.g. Prometheus, PrometheusAgent, ThanosRuler or Alertmanager). |
 
-### .status.bindings[].conditions {id="_statusbindingsconditions"}
+### .status.bindings[].conditions {id="_status_bindings_conditions"}
 
 Description
 :   conditions defines the current state of the configuration resource when bound to the referenced Workload object.
@@ -175,7 +175,7 @@ Description
 Type
 :     `array`
 
-### .status.bindings[].conditions[] {id="_statusbindingsconditions"}
+### .status.bindings[].conditions[] {id="_status_bindings_conditions_2"}
 
 Description
 :   ConfigResourceCondition describes the status of configuration resources linked to Prometheus, PrometheusAgent, Alertmanager or ThanosRuler.
@@ -193,9 +193,9 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `lastTransitionTime` | `string` | lastTransitionTime defines the time of the last update to the current status property. |
-| `message` | `string` | message defines the human-readable message indicating details for the condition’s last transition. |
+| `message` | `string` | message defines the human-readable message indicating details for the condition's last transition. |
 | `observedGeneration` | `integer` | observedGeneration defines the .metadata.generation that the condition was set based upon. For instance, if `.metadata.generation` is currently 12, but the `.status.conditions[].observedGeneration` is 9, the condition is out of date with respect to the current state of the object. |
-| `reason` | `string` | reason for the condition’s last transition. |
+| `reason` | `string` | reason for the condition's last transition. |
 | `status` | `string` | status of the condition. |
 | `type` | `string` | type of the condition being reported. Currently, only "Accepted" is supported. |
 
@@ -219,7 +219,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified PrometheusRule
     *   `PUT`: replace status of the specified PrometheusRule
 
-### /apis/monitoring.coreos.com/v1/prometheusrules {id="_apismonitoringcoreoscomv1prometheusrules"}
+### /apis/monitoring.coreos.com/v1/prometheusrules {id="_apismonitoring_coreos_comv1prometheusrules"}
 
 
 HTTP method
@@ -236,7 +236,7 @@ Description
 | 200 - OK | [`PrometheusRuleList`](/rest_api/objects/index#com-coreos-monitoring-v1-PrometheusRuleList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/prometheusrules {id="_apismonitoringcoreoscomv1namespaces_namespace_prometheusrules"}
+### /apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/prometheusrules {asciidoc-title="/apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/prometheusrules"}
 
 
 HTTP method
@@ -298,7 +298,7 @@ Description
 | 202 - Accepted | [`PrometheusRule`](/rest_api/monitoring_apis/prometheusrule-monitoring-coreos-com-v1#prometheusrule-monitoring-coreos-com-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/prometheusrules/{{ name }} {id="_apismonitoringcoreoscomv1namespaces_namespace_prometheusrules_name"}
+### /apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/prometheusrules/{{ name }} {asciidoc-title="/apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/prometheusrules/{{ name }}"}
 
 **Global path parameters**
 
@@ -394,7 +394,7 @@ Description
 | 201 - Created | [`PrometheusRule`](/rest_api/monitoring_apis/prometheusrule-monitoring-coreos-com-v1#prometheusrule-monitoring-coreos-com-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/prometheusrules/{{ name }}/status {id="_apismonitoringcoreoscomv1namespaces_namespace_prometheusrules_name_status"}
+### /apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/prometheusrules/{{ name }}/status {asciidoc-title="/apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/prometheusrules/{{ name }}/status"}
 
 **Global path parameters**
 

@@ -7,7 +7,7 @@ title: Network APIs
 {%- set toc = "macro" -%}
 {%- set toc_title = true %}
 
-## ClusterUserDefinedNetwork [k8s.ovn.org/v1] {id="_clusteruserdefinednetwork_k8sovnorgv1"}
+## ClusterUserDefinedNetwork [k8s.ovn.org/v1] {id="_clusteruserdefinednetwork_k8s_ovn_orgv1"}
 
 
 Description
@@ -17,7 +17,7 @@ Description
 Type
 :     `object`
 
-## AdminNetworkPolicy [policy.networking.k8s.io/v1alpha1] {id="_adminnetworkpolicy_policynetworkingk8siov1alpha1"}
+## AdminNetworkPolicy [policy.networking.k8s.io/v1alpha1] {id="_adminnetworkpolicy_policy_networking_k8s_iov1alpha1"}
 
 
 Description
@@ -28,7 +28,7 @@ Description
 Type
 :     `object`
 
-## AdminPolicyBasedExternalRoute [k8s.ovn.org/v1] {id="_adminpolicybasedexternalroute_k8sovnorgv1"}
+## AdminPolicyBasedExternalRoute [k8s.ovn.org/v1] {id="_adminpolicybasedexternalroute_k8s_ovn_orgv1"}
 
 
 Description
@@ -38,7 +38,7 @@ Description
 Type
 :     `object`
 
-## BackendTLSPolicy [gateway.networking.k8s.io/v1] {id="_backendtlspolicy_gatewaynetworkingk8siov1"}
+## BackendTLSPolicy [gateway.networking.k8s.io/v1] {id="_backendtlspolicy_gateway_networking_k8s_iov1"}
 
 
 Description
@@ -49,7 +49,7 @@ Description
 Type
 :     `object`
 
-## BaselineAdminNetworkPolicy [policy.networking.k8s.io/v1alpha1] {id="_baselineadminnetworkpolicy_policynetworkingk8siov1alpha1"}
+## BaselineAdminNetworkPolicy [policy.networking.k8s.io/v1alpha1] {id="_baselineadminnetworkpolicy_policy_networking_k8s_iov1alpha1"}
 
 
 Description
@@ -60,7 +60,7 @@ Description
 Type
 :     `object`
 
-## CloudPrivateIPConfig [cloud.network.openshift.io/v1] {id="_cloudprivateipconfig_cloudnetworkopenshiftiov1"}
+## CloudPrivateIPConfig [cloud.network.openshift.io/v1] {id="_cloudprivateipconfig_cloud_network_openshift_iov1"}
 
 
 Description
@@ -69,10 +69,10 @@ Description
     Kubernetes node which the IP should be assigned to. This CRD is intended to
     be used by the network plugin which manages the cluster network. The spec
     side represents the desired state requested by the network plugin, and the
-    status side represents the current state that this CRD’s controller has
+    status side represents the current state that this CRD's controller has
     executed. No users will have permission to modify it, and if a cluster-admin
     decides to edit it for some reason, their changes will be overwritten the
-    next time the network plugin reconciles the object. Note: the CR’s name
+    next time the network plugin reconciles the object. Note: the CR's name
     must specify the requested private IP address (can be IPv4 or IPv6).
 
 
@@ -82,13 +82,13 @@ Description
 Type
 :     `object`
 
-## EgressFirewall [k8s.ovn.org/v1] {id="_egressfirewall_k8sovnorgv1"}
+## EgressFirewall [k8s.ovn.org/v1] {id="_egressfirewall_k8s_ovn_orgv1"}
 
 
 Description
 :   EgressFirewall describes the current egress firewall for a Namespace.
     Traffic from a pod to an IP address outside the cluster will be checked against
-    each EgressFirewallRule in the pod’s namespace’s EgressFirewall, in
+    each EgressFirewallRule in the pod's namespace's EgressFirewall, in
     order. If no rule matches (or no EgressFirewall is present) then the traffic
     will be allowed by default.
 
@@ -96,7 +96,7 @@ Description
 Type
 :     `object`
 
-## EgressIP [k8s.ovn.org/v1] {id="_egressip_k8sovnorgv1"}
+## EgressIP [k8s.ovn.org/v1] {id="_egressip_k8s_ovn_orgv1"}
 
 
 Description
@@ -106,21 +106,21 @@ Description
 Type
 :     `object`
 
-## EgressQoS [k8s.ovn.org/v1] {id="_egressqos_k8sovnorgv1"}
+## EgressQoS [k8s.ovn.org/v1] {id="_egressqos_k8s_ovn_orgv1"}
 
 
 Description
 :   EgressQoS is a CRD that allows the user to define a DSCP value
     for pods egress traffic on its namespace to specified CIDRs.
     Traffic from these pods will be checked against each EgressQoSRule in
-    the namespace’s EgressQoS, and if there is a match the traffic is marked
+    the namespace's EgressQoS, and if there is a match the traffic is marked
     with the relevant DSCP value.
 
 
 Type
 :     `object`
 
-## EgressService [k8s.ovn.org/v1] {id="_egressservice_k8sovnorgv1"}
+## EgressService [k8s.ovn.org/v1] {id="_egressservice_k8s_ovn_orgv1"}
 
 
 Description
@@ -164,17 +164,17 @@ Description
 Type
 :     `object`
 
-## EndpointSlice [discovery.k8s.io/v1] {id="_endpointslice_discoveryk8siov1"}
+## EndpointSlice [discovery.k8s.io/v1] {id="_endpointslice_discovery_k8s_iov1"}
 
 
 Description
-:   EndpointSlice represents a set of service endpoints. Most EndpointSlices are created by the EndpointSlice controller to represent the Pods selected by Service objects. For a given service there may be multiple EndpointSlice objects which must be joined to produce the full set of endpoints; you can find all of the slices for a given service by listing EndpointSlices in the service’s namespace whose `kubernetes.io/service-name` label contains the service’s name.
+:   EndpointSlice represents a set of service endpoints. Most EndpointSlices are created by the EndpointSlice controller to represent the Pods selected by Service objects. For a given service there may be multiple EndpointSlice objects which must be joined to produce the full set of endpoints; you can find all of the slices for a given service by listing EndpointSlices in the service's namespace whose `kubernetes.io/service-name` label contains the service's name.
 
 
 Type
 :     `object`
 
-## EgressRouter [network.operator.openshift.io/v1] {id="_egressrouter_networkoperatoropenshiftiov1"}
+## EgressRouter [network.operator.openshift.io/v1] {id="_egressrouter_network_operator_openshift_iov1"}
 
 
 Description
@@ -200,7 +200,7 @@ Description
 Type
 :     `object`
 
-## GRPCRoute [gateway.networking.k8s.io/v1] {id="_grpcroute_gatewaynetworkingk8siov1"}
+## GRPCRoute [gateway.networking.k8s.io/v1] {id="_grpcroute_gateway_networking_k8s_iov1"}
 
 
 Description
@@ -239,7 +239,7 @@ Description
 Type
 :     `object`
 
-## Gateway [gateway.networking.k8s.io/v1] {id="_gateway_gatewaynetworkingk8siov1"}
+## Gateway [gateway.networking.k8s.io/v1] {id="_gateway_gateway_networking_k8s_iov1"}
 
 
 Description
@@ -250,7 +250,7 @@ Description
 Type
 :     `object`
 
-## GatewayClass [gateway.networking.k8s.io/v1] {id="_gatewayclass_gatewaynetworkingk8siov1"}
+## GatewayClass [gateway.networking.k8s.io/v1] {id="_gatewayclass_gateway_networking_k8s_iov1"}
 
 
 Description
@@ -279,7 +279,7 @@ Description
 Type
 :     `object`
 
-## HTTPRoute [gateway.networking.k8s.io/v1] {id="_httproute_gatewaynetworkingk8siov1"}
+## HTTPRoute [gateway.networking.k8s.io/v1] {id="_httproute_gateway_networking_k8s_iov1"}
 
 
 Description
@@ -292,7 +292,7 @@ Description
 Type
 :     `object`
 
-## Ingress [networking.k8s.io/v1] {id="_ingress_networkingk8siov1"}
+## Ingress [networking.k8s.io/v1] {id="_ingress_networking_k8s_iov1"}
 
 
 Description
@@ -302,7 +302,7 @@ Description
 Type
 :     `object`
 
-## IngressClass [networking.k8s.io/v1] {id="_ingressclass_networkingk8siov1"}
+## IngressClass [networking.k8s.io/v1] {id="_ingressclass_networking_k8s_iov1"}
 
 
 Description
@@ -312,7 +312,7 @@ Description
 Type
 :     `object`
 
-## IPAddress [networking.k8s.io/v1] {id="_ipaddress_networkingk8siov1"}
+## IPAddress [networking.k8s.io/v1] {id="_ipaddress_networking_k8s_iov1"}
 
 
 Description
@@ -322,7 +322,7 @@ Description
 Type
 :     `object`
 
-## IPAMClaim [k8s.cni.cncf.io/v1alpha1] {id="_ipamclaim_k8scnicncfiov1alpha1"}
+## IPAMClaim [k8s.cni.cncf.io/v1alpha1] {id="_ipamclaim_k8s_cni_cncf_iov1alpha1"}
 
 
 Description
@@ -332,7 +332,7 @@ Description
 Type
 :     `object`
 
-## IPPool [whereabouts.cni.cncf.io/v1alpha1] {id="_ippool_whereaboutscnicncfiov1alpha1"}
+## IPPool [whereabouts.cni.cncf.io/v1alpha1] {id="_ippool_whereabouts_cni_cncf_iov1alpha1"}
 
 
 Description
@@ -342,7 +342,7 @@ Description
 Type
 :     `object`
 
-## MultiNetworkPolicy [k8s.cni.cncf.io/v1beta1] {id="_multinetworkpolicy_k8scnicncfiov1beta1"}
+## MultiNetworkPolicy [k8s.cni.cncf.io/v1beta1] {id="_multinetworkpolicy_k8s_cni_cncf_iov1beta1"}
 
 
 Description
@@ -352,7 +352,7 @@ Description
 Type
 :     `object`
 
-## NetworkAttachmentDefinition [k8s.cni.cncf.io/v1] {id="_networkattachmentdefinition_k8scnicncfiov1"}
+## NetworkAttachmentDefinition [k8s.cni.cncf.io/v1] {id="_networkattachmentdefinition_k8s_cni_cncf_iov1"}
 
 
 Description
@@ -362,7 +362,7 @@ Description
 Type
 :     `object`
 
-## NetworkPolicy [networking.k8s.io/v1] {id="_networkpolicy_networkingk8siov1"}
+## NetworkPolicy [networking.k8s.io/v1] {id="_networkpolicy_networking_k8s_iov1"}
 
 
 Description
@@ -372,7 +372,7 @@ Description
 Type
 :     `object`
 
-## NodeSlicePool [whereabouts.cni.cncf.io/v1alpha1] {id="_nodeslicepool_whereaboutscnicncfiov1alpha1"}
+## NodeSlicePool [whereabouts.cni.cncf.io/v1alpha1] {id="_nodeslicepool_whereabouts_cni_cncf_iov1alpha1"}
 
 
 Description
@@ -382,7 +382,7 @@ Description
 Type
 :     `object`
 
-## OverlappingRangeIPReservation [whereabouts.cni.cncf.io/v1alpha1] {id="_overlappingrangeipreservation_whereaboutscnicncfiov1alpha1"}
+## OverlappingRangeIPReservation [whereabouts.cni.cncf.io/v1alpha1] {id="_overlappingrangeipreservation_whereabouts_cni_cncf_iov1alpha1"}
 
 
 Description
@@ -392,7 +392,7 @@ Description
 Type
 :     `object`
 
-## PodNetworkConnectivityCheck [controlplane.operator.openshift.io/v1alpha1] {id="_podnetworkconnectivitycheck_controlplaneoperatoropenshiftiov1alpha1"}
+## PodNetworkConnectivityCheck [controlplane.operator.openshift.io/v1alpha1] {id="_podnetworkconnectivitycheck_controlplane_operator_openshift_iov1alpha1"}
 
 
 Description
@@ -405,7 +405,7 @@ Description
 Type
 :     `object`
 
-## ReferenceGrant [gateway.networking.k8s.io/v1beta1] {id="_referencegrant_gatewaynetworkingk8siov1beta1"}
+## ReferenceGrant [gateway.networking.k8s.io/v1beta1] {id="_referencegrant_gateway_networking_k8s_iov1beta1"}
 
 
 Description
@@ -433,7 +433,7 @@ Description
 Type
 :     `object`
 
-## Route [route.openshift.io/v1] {id="_route_routeopenshiftiov1"}
+## Route [route.openshift.io/v1] {id="_route_route_openshift_iov1"}
 
 
 Description
@@ -468,7 +468,7 @@ Description
 Type
 :     `object`
 
-## ServiceCIDR [networking.k8s.io/v1] {id="_servicecidr_networkingk8siov1"}
+## ServiceCIDR [networking.k8s.io/v1] {id="_servicecidr_networking_k8s_iov1"}
 
 
 Description
@@ -478,7 +478,7 @@ Description
 Type
 :     `object`
 
-## IPAddressClaim [ipam.cluster.x-k8s.io/v1beta1] {id="_ipaddressclaim_ipamclusterx-k8siov1beta1"}
+## IPAddressClaim [ipam.cluster.x-k8s.io/v1beta1] {id="_ipaddressclaim_ipam_cluster_x_k8s_iov1beta1"}
 
 
 Description
@@ -488,7 +488,7 @@ Description
 Type
 :     `object`
 
-## UserDefinedNetwork [k8s.ovn.org/v1] {id="_userdefinednetwork_k8sovnorgv1"}
+## UserDefinedNetwork [k8s.ovn.org/v1] {id="_userdefinednetwork_k8s_ovn_orgv1"}
 
 
 Description

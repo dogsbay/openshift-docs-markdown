@@ -11,7 +11,7 @@
 
 {% endif %}
 {% if wavelength_zone %}
-# Modifying an installation configuration file to use {{ aws_first }} Wavelength Zones subnets {id="_modifying_an_installation_configuration_file_to_use_aws_first_wavelength_zones_subnets"}
+# Modifying an installation configuration file to use {{ aws_first }} Wavelength Zones subnets {asciidoc-title="Modifying an installation configuration file to use {{ aws_first }} Wavelength Zones subnets"}
 
 {% endif %}
 

@@ -5,7 +5,7 @@ Use the following procedures to create a file, store it on a persistent volume i
 
 **Procedure**
 
-1.  View your persistent volume claim by navigating to the cluster’s OpenShift web console.
+1.  View your persistent volume claim by navigating to the cluster's OpenShift web console.
 1.  Click **Storage** in the left menu, then click **PersistentVolumeClaims** to see a list of all the persistent volume claims. 
 1.  Click a persistence volume claim to see the size, access mode, storage class, and other additional claim details. 
 

@@ -46,14 +46,14 @@ The {{ zero_trust_full }} includes SPIRE federation support, allowing multiple i
     NAME                      HOST/PORT                                    PATH   SERVICES        PORT    TERMINATION
     spire-server-federation   federation.apps.cluster1.example.com               spire-server     8443    passthrough
     ```
-1.  Fetch the trust bundle from each remote cluster’s federation endpoint:
+1.  Fetch the trust bundle from each remote cluster's federation endpoint:
     ```terminal
     $  curl -k https://federation.apps.cluster2.example.com > cluster2-bundle.json
     ```
 
     :::note
 
-    For `https_spiffe` profile, you might need to use the `-k` flag if the certificate is not trusted by your system’s CA bundle:
+    For `https_spiffe` profile, you might need to use the `-k` flag if the certificate is not trusted by your system's CA bundle:
     
     :::
 
@@ -110,7 +110,7 @@ The {{ zero_trust_full }} includes SPIRE federation support, allowing multiple i
 
 
 `spec.bundleEndpointProfile.endpointSPIFFEID`
-:   Specifies the SPIFFE ID of the remote SPIRE server. Required for `https_spiffe` profile to validate the remote server’s identity.
+:   Specifies the SPIFFE ID of the remote SPIRE server. Required for `https_spiffe` profile to validate the remote server's identity.
 
 
 `spec.trustDomainBundle`

@@ -10,7 +10,7 @@ You can change the masquerade subnet used by OVN-Kubernetes as a postinstallatio
 
 **Procedure**
 
-*   Change your cluster’s masquerade subnet:
+*   Change your cluster's masquerade subnet:
     *   For dual-stack clusters that use IPv6, run the following command:
         ```terminal
         $ oc patch networks.operator.openshift.io cluster --type=merge -p '{"spec":{"defaultNetwork":{"ovnKubernetesConfig":{"gatewayConfig":{"ipv4":{"internalMasqueradeSubnet": "<ipv4_masquerade_subnet>"},"ipv6":{"internalMasqueradeSubnet": "<ipv6_masquerade_subnet>"}}}}}}'

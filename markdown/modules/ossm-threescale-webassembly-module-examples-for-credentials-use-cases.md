@@ -165,7 +165,7 @@ The previous example use case looks at the headers for an `authorization`:
 1.  After picking up the `authorization` header value, you get a `Basic` `credential`-type by reversing the stack so that the type is placed on top.
 1.  Run a glob match on it. When it validates, and the credential is decoded and split, you get the `app_id` at the bottom of the stack, and potentially the `app_key` at the top.
 1.  Run a `test:` if there are two values in the stack, meaning an `app_key` was acquired.
-    1.  Ensure the string length is between 1 and 63, including `app_id` and `app_key`. If the key’s length is zero, drop it and continue as if no key exists. If there was only an `app_id` and no `app_key`, the missing else branch indicates a successful test and evaluation continues.
+    1.  Ensure the string length is between 1 and 63, including `app_id` and `app_key`. If the key's length is zero, drop it and continue as if no key exists. If there was only an `app_id` and no `app_key`, the missing else branch indicates a successful test and evaluation continues.
 
 The last operation, `assert`, indicates that no side-effects make it into the stack. You can then modify the stack:
 
@@ -203,7 +203,7 @@ When a `JWT` token is validated, the proxy stores its contents in an internal me
 
 The 3scale `app_id` for OIDC matches the OAuth `client_id`. This is found in the `azp` or `aud` fields of `JWT` tokens.
 
-To get `app_id` field from Envoy’s native `JWT` authentication filter, see the following example:
+To get `app_id` field from Envoy's native `JWT` authentication filter, see the following example:
 
 ```yaml
 apiVersion: extensions.istio.io/v1alpha1

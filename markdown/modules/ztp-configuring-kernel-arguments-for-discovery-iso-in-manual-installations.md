@@ -56,7 +56,7 @@ To verify that the kernel arguments are applied, after the Discovery image verif
     ```terminal
     $ ssh -i /path/to/privatekey core@<host_name>
     ```
-1.  View the system’s kernel arguments by using the following command:
+1.  View the system's kernel arguments by using the following command:
     ```terminal
     $ cat /proc/cmdline
     ```

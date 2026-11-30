@@ -26,7 +26,7 @@ Link your AWS and Red&#160;Hat accounts to associate your {{ product_title }} su
 
     This step is available only if the AWS account was not linked to any Red&#160;Hat account before.
 
-    This step is skipped if the AWS account is already linked to the user’s logged in Red&#160;Hat account.
+    This step is skipped if the AWS account is already linked to the user's logged in Red&#160;Hat account.
 
     If the AWS account is linked to a different Red&#160;Hat account, an error is displayed. See [Correcting Billing Account Information for HCP clusters](https://access.redhat.com/articles/7066995) for troubleshooting.
     

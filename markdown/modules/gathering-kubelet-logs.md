@@ -3,7 +3,7 @@
 
 **Procedure**
 
-*   After the kubelet’s log level verbosity is configured properly, you can gather logs by running the following commands:
+*   After the kubelet's log level verbosity is configured properly, you can gather logs by running the following commands:
     ```terminal
     $ oc adm node-logs --role master -u kubelet
     ```

@@ -81,7 +81,7 @@ When you install {{ op_system }}, you must provide the Ignition config file that
 1.  In the vSphere Client, create a folder in your data center to store your VMs.
     1.  Click the **VMs and Templates** view.
     1.  Right-click the name of your data center.
-    1.  Click **New Folder** → **New VM and Template Folder**.
+    1.  Click **New Folder** -> **New VM and Template Folder**.
     1.  In the window that is displayed, enter the folder name. If you did not specify an existing folder in the `install-config.yaml` file, then create a folder with the same name as the infrastructure ID. You use this folder name so vCenter dynamically provisions storage in the appropriate location for its Workspace configuration.
 1.  In the vSphere Client, create a template for the OVA image and then clone the template as needed.
 
@@ -117,7 +117,7 @@ When you install {{ op_system }}, you must provide the Ignition config file that
     :::
 
 1.  After the template deploys, deploy a VM for a machine in the cluster.
-    1.  Right-click the template name and click **Clone** → **Clone to Virtual Machine**.
+    1.  Right-click the template name and click **Clone** -> **Clone to Virtual Machine**.
     1.  On the **Select a name and folder** tab, specify a name for the VM. You might include the machine type in the name, such as `control-plane-0` or `compute-1`.
 
         :::note
@@ -128,12 +128,12 @@ When you install {{ op_system }}, you must provide the Ignition config file that
 
     1.  On the **Select a name and folder** tab, select the name of the folder that you created for the cluster.
     1.  On the **Select a compute resource** tab, select the name of a host in your data center.
-    1.  On the **Select clone options** tab, select **Customize this virtual machine’s hardware**.
+    1.  On the **Select clone options** tab, select **Customize this virtual machine's hardware**.
     1.  On the **Customize hardware** tab, click **Advanced Parameters**.
 
         :::important
 
-        The following configuration suggestions are for example purposes only. As a cluster administrator, you must configure resources according to the resource demands placed on your cluster. To best manage cluster resources, consider creating a resource pool from the cluster’s root resource pool.
+        The following configuration suggestions are for example purposes only. As a cluster administrator, you must configure resources according to the resource demands placed on your cluster. To best manage cluster resources, consider creating a resource pool from the cluster's root resource pool.
         
         :::
 
@@ -154,11 +154,11 @@ When you install {{ op_system }}, you must provide the Ignition config file that
             *   `guestinfo.ignition.config.data.encoding`: Specify `base64`.
             *   `disk.EnableUUID`: Specify `TRUE`.
             *   `stealclock.enable`: If this parameter was not defined, add it and specify `TRUE`.
-            *   Create a child resource pool from the cluster’s root resource pool. Perform resource allocation in this child resource pool.
+            *   Create a child resource pool from the cluster's root resource pool. Perform resource allocation in this child resource pool.
     1.  In the **Virtual Hardware** panel of the **Customize hardware** tab, modify the specified values as required. Ensure that the amount of RAM, CPU, and disk storage meets the minimum requirements for the
     machine type.
     1.  Complete the remaining configuration steps. On clicking the **Finish** button, you have completed the cloning operation.
-    1.  From the **Virtual Machines** tab, right-click on your VM and then select **Power** → **Power On**.
+    1.  From the **Virtual Machines** tab, right-click on your VM and then select **Power** -> **Power On**.
     1.  Check the console output to verify that Ignition ran.
         ```terminal title="Example command"
         Ignition: ran on 2022/03/14 14:48:33 UTC (this boot)

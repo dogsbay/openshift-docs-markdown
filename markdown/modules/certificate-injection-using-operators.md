@@ -37,7 +37,7 @@ where:
 `metadata.name`
 :   Specifies the empty ConfigMap name.
 
-The Operator mounts this ConfigMap into the container’s local trust store.
+The Operator mounts this ConfigMap into the container's local trust store.
 
 
 :::note

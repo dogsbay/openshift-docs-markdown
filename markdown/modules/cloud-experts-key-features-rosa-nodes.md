@@ -12,7 +12,7 @@ For a {{ product_title }} cluster, the minimum is 2 worker nodes for single avai
 ## Underlying node operating system {id="_underlying_node_operating_system"}
 As with all OpenShift v4.x offerings, the control plane, infra and worker nodes run Red&#160;Hat Enterprise Linux CoreOS (RHCOS).
 
-## Node hibernation or shut-down {id="_node_hibernation_or_shut-down"}
+## Node hibernation or shut-down {id="_node_hibernation_or_shut_down"}
 At this time, {{ product_title }} does not have a hibernation or shut-down feature for nodes. The shutdown and hibernation feature is an OpenShift platform feature that is not yet mature enough for widespread cloud services use.
 
 ## Supported instances for worker nodes {id="_supported_instances_for_worker_nodes"}

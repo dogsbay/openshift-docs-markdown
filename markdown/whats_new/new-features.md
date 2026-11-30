@@ -16,7 +16,7 @@ See the [**Releases**](https://github.com/openshift/okd/releases) page in the
 
 [Operators](/operators/understanding/olm-what-operators-are#olm-what-operators-are)
 are pieces of software that ease the operational complexity of running another
-piece of software. They act like an extension of the software vendor’s
+piece of software. They act like an extension of the software vendor's
 engineering team, watching over a Kubernetes environment (such as
 {{ product_title }}) and using its current state to make decisions in real time.
 Advanced Operators are designed to handle upgrades seamlessly, react to failures
@@ -131,7 +131,7 @@ customers with their {{ product_title }} clusters. This helps:
 
 *   Gather crucial health metrics of {{ product_title }} installations.
 *   Enable a viable feedback loop of {{ product_title }} upgrades.
-*   Gather the cluster’s number of nodes per cluster and their size (CPU cores and
+*   Gather the cluster's number of nodes per cluster and their size (CPU cores and
 RAM).
 *   Gather the size of etcd.
 *   Gather details about the health condition and status for any OpenShift framework

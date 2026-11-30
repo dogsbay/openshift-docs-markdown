@@ -66,7 +66,7 @@ If your environment has a dedicated load balancer in front of your {{ product_ti
     | `quayio-production-s3.s3.amazonaws.com` | 443 | Required to access Quay image content in AWS. |
     | `rhcos.mirror.openshift.com` | 443 | Required to download {{ op_system_first }} images. |
     | `storage.googleapis.com/openshift-release` | 443 | A source of release image signatures, although the Cluster Version Operator needs only a single functioning source. |
-1.  Set your firewall’s allowlist to include any site that provides resources for a language or framework that your builds require.
+1.  Set your firewall's allowlist to include any site that provides resources for a language or framework that your builds require.
 1.  If you do not disable Telemetry, you must grant access to the following URLs to access Telemetry and {{ red_hat_lightspeed }}:
     | URL | Port | Function |
     | --- | --- | --- |
@@ -76,12 +76,12 @@ If your environment has a dedicated load balancer in front of your {{ product_ti
     | `console.redhat.com` | 443 | Required for Telemetry and for `insights-operator` |
 
 {% if oci_agent %}
-1.  Set your firewall’s allowlist to include the following registry URLs:
+1.  Set your firewall's allowlist to include the following registry URLs:
     | URL | Port | Function |
     | --- | --- | --- |
     | `api.openshift.com` | 443 | Required both for your cluster token and to check if updates are available for the cluster. |
     | `rhcos.mirror.openshift.com` | 443 | Required to download {{ op_system_first }} images. |
-1.  Set your firewall’s allowlist to include the following external URLs. Each repository URL hosts {{ oci }} containers. Consider mirroring images to as few repositories as possible to reduce any performance issues.
+1.  Set your firewall's allowlist to include the following external URLs. Each repository URL hosts {{ oci }} containers. Consider mirroring images to as few repositories as possible to reduce any performance issues.
     | URL | Port | Function |
     | --- | --- | --- |
     | `k8s.gcr.io` | port | A Kubernetes registry that hosts container images for a community-based image registry. This image registry is hosted on a custom Google Container Registry (GCR) domain. |

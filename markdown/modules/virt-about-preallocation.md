@@ -7,7 +7,7 @@ If preallocation is enabled, CDI uses the better preallocation method depending 
 
 
 `fallocate`
-:   If the file system supports it, CDI uses the operating system’s `fallocate` call to preallocate space by using the `posix_fallocate` function, which allocates blocks and marks them as uninitialized.
+:   If the file system supports it, CDI uses the operating system's `fallocate` call to preallocate space by using the `posix_fallocate` function, which allocates blocks and marks them as uninitialized.
 
 
 `full`

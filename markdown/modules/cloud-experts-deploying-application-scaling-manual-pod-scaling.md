@@ -1,9 +1,9 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Manual pod scaling {id="cloud-experts-deploying-application-scaling-manual-pod-scaling_{{ context }}"}
 
-You can manually scale your application’s pods by using one of the following methods: changing your ReplicaSet or deployment definition, using the command line, or using the web console. {._abstract}
+You can manually scale your application's pods by using one of the following methods: changing your ReplicaSet or deployment definition, using the command line, or using the web console. {._abstract}
 
-You can manually scale your application’s pods by using one of the following methods:
+You can manually scale your application's pods by using one of the following methods:
 
 *   Changing your ReplicaSet or deployment definition 
 *   Using the command line
@@ -19,7 +19,7 @@ This workshop starts by using only one pod for the microservice. By defining a r
 **Procedure**
 
 1.  In the OSToy app, click the **Networking** tab in the navigational menu.
-1.  In the "Intra-cluster Communication" section, locate the box located beneath "Remote Pods" that randomly changes colors. Inside the box, you see the microservice’s pod name. There is only one box in this example because there is only one microservice pod.
+1.  In the "Intra-cluster Communication" section, locate the box located beneath "Remote Pods" that randomly changes colors. Inside the box, you see the microservice's pod name. There is only one box in this example because there is only one microservice pod.
     ![HPA Menu](/images/deploy-scale-network.png)
 1.  Confirm that there is only one pod running for the microservice by running the following command:
     ```terminal

@@ -54,7 +54,7 @@ The following procedure explains how to set up AWS One Zone file systems with Se
     *   The first line shows the Controller Amazon Resource Name (ARN).
     *   The fifth line shows the  Driver node ARN.
 1.  Install the AWS EFS CSI driver using the controller ARN created earlier in this procedure.
-1.  Edit the operator’s subscription and add `NODE_ROLEARN` with the driver node’s ARN by running a command similar to the following:
+1.  Edit the operator's subscription and add `NODE_ROLEARN` with the driver node's ARN by running a command similar to the following:
     ```terminal
     $ oc -n openshift-cluster-csi-drivers edit subscription aws-efs-csi-driver-operator
     ...

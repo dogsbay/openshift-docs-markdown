@@ -8,7 +8,7 @@ title: Backup and restore
 {%- set context = "backup-restore-overview" -%}
 {%- set backup_restore_overview = true %}
 
-Learn how to back up and restore your {{ product_title }} cluster’s control plane and how to back up and restore applications running on the cluster. {._abstract}
+Learn how to back up and restore your {{ product_title }} cluster's control plane and how to back up and restore applications running on the cluster. {._abstract}
 
 {% leveloffset +1 %}{% include "./modules/control-plane-backup-restore-operations-overview.md" %}{% endleveloffset %}
 

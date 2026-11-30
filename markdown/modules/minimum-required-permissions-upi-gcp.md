@@ -1,9 +1,9 @@
 {%- set _mod_docs_content_type = "REFERENCE" %}
 # Required {{ gcp_short }} permissions for user-provisioned infrastructure {id="minimum-required-permissions-upi-gcp_{{ context }}"}
 
-Your {{ gcp_short }} service account requires permissions to create and manage user-provisioned {{ product_title }} infrastructure. You can attach the `Owner` role to grant all permissions, or create a custom role with only the minimum permissions your organization’s security policies require. {._abstract}
+Your {{ gcp_short }} service account requires permissions to create and manage user-provisioned {{ product_title }} infrastructure. You can attach the `Owner` role to grant all permissions, or create a custom role with only the minimum permissions your organization's security policies require. {._abstract}
 
-If your organization’s security policies require a more restrictive set of permissions, you can create [custom roles](https://cloud.google.com/iam/docs/creating-custom-roles) with the necessary permissions. The following permissions are required for the user-provisioned infrastructure for creating and deleting the {{ product_title }} cluster.
+If your organization's security policies require a more restrictive set of permissions, you can create [custom roles](https://cloud.google.com/iam/docs/creating-custom-roles) with the necessary permissions. The following permissions are required for the user-provisioned infrastructure for creating and deleting the {{ product_title }} cluster.
 
 The following permissions are required for creating network resources:
 

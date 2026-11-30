@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "REFERENCE" %}
 # Sample customized `install-config.yaml` file for {{ gcp_short }} {id="installation-gcp-user-infra-shared-vpc-config-yaml_{{ context }}"}
 
-You can customize the `install-config.yaml` file to specify more details about your {{ product_title }} cluster’s platform or modify the values of the required parameters. {._abstract}
+You can customize the `install-config.yaml` file to specify more details about your {{ product_title }} cluster's platform or modify the values of the required parameters. {._abstract}
 
 
 :::important

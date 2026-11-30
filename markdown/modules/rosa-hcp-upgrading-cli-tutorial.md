@@ -55,7 +55,7 @@ Your control plane only supports machine pools within two minor Y-stream version
         :::
 
 1.  Upgrade your cluster with one of the following options:
-    *   Upgrade the cluster’s hosted control plane by running the following command:
+    *   Upgrade the cluster's hosted control plane by running the following command:
         ```terminal
         $ rosa upgrade cluster -c <cluster_name> --control-plane [--schedule-date=XX --schedule-time=XX] [--version <version_number>]
         ```

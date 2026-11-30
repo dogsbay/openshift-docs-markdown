@@ -47,7 +47,7 @@ Custom certificates for public hosts are supported as well.
 [**crypto/tls**](https://golang.org/pkg/crypto/tls/) and does not depend on any
 external crypto and TLS libraries. Additionally, the client depends on external
 libraries for GSSAPI authentication and OpenPGP signatures. GSSAPI is typically
-provided by either MIT Kerberos or Heimdal Kerberos, which both use OpenSSL’s
+provided by either MIT Kerberos or Heimdal Kerberos, which both use OpenSSL's
 libcrypto. OpenPGP signature verification is handled by libgpgme and GnuPG.
 
 The insecure versions SSL 2.0 and SSL 3.0 are unsupported and not available. The

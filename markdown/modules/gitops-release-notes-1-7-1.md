@@ -6,7 +6,7 @@
 
 ## Errata updates {id="errata-updates-1-7-1_{{ context }}"}
 
-### RHSA-2023:0467 - {{ gitops_title }} 1.7.1 security update advisory {id="_rhsa-20230467_-_gitops_title_171_security_update_advisory"}
+### RHSA-2023:0467 - {{ gitops_title }} 1.7.1 security update advisory {asciidoc-title="RHSA-2023:0467 - {{ gitops_title }} 1.7.1 security update advisory"}
 
 Issued: 2023-01-25
 

@@ -28,7 +28,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | ProvisioningSpec defines the desired state of Provisioning |
 | `status` | `object` | ProvisioningStatus defines the observed state of Provisioning |
 
@@ -63,7 +63,7 @@ Type
 | `virtualMediaViaExternalNetwork` | `boolean` | VirtualMediaViaExternalNetwork flag when set to "true" allows for workers to boot via Virtual Media and contact metal3 over the External Network. When the flag is set to "false" (which is the default), virtual media deployments can still happen based on the configuration specified in the ProvisioningNetwork i.e when in Disabled mode, over the External Network and over Provisioning Network when in Managed mode. PXE deployments will always use the Provisioning Network and will not be affected by this flag. |
 | `watchAllNamespaces` | `boolean` | WatchAllNamespaces provides a way to explicitly allow use of this Provisioning configuration across all Namespaces. It is an optional configuration which defaults to false and in that state will be used to provision baremetal hosts in only the openshift-machine-api namespace. When set to true, this provisioning configuration would be used for baremetal hosts across all namespaces. |
 
-### .spec.preProvisioningOSDownloadURLs {id="_specpreprovisioningosdownloadurls"}
+### .spec.preProvisioningOSDownloadURLs {id="_spec_preprovisioningosdownloadurls"}
 
 Description
 :   PreprovisioningOSDownloadURLs is set of CoreOS Live URLs that would be necessary to provision a worker
@@ -80,7 +80,7 @@ Type
 | `kernelURL` | `string` | KernelURL is an Image URL to be used for PXE deployments |
 | `rootfsURL` | `string` | RootfsURL Image URL to be used for PXE deployments |
 
-### .spec.prometheusExporter {id="_specprometheusexporter"}
+### .spec.prometheusExporter {id="_spec_prometheusexporter"}
 
 Description
 :   PrometheusExporter configures sensor data collection and Prometheus metrics export.
@@ -102,7 +102,7 @@ Required
 | `enabled` | `boolean` | Enabled controls whether sensor data collection is active. When true, configures Ironic to collect sensor data, deploys the ironic-prometheus-exporter container, and creates supporting resources. |
 | `sensorCollectionInterval` | `integer` | SensorCollectionInterval defines how often (in seconds) sensor data is collected from BMCs using Ironic. Must be at least 60 seconds. |
 
-### .spec.unsupportedConfigOverrides {id="_specunsupportedconfigoverrides"}
+### .spec.unsupportedConfigOverrides {id="_spec_unsupportedconfigoverrides"}
 
 Description
 :   UnsupportedConfigOverrides are site-specific overrides that are not
@@ -137,11 +137,11 @@ Type
 | `generations` | `array` | generations are used to determine when an item needs to be reconciled or has changed in a way that needs a reaction. |
 | `generations[]` | `object` | GenerationStatus keeps track of the generation for a given resource so that decisions about forced updates can be made. |
 | `latestAvailableRevision` | `integer` | latestAvailableRevision is the deploymentID of the most recent deployment |
-| `observedGeneration` | `integer` | observedGeneration is the last generation change you’ve dealt with |
+| `observedGeneration` | `integer` | observedGeneration is the last generation change you've dealt with |
 | `readyReplicas` | `integer` | readyReplicas indicates how many replicas are ready and at the desired state |
 | `version` | `string` | version is the level this availability applies to |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   conditions is a list of conditions and their status
@@ -150,7 +150,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   OperatorCondition is just the standard condition fields.
@@ -173,7 +173,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.generations {id="_statusgenerations"}
+### .status.generations {id="_status_generations"}
 
 Description
 :   generations are used to determine when an item needs to be reconciled or has changed in a way that needs a reaction.
@@ -182,7 +182,7 @@ Description
 Type
 :     `array`
 
-### .status.generations[] {id="_statusgenerations"}
+### .status.generations[] {id="_status_generations_2"}
 
 Description
 :   GenerationStatus keeps track of the generation for a given resource so that decisions about forced updates can be made.
@@ -200,12 +200,12 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `group` | `string` | group is the group of the thing you’re tracking |
+| `group` | `string` | group is the group of the thing you're tracking |
 | `hash` | `string` | hash is an optional field set for resources without generation that are content sensitive like secrets and configmaps |
 | `lastGeneration` | `integer` | lastGeneration is the last generation of the workload controller involved |
-| `name` | `string` | name is the name of the thing you’re tracking |
-| `namespace` | `string` | namespace is where the thing you’re tracking is |
-| `resource` | `string` | resource is the resource type of the thing you’re tracking |
+| `name` | `string` | name is the name of the thing you're tracking |
+| `namespace` | `string` | namespace is where the thing you're tracking is |
+| `resource` | `string` | resource is the resource type of the thing you're tracking |
 
 ## API endpoints {id="_api_endpoints"}
 
@@ -225,7 +225,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified Provisioning
     *   `PUT`: replace status of the specified Provisioning
 
-### /apis/metal3.io/v1alpha1/provisionings {id="_apismetal3iov1alpha1provisionings"}
+### /apis/metal3.io/v1alpha1/provisionings {id="_apismetal3_iov1alpha1provisionings"}
 
 
 HTTP method
@@ -287,7 +287,7 @@ Description
 | 202 - Accepted | [`Provisioning`](/rest_api/provisioning_apis/provisioning-metal3-io-v1alpha1#provisioning-metal3-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/provisionings/{{ name }} {id="_apismetal3iov1alpha1provisionings_name"}
+### /apis/metal3.io/v1alpha1/provisionings/{{ name }} {asciidoc-title="/apis/metal3.io/v1alpha1/provisionings/{{ name }}"}
 
 **Global path parameters**
 
@@ -383,7 +383,7 @@ Description
 | 201 - Created | [`Provisioning`](/rest_api/provisioning_apis/provisioning-metal3-io-v1alpha1#provisioning-metal3-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/provisionings/{{ name }}/status {id="_apismetal3iov1alpha1provisionings_name_status"}
+### /apis/metal3.io/v1alpha1/provisionings/{{ name }}/status {asciidoc-title="/apis/metal3.io/v1alpha1/provisionings/{{ name }}/status"}
 
 **Global path parameters**
 

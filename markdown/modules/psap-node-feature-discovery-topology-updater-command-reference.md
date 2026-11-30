@@ -60,7 +60,7 @@ $ podman run gcr.io/k8s-staging-nfd/node-feature-discovery:master nfd-topology-u
 
 
 `-kubelet-config-file`
-:   Specifies the path to the kubelet’s configuration file. Default: `/host-var/lib/kubelet/config.yaml`.
+:   Specifies the path to the kubelet's configuration file. Default: `/host-var/lib/kubelet/config.yaml`.
     ```terminal title="Example"
     $ nfd-topology-updater -kubelet-config-file=/var/lib/kubelet/config.yaml
     ```

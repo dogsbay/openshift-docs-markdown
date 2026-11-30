@@ -28,7 +28,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec holds user settable values for configuration |
 | `status` | `object` | status holds observed values from the cluster. They may not be overridden. |
 
@@ -62,7 +62,7 @@ Type
 | `featureGates` | `array` | featureGates contains a list of enabled and disabled featureGates that are keyed by payloadVersion. Operators other than the CVO and cluster-config-operator, must read the .status.featureGates, locate the version they are managing, find the enabled/disabled featuregates and make the operand and operator match. The enabled/disabled values for a particular version may change during the life of the cluster as various .spec.featureSet values are selected. Operators may choose to restart their processes to pick up these changes, but remembering past enable/disable lists is beyond the scope of this API and is the responsibility of individual operators. Only featureGates with .version in the ClusterVersion.status will be present in this list. |
 | `featureGates[]` | `object` |  |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   conditions represent the observations of the current state.
@@ -72,7 +72,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   Condition contains details for one aspect of the current state of this API Resource.
@@ -94,11 +94,11 @@ Required
 | `lastTransitionTime` | `string` | lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable. |
 | `message` | `string` | message is a human readable message indicating details about the transition. This may be an empty string. |
 | `observedGeneration` | `integer` | observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. |
-| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition’s last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
+| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.featureGates {id="_statusfeaturegates"}
+### .status.featureGates {id="_status_featuregates"}
 
 Description
 :   featureGates contains a list of enabled and disabled featureGates that are keyed by payloadVersion.
@@ -114,7 +114,7 @@ Description
 Type
 :     `array`
 
-### .status.featureGates[] {id="_statusfeaturegates"}
+### .status.featureGates[] {id="_status_featuregates_2"}
 
 Description
 
@@ -134,7 +134,7 @@ Required
 | `enabled[]` | `object` |  |
 | `version` | `string` | version matches the version provided by the ClusterVersion and in the ClusterOperator.Status.Versions field. |
 
-### .status.featureGates[].disabled {id="_statusfeaturegatesdisabled"}
+### .status.featureGates[].disabled {id="_status_featuregates_disabled"}
 
 Description
 :   disabled is a list of all feature gates that are disabled in the cluster for the named version.
@@ -143,7 +143,7 @@ Description
 Type
 :     `array`
 
-### .status.featureGates[].disabled[] {id="_statusfeaturegatesdisabled"}
+### .status.featureGates[].disabled[] {id="_status_featuregates_disabled_2"}
 
 Description
 
@@ -159,7 +159,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the name of the FeatureGate. |
 
-### .status.featureGates[].enabled {id="_statusfeaturegatesenabled"}
+### .status.featureGates[].enabled {id="_status_featuregates_enabled"}
 
 Description
 :   enabled is a list of all feature gates that are enabled in the cluster for the named version.
@@ -168,7 +168,7 @@ Description
 Type
 :     `array`
 
-### .status.featureGates[].enabled[] {id="_statusfeaturegatesenabled"}
+### .status.featureGates[].enabled[] {id="_status_featuregates_enabled_2"}
 
 Description
 
@@ -202,7 +202,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified FeatureGate
     *   `PUT`: replace status of the specified FeatureGate
 
-### /apis/config.openshift.io/v1/featuregates {id="_apisconfigopenshiftiov1featuregates"}
+### /apis/config.openshift.io/v1/featuregates {id="_apisconfig_openshift_iov1featuregates"}
 
 
 HTTP method
@@ -264,7 +264,7 @@ Description
 | 202 - Accepted | [`FeatureGate`](/rest_api/config_apis/featuregate-config-openshift-io-v1#featuregate-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/featuregates/{{ name }} {id="_apisconfigopenshiftiov1featuregates_name"}
+### /apis/config.openshift.io/v1/featuregates/{{ name }} {asciidoc-title="/apis/config.openshift.io/v1/featuregates/{{ name }}"}
 
 **Global path parameters**
 
@@ -360,7 +360,7 @@ Description
 | 201 - Created | [`FeatureGate`](/rest_api/config_apis/featuregate-config-openshift-io-v1#featuregate-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/featuregates/{{ name }}/status {id="_apisconfigopenshiftiov1featuregates_name_status"}
+### /apis/config.openshift.io/v1/featuregates/{{ name }}/status {asciidoc-title="/apis/config.openshift.io/v1/featuregates/{{ name }}/status"}
 
 **Global path parameters**
 

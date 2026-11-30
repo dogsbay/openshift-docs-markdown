@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Create a node pool with a non-default `OpenshiftEC2NodeClass` {id="rosa-nodes-autonode-managing-create-nodepool-nodeclass_{{ context }}"}
 
-After creating a non-default `OpenshiftEC2NodeClass` resource, create a `NodePool` that references it. This binds the node pool’s provisioned nodes to the custom configuration defined in the non-default `OpenshiftEC2NodeClass`. {._abstract}
+After creating a non-default `OpenshiftEC2NodeClass` resource, create a `NodePool` that references it. This binds the node pool's provisioned nodes to the custom configuration defined in the non-default `OpenshiftEC2NodeClass`. {._abstract}
 
 **Prerequisites**
 

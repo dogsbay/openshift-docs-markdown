@@ -27,7 +27,7 @@ You must prepare your vSphere environment for Windows container workloads by cre
 
     :::important
 
-    The virtual hardware version for your VM must meet the infrastructure requirements for {{ product_title }}. For more information, see the "VMware vSphere infrastructure requirements" section in the {{ product_title }} documentation. Also, you can refer to VMware’s documentation on [virtual machine hardware versions](https://kb.vmware.com/s/article/1003746).
+    The virtual hardware version for your VM must meet the infrastructure requirements for {{ product_title }}. For more information, see the "VMware vSphere infrastructure requirements" section in the {{ product_title }} documentation. Also, you can refer to VMware's documentation on [virtual machine hardware versions](https://kb.vmware.com/s/article/1003746).
     
     :::
 
@@ -49,8 +49,8 @@ You must prepare your vSphere environment for Windows container workloads by cre
         ```posh
         PS C:\> Get-Service -Name VMTools | Select Status, StartType
         ```
-1.  Install and configure the OpenSSH Server on the Windows VM. See Microsoft’s documentation on [installing OpenSSH](https://docs.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse) for more details.
-1.  Set up SSH access for an administrative user. See Microsoft’s documentation on the [Administrative user](https://docs.microsoft.com/en-us/windows-server/administration/openssh/openssh_keymanagement#administrative-user) to do this.
+1.  Install and configure the OpenSSH Server on the Windows VM. See Microsoft's documentation on [installing OpenSSH](https://docs.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse) for more details.
+1.  Set up SSH access for an administrative user. See Microsoft's documentation on the [Administrative user](https://docs.microsoft.com/en-us/windows-server/administration/openssh/openssh_keymanagement#administrative-user) to do this.
 
     :::important
 
@@ -72,7 +72,7 @@ You must prepare your vSphere environment for Windows container workloads by cre
 
     :::note
 
-    There is a limit on how many times you can run the `sysprep` command on a Windows image. Consult Microsoft’s [documentation](+++https://docs.microsoft.com/en-us/windows-hardware/manufacture/desktop/sysprep--generalize--a-windows-installation#limits-on-how-many-times-you-can-run-sysprep+++) for more information.
+    There is a limit on how many times you can run the `sysprep` command on a Windows image. Consult Microsoft's [documentation](+++https://docs.microsoft.com/en-us/windows-hardware/manufacture/desktop/sysprep--generalize--a-windows-installation#limits-on-how-many-times-you-can-run-sysprep+++) for more information.
     
     :::
 
@@ -139,7 +139,7 @@ You must prepare your vSphere environment for Windows container workloads by cre
     :   When `false`, automatic logon is disabled to avoid the security issue of leaving an open terminal with Administrator privileges at boot. This is the default value and must not be changed.
 
     `<UserAccounts>.<AdministratorPassword>.<Value>`
-    :   Replace the `MyPassword` placeholder with the password for the Administrator account. This prevents the built-in Administrator account from having a blank password by default. Follow Microsoft’s best practices for choosing a password. For more information on Microsoft’s best practices, see "Password must meet complexity requirements (Microsoft documentation)".
+    :   Replace the `MyPassword` placeholder with the password for the Administrator account. This prevents the built-in Administrator account from having a blank password by default. Follow Microsoft's best practices for choosing a password. For more information on Microsoft's best practices, see "Password must meet complexity requirements (Microsoft documentation)".
     After the Sysprep tool has completed, the Windows VM will power off. You must not use or power on this VM anymore.
 
 1.  Convert the Windows VM to a template in vCenter. For more information, see "vSphere Virtual Machine Administration (vSphere documentation)".

@@ -129,7 +129,7 @@ Container garbage collection removes terminated containers. Image garbage collec
     `spec.kubeletConfig.imageGCHighThresholdPercent`
     :   Specifies the percent of disk usage, expressed as an integer, that triggers image garbage collection. This value must be greater than the `imageGCLowThresholdPercent` value.
 
-    `spec.kubeletConfig.imageGCHighThresholdPercent`
+    `spec.kubeletConfig.imageGCLowThresholdPercent`
     :   Specifies the percent of disk usage, expressed as an integer, to which image garbage collection attempts to free. This value must be less than the `imageGCHighThresholdPercent` value.
 1.  Run the following command to create the CR:
     ```terminal

@@ -40,7 +40,7 @@ $ oc adm policy add-cluster-role-to-user collect-audit-logs system:serviceaccoun
     ```
 
 ### Cluster Role Binding for your Service Account {id="_cluster_role_binding_for_your_service_account"}
-The role_binding.yaml file binds the ClusterLogging operator’s ClusterRole to a specific ServiceAccount, allowing it to manage Kubernetes resources cluster-wide.
+The role_binding.yaml file binds the ClusterLogging operator's ClusterRole to a specific ServiceAccount, allowing it to manage Kubernetes resources cluster-wide.
 
 ```yaml
 apiVersion: rbac.authorization.k8s.io/v1

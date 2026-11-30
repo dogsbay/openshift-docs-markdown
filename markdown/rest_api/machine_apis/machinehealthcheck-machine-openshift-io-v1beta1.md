@@ -22,7 +22,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | Specification of machine health check policy |
 | `status` | `object` | Most recently observed status of MachineHealthCheck resource |
 
@@ -44,7 +44,7 @@ Type
 | `unhealthyConditions` | `array` | unhealthyConditions contains a list of the conditions that determine whether a node is considered unhealthy.  The conditions are combined in a logical OR, i.e. if any of the conditions is met, the node is unhealthy. |
 | `unhealthyConditions[]` | `object` | UnhealthyCondition represents a Node condition type and value with a timeout specified as a duration.  When the named condition has been in the given status for at least the timeout value, a node is considered unhealthy. |
 
-### .spec.remediationTemplate {id="_specremediationtemplate"}
+### .spec.remediationTemplate {id="_spec_remediationtemplate"}
 
 Description
 :   remediationTemplate is a reference to a remediation template
@@ -69,7 +69,7 @@ Type
 | `resourceVersion` | `string` | Specific resourceVersion to which this reference is made, if any. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency |
 | `uid` | `string` | UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids |
 
-### .spec.selector {id="_specselector"}
+### .spec.selector {id="_spec_selector"}
 
 Description
 :   Label selector to match machines whose health will be exercised.
@@ -85,7 +85,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.selector.matchExpressions {id="_specselectormatchexpressions"}
+### .spec.selector.matchExpressions {id="_spec_selector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -94,7 +94,7 @@ Description
 Type
 :     `array`
 
-### .spec.selector.matchExpressions[] {id="_specselectormatchexpressions"}
+### .spec.selector.matchExpressions[] {id="_spec_selector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -112,10 +112,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.unhealthyConditions {id="_specunhealthyconditions"}
+### .spec.unhealthyConditions {id="_spec_unhealthyconditions"}
 
 Description
 :   unhealthyConditions contains a list of the conditions that determine
@@ -126,7 +126,7 @@ Description
 Type
 :     `array`
 
-### .spec.unhealthyConditions[] {id="_specunhealthyconditions"}
+### .spec.unhealthyConditions[] {id="_spec_unhealthyconditions_2"}
 
 Description
 :   UnhealthyCondition represents a Node condition type and value with a timeout
@@ -160,7 +160,7 @@ Type
 | `expectedMachines` | `integer` | total number of machines counted by this machine health check |
 | `remediationsAllowed` | `integer` | remediationsAllowed is the number of further remediations allowed by this machine health check before maxUnhealthy short circuiting will be applied |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   conditions defines the current state of the MachineHealthCheck
@@ -169,7 +169,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   Condition defines an observation of a Machine API resource operational state.
@@ -188,7 +188,7 @@ Required
 | --- | --- | --- |
 | `lastTransitionTime` | `string` | Last time the condition transitioned from one status to another. This should be when the underlying condition changed. If that is not known, then using the time when the API field changed is acceptable. |
 | `message` | `string` | A human readable message indicating details about the transition. This field may be empty. |
-| `reason` | `string` | The reason for the condition’s last transition in CamelCase. The specific API may choose whether or not this field is considered a guaranteed API. This field may not be empty. |
+| `reason` | `string` | The reason for the condition's last transition in CamelCase. The specific API may choose whether or not this field is considered a guaranteed API. This field may not be empty. |
 | `severity` | `string` | severity provides an explicit classification of Reason code, so the users or machines can immediately understand the current situation and act accordingly. The Severity field MUST be set only when Status=False. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. Many .condition.type values are consistent across resources like Available, but because arbitrary conditions can be useful (see .node.status.conditions), the ability to deconflict is important. |
@@ -213,7 +213,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified MachineHealthCheck
     *   `PUT`: replace status of the specified MachineHealthCheck
 
-### /apis/machine.openshift.io/v1beta1/machinehealthchecks {id="_apismachineopenshiftiov1beta1machinehealthchecks"}
+### /apis/machine.openshift.io/v1beta1/machinehealthchecks {id="_apismachine_openshift_iov1beta1machinehealthchecks"}
 
 
 HTTP method
@@ -230,7 +230,7 @@ Description
 | 200 - OK | [`MachineHealthCheckList`](/rest_api/objects/index#io-openshift-machine-v1beta1-MachineHealthCheckList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machinehealthchecks {id="_apismachineopenshiftiov1beta1namespaces_namespace_machinehealthchecks"}
+### /apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machinehealthchecks {asciidoc-title="/apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machinehealthchecks"}
 
 
 HTTP method
@@ -292,7 +292,7 @@ Description
 | 202 - Accepted | [`MachineHealthCheck`](/rest_api/machine_apis/machinehealthcheck-machine-openshift-io-v1beta1#machinehealthcheck-machine-openshift-io-v1beta1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machinehealthchecks/{{ name }} {id="_apismachineopenshiftiov1beta1namespaces_namespace_machinehealthchecks_name"}
+### /apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machinehealthchecks/{{ name }} {asciidoc-title="/apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machinehealthchecks/{{ name }}"}
 
 **Global path parameters**
 
@@ -388,7 +388,7 @@ Description
 | 201 - Created | [`MachineHealthCheck`](/rest_api/machine_apis/machinehealthcheck-machine-openshift-io-v1beta1#machinehealthcheck-machine-openshift-io-v1beta1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machinehealthchecks/{{ name }}/status {id="_apismachineopenshiftiov1beta1namespaces_namespace_machinehealthchecks_name_status"}
+### /apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machinehealthchecks/{{ name }}/status {asciidoc-title="/apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machinehealthchecks/{{ name }}/status"}
 
 **Global path parameters**
 

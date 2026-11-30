@@ -87,7 +87,7 @@ If roles are specified for subnets, each subnet must have at least one assigned 
     :   Specifies the AWS Subnet ID. 
 
     `type.IngressControllerLB`
-    :   Specifies the `type: IngressControllerLB` role specifically designates this subnet for the default Ingress Controller’s LoadBalancer. In private/internal cluster, the subnet with `IngressControllerLB` role must be private.
+    :   Specifies the `type: IngressControllerLB` role specifically designates this subnet for the default Ingress Controller's LoadBalancer. In private/internal cluster, the subnet with `IngressControllerLB` role must be private.
 
     `type.ClusterNode`
     :   Specifies the `type: ClusterNode` role designates this subnet for control plane and compute nodes. These are typically private subnets.

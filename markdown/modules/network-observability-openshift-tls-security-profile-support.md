@@ -3,9 +3,9 @@
 
 The Network Observability Operator automatically inherits the cluster-wide TLS security profile configuration from {{ product_title }}, applying consistent encryption standards to managed components when TLS is enabled. {._abstract}
 
-The Network Observability Operator reads the TLS security profile from the `APIServer` configuration and applies the profile’s minimum TLS version, cipher suites, and cryptographic curve preferences to its internal servers and managed components when TLS is enabled for those components.
+The Network Observability Operator reads the TLS security profile from the `APIServer` configuration and applies the profile's minimum TLS version, cipher suites, and cryptographic curve preferences to its internal servers and managed components when TLS is enabled for those components.
 
-This feature does not enable TLS. This feature ensures that components with TLS enabled use the cluster’s security profile. No manual configuration is required. The Network Observability Operator manages this automatically.
+This feature does not enable TLS. This feature ensures that components with TLS enabled use the cluster's security profile. No manual configuration is required. The Network Observability Operator manages this automatically.
 
 ## Affected components {id="network-observability-tls-profile-affected-components_{{ context }}"}
 

@@ -21,7 +21,7 @@ The Knative broker implementation for Apache Kafka provides integration options 
 
 **Procedure**
 
-1.  In the **Administrator** perspective, navigate to **Ecosystem** → **Installed Operators**.
+1.  In the **Administrator** perspective, navigate to **Ecosystem** -> **Installed Operators**.
 1.  Check that the **Project** dropdown at the top of the page is set to **Project: knative-eventing**.
 1.  In the list of **Provided APIs** for the {{ ServerlessOperatorName }}, find the **Knative Kafka** box and click **Create Instance**.
 1.  Configure the **KnativeKafka** object in the **Create Knative Kafka** page.

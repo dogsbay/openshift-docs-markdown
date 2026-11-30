@@ -168,7 +168,7 @@ This dashboard provides visibility of DPU telemetry metrics without requiring Gr
     dpf-dts-console-dashboard   1      ...
     ```
 1.  Access the dashboard in the {{ product_title }} web console:
-    1.  Navigate to **Observe** → **Dashboards**.
+    1.  Navigate to **Observe** -> **Dashboards**.
     1.  In the **Dashboard** dropdown menu, select **DOCA DPU Telemetry (DTS)**.
 
         The dashboard displays PCIe link speed and width, uplink throughput, packets per second, errors and drops per second, and NIC channel activity, with each DPU as its own line.

@@ -57,7 +57,7 @@ $ oc oadp nabsl-request approve user-test-bsl --reason "Approved for production 
 
 ## NABSL approval request rejection command {id="oadp-cli-admin-nabsl-reject_{{ context }}"}
 
-To reject a pending request and deny the user’s request for a backup storage location, use the following command:
+To reject a pending request and deny the user's request for a backup storage location, use the following command:
 
 ```terminal
 $ oc oadp nabsl-request reject <request_name> [flags]

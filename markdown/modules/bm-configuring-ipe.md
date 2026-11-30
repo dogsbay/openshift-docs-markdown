@@ -5,7 +5,7 @@ To access hardware metrics for your bare-metal nodes in the web console, enable 
 
 **Prerequisites**
 
-*   You have enabled the `TechPreviewNoUpgrade` feature set in your cluster’s `FeatureGate` custom resource (CR).
+*   You have enabled the `TechPreviewNoUpgrade` feature set in your cluster's `FeatureGate` custom resource (CR).
 For more information, see "Enabling features using feature gates".
 *   You bare-metal nodes use Redfish-compatible baseboard management controllers (BMCs).
 
@@ -43,7 +43,7 @@ For more information, see "Enabling features using feature gates".
 
 **Verification**
 
-1.  From the web console, click **Observe** → **Metrics** and enter "baremetal" into the **Expression** field.
+1.  From the web console, click **Observe** -> **Metrics** and enter "baremetal" into the **Expression** field.
 Several autocomplete suggestions should appear, such as the following examples:
 
     `baremetal_power_status`

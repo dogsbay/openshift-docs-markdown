@@ -45,7 +45,7 @@ As a cluster administrator, you can configure this range to ensure that MAC addr
       "rangeEnd": "FE:A8:11:22:33:44"
     }
     ```
-1.  Optional. Create a new VM and run the following command to check the MAC address of the VM’s network interface:
+1.  Optional. Create a new VM and run the following command to check the MAC address of the VM's network interface:
     ```terminal
     $ oc get vmi <vm-name> -o=jsonpath='{.status.interfaces[0].macAddress}'
     ```

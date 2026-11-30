@@ -11,17 +11,17 @@ The `odo link` command helps link an `odo` component to an Operator-backed servi
 
 By default, the `odo link` command creates a directory named `kubernetes/` in your component directory and stores the information (YAML manifests) about services and links there. When you use `odo push`, `odo` compares these manifests with the state of the resources on the Kubernetes cluster and decides whether it needs to create, modify or destroy resources to match what is specified by the user.
 
-### The `--inlined` flag {id="_the_--inlined_flag"}
+### The `--inlined` flag {id="_the_inlined_flag"}
 
 If you specify the `--inlined` flag to the `odo link` command, `odo` stores the link information inline in the `devfile.yaml` in the component directory, instead of creating a file under the `kubernetes/` directory. The behavior of the `--inlined` flag is similar in both the `odo link` and `odo service create` commands. This flag is helpful if you want everything stored in a single `devfile.yaml`. You have to remember to use `--inlined` flag with each `odo link` and `odo service create` command that you execute for the component.
 
-### The `--map` flag {id="_the_--map_flag"}
+### The `--map` flag {id="_the_map_flag"}
 
-Sometimes, you might want to add more binding information to the component, in addition to what is available by default. For example, if you are linking the component with a service and would like to bind some information from the service’s spec (short for specification), you could use the `--map` flag. Note that `odo` does not do any validation against the spec of the service or component being linked. Using this flag is only recommended if you are comfortable using the Kubernetes YAML manifests.
+Sometimes, you might want to add more binding information to the component, in addition to what is available by default. For example, if you are linking the component with a service and would like to bind some information from the service's spec (short for specification), you could use the `--map` flag. Note that `odo` does not do any validation against the spec of the service or component being linked. Using this flag is only recommended if you are comfortable using the Kubernetes YAML manifests.
 
-### The `--bind-as-files` flag {id="_the_--bind-as-files_flag"}
+### The `--bind-as-files` flag {id="_the_bind_as_files_flag"}
 
-For all the linking options discussed so far, `odo` injects the binding information into the component as environment variables. If you would like to mount this information as files instead, you can use the `--bind-as-files` flag. This will make `odo` inject the binding information as files into the `/bindings` location within your component’s Pod. Compared to the environment variables scenario, when you use `--bind-as-files`, the files are named after the keys and the value of these keys is stored as the contents of these files.
+For all the linking options discussed so far, `odo` injects the binding information into the component as environment variables. If you would like to mount this information as files instead, you can use the `--bind-as-files` flag. This will make `odo` inject the binding information as files into the `/bindings` location within your component's Pod. Compared to the environment variables scenario, when you use `--bind-as-files`, the files are named after the keys and the value of these keys is stored as the contents of these files.
 
 ## Examples {id="_examples"}
 
@@ -74,7 +74,7 @@ After a successful `odo push`, you will see a few outcomes:
     ```
 
     The correct path for the URL would be <span>http://</span>8080-tcp.192.168.39.112.nip.io/api/v1/todos. The exact URL depends on your setup. Also note that there are no `todos` in the database unless you add some, so the URL might just show an empty JSON object.
-1.  You can see binding information related to the Postgres service injected into the backend component. This binding information is injected, by default, as environment variables. You can check it using the `odo describe` command from the backend component’s directory:
+1.  You can see binding information related to the Postgres service injected into the backend component. This binding information is injected, by default, as environment variables. You can check it using the `odo describe` command from the backend component's directory:
     ```terminal
     $ odo describe
     ```
@@ -133,8 +133,8 @@ After a successful `odo push`, you will see a few outcomes:
         · POSTGRESCLUSTER_CA.CRT
     ```
 
-    Some of these variables are used in the backend component’s `src/main/resources/application.properties` file so that the Java Spring Boot application can connect to the PostgreSQL database service.
-1.  Lastly, `odo` has created a directory called `kubernetes/` in your backend component’s directory that contains the `odo-service-backend-postgrescluster-hippo.yaml` and `odo-service-hippo.yaml` files:
+    Some of these variables are used in the backend component's `src/main/resources/application.properties` file so that the Java Spring Boot application can connect to the PostgreSQL database service.
+1.  Lastly, `odo` has created a directory called `kubernetes/` in your backend component's directory that contains the `odo-service-backend-postgrescluster-hippo.yaml` and `odo-service-hippo.yaml` files:
     ```terminal
     $ ls kubernetes
     ```
@@ -143,7 +143,7 @@ After a successful `odo push`, you will see a few outcomes:
     1.  `odo-service-hippo.yaml` - the Postgres _service_ created using `odo service create --from-file ../postgrescluster.yaml` command.
     1.  `odo-service-backend-postgrescluster-hippo.yaml` - the _link_ created using `odo link` command.
 
-### Using odo link with the --inlined flag {id="_using_odo_link_with_the_--inlined_flag"}
+### Using odo link with the --inlined flag {id="_using_odo_link_with_the_inlined_flag"}
 
 Using the `--inlined` flag with the `odo link` command has the same effect as an `odo link` command without the flag, in that it injects binding information. However, the subtle difference is that in the above case, there are two manifest files under `kubernetes/` directory, one for the Postgres service and another for the link between the backend component and this service. However, when you pass the `--inlined` flag, `odo` does not create a file under the `kubernetes/` directory to store the YAML manifest, but rather stores it inline in the `devfile.yaml` file.
 
@@ -210,7 +210,7 @@ Now if you were to run `odo unlink PostgresCluster/hippo`, `odo` would first rem
 
 ### Custom bindings {id="_custom_bindings"}
 
-`odo link` accepts the flag `--map` which can inject custom binding information into the component. Such binding information will be fetched from the manifest of the resource that you are linking to your component. For example, in the context of the backend component and PostgreSQL service, you can inject information from the PostgreSQL service’s manifest `postgrescluster.yaml` file into the backend component.
+`odo link` accepts the flag `--map` which can inject custom binding information into the component. Such binding information will be fetched from the manifest of the resource that you are linking to your component. For example, in the context of the backend component and PostgreSQL service, you can inject information from the PostgreSQL service's manifest `postgrescluster.yaml` file into the backend component.
 
 If the name of your `PostgresCluster` service is `hippo` (or the output of `odo service list`, if your PostgresCluster service is named differently), when you want to inject the value of `postgresVersion` from that YAML definition into your backend component, run the command:
 
@@ -253,9 +253,9 @@ You can accept the default behavior where `odo link` generate a manifests file f
 
 ## Binding as files {id="_binding_as_files"}
 
-Another helpful flag that `odo link` provides is `--bind-as-files`. When this flag is passed, the binding information is not injected into the component’s Pod as environment variables but is mounted as a filesystem.
+Another helpful flag that `odo link` provides is `--bind-as-files`. When this flag is passed, the binding information is not injected into the component's Pod as environment variables but is mounted as a filesystem.
 
-Ensure that there are no existing links between the backend component and the PostgreSQL service. You could do this by running `odo describe` in the backend component’s directory and check if you see output similar to the following:
+Ensure that there are no existing links between the backend component and the PostgreSQL service. You could do this by running `odo describe` in the backend component's directory and check if you see output similar to the following:
 
 ```terminal
 Linked Services:
@@ -272,7 +272,7 @@ $ odo unlink PostgresCluster/hippo
 $ odo push
 ```
 
-## --bind-as-files examples {id="_--bind-as-files_examples"}
+## --bind-as-files examples {id="_bind_as_files_examples"}
 
 ### Using the default odo link {id="_using_the_default_odo_link"}
 
@@ -371,11 +371,11 @@ $ odo exec -- cat /bindings/backend-postgrescluster-hippo/clusterIP
 10.101.78.56
 ```
 
-### Using `--inlined` {id="_using_--inlined"}
+### Using `--inlined` {id="_using_inlined"}
 
 The result of using `--bind-as-files` and `--inlined` together is similar to using `odo link --inlined`. The manifest of the link gets stored in the `devfile.yaml`, instead of being stored in a separate file under `kubernetes/` directory. Other than that, the `odo describe` output would be the same as earlier.
 
-### Custom bindings {id="_custom_bindings"}
+### Custom bindings {id="_custom_bindings_2"}
 
 When you pass custom bindings while linking the backend component with the PostgreSQL service, these custom bindings are injected not as environment variables but are mounted as files. For example:
 

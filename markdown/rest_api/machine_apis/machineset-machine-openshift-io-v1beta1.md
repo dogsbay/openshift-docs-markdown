@@ -22,7 +22,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | MachineSetSpec defines the desired state of MachineSet |
 | `status` | `object` | MachineSetStatus defines the observed state of MachineSet |
 
@@ -40,15 +40,15 @@ Type
 | `deletePolicy` | `string` | deletePolicy defines the policy used to identify nodes to delete when downscaling. Defaults to "Random".  Valid values are "Random, "Newest", "Oldest" |
 | `minReadySeconds` | `integer` | minReadySeconds is the minimum number of seconds for which a newly created machine should be ready. Defaults to 0 (machine will be considered available as soon as it is ready) |
 | `replicas` | `integer` | replicas is the number of desired replicas. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. |
-| `selector` | `object` | selector is a label query over machines that should match the replica count. Label keys and values that must match in order to be controlled by this MachineSet. It must match the machine template’s labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors |
+| `selector` | `object` | selector is a label query over machines that should match the replica count. Label keys and values that must match in order to be controlled by this MachineSet. It must match the machine template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors |
 | `template` | `object` | template is the object that describes the machine that will be created if insufficient replicas are detected. |
 
-### .spec.selector {id="_specselector"}
+### .spec.selector {id="_spec_selector"}
 
 Description
 :   selector is a label query over machines that should match the replica count.
     Label keys and values that must match in order to be controlled by this MachineSet.
-    It must match the machine template’s labels.
+    It must match the machine template's labels.
     More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
 
 
@@ -61,7 +61,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.selector.matchExpressions {id="_specselectormatchexpressions"}
+### .spec.selector.matchExpressions {id="_spec_selector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -70,7 +70,7 @@ Description
 Type
 :     `array`
 
-### .spec.selector.matchExpressions[] {id="_specselectormatchexpressions"}
+### .spec.selector.matchExpressions[] {id="_spec_selector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -88,10 +88,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.template {id="_spectemplate"}
+### .spec.template {id="_spec_template"}
 
 Description
 :   template is the object that describes the machine that will be created if
@@ -103,13 +103,13 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `metadata` | `object` | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | `object` | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | Specification of the desired behavior of the machine. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status |
 
-### .spec.template.metadata {id="_spectemplatemetadata"}
+### .spec.template.metadata {id="_spec_template_metadata"}
 
 Description
-:   Standard object’s metadata.
+:   Standard object's metadata.
     More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 
 
@@ -126,7 +126,7 @@ Type
 | `ownerReferences` | `array` | List of objects depended by this object. If ALL objects in the list have been deleted, this object will be garbage collected. If this object is managed by a controller, then an entry in this list will point to this controller, with the controller field set to true. There cannot be more than one managing controller. |
 | `ownerReferences[]` | `object` | OwnerReference contains enough information to let you identify an owning object. An owning object must be in the same namespace as the dependent, or be cluster-scoped, so there is no namespace field. |
 
-### .spec.template.metadata.ownerReferences {id="_spectemplatemetadataownerreferences"}
+### .spec.template.metadata.ownerReferences {id="_spec_template_metadata_ownerreferences"}
 
 Description
 :   List of objects depended by this object. If ALL objects in the list have
@@ -138,7 +138,7 @@ Description
 Type
 :     `array`
 
-### .spec.template.metadata.ownerReferences[] {id="_spectemplatemetadataownerreferences"}
+### .spec.template.metadata.ownerReferences[] {id="_spec_template_metadata_ownerreferences_2"}
 
 Description
 :   OwnerReference contains enough information to let you identify an owning
@@ -165,7 +165,7 @@ Required
 | `name` | `string` | Name of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#names |
 | `uid` | `string` | UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#uids |
 
-### .spec.template.spec {id="_spectemplatespec"}
+### .spec.template.spec {id="_spec_template_spec"}
 
 Description
 :   Specification of the desired behavior of the machine.
@@ -184,7 +184,7 @@ Type
 | `taints` | `array` | The list of the taints to be applied to the corresponding Node in additive manner. This list will not overwrite any other taints added to the Node on an ongoing basis by other entities. These taints should be actively reconciled e.g. if you ask the machine controller to apply a taint and then manually remove the taint the machine controller will put it back) but not have the machine controller remove any taints |
 | `taints[]` | `object` | The node this Taint is attached to has the "effect" on any pod that does not tolerate the Taint. |
 
-### .spec.template.spec.lifecycleHooks {id="_spectemplatespeclifecyclehooks"}
+### .spec.template.spec.lifecycleHooks {id="_spec_template_spec_lifecyclehooks"}
 
 Description
 :   lifecycleHooks allow users to pause operations on the machine at
@@ -201,7 +201,7 @@ Type
 | `preTerminate` | `array` | preTerminate hooks prevent the machine from being terminated. PreTerminate hooks be actioned after the Machine has been drained. |
 | `preTerminate[]` | `object` | LifecycleHook represents a single instance of a lifecycle hook |
 
-### .spec.template.spec.lifecycleHooks.preDrain {id="_spectemplatespeclifecyclehookspredrain"}
+### .spec.template.spec.lifecycleHooks.preDrain {id="_spec_template_spec_lifecyclehooks_predrain"}
 
 Description
 :   preDrain hooks prevent the machine from being drained.
@@ -211,7 +211,7 @@ Description
 Type
 :     `array`
 
-### .spec.template.spec.lifecycleHooks.preDrain[] {id="_spectemplatespeclifecyclehookspredrain"}
+### .spec.template.spec.lifecycleHooks.preDrain[] {id="_spec_template_spec_lifecyclehooks_predrain_2"}
 
 Description
 :   LifecycleHook represents a single instance of a lifecycle hook
@@ -230,7 +230,7 @@ Required
 | `name` | `string` | name defines a unique name for the lifcycle hook. The name should be unique and descriptive, ideally 1-3 words, in CamelCase or it may be namespaced, eg. foo.example.com/CamelCase. Names must be unique and should only be managed by a single entity. |
 | `owner` | `string` | owner defines the owner of the lifecycle hook. This should be descriptive enough so that users can identify who/what is responsible for blocking the lifecycle. This could be the name of a controller (e.g. clusteroperator/etcd) or an administrator managing the hook. |
 
-### .spec.template.spec.lifecycleHooks.preTerminate {id="_spectemplatespeclifecyclehookspreterminate"}
+### .spec.template.spec.lifecycleHooks.preTerminate {id="_spec_template_spec_lifecyclehooks_preterminate"}
 
 Description
 :   preTerminate hooks prevent the machine from being terminated.
@@ -240,7 +240,7 @@ Description
 Type
 :     `array`
 
-### .spec.template.spec.lifecycleHooks.preTerminate[] {id="_spectemplatespeclifecyclehookspreterminate"}
+### .spec.template.spec.lifecycleHooks.preTerminate[] {id="_spec_template_spec_lifecyclehooks_preterminate_2"}
 
 Description
 :   LifecycleHook represents a single instance of a lifecycle hook
@@ -259,7 +259,7 @@ Required
 | `name` | `string` | name defines a unique name for the lifcycle hook. The name should be unique and descriptive, ideally 1-3 words, in CamelCase or it may be namespaced, eg. foo.example.com/CamelCase. Names must be unique and should only be managed by a single entity. |
 | `owner` | `string` | owner defines the owner of the lifecycle hook. This should be descriptive enough so that users can identify who/what is responsible for blocking the lifecycle. This could be the name of a controller (e.g. clusteroperator/etcd) or an administrator managing the hook. |
 
-### .spec.template.spec.metadata {id="_spectemplatespecmetadata"}
+### .spec.template.spec.metadata {id="_spec_template_spec_metadata"}
 
 Description
 :   ObjectMeta will autopopulate the Node created. Use this to
@@ -280,7 +280,7 @@ Type
 | `ownerReferences` | `array` | List of objects depended by this object. If ALL objects in the list have been deleted, this object will be garbage collected. If this object is managed by a controller, then an entry in this list will point to this controller, with the controller field set to true. There cannot be more than one managing controller. |
 | `ownerReferences[]` | `object` | OwnerReference contains enough information to let you identify an owning object. An owning object must be in the same namespace as the dependent, or be cluster-scoped, so there is no namespace field. |
 
-### .spec.template.spec.metadata.ownerReferences {id="_spectemplatespecmetadataownerreferences"}
+### .spec.template.spec.metadata.ownerReferences {id="_spec_template_spec_metadata_ownerreferences"}
 
 Description
 :   List of objects depended by this object. If ALL objects in the list have
@@ -292,7 +292,7 @@ Description
 Type
 :     `array`
 
-### .spec.template.spec.metadata.ownerReferences[] {id="_spectemplatespecmetadataownerreferences"}
+### .spec.template.spec.metadata.ownerReferences[] {id="_spec_template_spec_metadata_ownerreferences_2"}
 
 Description
 :   OwnerReference contains enough information to let you identify an owning
@@ -319,7 +319,7 @@ Required
 | `name` | `string` | Name of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#names |
 | `uid` | `string` | UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#uids |
 
-### .spec.template.spec.providerSpec {id="_spectemplatespecproviderspec"}
+### .spec.template.spec.providerSpec {id="_spec_template_spec_providerspec"}
 
 Description
 :   providerSpec details Provider-specific configuration to use during node creation.
@@ -332,7 +332,7 @@ Type
 | --- | --- | --- |
 | `value` | `` | value is an inlined, serialized representation of the resource configuration. It is recommended that providers maintain their own versioned API types that should be serialized/deserialized from this field, akin to component config. |
 
-### .spec.template.spec.taints {id="_spectemplatespectaints"}
+### .spec.template.spec.taints {id="_spec_template_spec_taints"}
 
 Description
 :   The list of the taints to be applied to the corresponding Node in additive
@@ -346,7 +346,7 @@ Description
 Type
 :     `array`
 
-### .spec.template.spec.taints[] {id="_spectemplatespectaints"}
+### .spec.template.spec.taints[] {id="_spec_template_spec_taints_2"}
 
 Description
 :   The node this Taint is attached to has the "effect" on
@@ -383,14 +383,14 @@ Type
 | `conditions` | `array` | conditions defines the current state of the MachineSet |
 | `conditions[]` | `object` | Condition defines an observation of a Machine API resource operational state. |
 | `errorMessage` | `string` |  |
-| `errorReason` | `string` | In the event that there is a terminal problem reconciling the replicas, both ErrorReason and ErrorMessage will be set. ErrorReason will be populated with a succinct value suitable for machine interpretation, while ErrorMessage will contain a more verbose string suitable for logging and human consumption.<br>These fields should not be set for transitive errors that a controller faces that are expected to be fixed automatically over time (like service outages), but instead indicate that something is fundamentally wrong with the MachineTemplate’s spec or the configuration of the machine controller, and that manual intervention is required. Examples of terminal errors would be invalid combinations of settings in the spec, values that are unsupported by the machine controller, or the responsible machine controller itself being critically misconfigured.<br>Any transient errors that occur during the reconciliation of Machines can be added as events to the MachineSet object and/or logged in the controller’s output. |
+| `errorReason` | `string` | In the event that there is a terminal problem reconciling the replicas, both ErrorReason and ErrorMessage will be set. ErrorReason will be populated with a succinct value suitable for machine interpretation, while ErrorMessage will contain a more verbose string suitable for logging and human consumption.<br>These fields should not be set for transitive errors that a controller faces that are expected to be fixed automatically over time (like service outages), but instead indicate that something is fundamentally wrong with the MachineTemplate's spec or the configuration of the machine controller, and that manual intervention is required. Examples of terminal errors would be invalid combinations of settings in the spec, values that are unsupported by the machine controller, or the responsible machine controller itself being critically misconfigured.<br>Any transient errors that occur during the reconciliation of Machines can be added as events to the MachineSet object and/or logged in the controller's output. |
 | `fullyLabeledReplicas` | `integer` | The number of replicas that have labels matching the labels of the machine template of the MachineSet. |
 | `labelSelector` | `string` | labelSelector is a label selector, in string format, for Machines corresponding to the MachineSet. It is exposed via the scale subresource as status.selector. When omitted, the MachineSet controller has not yet reconciled spec.selector into status.labelSelector. When present, it must not be empty and must not exceed 4096 characters. |
 | `observedGeneration` | `integer` | observedGeneration reflects the generation of the most recently observed MachineSet. |
 | `readyReplicas` | `integer` | The number of ready replicas for this MachineSet. A machine is considered ready when the node has been created and is "Ready". |
 | `replicas` | `integer` | replicas is the most recently observed number of replicas. |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   conditions defines the current state of the MachineSet
@@ -399,7 +399,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   Condition defines an observation of a Machine API resource operational state.
@@ -418,7 +418,7 @@ Required
 | --- | --- | --- |
 | `lastTransitionTime` | `string` | Last time the condition transitioned from one status to another. This should be when the underlying condition changed. If that is not known, then using the time when the API field changed is acceptable. |
 | `message` | `string` | A human readable message indicating details about the transition. This field may be empty. |
-| `reason` | `string` | The reason for the condition’s last transition in CamelCase. The specific API may choose whether or not this field is considered a guaranteed API. This field may not be empty. |
+| `reason` | `string` | The reason for the condition's last transition in CamelCase. The specific API may choose whether or not this field is considered a guaranteed API. This field may not be empty. |
 | `severity` | `string` | severity provides an explicit classification of Reason code, so the users or machines can immediately understand the current situation and act accordingly. The Severity field MUST be set only when Status=False. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. Many .condition.type values are consistent across resources like Available, but because arbitrary conditions can be useful (see .node.status.conditions), the ability to deconflict is important. |
@@ -447,7 +447,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified MachineSet
     *   `PUT`: replace status of the specified MachineSet
 
-### /apis/machine.openshift.io/v1beta1/machinesets {id="_apismachineopenshiftiov1beta1machinesets"}
+### /apis/machine.openshift.io/v1beta1/machinesets {id="_apismachine_openshift_iov1beta1machinesets"}
 
 
 HTTP method
@@ -464,7 +464,7 @@ Description
 | 200 - OK | [`MachineSetList`](/rest_api/objects/index#io-openshift-machine-v1beta1-MachineSetList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machinesets {id="_apismachineopenshiftiov1beta1namespaces_namespace_machinesets"}
+### /apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machinesets {asciidoc-title="/apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machinesets"}
 
 
 HTTP method
@@ -526,7 +526,7 @@ Description
 | 202 - Accepted | [`MachineSet`](/rest_api/machine_apis/machineset-machine-openshift-io-v1beta1#machineset-machine-openshift-io-v1beta1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machinesets/{{ name }} {id="_apismachineopenshiftiov1beta1namespaces_namespace_machinesets_name"}
+### /apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machinesets/{{ name }} {asciidoc-title="/apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machinesets/{{ name }}"}
 
 **Global path parameters**
 
@@ -622,7 +622,7 @@ Description
 | 201 - Created | [`MachineSet`](/rest_api/machine_apis/machineset-machine-openshift-io-v1beta1#machineset-machine-openshift-io-v1beta1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machinesets/{{ name }}/scale {id="_apismachineopenshiftiov1beta1namespaces_namespace_machinesets_name_scale"}
+### /apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machinesets/{{ name }}/scale {asciidoc-title="/apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machinesets/{{ name }}/scale"}
 
 **Global path parameters**
 
@@ -696,7 +696,7 @@ Description
 | 201 - Created | [`Scale`](/rest_api/autoscale_apis/scale-autoscaling-v1#scale-autoscaling-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machinesets/{{ name }}/status {id="_apismachineopenshiftiov1beta1namespaces_namespace_machinesets_name_status"}
+### /apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machinesets/{{ name }}/status {asciidoc-title="/apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machinesets/{{ name }}/status"}
 
 **Global path parameters**
 

@@ -44,7 +44,7 @@ The following procedure provides an example for scaling up the default Ingress C
     type: kubernetes.io/service-account-token
     EOF
     ```
-1.  Define a `TriggerAuthentication` object within the `openshift-ingress-operator` namespace by using the service account’s token.
+1.  Define a `TriggerAuthentication` object within the `openshift-ingress-operator` namespace by using the service account's token.
     1.  Create the `TriggerAuthentication` object and pass the value of the `secret` variable to the `TOKEN` parameter:
         ```terminal
         $ oc apply -f - <<EOF

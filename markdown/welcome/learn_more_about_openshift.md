@@ -15,7 +15,7 @@ You can use the following sections to find content to help you learn about {{ pr
 Learning and support
 :   | Learn about {{ product_title }} | Optional additional resources |
     | --- | --- |
-    | [What’s new in {{ product_title }}](https://www.openshift.com/learn/whats-new) | [OpenShift blog](https://www.openshift.com/blog?hsLang=en-us) |
+    | [What's new in {{ product_title }}](https://www.openshift.com/learn/whats-new) | [OpenShift blog](https://www.openshift.com/blog?hsLang=en-us) |
     | [{{ product_title }} Life Cycle Policy](https://access.redhat.com/support/policy/updates/openshift) | [{{ product_title }} life cycle](https://access.redhat.com/support/policy/updates/openshift#ocp4_phases) |
     | [OpenShift Interactive Learning Portal](https://learn.openshift.com/?extIdCarryOver=true&sc_cid=701f2000001Css5AAC) | [OpenShift Knowledgebase articles](https://access.redhat.com/articles/4217411) |
     | [Getting Support](/support/getting-support#getting-support) | [Gathering data about your cluster](/support/gathering-cluster-data#gathering-data) |

@@ -24,7 +24,7 @@ If required by your use case, you can disable overcommitment on any project that
 {%- if openshift_rosa or openshift_rosa_hcp or openshift_dedicated %}
 1.  Edit the namespace object file:
     1.  If you are using the web console:
-        1.  Click **Administration** → **Namespaces** and click the namespace for the project.
+        1.  Click **Administration** -> **Namespaces** and click the namespace for the project.
         1.  In the **Annotations** section, click the **Edit** button.
         1.  Click **Add more** and enter a new annotation that uses a **Key** of `quota.openshift.io/cluster-resource-override-enabled` and a **Value** of `false`.
         1.  Click **Save**.

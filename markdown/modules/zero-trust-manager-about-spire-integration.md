@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "CONCEPT" %}
 # SPIRE integration with {{ SMProductName }} {id="zero-trust-manager-about-spire-integration_{{ context }}"}
 
-{{ SMProductName }} integrates with {{ zero_trust_full }} so Envoy sidecars obtain mTLS certificates from {{ spiffe_full }} instead of Istio’s built-in CA, enabling cryptographically verified workload identities. {._abstract}
+{{ SMProductName }} integrates with {{ zero_trust_full }} so Envoy sidecars obtain mTLS certificates from {{ spiffe_full }} instead of Istio's built-in CA, enabling cryptographically verified workload identities. {._abstract}
 
 SPIRE provides cryptographic workload identities based on the {{ spiffe_full }} standard. This integration enables a zero-trust security model where workload identities are cryptographically verified rather than relying on network-based authentication.
 

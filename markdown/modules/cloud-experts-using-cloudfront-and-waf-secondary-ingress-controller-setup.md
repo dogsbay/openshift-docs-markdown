@@ -9,14 +9,14 @@ You must configure a secondary ingress controller to segment your external Web A
 
     :::important
 
-    Amazon CloudFront uses HTTPS to communicate with your cluster’s secondary ingress controller. As explained in the [Amazon CloudFront documentation](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https-cloudfront-to-custom-origin.html), you cannot use a self-signed certificate for HTTPS communication between CloudFront and your cluster. Amazon CloudFront verifies that the certificate was issued by a trusted certificate authority.
+    Amazon CloudFront uses HTTPS to communicate with your cluster's secondary ingress controller. As explained in the [Amazon CloudFront documentation](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https-cloudfront-to-custom-origin.html), you cannot use a self-signed certificate for HTTPS communication between CloudFront and your cluster. Amazon CloudFront verifies that the certificate was issued by a trusted certificate authority.
     
     :::
 
 
 **Procedure**
 
-1.  Create a new Transport Layer Security (TLS) secret from a private key and a public certificate, where `fullchain.pem` is your full wildcard certificate chain, including any intermediaries, and `privkey.pem` is your wildcard certificate’s private key.
+1.  Create a new Transport Layer Security (TLS) secret from a private key and a public certificate, where `fullchain.pem` is your full wildcard certificate chain, including any intermediaries, and `privkey.pem` is your wildcard certificate's private key.
     ```terminal title="Example"
     $ oc -n openshift-ingress create secret tls waf-tls --cert=fullchain.pem --key=privkey.pem
     ```
@@ -51,7 +51,7 @@ You must configure a secondary ingress controller to segment your external Web A
     :   Specifies the custom domain you want to use for the `IngressController`.
 
     `routeSelector`
-    :   Filters the set of routes serviced by the Ingress Controller. If you don’t provide a value, no filtering occurs. In this tutorial, you use the `waf` route selector.
+    :   Filters the set of routes serviced by the Ingress Controller. If you don't provide a value, no filtering occurs. In this tutorial, you use the `waf` route selector.
 1.  Apply the `IngressController`:
     ```terminal title="Example"
     $ oc apply -f waf-ingress-controller.yaml

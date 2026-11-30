@@ -11,7 +11,7 @@ title: OpenShift Container Platform 4.22 release notes
 
 Red&#160;Hat {{ product_title }} provides developers and IT organizations with a hybrid cloud application platform for deploying both new and existing applications on secure, scalable resources with minimal configuration and management. {{ product_title }} supports a wide selection of programming languages and frameworks, such as Java, JavaScript, Python, Ruby, and PHP.
 
-Built on {{ op_system_base_full }} and Kubernetes, {{ product_title }} provides a more secure and scalable multitenant operating system for today’s enterprise-class applications, while delivering integrated application runtimes and libraries. {{ product_title }} enables organizations to meet security, privacy, compliance, and governance requirements.
+Built on {{ op_system_base_full }} and Kubernetes, {{ product_title }} provides a more secure and scalable multitenant operating system for today's enterprise-class applications, while delivering integrated application runtimes and libraries. {{ product_title }} enables organizations to meet security, privacy, compliance, and governance requirements.
 
 {% leveloffset +1 %}{% include "./modules/rn-ocp-about-this-release.md" %}{% endleveloffset %}
 

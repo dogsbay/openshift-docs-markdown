@@ -5,7 +5,7 @@ If your request for access to resources is denied:
 
 
 Issue
-:   If a service certificate generation fails with (service’s `service.beta.openshift.io/serving-cert-generation-error` annotation contains):
+:   If a service certificate generation fails with (service's `service.beta.openshift.io/serving-cert-generation-error` annotation contains):
 
 ```terminal title="Example output"
 secret/ssl-key references serviceUID 62ad25ca-d703-11e6-9d6f-0e9c0057b608, which does not match 77b6dd80-d716-11e6-9d6f-0e9c0057b60

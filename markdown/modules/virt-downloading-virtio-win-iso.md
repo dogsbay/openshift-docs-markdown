@@ -6,14 +6,14 @@ You can download the `virtio-win` ISO file from the {{ product_title }} web cons
 
 :::note
 
-If your cluster has Windows VMs, a notification on the **Virtualization** → **VirtualMachines** page provides a link to the **Downloads** tab where you can download the ISO file.
+If your cluster has Windows VMs, a notification on the **Virtualization** -> **VirtualMachines** page provides a link to the **Downloads** tab where you can download the ISO file.
 
 :::
 
 
 **Procedure**
 
-1.  In the {{ product_title }} web console, navigate to **Virtualization** → **Settings**.
+1.  In the {{ product_title }} web console, navigate to **Virtualization** -> **Settings**.
 1.  Click the **Downloads** tab.
 1.  In the **Windows drivers** section, click **Download ISO**.
 

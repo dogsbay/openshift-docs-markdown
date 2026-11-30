@@ -34,7 +34,7 @@ in the {{ gcp_short }} documentation.
     You typically have four name servers.
 1.  Update the registrar records for the name servers that your domain uses. For example, if you registered your domain to Google Domains, see the following topic in the Google Domains Help: [How to switch to custom name servers](https://support.google.com/domains/answer/3290309?hl=en).
 1.  If you migrated your root domain to {{ gcp_full }} DNS, migrate your DNS records. See [Migrating to Cloud DNS](https://cloud.google.com/dns/docs/migrating) in the {{ gcp_short }} documentation.
-1.  If you use a subdomain, follow your company’s procedures to add its delegation records to the parent domain. This process might include a request to your company’s IT department or the division that controls the root domain and DNS services for your company.
+1.  If you use a subdomain, follow your company's procedures to add its delegation records to the parent domain. This process might include a request to your company's IT department or the division that controls the root domain and DNS services for your company.
 
 {% if context == "installing-gcp-user-infra-vpc" %}
 {%- set user_infra_vpc = "" -%}

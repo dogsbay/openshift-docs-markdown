@@ -7,7 +7,7 @@ Create three control plane machines by using the Ignition config files that you 
 
 *   You downloaded the modules in "Downloading playbook dependencies".
 *   You downloaded the playbooks in "Downloading the installation playbooks".
-*   The infrastructure ID from the installation program’s metadata file is set as an environment variable (`$INFRA_ID`).
+*   The infrastructure ID from the installation program's metadata file is set as an environment variable (`$INFRA_ID`).
 *   The `inventory.yaml`, `common.yaml`, and `control-plane.yaml` Ansible playbooks are in a common directory.
 *   You have the three Ignition files that were created in "Creating control plane Ignition config files".
 

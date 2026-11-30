@@ -102,7 +102,7 @@ generating Ignition configs.
             ```
 {% endif %}
     *   To add explicit domains instead of using a wildcard,
-    create entries for each of the cluster’s current routes:
+    create entries for each of the cluster's current routes:
         ```terminal
         $ oc get --all-namespaces -o jsonpath='{range .items[*]}{range .status.ingress[*]}{.host}{"\n"}{end}{end}' routes
         ```

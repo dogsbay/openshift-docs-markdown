@@ -28,7 +28,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec is the specification of the desired behavior of the Machine Config Operator |
 | `status` | `object` | status is the most recently observed status of the Machine Config Operator |
 
@@ -47,7 +47,7 @@ Type
 | `failedRevisionLimit` | `integer` | failedRevisionLimit is the number of failed static pod installer revisions to keep on disk and in the api -1 = unlimited, 0 or unset = 5 (default) |
 | `forceRedeploymentReason` | `string` | forceRedeploymentReason can be used to force the redeployment of the operand by providing a unique string. This provides a mechanism to kick a previously failed deployment and provide a reason why you think it will work this time instead of failing again on the same config. |
 | `logLevel` | `string` | logLevel is an intent based logging for an overall component.  It does not give fine grained control, but it is a simple way to manage coarse grained logging choices that operators have to interpret for their operands.<br>Valid values are: "Normal", "Debug", "Trace", "TraceAll". Defaults to "Normal". |
-| `managedBootImages` | `object` | managedBootImages allows configuration for the management of boot images for machine resources within the cluster. This configuration allows users to select resources that should be updated to the latest boot images during cluster upgrades, ensuring that new machines always boot with the current cluster version’s boot image. When omitted, this means no opinion and the platform is left to choose a reasonable default, which is subject to change over time. The default for each machine manager mode is All for GCP and AWS platforms, and None for all other platforms. |
+| `managedBootImages` | `object` | managedBootImages allows configuration for the management of boot images for machine resources within the cluster. This configuration allows users to select resources that should be updated to the latest boot images during cluster upgrades, ensuring that new machines always boot with the current cluster version's boot image. When omitted, this means no opinion and the platform is left to choose a reasonable default, which is subject to change over time. The default for each machine manager mode is All for GCP and AWS platforms, and None for all other platforms. |
 | `managementState` | `string` | managementState indicates whether and how the operator should manage the component |
 | `nodeDisruptionPolicy` | `object` | nodeDisruptionPolicy allows an admin to set granular node disruption actions for MachineConfig-based updates, such as drains, service reloads, etc. Specifying this will allow for less downtime when doing small configuration updates to the cluster. This configuration has no effect on cluster upgrades which will still incur node disruption where required. |
 | `observedConfig` | `` | observedConfig holds a sparse config that controller has observed from the cluster state.  It exists in spec because it is an input to the level for the operator |
@@ -55,7 +55,7 @@ Type
 | `succeededRevisionLimit` | `integer` | succeededRevisionLimit is the number of successful static pod installer revisions to keep on disk and in the api -1 = unlimited, 0 or unset = 5 (default) |
 | `unsupportedConfigOverrides` | `` | unsupportedConfigOverrides overrides the final configuration that was computed by the operator. Red Hat does not support the use of this field. Misuse of this field could lead to unexpected behavior or conflict with other configuration options. Seek guidance from the Red Hat support before using this field. Use of this property blocks cluster upgrades, it must be removed before upgrading your cluster. |
 
-### .spec.bootImageSkewEnforcement {id="_specbootimageskewenforcement"}
+### .spec.bootImageSkewEnforcement {id="_spec_bootimageskewenforcement"}
 
 Description
 :   bootImageSkewEnforcement allows an admin to configure how boot image version skew is
@@ -77,9 +77,9 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `manual` | `object` | manual describes the current boot image of the cluster. This should be set to the oldest boot image used amongst all machine resources in the cluster. This must include either the RHCOS version of the boot image or the OCP release version which shipped with that RHCOS boot image. Required when mode is set to "Manual" and forbidden otherwise. |
-| `mode` | `string` | mode determines the underlying behavior of skew enforcement mechanism. Valid values are Manual and None. Manual means that the cluster admin is expected to perform manual boot image updates and store the OCP & RHCOS version associated with the last boot image update in the manual field. In Manual mode, the MCO will prevent upgrades when the boot image skew exceeds the skew limit described by the release image. None means that the MCO will no longer monitor the boot image skew. This may affect the cluster’s ability to scale. This field is required. |
+| `mode` | `string` | mode determines the underlying behavior of skew enforcement mechanism. Valid values are Manual and None. Manual means that the cluster admin is expected to perform manual boot image updates and store the OCP & RHCOS version associated with the last boot image update in the manual field. In Manual mode, the MCO will prevent upgrades when the boot image skew exceeds the skew limit described by the release image. None means that the MCO will no longer monitor the boot image skew. This may affect the cluster's ability to scale. This field is required. |
 
-### .spec.bootImageSkewEnforcement.manual {id="_specbootimageskewenforcementmanual"}
+### .spec.bootImageSkewEnforcement.manual {id="_spec_bootimageskewenforcement_manual"}
 
 Description
 :   manual describes the current boot image of the cluster.
@@ -102,13 +102,13 @@ Required
 | `ocpVersion` | `string` | ocpVersion provides a string which represents the OCP version of the boot image. This field must match the OCP semver compatible format of x.y.z. This field must be between 5 and 10 characters long. Required when mode is set to "OCPVersion" and forbidden otherwise. |
 | `rhcosVersion` | `string` | rhcosVersion provides a string which represents the RHCOS version of the boot image This field must match rhcosVersion formatting of [major].[minor].[datestamp(YYYYMMDD)]-[buildnumber] or the legacy format of [major].[minor].[timestamp(YYYYMMDDHHmm)]-[buildnumber]. This field must be between 14 and 21 characters long. Required when mode is set to "RHCOSVersion" and forbidden otherwise. |
 
-### .spec.managedBootImages {id="_specmanagedbootimages"}
+### .spec.managedBootImages {id="_spec_managedbootimages"}
 
 Description
 :   managedBootImages allows configuration for the management of boot images for machine
     resources within the cluster. This configuration allows users to select resources that should
     be updated to the latest boot images during cluster upgrades, ensuring that new machines
-    always boot with the current cluster version’s boot image. When omitted, this means no opinion
+    always boot with the current cluster version's boot image. When omitted, this means no opinion
     and the platform is left to choose a reasonable default, which is subject to change over time.
     The default for each machine manager mode is All for GCP and AWS platforms, and None for all
     other platforms.
@@ -122,7 +122,7 @@ Type
 | `machineManagers` | `array` | machineManagers can be used to register machine management resources for boot image updates. The Machine Config Operator will watch for changes to this list. Only one entry is permitted per type of machine management resource. |
 | `machineManagers[]` | `object` | MachineManager describes a target machine resource that is registered for boot image updates. It stores identifying information such as the resource type and the API Group of the resource. It also provides granular control via the selection field. |
 
-### .spec.managedBootImages.machineManagers {id="_specmanagedbootimagesmachinemanagers"}
+### .spec.managedBootImages.machineManagers {id="_spec_managedbootimages_machinemanagers"}
 
 Description
 :   machineManagers can be used to register machine management resources for boot image updates. The Machine Config Operator
@@ -132,7 +132,7 @@ Description
 Type
 :     `array`
 
-### .spec.managedBootImages.machineManagers[] {id="_specmanagedbootimagesmachinemanagers"}
+### .spec.managedBootImages.machineManagers[] {id="_spec_managedbootimages_machinemanagers_2"}
 
 Description
 :   MachineManager describes a target machine resource that is registered for boot image updates. It stores identifying information
@@ -151,10 +151,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `apiGroup` | `string` | apiGroup is name of the APIGroup that the machine management resource belongs to. The only current valid value is machine.openshift.io. machine.openshift.io means that the machine manager will only register resources that belong to OpenShift machine API group. |
-| `resource` | `string` | resource is the machine management resource’s type. Valid values are machinesets and controlplanemachinesets. machinesets means that the machine manager will only register resources of the kind MachineSet. controlplanemachinesets means that the machine manager will only register resources of the kind ControlPlaneMachineSet. |
+| `resource` | `string` | resource is the machine management resource's type. Valid values are machinesets and controlplanemachinesets. machinesets means that the machine manager will only register resources of the kind MachineSet. controlplanemachinesets means that the machine manager will only register resources of the kind ControlPlaneMachineSet. |
 | `selection` | `object` | selection allows granular control of the machine management resources that will be registered for boot image updates. |
 
-### .spec.managedBootImages.machineManagers[].selection {id="_specmanagedbootimagesmachinemanagersselection"}
+### .spec.managedBootImages.machineManagers[].selection {id="_spec_managedbootimages_machinemanagers_selection"}
 
 Description
 :   selection allows granular control of the machine management resources that will be registered for boot image updates.
@@ -172,7 +172,7 @@ Required
 | `mode` | `string` | mode determines how machine managers will be selected for updates. Valid values are All, Partial and None. All means that every resource matched by the machine manager will be updated. Partial requires specified selector(s) and allows customisation of which resources matched by the machine manager will be updated. Partial is not permitted for the controlplanemachinesets resource type as they are a singleton within the cluster. None means that every resource matched by the machine manager will not be updated. |
 | `partial` | `object` | partial provides label selector(s) that can be used to match machine management resources. Only permitted when mode is set to "Partial". |
 
-### .spec.managedBootImages.machineManagers[].selection.partial {id="_specmanagedbootimagesmachinemanagersselectionpartial"}
+### .spec.managedBootImages.machineManagers[].selection.partial {id="_spec_managedbootimages_machinemanagers_selection_partial"}
 
 Description
 :   partial provides label selector(s) that can be used to match machine management resources.
@@ -190,7 +190,7 @@ Required
 | --- | --- | --- |
 | `machineResourceSelector` | `object` | machineResourceSelector is a label selector that can be used to select machine resources like MachineSets. |
 
-### .spec.managedBootImages.machineManagers[].selection.partial.machineResourceSelector {id="_specmanagedbootimagesmachinemanagersselectionpartialmachineresourceselector"}
+### .spec.managedBootImages.machineManagers[].selection.partial.machineResourceSelector {id="_spec_managedbootimages_machinemanagers_selection_partial_machineresourceselector"}
 
 Description
 :   machineResourceSelector is a label selector that can be used to select machine resources like MachineSets.
@@ -205,7 +205,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.managedBootImages.machineManagers[].selection.partial.machineResourceSelector.matchExpressions {id="_specmanagedbootimagesmachinemanagersselectionpartialmachineresourceselectormatchexpressions"}
+### .spec.managedBootImages.machineManagers[].selection.partial.machineResourceSelector.matchExpressions {id="_spec_managedbootimages_machinemanagers_selection_partial_machineresourceselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -214,7 +214,7 @@ Description
 Type
 :     `array`
 
-### .spec.managedBootImages.machineManagers[].selection.partial.machineResourceSelector.matchExpressions[] {id="_specmanagedbootimagesmachinemanagersselectionpartialmachineresourceselectormatchexpressions"}
+### .spec.managedBootImages.machineManagers[].selection.partial.machineResourceSelector.matchExpressions[] {id="_spec_managedbootimages_machinemanagers_selection_partial_machineresourceselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -232,10 +232,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.nodeDisruptionPolicy {id="_specnodedisruptionpolicy"}
+### .spec.nodeDisruptionPolicy {id="_spec_nodedisruptionpolicy"}
 
 Description
 :   nodeDisruptionPolicy allows an admin to set granular node disruption actions for
@@ -255,7 +255,7 @@ Type
 | `units` | `array` | units is a list MachineConfig unit definitions and actions to take on changes to those services This list supports a maximum of 50 entries. |
 | `units[]` | `object` | NodeDisruptionPolicySpecUnit is a systemd unit name and corresponding actions to take and is used in the NodeDisruptionPolicyConfig object |
 
-### .spec.nodeDisruptionPolicy.files {id="_specnodedisruptionpolicyfiles"}
+### .spec.nodeDisruptionPolicy.files {id="_spec_nodedisruptionpolicy_files"}
 
 Description
 :   files is a list of MachineConfig file definitions and actions to take to changes on those paths
@@ -265,7 +265,7 @@ Description
 Type
 :     `array`
 
-### .spec.nodeDisruptionPolicy.files[] {id="_specnodedisruptionpolicyfiles"}
+### .spec.nodeDisruptionPolicy.files[] {id="_spec_nodedisruptionpolicy_files_2"}
 
 Description
 :   NodeDisruptionPolicySpecFile is a file entry and corresponding actions to take and is used in the NodeDisruptionPolicyConfig object
@@ -285,7 +285,7 @@ Required
 | `actions[]` | `object` |  |
 | `path` | `string` | path is the location of a file being managed through a MachineConfig. The Actions in the policy will apply to changes to the file at this path. |
 
-### .spec.nodeDisruptionPolicy.files[].actions {id="_specnodedisruptionpolicyfilesactions"}
+### .spec.nodeDisruptionPolicy.files[].actions {id="_spec_nodedisruptionpolicy_files_actions"}
 
 Description
 :   actions represents the series of commands to be executed on changes to the file at
@@ -300,7 +300,7 @@ Description
 Type
 :     `array`
 
-### .spec.nodeDisruptionPolicy.files[].actions[] {id="_specnodedisruptionpolicyfilesactions"}
+### .spec.nodeDisruptionPolicy.files[].actions[] {id="_spec_nodedisruptionpolicy_files_actions_2"}
 
 Description
 
@@ -318,7 +318,7 @@ Required
 | `restart` | `object` | restart specifies the service to restart, only valid if type is restart |
 | `type` | `string` | type represents the commands that will be carried out if this NodeDisruptionPolicySpecActionType is executed Valid values are Reboot, Drain, Reload, Restart, DaemonReload and None. reload/restart requires a corresponding service target specified in the reload/restart field. Other values require no further configuration |
 
-### .spec.nodeDisruptionPolicy.files[].actions[].reload {id="_specnodedisruptionpolicyfilesactionsreload"}
+### .spec.nodeDisruptionPolicy.files[].actions[].reload {id="_spec_nodedisruptionpolicy_files_actions_reload"}
 
 Description
 :   reload specifies the service to reload, only valid if type is reload
@@ -335,7 +335,7 @@ Required
 | --- | --- | --- |
 | `serviceName` | `string` | serviceName is the full name (e.g. crio.service) of the service to be reloaded Service names should be of the format ${{ NAME }}${{ SERVICETYPE }} and can up to 255 characters long. ${{ NAME }} must be atleast 1 character long and can only consist of alphabets, digits, ":", "-", "_", ".", and "\". ${{ SERVICETYPE }} must be one of ".service", ".socket", ".device", ".mount", ".automount", ".swap", ".target", ".path", ".timer", ".snapshot", ".slice" or ".scope". |
 
-### .spec.nodeDisruptionPolicy.files[].actions[].restart {id="_specnodedisruptionpolicyfilesactionsrestart"}
+### .spec.nodeDisruptionPolicy.files[].actions[].restart {id="_spec_nodedisruptionpolicy_files_actions_restart"}
 
 Description
 :   restart specifies the service to restart, only valid if type is restart
@@ -352,7 +352,7 @@ Required
 | --- | --- | --- |
 | `serviceName` | `string` | serviceName is the full name (e.g. crio.service) of the service to be restarted Service names should be of the format ${{ NAME }}${{ SERVICETYPE }} and can up to 255 characters long. ${{ NAME }} must be atleast 1 character long and can only consist of alphabets, digits, ":", "-", "_", ".", and "\". ${{ SERVICETYPE }} must be one of ".service", ".socket", ".device", ".mount", ".automount", ".swap", ".target", ".path", ".timer", ".snapshot", ".slice" or ".scope". |
 
-### .spec.nodeDisruptionPolicy.sshkey {id="_specnodedisruptionpolicysshkey"}
+### .spec.nodeDisruptionPolicy.sshkey {id="_spec_nodedisruptionpolicy_sshkey"}
 
 Description
 :   sshkey maps to the ignition.sshkeys field in the MachineConfig object, definition an action for this
@@ -371,7 +371,7 @@ Required
 | `actions` | `array` | actions represents the series of commands to be executed on changes to the file at the corresponding file path. Actions will be applied in the order that they are set in this list. If there are other incoming changes to other MachineConfig entries in the same update that require a reboot, the reboot will supercede these actions. Valid actions are Reboot, Drain, Reload, DaemonReload and None. The Reboot action and the None action cannot be used in conjunction with any of the other actions. This list supports a maximum of 10 entries. |
 | `actions[]` | `object` |  |
 
-### .spec.nodeDisruptionPolicy.sshkey.actions {id="_specnodedisruptionpolicysshkeyactions"}
+### .spec.nodeDisruptionPolicy.sshkey.actions {id="_spec_nodedisruptionpolicy_sshkey_actions"}
 
 Description
 :   actions represents the series of commands to be executed on changes to the file at
@@ -386,7 +386,7 @@ Description
 Type
 :     `array`
 
-### .spec.nodeDisruptionPolicy.sshkey.actions[] {id="_specnodedisruptionpolicysshkeyactions"}
+### .spec.nodeDisruptionPolicy.sshkey.actions[] {id="_spec_nodedisruptionpolicy_sshkey_actions_2"}
 
 Description
 
@@ -404,7 +404,7 @@ Required
 | `restart` | `object` | restart specifies the service to restart, only valid if type is restart |
 | `type` | `string` | type represents the commands that will be carried out if this NodeDisruptionPolicySpecActionType is executed Valid values are Reboot, Drain, Reload, Restart, DaemonReload and None. reload/restart requires a corresponding service target specified in the reload/restart field. Other values require no further configuration |
 
-### .spec.nodeDisruptionPolicy.sshkey.actions[].reload {id="_specnodedisruptionpolicysshkeyactionsreload"}
+### .spec.nodeDisruptionPolicy.sshkey.actions[].reload {id="_spec_nodedisruptionpolicy_sshkey_actions_reload"}
 
 Description
 :   reload specifies the service to reload, only valid if type is reload
@@ -421,7 +421,7 @@ Required
 | --- | --- | --- |
 | `serviceName` | `string` | serviceName is the full name (e.g. crio.service) of the service to be reloaded Service names should be of the format ${{ NAME }}${{ SERVICETYPE }} and can up to 255 characters long. ${{ NAME }} must be atleast 1 character long and can only consist of alphabets, digits, ":", "-", "_", ".", and "\". ${{ SERVICETYPE }} must be one of ".service", ".socket", ".device", ".mount", ".automount", ".swap", ".target", ".path", ".timer", ".snapshot", ".slice" or ".scope". |
 
-### .spec.nodeDisruptionPolicy.sshkey.actions[].restart {id="_specnodedisruptionpolicysshkeyactionsrestart"}
+### .spec.nodeDisruptionPolicy.sshkey.actions[].restart {id="_spec_nodedisruptionpolicy_sshkey_actions_restart"}
 
 Description
 :   restart specifies the service to restart, only valid if type is restart
@@ -438,7 +438,7 @@ Required
 | --- | --- | --- |
 | `serviceName` | `string` | serviceName is the full name (e.g. crio.service) of the service to be restarted Service names should be of the format ${{ NAME }}${{ SERVICETYPE }} and can up to 255 characters long. ${{ NAME }} must be atleast 1 character long and can only consist of alphabets, digits, ":", "-", "_", ".", and "\". ${{ SERVICETYPE }} must be one of ".service", ".socket", ".device", ".mount", ".automount", ".swap", ".target", ".path", ".timer", ".snapshot", ".slice" or ".scope". |
 
-### .spec.nodeDisruptionPolicy.units {id="_specnodedisruptionpolicyunits"}
+### .spec.nodeDisruptionPolicy.units {id="_spec_nodedisruptionpolicy_units"}
 
 Description
 :   units is a list MachineConfig unit definitions and actions to take on changes to those services
@@ -448,7 +448,7 @@ Description
 Type
 :     `array`
 
-### .spec.nodeDisruptionPolicy.units[] {id="_specnodedisruptionpolicyunits"}
+### .spec.nodeDisruptionPolicy.units[] {id="_spec_nodedisruptionpolicy_units_2"}
 
 Description
 :   NodeDisruptionPolicySpecUnit is a systemd unit name and corresponding actions to take and is used in the NodeDisruptionPolicyConfig object
@@ -468,7 +468,7 @@ Required
 | `actions[]` | `object` |  |
 | `name` | `string` | name represents the service name of a systemd service managed through a MachineConfig Actions specified will be applied for changes to the named service. Service names should be of the format ${{ NAME }}${{ SERVICETYPE }} and can up to 255 characters long. ${{ NAME }} must be atleast 1 character long and can only consist of alphabets, digits, ":", "-", "_", ".", and "\". ${{ SERVICETYPE }} must be one of ".service", ".socket", ".device", ".mount", ".automount", ".swap", ".target", ".path", ".timer", ".snapshot", ".slice" or ".scope". |
 
-### .spec.nodeDisruptionPolicy.units[].actions {id="_specnodedisruptionpolicyunitsactions"}
+### .spec.nodeDisruptionPolicy.units[].actions {id="_spec_nodedisruptionpolicy_units_actions"}
 
 Description
 :   actions represents the series of commands to be executed on changes to the file at
@@ -483,7 +483,7 @@ Description
 Type
 :     `array`
 
-### .spec.nodeDisruptionPolicy.units[].actions[] {id="_specnodedisruptionpolicyunitsactions"}
+### .spec.nodeDisruptionPolicy.units[].actions[] {id="_spec_nodedisruptionpolicy_units_actions_2"}
 
 Description
 
@@ -501,7 +501,7 @@ Required
 | `restart` | `object` | restart specifies the service to restart, only valid if type is restart |
 | `type` | `string` | type represents the commands that will be carried out if this NodeDisruptionPolicySpecActionType is executed Valid values are Reboot, Drain, Reload, Restart, DaemonReload and None. reload/restart requires a corresponding service target specified in the reload/restart field. Other values require no further configuration |
 
-### .spec.nodeDisruptionPolicy.units[].actions[].reload {id="_specnodedisruptionpolicyunitsactionsreload"}
+### .spec.nodeDisruptionPolicy.units[].actions[].reload {id="_spec_nodedisruptionpolicy_units_actions_reload"}
 
 Description
 :   reload specifies the service to reload, only valid if type is reload
@@ -518,7 +518,7 @@ Required
 | --- | --- | --- |
 | `serviceName` | `string` | serviceName is the full name (e.g. crio.service) of the service to be reloaded Service names should be of the format ${{ NAME }}${{ SERVICETYPE }} and can up to 255 characters long. ${{ NAME }} must be atleast 1 character long and can only consist of alphabets, digits, ":", "-", "_", ".", and "\". ${{ SERVICETYPE }} must be one of ".service", ".socket", ".device", ".mount", ".automount", ".swap", ".target", ".path", ".timer", ".snapshot", ".slice" or ".scope". |
 
-### .spec.nodeDisruptionPolicy.units[].actions[].restart {id="_specnodedisruptionpolicyunitsactionsrestart"}
+### .spec.nodeDisruptionPolicy.units[].actions[].restart {id="_spec_nodedisruptionpolicy_units_actions_restart"}
 
 Description
 :   restart specifies the service to restart, only valid if type is restart
@@ -551,9 +551,9 @@ Type
 | `conditions[]` | `object` | Condition contains details for one aspect of the current state of this API Resource. |
 | `managedBootImagesStatus` | `object` | managedBootImagesStatus reflects what the latest cluster-validated boot image configuration is and will be used by Machine Config Controller while performing boot image updates. |
 | `nodeDisruptionPolicyStatus` | `object` | nodeDisruptionPolicyStatus status reflects what the latest cluster-validated policies are, and will be used by the Machine Config Daemon during future node updates. |
-| `observedGeneration` | `integer` | observedGeneration is the last generation change you’ve dealt with |
+| `observedGeneration` | `integer` | observedGeneration is the last generation change you've dealt with |
 
-### .status.bootImageSkewEnforcementStatus {id="_statusbootimageskewenforcementstatus"}
+### .status.bootImageSkewEnforcementStatus {id="_status_bootimageskewenforcementstatus"}
 
 Description
 :   bootImageSkewEnforcementStatus reflects what the latest cluster-validated boot image skew enforcement
@@ -573,16 +573,16 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `automatic` | `object` | automatic describes the current boot image of the cluster. This will be populated by the MCO when performing boot image updates. This value will be compared against the cluster’s skew limit to determine skew compliance. Required when mode is set to "Automatic" and forbidden otherwise. |
-| `manual` | `object` | manual describes the current boot image of the cluster. This will be populated by the MCO using the values provided in the spec.bootImageSkewEnforcement.manual field. This value will be compared against the cluster’s skew limit to determine skew compliance. Required when mode is set to "Manual" and forbidden otherwise. |
-| `mode` | `string` | mode determines the underlying behavior of skew enforcement mechanism. Valid values are Automatic, Manual and None. Automatic means that the MCO will perform boot image updates and store the OCP & RHCOS version associated with the last boot image update in the automatic field. Manual means that the cluster admin is expected to perform manual boot image updates and store the OCP & RHCOS version associated with the last boot image update in the manual field. In Automatic and Manual mode, the MCO will prevent upgrades when the boot image skew exceeds the skew limit described by the release image. None means that the MCO will no longer monitor the boot image skew. This may affect the cluster’s ability to scale. This field is required. |
+| `automatic` | `object` | automatic describes the current boot image of the cluster. This will be populated by the MCO when performing boot image updates. This value will be compared against the cluster's skew limit to determine skew compliance. Required when mode is set to "Automatic" and forbidden otherwise. |
+| `manual` | `object` | manual describes the current boot image of the cluster. This will be populated by the MCO using the values provided in the spec.bootImageSkewEnforcement.manual field. This value will be compared against the cluster's skew limit to determine skew compliance. Required when mode is set to "Manual" and forbidden otherwise. |
+| `mode` | `string` | mode determines the underlying behavior of skew enforcement mechanism. Valid values are Automatic, Manual and None. Automatic means that the MCO will perform boot image updates and store the OCP & RHCOS version associated with the last boot image update in the automatic field. Manual means that the cluster admin is expected to perform manual boot image updates and store the OCP & RHCOS version associated with the last boot image update in the manual field. In Automatic and Manual mode, the MCO will prevent upgrades when the boot image skew exceeds the skew limit described by the release image. None means that the MCO will no longer monitor the boot image skew. This may affect the cluster's ability to scale. This field is required. |
 
-### .status.bootImageSkewEnforcementStatus.automatic {id="_statusbootimageskewenforcementstatusautomatic"}
+### .status.bootImageSkewEnforcementStatus.automatic {id="_status_bootimageskewenforcementstatus_automatic"}
 
 Description
 :   automatic describes the current boot image of the cluster.
     This will be populated by the MCO when performing boot image updates. This value will be compared against
-    the cluster’s skew limit to determine skew compliance.
+    the cluster's skew limit to determine skew compliance.
     Required when mode is set to "Automatic" and forbidden otherwise.
 
 
@@ -594,12 +594,12 @@ Type
 | `ocpVersion` | `string` | ocpVersion provides a string which represents the OCP version of the boot image. This field must match the OCP semver compatible format of x.y.z. This field must be between 5 and 10 characters long. |
 | `rhcosVersion` | `string` | rhcosVersion provides a string which represents the RHCOS version of the boot image This field must match rhcosVersion formatting of [major].[minor].[datestamp(YYYYMMDD)]-[buildnumber] or the legacy format of [major].[minor].[timestamp(YYYYMMDDHHmm)]-[buildnumber]. This field must be between 14 and 21 characters long. |
 
-### .status.bootImageSkewEnforcementStatus.manual {id="_statusbootimageskewenforcementstatusmanual"}
+### .status.bootImageSkewEnforcementStatus.manual {id="_status_bootimageskewenforcementstatus_manual"}
 
 Description
 :   manual describes the current boot image of the cluster.
     This will be populated by the MCO using the values provided in the spec.bootImageSkewEnforcement.manual field.
-    This value will be compared against the cluster’s skew limit to determine skew compliance.
+    This value will be compared against the cluster's skew limit to determine skew compliance.
     Required when mode is set to "Manual" and forbidden otherwise.
 
 
@@ -616,7 +616,7 @@ Required
 | `ocpVersion` | `string` | ocpVersion provides a string which represents the OCP version of the boot image. This field must match the OCP semver compatible format of x.y.z. This field must be between 5 and 10 characters long. Required when mode is set to "OCPVersion" and forbidden otherwise. |
 | `rhcosVersion` | `string` | rhcosVersion provides a string which represents the RHCOS version of the boot image This field must match rhcosVersion formatting of [major].[minor].[datestamp(YYYYMMDD)]-[buildnumber] or the legacy format of [major].[minor].[timestamp(YYYYMMDDHHmm)]-[buildnumber]. This field must be between 14 and 21 characters long. Required when mode is set to "RHCOSVersion" and forbidden otherwise. |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   conditions is a list of conditions and their status
@@ -625,7 +625,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   Condition contains details for one aspect of the current state of this API Resource.
@@ -647,11 +647,11 @@ Required
 | `lastTransitionTime` | `string` | lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable. |
 | `message` | `string` | message is a human readable message indicating details about the transition. This may be an empty string. |
 | `observedGeneration` | `integer` | observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. |
-| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition’s last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
+| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.managedBootImagesStatus {id="_statusmanagedbootimagesstatus"}
+### .status.managedBootImagesStatus {id="_status_managedbootimagesstatus"}
 
 Description
 :   managedBootImagesStatus reflects what the latest cluster-validated boot image configuration is
@@ -666,7 +666,7 @@ Type
 | `machineManagers` | `array` | machineManagers can be used to register machine management resources for boot image updates. The Machine Config Operator will watch for changes to this list. Only one entry is permitted per type of machine management resource. |
 | `machineManagers[]` | `object` | MachineManager describes a target machine resource that is registered for boot image updates. It stores identifying information such as the resource type and the API Group of the resource. It also provides granular control via the selection field. |
 
-### .status.managedBootImagesStatus.machineManagers {id="_statusmanagedbootimagesstatusmachinemanagers"}
+### .status.managedBootImagesStatus.machineManagers {id="_status_managedbootimagesstatus_machinemanagers"}
 
 Description
 :   machineManagers can be used to register machine management resources for boot image updates. The Machine Config Operator
@@ -676,7 +676,7 @@ Description
 Type
 :     `array`
 
-### .status.managedBootImagesStatus.machineManagers[] {id="_statusmanagedbootimagesstatusmachinemanagers"}
+### .status.managedBootImagesStatus.machineManagers[] {id="_status_managedbootimagesstatus_machinemanagers_2"}
 
 Description
 :   MachineManager describes a target machine resource that is registered for boot image updates. It stores identifying information
@@ -695,10 +695,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `apiGroup` | `string` | apiGroup is name of the APIGroup that the machine management resource belongs to. The only current valid value is machine.openshift.io. machine.openshift.io means that the machine manager will only register resources that belong to OpenShift machine API group. |
-| `resource` | `string` | resource is the machine management resource’s type. Valid values are machinesets and controlplanemachinesets. machinesets means that the machine manager will only register resources of the kind MachineSet. controlplanemachinesets means that the machine manager will only register resources of the kind ControlPlaneMachineSet. |
+| `resource` | `string` | resource is the machine management resource's type. Valid values are machinesets and controlplanemachinesets. machinesets means that the machine manager will only register resources of the kind MachineSet. controlplanemachinesets means that the machine manager will only register resources of the kind ControlPlaneMachineSet. |
 | `selection` | `object` | selection allows granular control of the machine management resources that will be registered for boot image updates. |
 
-### .status.managedBootImagesStatus.machineManagers[].selection {id="_statusmanagedbootimagesstatusmachinemanagersselection"}
+### .status.managedBootImagesStatus.machineManagers[].selection {id="_status_managedbootimagesstatus_machinemanagers_selection"}
 
 Description
 :   selection allows granular control of the machine management resources that will be registered for boot image updates.
@@ -716,7 +716,7 @@ Required
 | `mode` | `string` | mode determines how machine managers will be selected for updates. Valid values are All, Partial and None. All means that every resource matched by the machine manager will be updated. Partial requires specified selector(s) and allows customisation of which resources matched by the machine manager will be updated. Partial is not permitted for the controlplanemachinesets resource type as they are a singleton within the cluster. None means that every resource matched by the machine manager will not be updated. |
 | `partial` | `object` | partial provides label selector(s) that can be used to match machine management resources. Only permitted when mode is set to "Partial". |
 
-### .status.managedBootImagesStatus.machineManagers[].selection.partial {id="_statusmanagedbootimagesstatusmachinemanagersselectionpartial"}
+### .status.managedBootImagesStatus.machineManagers[].selection.partial {id="_status_managedbootimagesstatus_machinemanagers_selection_partial"}
 
 Description
 :   partial provides label selector(s) that can be used to match machine management resources.
@@ -734,7 +734,7 @@ Required
 | --- | --- | --- |
 | `machineResourceSelector` | `object` | machineResourceSelector is a label selector that can be used to select machine resources like MachineSets. |
 
-### .status.managedBootImagesStatus.machineManagers[].selection.partial.machineResourceSelector {id="_statusmanagedbootimagesstatusmachinemanagersselectionpartialmachineresourceselector"}
+### .status.managedBootImagesStatus.machineManagers[].selection.partial.machineResourceSelector {id="_status_managedbootimagesstatus_machinemanagers_selection_partial_machineresourceselector"}
 
 Description
 :   machineResourceSelector is a label selector that can be used to select machine resources like MachineSets.
@@ -749,7 +749,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .status.managedBootImagesStatus.machineManagers[].selection.partial.machineResourceSelector.matchExpressions {id="_statusmanagedbootimagesstatusmachinemanagersselectionpartialmachineresourceselectormatchexpressions"}
+### .status.managedBootImagesStatus.machineManagers[].selection.partial.machineResourceSelector.matchExpressions {id="_status_managedbootimagesstatus_machinemanagers_selection_partial_machineresourceselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -758,7 +758,7 @@ Description
 Type
 :     `array`
 
-### .status.managedBootImagesStatus.machineManagers[].selection.partial.machineResourceSelector.matchExpressions[] {id="_statusmanagedbootimagesstatusmachinemanagersselectionpartialmachineresourceselectormatchexpressions"}
+### .status.managedBootImagesStatus.machineManagers[].selection.partial.machineResourceSelector.matchExpressions[] {id="_status_managedbootimagesstatus_machinemanagers_selection_partial_machineresourceselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -776,10 +776,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .status.nodeDisruptionPolicyStatus {id="_statusnodedisruptionpolicystatus"}
+### .status.nodeDisruptionPolicyStatus {id="_status_nodedisruptionpolicystatus"}
 
 Description
 :   nodeDisruptionPolicyStatus status reflects what the latest cluster-validated policies are,
@@ -793,7 +793,7 @@ Type
 | --- | --- | --- |
 | `clusterPolicies` | `object` | clusterPolicies is a merge of cluster default and user provided node disruption policies. |
 
-### .status.nodeDisruptionPolicyStatus.clusterPolicies {id="_statusnodedisruptionpolicystatusclusterpolicies"}
+### .status.nodeDisruptionPolicyStatus.clusterPolicies {id="_status_nodedisruptionpolicystatus_clusterpolicies"}
 
 Description
 :   clusterPolicies is a merge of cluster default and user provided node disruption policies.
@@ -810,7 +810,7 @@ Type
 | `units` | `array` | units is a list MachineConfig unit definitions and actions to take on changes to those services |
 | `units[]` | `object` | NodeDisruptionPolicyStatusUnit is a systemd unit name and corresponding actions to take and is used in the NodeDisruptionPolicyClusterStatus object |
 
-### .status.nodeDisruptionPolicyStatus.clusterPolicies.files {id="_statusnodedisruptionpolicystatusclusterpoliciesfiles"}
+### .status.nodeDisruptionPolicyStatus.clusterPolicies.files {id="_status_nodedisruptionpolicystatus_clusterpolicies_files"}
 
 Description
 :   files is a list of MachineConfig file definitions and actions to take to changes on those paths
@@ -819,7 +819,7 @@ Description
 Type
 :     `array`
 
-### .status.nodeDisruptionPolicyStatus.clusterPolicies.files[] {id="_statusnodedisruptionpolicystatusclusterpoliciesfiles"}
+### .status.nodeDisruptionPolicyStatus.clusterPolicies.files[] {id="_status_nodedisruptionpolicystatus_clusterpolicies_files_2"}
 
 Description
 :   NodeDisruptionPolicyStatusFile is a file entry and corresponding actions to take and is used in the NodeDisruptionPolicyClusterStatus object
@@ -839,7 +839,7 @@ Required
 | `actions[]` | `object` |  |
 | `path` | `string` | path is the location of a file being managed through a MachineConfig. The Actions in the policy will apply to changes to the file at this path. |
 
-### .status.nodeDisruptionPolicyStatus.clusterPolicies.files[].actions {id="_statusnodedisruptionpolicystatusclusterpoliciesfilesactions"}
+### .status.nodeDisruptionPolicyStatus.clusterPolicies.files[].actions {id="_status_nodedisruptionpolicystatus_clusterpolicies_files_actions"}
 
 Description
 :   actions represents the series of commands to be executed on changes to the file at
@@ -854,7 +854,7 @@ Description
 Type
 :     `array`
 
-### .status.nodeDisruptionPolicyStatus.clusterPolicies.files[].actions[] {id="_statusnodedisruptionpolicystatusclusterpoliciesfilesactions"}
+### .status.nodeDisruptionPolicyStatus.clusterPolicies.files[].actions[] {id="_status_nodedisruptionpolicystatus_clusterpolicies_files_actions_2"}
 
 Description
 
@@ -872,7 +872,7 @@ Required
 | `restart` | `object` | restart specifies the service to restart, only valid if type is restart |
 | `type` | `string` | type represents the commands that will be carried out if this NodeDisruptionPolicyStatusActionType is executed Valid values are Reboot, Drain, Reload, Restart, DaemonReload, None and Special. reload/restart requires a corresponding service target specified in the reload/restart field. Other values require no further configuration |
 
-### .status.nodeDisruptionPolicyStatus.clusterPolicies.files[].actions[].reload {id="_statusnodedisruptionpolicystatusclusterpoliciesfilesactionsreload"}
+### .status.nodeDisruptionPolicyStatus.clusterPolicies.files[].actions[].reload {id="_status_nodedisruptionpolicystatus_clusterpolicies_files_actions_reload"}
 
 Description
 :   reload specifies the service to reload, only valid if type is reload
@@ -889,7 +889,7 @@ Required
 | --- | --- | --- |
 | `serviceName` | `string` | serviceName is the full name (e.g. crio.service) of the service to be reloaded Service names should be of the format ${{ NAME }}${{ SERVICETYPE }} and can up to 255 characters long. ${{ NAME }} must be atleast 1 character long and can only consist of alphabets, digits, ":", "-", "_", ".", and "\". ${{ SERVICETYPE }} must be one of ".service", ".socket", ".device", ".mount", ".automount", ".swap", ".target", ".path", ".timer", ".snapshot", ".slice" or ".scope". |
 
-### .status.nodeDisruptionPolicyStatus.clusterPolicies.files[].actions[].restart {id="_statusnodedisruptionpolicystatusclusterpoliciesfilesactionsrestart"}
+### .status.nodeDisruptionPolicyStatus.clusterPolicies.files[].actions[].restart {id="_status_nodedisruptionpolicystatus_clusterpolicies_files_actions_restart"}
 
 Description
 :   restart specifies the service to restart, only valid if type is restart
@@ -906,7 +906,7 @@ Required
 | --- | --- | --- |
 | `serviceName` | `string` | serviceName is the full name (e.g. crio.service) of the service to be restarted Service names should be of the format ${{ NAME }}${{ SERVICETYPE }} and can up to 255 characters long. ${{ NAME }} must be atleast 1 character long and can only consist of alphabets, digits, ":", "-", "_", ".", and "\". ${{ SERVICETYPE }} must be one of ".service", ".socket", ".device", ".mount", ".automount", ".swap", ".target", ".path", ".timer", ".snapshot", ".slice" or ".scope". |
 
-### .status.nodeDisruptionPolicyStatus.clusterPolicies.sshkey {id="_statusnodedisruptionpolicystatusclusterpoliciessshkey"}
+### .status.nodeDisruptionPolicyStatus.clusterPolicies.sshkey {id="_status_nodedisruptionpolicystatus_clusterpolicies_sshkey"}
 
 Description
 :   sshkey is the overall sshkey MachineConfig definition
@@ -924,7 +924,7 @@ Required
 | `actions` | `array` | actions represents the series of commands to be executed on changes to the file at the corresponding file path. Actions will be applied in the order that they are set in this list. If there are other incoming changes to other MachineConfig entries in the same update that require a reboot, the reboot will supercede these actions. Valid actions are Reboot, Drain, Reload, DaemonReload and None. The Reboot action and the None action cannot be used in conjunction with any of the other actions. This list supports a maximum of 10 entries. |
 | `actions[]` | `object` |  |
 
-### .status.nodeDisruptionPolicyStatus.clusterPolicies.sshkey.actions {id="_statusnodedisruptionpolicystatusclusterpoliciessshkeyactions"}
+### .status.nodeDisruptionPolicyStatus.clusterPolicies.sshkey.actions {id="_status_nodedisruptionpolicystatus_clusterpolicies_sshkey_actions"}
 
 Description
 :   actions represents the series of commands to be executed on changes to the file at
@@ -939,7 +939,7 @@ Description
 Type
 :     `array`
 
-### .status.nodeDisruptionPolicyStatus.clusterPolicies.sshkey.actions[] {id="_statusnodedisruptionpolicystatusclusterpoliciessshkeyactions"}
+### .status.nodeDisruptionPolicyStatus.clusterPolicies.sshkey.actions[] {id="_status_nodedisruptionpolicystatus_clusterpolicies_sshkey_actions_2"}
 
 Description
 
@@ -957,7 +957,7 @@ Required
 | `restart` | `object` | restart specifies the service to restart, only valid if type is restart |
 | `type` | `string` | type represents the commands that will be carried out if this NodeDisruptionPolicyStatusActionType is executed Valid values are Reboot, Drain, Reload, Restart, DaemonReload, None and Special. reload/restart requires a corresponding service target specified in the reload/restart field. Other values require no further configuration |
 
-### .status.nodeDisruptionPolicyStatus.clusterPolicies.sshkey.actions[].reload {id="_statusnodedisruptionpolicystatusclusterpoliciessshkeyactionsreload"}
+### .status.nodeDisruptionPolicyStatus.clusterPolicies.sshkey.actions[].reload {id="_status_nodedisruptionpolicystatus_clusterpolicies_sshkey_actions_reload"}
 
 Description
 :   reload specifies the service to reload, only valid if type is reload
@@ -974,7 +974,7 @@ Required
 | --- | --- | --- |
 | `serviceName` | `string` | serviceName is the full name (e.g. crio.service) of the service to be reloaded Service names should be of the format ${{ NAME }}${{ SERVICETYPE }} and can up to 255 characters long. ${{ NAME }} must be atleast 1 character long and can only consist of alphabets, digits, ":", "-", "_", ".", and "\". ${{ SERVICETYPE }} must be one of ".service", ".socket", ".device", ".mount", ".automount", ".swap", ".target", ".path", ".timer", ".snapshot", ".slice" or ".scope". |
 
-### .status.nodeDisruptionPolicyStatus.clusterPolicies.sshkey.actions[].restart {id="_statusnodedisruptionpolicystatusclusterpoliciessshkeyactionsrestart"}
+### .status.nodeDisruptionPolicyStatus.clusterPolicies.sshkey.actions[].restart {id="_status_nodedisruptionpolicystatus_clusterpolicies_sshkey_actions_restart"}
 
 Description
 :   restart specifies the service to restart, only valid if type is restart
@@ -991,7 +991,7 @@ Required
 | --- | --- | --- |
 | `serviceName` | `string` | serviceName is the full name (e.g. crio.service) of the service to be restarted Service names should be of the format ${{ NAME }}${{ SERVICETYPE }} and can up to 255 characters long. ${{ NAME }} must be atleast 1 character long and can only consist of alphabets, digits, ":", "-", "_", ".", and "\". ${{ SERVICETYPE }} must be one of ".service", ".socket", ".device", ".mount", ".automount", ".swap", ".target", ".path", ".timer", ".snapshot", ".slice" or ".scope". |
 
-### .status.nodeDisruptionPolicyStatus.clusterPolicies.units {id="_statusnodedisruptionpolicystatusclusterpoliciesunits"}
+### .status.nodeDisruptionPolicyStatus.clusterPolicies.units {id="_status_nodedisruptionpolicystatus_clusterpolicies_units"}
 
 Description
 :   units is a list MachineConfig unit definitions and actions to take on changes to those services
@@ -1000,7 +1000,7 @@ Description
 Type
 :     `array`
 
-### .status.nodeDisruptionPolicyStatus.clusterPolicies.units[] {id="_statusnodedisruptionpolicystatusclusterpoliciesunits"}
+### .status.nodeDisruptionPolicyStatus.clusterPolicies.units[] {id="_status_nodedisruptionpolicystatus_clusterpolicies_units_2"}
 
 Description
 :   NodeDisruptionPolicyStatusUnit is a systemd unit name and corresponding actions to take and is used in the NodeDisruptionPolicyClusterStatus object
@@ -1020,7 +1020,7 @@ Required
 | `actions[]` | `object` |  |
 | `name` | `string` | name represents the service name of a systemd service managed through a MachineConfig Actions specified will be applied for changes to the named service. Service names should be of the format ${{ NAME }}${{ SERVICETYPE }} and can up to 255 characters long. ${{ NAME }} must be atleast 1 character long and can only consist of alphabets, digits, ":", "-", "_", ".", and "\". ${{ SERVICETYPE }} must be one of ".service", ".socket", ".device", ".mount", ".automount", ".swap", ".target", ".path", ".timer", ".snapshot", ".slice" or ".scope". |
 
-### .status.nodeDisruptionPolicyStatus.clusterPolicies.units[].actions {id="_statusnodedisruptionpolicystatusclusterpoliciesunitsactions"}
+### .status.nodeDisruptionPolicyStatus.clusterPolicies.units[].actions {id="_status_nodedisruptionpolicystatus_clusterpolicies_units_actions"}
 
 Description
 :   actions represents the series of commands to be executed on changes to the file at
@@ -1035,7 +1035,7 @@ Description
 Type
 :     `array`
 
-### .status.nodeDisruptionPolicyStatus.clusterPolicies.units[].actions[] {id="_statusnodedisruptionpolicystatusclusterpoliciesunitsactions"}
+### .status.nodeDisruptionPolicyStatus.clusterPolicies.units[].actions[] {id="_status_nodedisruptionpolicystatus_clusterpolicies_units_actions_2"}
 
 Description
 
@@ -1053,7 +1053,7 @@ Required
 | `restart` | `object` | restart specifies the service to restart, only valid if type is restart |
 | `type` | `string` | type represents the commands that will be carried out if this NodeDisruptionPolicyStatusActionType is executed Valid values are Reboot, Drain, Reload, Restart, DaemonReload, None and Special. reload/restart requires a corresponding service target specified in the reload/restart field. Other values require no further configuration |
 
-### .status.nodeDisruptionPolicyStatus.clusterPolicies.units[].actions[].reload {id="_statusnodedisruptionpolicystatusclusterpoliciesunitsactionsreload"}
+### .status.nodeDisruptionPolicyStatus.clusterPolicies.units[].actions[].reload {id="_status_nodedisruptionpolicystatus_clusterpolicies_units_actions_reload"}
 
 Description
 :   reload specifies the service to reload, only valid if type is reload
@@ -1070,7 +1070,7 @@ Required
 | --- | --- | --- |
 | `serviceName` | `string` | serviceName is the full name (e.g. crio.service) of the service to be reloaded Service names should be of the format ${{ NAME }}${{ SERVICETYPE }} and can up to 255 characters long. ${{ NAME }} must be atleast 1 character long and can only consist of alphabets, digits, ":", "-", "_", ".", and "\". ${{ SERVICETYPE }} must be one of ".service", ".socket", ".device", ".mount", ".automount", ".swap", ".target", ".path", ".timer", ".snapshot", ".slice" or ".scope". |
 
-### .status.nodeDisruptionPolicyStatus.clusterPolicies.units[].actions[].restart {id="_statusnodedisruptionpolicystatusclusterpoliciesunitsactionsrestart"}
+### .status.nodeDisruptionPolicyStatus.clusterPolicies.units[].actions[].restart {id="_status_nodedisruptionpolicystatus_clusterpolicies_units_actions_restart"}
 
 Description
 :   restart specifies the service to restart, only valid if type is restart
@@ -1105,7 +1105,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified MachineConfiguration
     *   `PUT`: replace status of the specified MachineConfiguration
 
-### /apis/operator.openshift.io/v1/machineconfigurations {id="_apisoperatoropenshiftiov1machineconfigurations"}
+### /apis/operator.openshift.io/v1/machineconfigurations {id="_apisoperator_openshift_iov1machineconfigurations"}
 
 
 HTTP method
@@ -1167,7 +1167,7 @@ Description
 | 202 - Accepted | [`MachineConfiguration`](/rest_api/operator_apis/machineconfiguration-operator-openshift-io-v1#machineconfiguration-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1/machineconfigurations/{{ name }} {id="_apisoperatoropenshiftiov1machineconfigurations_name"}
+### /apis/operator.openshift.io/v1/machineconfigurations/{{ name }} {asciidoc-title="/apis/operator.openshift.io/v1/machineconfigurations/{{ name }}"}
 
 **Global path parameters**
 
@@ -1263,7 +1263,7 @@ Description
 | 201 - Created | [`MachineConfiguration`](/rest_api/operator_apis/machineconfiguration-operator-openshift-io-v1#machineconfiguration-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1/machineconfigurations/{{ name }}/status {id="_apisoperatoropenshiftiov1machineconfigurations_name_status"}
+### /apis/operator.openshift.io/v1/machineconfigurations/{{ name }}/status {asciidoc-title="/apis/operator.openshift.io/v1/machineconfigurations/{{ name }}/status"}
 
 **Global path parameters**
 

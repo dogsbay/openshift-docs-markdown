@@ -11,7 +11,7 @@ Scale up worker node storage capacity when running out of space, adding new appl
 **Procedure**
 
 1.  Log in to the {{ product_title }} web console.
-1.  Click **Ecosystem** → **Installed Operators**. 
+1.  Click **Ecosystem** -> **Installed Operators**. 
 1.  Click **{{ lvms }}** in the `openshift-lvm-storage` namespace.
 1.  Click the **LVMCluster** tab to view the `LVMCluster` CR created on the cluster.
 1.  From the **Actions** menu, select **Edit LVMCluster**.

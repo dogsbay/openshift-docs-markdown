@@ -160,7 +160,7 @@ You can also use the Agent-based Installer to generate or accept Zero Touch Prov
     1.  Copy and paste the `oci-ccm.yml`, `oci-csi.yml`, and `machineconfig-ccm.yml` files into your `openshift` directory.
     1.  Edit the `oci-ccm.yml` and `oci-csi.yml` files to specify the compartment {{ ocid_first }}, VCN {{ ocid }}, subnet {{ ocid }} from the load balancer, the security lists {{ ocid }}, and the `c3-cert.pem` section.
 {% endif %}
-1.  Configure the `agent-config.yaml` configuration file to meet your organization’s requirements.
+1.  Configure the `agent-config.yaml` configuration file to meet your organization's requirements.
     ```yaml title="Sample agent-config.yaml file for an IPv4 network."
     apiVersion: v1beta1
     metadata:
@@ -180,7 +180,7 @@ You can also use the Agent-based Installer to generate or accept Zero Touch Prov
     :   Specifies the namespace of your cluster on {{ product_title }}.
 
     `rendezvousIP`
-    :   Specifies the `rendezvousIP` parameter. If you use IPv4 as the network IP address format, ensure that you set the `rendezvousIP` parameter to an IPv4 address that the VCN’s Classless Inter-Domain Routing (CIDR) method allocates on your network. Also ensure that at least one instance from the pool of instances that you booted with the ISO matches the IP address value you set for the `rendezvousIP` parameter.
+    :   Specifies the `rendezvousIP` parameter. If you use IPv4 as the network IP address format, ensure that you set the `rendezvousIP` parameter to an IPv4 address that the VCN's Classless Inter-Domain Routing (CIDR) method allocates on your network. Also ensure that at least one instance from the pool of instances that you booted with the ISO matches the IP address value you set for the `rendezvousIP` parameter.
 
     `bootArtifactsBaseURL`
     :   Specifies the URL of the server where you want to upload the rootfs image. This parameter is required only for disconnected environments.
@@ -209,7 +209,7 @@ You can also use the Agent-based Installer to generate or accept Zero Touch Prov
 
         :::note
 
-        The Agent-based Installer also adds the value of the `bootArtifactsBaseURL` to the minimal ISO Image’s configuration, so that when the Operator boots a cluster’s node, the Agent-based Installer downloads the rootfs image into system memory.
+        The Agent-based Installer also adds the value of the `bootArtifactsBaseURL` to the minimal ISO Image's configuration, so that when the Operator boots a cluster's node, the Agent-based Installer downloads the rootfs image into system memory.
         
         :::
 

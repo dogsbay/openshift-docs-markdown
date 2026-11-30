@@ -13,7 +13,7 @@ The `source.registry` source type imports a VM image from a container registry.
 | Field | Type | Description |
 | --- | --- | --- |
 | `url` | String | Container registry URL of the image, specified with the `docker://` prefix. For example, `docker://registry.example.com/my-image:latest`. |
-| `pullMethod` | String | Method for pulling the image. Specify `pod` to use the CDI importer pod or `node` to use the node’s container image cache. The default value is `pod`. |
+| `pullMethod` | String | Method for pulling the image. Specify `pod` to use the CDI importer pod or `node` to use the node's container image cache. The default value is `pod`. |
 | `secretRef` | String | Name of a `Secret` object that stores the credentials for the container registry. |
 | `certConfigMap` | String | Name of a `ConfigMap` object that stores custom certificate authority (CA) certificates for the container registry. |
 | `platform.architecture` | String | Target CPU architecture when importing from a multi-architecture image index. Supported values are `amd64`, `arm64`, and `s390x`. This field is a Technology Preview feature. |

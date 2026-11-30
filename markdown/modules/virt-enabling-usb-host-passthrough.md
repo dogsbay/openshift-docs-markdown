@@ -21,7 +21,7 @@ To do this, specify a resource name and USB device name for each device you want
     ```terminal
     Bus 003 Device 007: ID 1b1c:0a60 example_manufacturer example_product_name
     ```
-    *   If you cannot use the `lsusb` command, inspect the USB device configurations in the host’s `/sys/bus/usb/devices/` directory:
+    *   If you cannot use the `lsusb` command, inspect the USB device configurations in the host's `/sys/bus/usb/devices/` directory:
         ```terminal
         for dev in *; do
             if [[ -f "$dev/idVendor" && -f "$dev/idProduct" ]]; then

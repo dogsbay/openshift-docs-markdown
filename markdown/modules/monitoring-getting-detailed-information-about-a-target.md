@@ -21,7 +21,7 @@ The **Metrics targets** page shows targets for user-defined projects.
 
 **Procedure**
 
-1.  In the {{ product_title }} web console, go to **Observe** → **Targets**. The **Metrics targets** page opens with a list of all service endpoint targets that are being scraped for metrics.
+1.  In the {{ product_title }} web console, go to **Observe** -> **Targets**. The **Metrics targets** page opens with a list of all service endpoint targets that are being scraped for metrics.
 
     This page shows details about targets for default {{ product_title }} and user-defined projects. This page lists the following information for each target:
     *   Service endpoint URL being scraped

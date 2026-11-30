@@ -51,7 +51,7 @@ If you enable TLS for the HTTP server, you must confirm the root certificate is 
     :   The `ConfigMap` namespace must be set to `multicluster-engine`.
 
     `ca-bundle.crt`
-    :   The mirror registry’s certificate that is used when creating the mirror registry.
+    :   The mirror registry's certificate that is used when creating the mirror registry.
 
     `registries.conf`
     :   The configuration file for the mirror registry. The mirror registry configuration adds mirror information to the `/etc/containers/registries.conf` file in the discovery image. The mirror information is stored in the `imageContentSources` section of the `install-config.yaml` file when the information is passed to the installation program. The Assisted Service pod that runs on the hub cluster fetches the container images from the configured mirror registry.

@@ -26,7 +26,7 @@ Cluster administrators can add new users to {{ tekton_hub }} with different scop
 
     :::note
 
-    A new user signing in to {{ tekton_hub }} for the first time will have only the default scope. To activate additional scopes, ensure the user’s username is added in the `scopes` field of the `TektonHub` CR.
+    A new user signing in to {{ tekton_hub }} for the first time will have only the default scope. To activate additional scopes, ensure the user's username is added in the `scopes` field of the `TektonHub` CR.
     
     :::
 

@@ -25,7 +25,7 @@ Builds that use Red Hat subscriptions to install content must include the entitl
     EOF
     $ oc get secret etc-pki-entitlement -n openshift-config-managed -o=go-template-file --template=secret-template.txt | oc apply -f -
     ```
-1.  Add the etc-pki-entitlement secret as a build volume in the build configuration’s Docker strategy:
+1.  Add the etc-pki-entitlement secret as a build volume in the build configuration's Docker strategy:
     ```yaml
     strategy:
       dockerStrategy:

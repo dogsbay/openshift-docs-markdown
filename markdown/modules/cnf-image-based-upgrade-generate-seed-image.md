@@ -29,8 +29,8 @@ Use the {{ lcao }} to generate a seed image from a managed cluster. The Operator
         $ oc delete managedcluster sno-worker-example
         ```
         1.  Wait until the managed cluster is removed. After the cluster is removed, create the proper `SeedGenerator` CR. The {{ lcao }} cleans up the {{ rh_rhacm }} artifacts.
-    1.  If you are using {{ ztp }}, detach your cluster by removing the seed cluster’s `ClusterInstance` CR from the `kustomization.yaml`.
-        1.  If you have a `kustomization.yaml` file that references multiple `ClusterInstance` CRs, remove your seed cluster’s `ClusterInstance` CR from the `kustomization.yaml`:
+    1.  If you are using {{ ztp }}, detach your cluster by removing the seed cluster's `ClusterInstance` CR from the `kustomization.yaml`.
+        1.  If you have a `kustomization.yaml` file that references multiple `ClusterInstance` CRs, remove your seed cluster's `ClusterInstance` CR from the `kustomization.yaml`:
             ```yaml
             apiVersion: kustomize.config.k8s.io/v1beta1
             kind: Kustomization
@@ -40,7 +40,7 @@ Use the {{ lcao }} to generate a seed image from a managed cluster. The Operator
             - clusterinstance-target-sno2.yaml
             - clusterinstance-target-sno3.yaml
             ```
-        1.  If you have a `kustomization.yaml` that references one `ClusterInstance` CR, remove your seed cluster’s `ClusterInstance` CR from the `kustomization.yaml` and add the `resources: []` line:
+        1.  If you have a `kustomization.yaml` that references one `ClusterInstance` CR, remove your seed cluster's `ClusterInstance` CR from the `kustomization.yaml` and add the `resources: []` line:
             ```yaml
             apiVersion: kustomize.config.k8s.io/v1beta1
             kind: Kustomization

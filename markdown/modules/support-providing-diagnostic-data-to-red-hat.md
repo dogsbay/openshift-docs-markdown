@@ -34,7 +34,7 @@ When investigating {{ product_title }} issues, Red Hat Support might ask you to 
         where:
 
         `/host/var/tmp/my-diagnostic-data.tar.gz`
-        :   The debug container mounts the host’s root directory at `/host`. Reference the absolute path from the debug container’s root directory, including `/host`, when specifying target files for concatenation.
+        :   The debug container mounts the host's root directory at `/host`. Reference the absolute path from the debug container's root directory, including `/host`, when specifying target files for concatenation.
 {%- if not (openshift_rosa or openshift_rosa_hcp or openshift_dedicated) %}
 
         :::note

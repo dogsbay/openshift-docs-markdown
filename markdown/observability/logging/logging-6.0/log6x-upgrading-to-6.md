@@ -40,13 +40,13 @@ To continue using an existing Red Hat managed Elasticsearch or Kibana deployment
     ```
 1.  Remove the `ownerReferences` parameter from the `Elasticsearch` resource by running the following command:
 
-    The following command ensures that `ClusterLogging` no longer owns the `Elasticsearch` resource. Updates to the `ClusterLogging` resource’s `logStore` field will no longer affect the `Elasticsearch` resource.
+    The following command ensures that `ClusterLogging` no longer owns the `Elasticsearch` resource. Updates to the `ClusterLogging` resource's `logStore` field will no longer affect the `Elasticsearch` resource.
     ```terminal
     $ oc -n openshift-logging patch elasticsearch/elasticsearch -p '{"metadata":{"ownerReferences": []}}' --type=merge
     ```
 1.  Remove the `ownerReferences` parameter from the `Kibana` resource.
 
-    The following command ensures that Cluster Logging no longer owns the `Kibana` resource. Updates to the `ClusterLogging` resource’s `visualization` field will no longer affect the `Kibana` resource.
+    The following command ensures that Cluster Logging no longer owns the `Kibana` resource. Updates to the `ClusterLogging` resource's `visualization` field will no longer affect the `Kibana` resource.
     ```terminal
     $ oc -n openshift-logging patch kibana/kibana -p '{"metadata":{"ownerReferences": []}}' --type=merge
     ```

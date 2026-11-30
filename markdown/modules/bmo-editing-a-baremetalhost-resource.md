@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Editing a BareMetalHost resource {id="bmo-editing-a-baremetalhost-resource_{{ context }}"}
 
-You can edit a node’s `BareMetalHost` resource to update BMC information, move nodes between clusters, or modify provisioning configuration. {._abstract}
+You can edit a node's `BareMetalHost` resource to update BMC information, move nodes between clusters, or modify provisioning configuration. {._abstract}
 
 Consider the following examples:
 
@@ -18,7 +18,7 @@ Consider the following examples:
     ```terminal
     $ oc get bmh -n openshift-machine-api
     ```
-1.  Before editing the node’s `BareMetalHost` resource, detach the node from Ironic by running the following command:
+1.  Before editing the node's `BareMetalHost` resource, detach the node from Ironic by running the following command:
     ```terminal
     $ oc annotate baremetalhost <node_name> -n openshift-machine-api 'baremetalhost.metal3.io/detached=true'
     ```

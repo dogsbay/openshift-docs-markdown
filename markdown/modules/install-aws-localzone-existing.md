@@ -17,7 +17,7 @@ If you want to create private subnets, you must either change the provided Cloud
 :::
 
 
-You can use a provided CloudFormation template to create network resources. Additionally, you can change a template to customize your infrastructure or use the information that they contain to create AWS resources according to your company’s policies.
+You can use a provided CloudFormation template to create network resources. Additionally, you can change a template to customize your infrastructure or use the information that they contain to create AWS resources according to your company's policies.
 
 
 :::important

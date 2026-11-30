@@ -29,7 +29,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec holds user settable values for configuration |
 
 ### .spec {id="_spec"}
@@ -46,7 +46,7 @@ Type
 | `repositoryDigestMirrors` | `array` | repositoryDigestMirrors allows images referenced by image digests in pods to be pulled from alternative mirrored repository locations. The image pull specification provided to the pod will be compared to the source locations described in RepositoryDigestMirrors and the image may be pulled down from any of the mirrors in the list instead of the specified repository allowing administrators to choose a potentially faster mirror. Only image pull specifications that have an image digest will have this behavior applied to them - tags will continue to be pulled from the specified repository in the pull spec.<br>Each “source” repository is treated independently; configurations for different “source” repositories don’t interact.<br>When multiple policies are defined for the same “source” repository, the sets of defined mirrors will be merged together, preserving the relative order of the mirrors, if possible. For example, if policy A has mirrors `a, b, c` and policy B has mirrors `c, d, e`, the mirrors will be used in the order `a, b, c, d, e`.  If the orders of mirror entries conflict (e.g. `a, b` vs. `b, a`) the configuration is not rejected but the resulting order is unspecified. |
 | `repositoryDigestMirrors[]` | `object` | RepositoryDigestMirrors holds cluster-wide information about how to handle mirros in the registries config. Note: the mirrors only work when pulling the images that are referenced by their digests. |
 
-### .spec.repositoryDigestMirrors {id="_specrepositorydigestmirrors"}
+### .spec.repositoryDigestMirrors {id="_spec_repositorydigestmirrors"}
 
 Description
 :   repositoryDigestMirrors allows images referenced by image digests in pods to be
@@ -72,7 +72,7 @@ Description
 Type
 :     `array`
 
-### .spec.repositoryDigestMirrors[] {id="_specrepositorydigestmirrors"}
+### .spec.repositoryDigestMirrors[] {id="_spec_repositorydigestmirrors_2"}
 
 Description
 :   RepositoryDigestMirrors holds cluster-wide information about how to handle mirros in the registries config.
@@ -88,7 +88,7 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `mirrors` | `array (string)` | mirrors is one or more repositories that may also contain the same images. The order of mirrors in this list is treated as the user’s desired priority, while source is by default considered lower priority than all mirrors. Other cluster configuration, including (but not limited to) other repositoryDigestMirrors objects, may impact the exact order mirrors are contacted in, or some mirrors may be contacted in parallel, so this should be considered a preference rather than a guarantee of ordering. |
+| `mirrors` | `array (string)` | mirrors is one or more repositories that may also contain the same images. The order of mirrors in this list is treated as the user's desired priority, while source is by default considered lower priority than all mirrors. Other cluster configuration, including (but not limited to) other repositoryDigestMirrors objects, may impact the exact order mirrors are contacted in, or some mirrors may be contacted in parallel, so this should be considered a preference rather than a guarantee of ordering. |
 | `source` | `string` | source is the repository that users refer to, e.g. in image pull specifications. |
 
 ## API endpoints {id="_api_endpoints"}
@@ -109,7 +109,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified ImageContentSourcePolicy
     *   `PUT`: replace status of the specified ImageContentSourcePolicy
 
-### /apis/operator.openshift.io/v1alpha1/imagecontentsourcepolicies {id="_apisoperatoropenshiftiov1alpha1imagecontentsourcepolicies"}
+### /apis/operator.openshift.io/v1alpha1/imagecontentsourcepolicies {id="_apisoperator_openshift_iov1alpha1imagecontentsourcepolicies"}
 
 
 HTTP method
@@ -171,7 +171,7 @@ Description
 | 202 - Accepted | [`ImageContentSourcePolicy`](/rest_api/operator_apis/imagecontentsourcepolicy-operator-openshift-io-v1alpha1#imagecontentsourcepolicy-operator-openshift-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1alpha1/imagecontentsourcepolicies/{{ name }} {id="_apisoperatoropenshiftiov1alpha1imagecontentsourcepolicies_name"}
+### /apis/operator.openshift.io/v1alpha1/imagecontentsourcepolicies/{{ name }} {asciidoc-title="/apis/operator.openshift.io/v1alpha1/imagecontentsourcepolicies/{{ name }}"}
 
 **Global path parameters**
 
@@ -267,7 +267,7 @@ Description
 | 201 - Created | [`ImageContentSourcePolicy`](/rest_api/operator_apis/imagecontentsourcepolicy-operator-openshift-io-v1alpha1#imagecontentsourcepolicy-operator-openshift-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/operator.openshift.io/v1alpha1/imagecontentsourcepolicies/{{ name }}/status {id="_apisoperatoropenshiftiov1alpha1imagecontentsourcepolicies_name_status"}
+### /apis/operator.openshift.io/v1alpha1/imagecontentsourcepolicies/{{ name }}/status {asciidoc-title="/apis/operator.openshift.io/v1alpha1/imagecontentsourcepolicies/{{ name }}/status"}
 
 **Global path parameters**
 

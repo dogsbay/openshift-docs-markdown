@@ -46,9 +46,9 @@ The following bug fixes are included in this release:
     *   **Result**: A second service is no longer created.
 
 *   Using `imageRepoSecret` object in conjunction with DTK as the image stream results in `authorization required` error.
-    *   **Cause**: On the Kernel Module Management (KMM) Operator, when you set `imageRepoSecret` object in the KMM module, and the build’s resulting container image is defined to be stored in the cluster’s internal registry, the build fails to push the final image and generate an `authorization required` error.
+    *   **Cause**: On the Kernel Module Management (KMM) Operator, when you set `imageRepoSecret` object in the KMM module, and the build's resulting container image is defined to be stored in the cluster's internal registry, the build fails to push the final image and generate an `authorization required` error.
     *   **Consequence**: The KMM Operator does not work as expected.
-    *   **Fix**: When the `imageRepoSecret` object is user-defined, it is used as both a pull and push secret by the build process. To support using the cluster’s internal registry, you must add the authorization token for that registry to the `imageRepoSecret` object. You can obtain the token from the "build" service account of the KMM module’s namespace.
+    *   **Fix**: When the `imageRepoSecret` object is user-defined, it is used as both a pull and push secret by the build process. To support using the cluster's internal registry, you must add the authorization token for that registry to the `imageRepoSecret` object. You can obtain the token from the "build" service account of the KMM module's namespace.
     *   **Result**: The KMM Operator works as expected.
 
 *   Creating or deleting the image or creating an MCM module does not load the module on the spoke.
@@ -84,14 +84,14 @@ The following bug fixes are included in this release:
 *   Filtering out node heartbeats events for the Node Machine Configuration (NMC) controller.
     *   **Cause**: The NMC controller gets spammed with events from node heartbeats. The node heartbeats let the Kubernetes API server know that the node is still connected and functional.
     *   **Consequence**: The spamming causes a constant reconciliation even when there is no module, and therefore no NMC, are applied to the cluster.
-    *   **Fix**: The NMC controller now filter the node’s heartbeat from its reconciliation loop.
+    *   **Fix**: The NMC controller now filter the node's heartbeat from its reconciliation loop.
     *   **Result:** The NMC controller only gets real events and filters out node heartbeats.
 
 *   NMC status contains toleration values, even though there are no tolerations in the `NMC.spec` or in the module.
     *   **Cause**: The Node Machine Configuration (NMC) status contains toleration values, even though there are no tolerations in the `NMC.spec` or in the module.
     *   **Consequence**: Tolerations other than Kernel Module Management-specific tolerations can appear in the status.
     *   **Fix**: The NMC status now gets its toleration from a dedicated annotation rather than from the worker pod.
-    *   **Result:** The NMC status only contains the module’s tolerations.
+    *   **Result:** The NMC status only contains the module's tolerations.
 
 *   The KMM Operator version 2.4 fails to start properly and cannot list the `\modulebuildsignconfigs\` resource.
     *   **Cause**: On the Kernel Module Management (KMM) Operator, when the Operator is installed using Red Hat Konflux, it does not start properly because the log files contain errors.

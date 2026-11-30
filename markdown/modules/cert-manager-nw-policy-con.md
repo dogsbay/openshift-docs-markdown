@@ -9,7 +9,7 @@ After enabling the default policies, you must manually configure additional egre
 
 The examples of services that require custom egress rules include the following:
 
-*   ACME servers, for example, Let’s Encrypt
+*   ACME servers, for example, Let's Encrypt
 *   DNS-01 challenge providers, for example, AWS Route53 or Cloudflare
 *   External CAs, such as HashiCorp Vault
 

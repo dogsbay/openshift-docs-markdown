@@ -5,7 +5,7 @@ Create a virtual private gateway in your {{ product_title }} AWS account to conn
 
 **Prerequisites**
 
-*   Confirm the Classless Inter-Domain Routing (CIDR) range of the {{ product_title }} Virtual Private Cloud (VPC) doesn’t conflict with any other VGWs you have associated.
+*   Confirm the Classless Inter-Domain Routing (CIDR) range of the {{ product_title }} Virtual Private Cloud (VPC) doesn't conflict with any other VGWs you have associated.
 *   Gather the following information:
     *   The Direct Connect Gateway ID.
     *   The AWS Account ID associated with the virtual interface.

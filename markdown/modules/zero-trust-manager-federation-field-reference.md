@@ -8,7 +8,7 @@ Top-level federation fields
 
 :   | Field | Type | Required | Default | Description |
     | --- | --- | --- | --- | --- |
-    | `federation.bundleEndpoint` | object | Yes | N/A | Configuration for this cluster’s federation endpoint that exposes the trust bundle to remote clusters. |
+    | `federation.bundleEndpoint` | object | Yes | N/A | Configuration for this cluster's federation endpoint that exposes the trust bundle to remote clusters. |
     | `federation.federatesWith` | array | No | `[]` | List of remote trust domains to federate with. |
     | `federation.managedRoute` | string | No | `"true"` | Enable or disable automatic OpenShift Route creation. Set to `"true"` for operator-managed routes or `"false"` for manual route management. |
 
@@ -34,10 +34,10 @@ ACME configuration fields
 
 :   | Field | Type | Required | Default | Description |
     | --- | --- | --- | --- | --- |
-    | `federation.bundleEndpoint.httpsWeb.acme.directoryUrl` | string | Yes | N/A | ACME directory URL. For Let’s Encrypt production: `https://acme-v02.api.letsencrypt.org/directory`. For staging: `https://acme-staging-v02.api.letsencrypt.org/directory` |
+    | `federation.bundleEndpoint.httpsWeb.acme.directoryUrl` | string | Yes | N/A | ACME directory URL. For Let's Encrypt production: `https://acme-v02.api.letsencrypt.org/directory`. For staging: `https://acme-staging-v02.api.letsencrypt.org/directory` |
     | `federation.bundleEndpoint.httpsWeb.acme.domainName` | string | Yes | N/A | Fully qualified domain name for the certificate. Typically the federation endpoint hostname. |
     | `federation.bundleEndpoint.httpsWeb.acme.email` | string | Yes | N/A | Email address for ACME account registration and certificate expiration notifications. |
-    | `federation.bundleEndpoint.httpsWeb.acme.tosAccepted` | string | No | `"false"` | Accept the ACME provider’s Terms of Service. Must be `"true"` to obtain certificates. |
+    | `federation.bundleEndpoint.httpsWeb.acme.tosAccepted` | string | No | `"false"` | Accept the ACME provider's Terms of Service. Must be `"true"` to obtain certificates. |
 
 
 servingCert configuration fields

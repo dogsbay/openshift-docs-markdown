@@ -53,6 +53,6 @@ spec:
 
     :::note
 
-    The `KnativeEventing` CR label and annotation settings override the deployment’s labels and annotations for both the deployment itself and the resulting pods.
+    The `KnativeEventing` CR label and annotation settings override the deployment's labels and annotations for both the deployment itself and the resulting pods.
     
     :::

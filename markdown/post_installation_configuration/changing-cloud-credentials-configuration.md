@@ -7,7 +7,7 @@ title: Changing the cloud provider credentials configuration
 {% include "./_attributes/common-attributes.md" %}
 # Changing the cloud provider credentials configuration {id="changing-cloud-credentials-configuration"}
 
-You can change your cluster’s cloud provider credentials configuration to meet security and authentication requirements. You can rotate or remove credentials, or enable supported short-term credential methods. {._abstract}
+You can change your cluster's cloud provider credentials configuration to meet security and authentication requirements. You can rotate or remove credentials, or enable supported short-term credential methods. {._abstract}
 
 For supported configurations, you can change how {{ product_title }} authenticates with your cloud provider.
 

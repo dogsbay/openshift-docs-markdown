@@ -10,7 +10,7 @@ Installing the {{ SMProductShortName }} involves installing the OpenShift Elasti
 
 :::note
 
-Mixer’s policy enforcement is disabled by default. You must enable it to run policy tasks. See [Update Mixer policy enforcement](/service_mesh/v1x/prepare-to-deploy-applications-ossm#ossm-mixer-policy-1x_deploying-applications-ossm-v1x) for instructions on enabling Mixer policy enforcement.
+Mixer's policy enforcement is disabled by default. You must enable it to run policy tasks. See [Update Mixer policy enforcement](/service_mesh/v1x/prepare-to-deploy-applications-ossm#ossm-mixer-policy-1x_deploying-applications-ossm-v1x) for instructions on enabling Mixer policy enforcement.
 
 :::
 

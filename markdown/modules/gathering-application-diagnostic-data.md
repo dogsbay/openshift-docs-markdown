@@ -32,7 +32,7 @@ Application failures can occur within running application pods. In these situati
         ```terminal
         $ oc exec my-app-1-akdlg -- cat /var/log/my-application.log
         ```
-    1.  If root access is required to view an application log, you can start a debug container with root privileges and then view the log file from within the container. Start the debug container from the project’s `DeploymentConfig` object. Pod users typically run with non-root privileges, but running troubleshooting pods with temporary root privileges can be useful during issue investigation:
+    1.  If root access is required to view an application log, you can start a debug container with root privileges and then view the log file from within the container. Start the debug container from the project's `DeploymentConfig` object. Pod users typically run with non-root privileges, but running troubleshooting pods with temporary root privileges can be useful during issue investigation:
         ```terminal
         $ oc debug dc/my-deployment-configuration --as-root -- cat /var/log/my-application.log
         ```
@@ -48,23 +48,23 @@ Application failures can occur within running application pods. In these situati
         ```terminal
         $ oc exec -it my-app-1-akdlg /bin/bash
         ```
-    1.  Test application functionality interactively from within the shell. For example, you can run the container’s entry point command and observe the results. Then, test changes from the command line directly, before updating the source code and rebuilding the application container through the S2I process.
+    1.  Test application functionality interactively from within the shell. For example, you can run the container's entry point command and observe the results. Then, test changes from the command line directly, before updating the source code and rebuilding the application container through the S2I process.
     1.  Run diagnostic binaries available within the container.
 
         :::note
 
-        Root privileges are required to run some diagnostic binaries. In these situations you can start a debug pod with root access, based on a problematic pod’s `DeploymentConfig` object, by running `oc debug dc/<deployment_configuration> --as-root`. Then, you can run diagnostic binaries as root from within the debug pod.
+        Root privileges are required to run some diagnostic binaries. In these situations you can start a debug pod with root access, based on a problematic pod's `DeploymentConfig` object, by running `oc debug dc/<deployment_configuration> --as-root`. Then, you can run diagnostic binaries as root from within the debug pod.
         
         :::
 
 
 {% if not (openshift_rosa or openshift_dedicated) %}
-1.  If diagnostic binaries are not available within a container, you can run a host’s diagnostic binaries within a container’s namespace by using `nsenter`. The following example runs `ip ad` within a container’s namespace, using the host`s `ip` binary.
+1.  If diagnostic binaries are not available within a container, you can run a host's diagnostic binaries within a container's namespace by using `nsenter`. The following example runs `ip ad` within a container's namespace, using the host`s `ip` binary.
     1.  Enter into a debug session on the target node. This step instantiates a debug pod called `<node_name>-debug`:
         ```terminal
         $ oc debug node/my-cluster-node
         ```
-    1.  Set `/host` as the root directory within the debug shell. The debug pod mounts the host’s root file system in `/host` within the pod. By changing the root directory to `/host`, you can run binaries contained in the host’s executable paths:
+    1.  Set `/host` as the root directory within the debug shell. The debug pod mounts the host's root file system in `/host` within the pod. By changing the root directory to `/host`, you can run binaries contained in the host's executable paths:
         ```terminal
         # chroot /host
         ```
@@ -79,18 +79,18 @@ Application failures can occur within running application pods. In these situati
         ```terminal
         # crictl ps
         ```
-    1.  Determine the container’s process ID. In this example, the target container ID is `a7fe32346b120`:
+    1.  Determine the container's process ID. In this example, the target container ID is `a7fe32346b120`:
         ```terminal
         # crictl inspect a7fe32346b120 --output yaml | grep 'pid:' | awk '{print $2}'
         ```
-    1.  Run `ip ad` within the container’s namespace, using the host’s `ip` binary. This example uses `31150` as the container’s process ID. The `nsenter` command enters the namespace of a target process and runs a command in its namespace. Because the target process in this example is a container’s process ID, the `ip ad` command is run in the container’s namespace from the host:
+    1.  Run `ip ad` within the container's namespace, using the host's `ip` binary. This example uses `31150` as the container's process ID. The `nsenter` command enters the namespace of a target process and runs a command in its namespace. Because the target process in this example is a container's process ID, the `ip ad` command is run in the container's namespace from the host:
         ```terminal
         # nsenter -n -t 31150 -- ip ad
         ```
 
         :::note
 
-        Running a host’s diagnostic binaries within a container’s namespace is only possible if you are using a privileged container such as a debug node.
+        Running a host's diagnostic binaries within a container's namespace is only possible if you are using a privileged container such as a debug node.
         
         :::
 

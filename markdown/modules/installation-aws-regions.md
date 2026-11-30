@@ -54,7 +54,7 @@ The following {{ aws_short }} public regions are supported:
 {%- set FeatureName = "European Sovereign Cloud (EUSC) region" %}
 {% leveloffset +1 %}{% include "./snippets/technology-preview.md" %}{% endleveloffset %}
 
-Installing an {{ product_title }} cluster into the {{ aws_short }} European Sovereign Cloud (EUSC) region helps maximize the sovereignty of your data and satisfy your organization’s regulatory requirements. The {{ aws_short }} EUSC is separate and independent from other {{ aws_short }} regions. The infrastructure is located wholly within the European Union (EU). For more information, see [Establishing a European trust service provider for the {{ aws_short }} European Sovereign Cloud](https://aws.amazon.com/blogs/security/establishing-a-european-trust-service-provider-for-the-aws-european-sovereign-cloud/) in the {{ aws_short }} documentation.
+Installing an {{ product_title }} cluster into the {{ aws_short }} European Sovereign Cloud (EUSC) region helps maximize the sovereignty of your data and satisfy your organization's regulatory requirements. The {{ aws_short }} EUSC is separate and independent from other {{ aws_short }} regions. The infrastructure is located wholly within the European Union (EU). For more information, see [Establishing a European trust service provider for the {{ aws_short }} European Sovereign Cloud](https://aws.amazon.com/blogs/security/establishing-a-european-trust-service-provider-for-the-aws-european-sovereign-cloud/) in the {{ aws_short }} documentation.
 
 The following {{ aws_short }} EUSC region is supported:
 

@@ -92,7 +92,7 @@ where:
 :   Specifies that for any other kernel, build the image using the Dockerfile in the `my-kmod` ConfigMap.
 
 `spec.moduleLoader.container.kernelMappings.containerImage`
-:   Specifies the container image that holds the customer’s kmods. This container should contain the `cp` binary.
+:   Specifies the container image that holds the customer's kmods. This container should contain the `cp` binary.
 
 `spec.moduleLoader.container.kernelMappings.build.buildArgs`
 :   Specifies an optional field.
@@ -101,7 +101,7 @@ where:
 :   Specifies that a value for `some-kubernetes-secret` can be obtained from the build environment at `/run/secrets/some-kubernetes-secret`. This field is optional.
 
 `spec.moduleLoader.container.kernelMappings.build.baseImageRegistryTLS`
-:   This fied has no effect. When building kmod images or signing kmods within a kmod image, you might sometimes need to pull base images from a registry that serves a certificate signed by an untrusted Certificate Authority (CA). In order for KMM to trust that CA, it must also trust the new CA by replacing the cluster’s CA bundle. See "Replacing the CA Bundle certificate" to learn how to replace the cluster’s CA bundle.
+:   This fied has no effect. When building kmod images or signing kmods within a kmod image, you might sometimes need to pull base images from a registry that serves a certificate signed by an untrusted Certificate Authority (CA). In order for KMM to trust that CA, it must also trust the new CA by replacing the cluster's CA bundle. See "Replacing the CA Bundle certificate" to learn how to replace the cluster's CA bundle.
 
 `spec.moduleLoader.container.kernelMappings.build.baseImageRegistryTLS.insecureSkipTLSVerify`
 :   Specifies to an optional parameter; avoid using it. If set to `true`, the build skips any TLS server certificate validation when pulling the image in the Dockerfile `FROM` instruction using plain HTTP. This parameter is optional.

@@ -63,7 +63,7 @@ You can check Operator status at the end of an installation. Retrieve diagnostic
     ```terminal
     $ oc describe clusteroperator <operator_name>
     ```
-1.  Review Operator pod status within the Operator’s namespace:
+1.  Review Operator pod status within the Operator's namespace:
     ```terminal
     $ oc get pods -n <operator_namespace>
     ```

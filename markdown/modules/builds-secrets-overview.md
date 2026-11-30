@@ -16,7 +16,7 @@ data: (2)
 stringData: (4)
   hostname: myapp.mydomain.com (5)
 ```
-1.  Indicates the structure of the secret’s key names and values.
+1.  Indicates the structure of the secret's key names and values.
 1.  The allowable format for the keys in the `data` field must meet the guidelines in the `DNS_SUBDOMAIN` value in the Kubernetes identifiers glossary.
 1.  The value associated with keys in the `data` map must be base64 encoded.
 1.  Entries in the `stringData` map are converted to base64 and the entry are then moved to the `data` map automatically. This field is write-only. The value is only be returned by the `data` field.
@@ -32,7 +32,7 @@ Key properties include:
 
 ## Types of Secrets {id="builds-secrets-overview-types_{{ context }}"}
 
-The value in the `type` field indicates the structure of the secret’s key names and values. The type can be used to enforce the presence of user names and keys in the secret object. If you do not want validation, use the `opaque` type, which is the default.
+The value in the `type` field indicates the structure of the secret's key names and values. The type can be used to enforce the presence of user names and keys in the secret object. If you do not want validation, use the `opaque` type, which is the default.
 
 Specify one of the following types to trigger minimal server-side validation to ensure the presence of specific key names in the secret data:
 

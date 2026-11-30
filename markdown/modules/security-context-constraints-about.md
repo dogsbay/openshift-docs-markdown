@@ -363,7 +363,7 @@ pod to fail.
 **A `SupplementalGroups` SCC strategy of `MustRunAs`**
 
 If the pod specification defines one or more `supplementalGroups` IDs, then
-the pod’s IDs must equal one of the IDs in the namespace’s
+the pod's IDs must equal one of the IDs in the namespace's
 `openshift.io/sa.scc.supplemental-groups` annotation. Otherwise, the pod is not
 validated by that SCC and the next SCC is evaluated.
 
@@ -395,4 +395,4 @@ When the complete set of available SCCs is determined, the SCCs are ordered in t
 
 By default, the `anyuid` SCC granted to cluster administrators is given priority
 in their SCC set. This allows cluster administrators to run pods as any
-user by specifying `RunAsUser` in the pod’s `SecurityContext`.
+user by specifying `RunAsUser` in the pod's `SecurityContext`.

@@ -31,7 +31,7 @@ spec:
 **Procedure**
 
 1.  To verify that the ping source is working, create a simple Knative
-service that dumps incoming messages to the service’s logs.
+service that dumps incoming messages to the service's logs.
     1.  Create a service YAML file:
         ```yaml
         apiVersion: serving.knative.dev/v1
@@ -99,7 +99,7 @@ service that dumps incoming messages to the service’s logs.
 
 **Verification**
 
-You can verify that the Kubernetes events were sent to the Knative event sink by looking at the sink pod’s logs.
+You can verify that the Kubernetes events were sent to the Knative event sink by looking at the sink pod's logs.
 
 By default, Knative services terminate their pods if no traffic is received within a 60 second period.
 The example shown in this guide creates a PingSource that sends a message every 2 minutes, so each message should be observed in a newly created pod.

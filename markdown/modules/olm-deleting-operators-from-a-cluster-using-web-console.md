@@ -17,7 +17,7 @@ Cluster administrators can delete installed Operators from a selected namespace 
 
 **Procedure**
 
-1.  Navigate to the **Ecosystem** → **Installed Operators** page.
+1.  Navigate to the **Ecosystem** -> **Installed Operators** page.
 1.  Scroll or enter a keyword into the **Filter by name** field to find the Operator that you want to remove. Then, click on it.
 1.  On the right side of the **Operator Details** page, select **Uninstall Operator** from the **Actions** list.
 

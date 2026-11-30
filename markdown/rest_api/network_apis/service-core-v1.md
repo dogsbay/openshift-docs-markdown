@@ -19,7 +19,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta meta/v1`](/rest_api/objects/index#objectmeta-meta-v1) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta meta/v1`](/rest_api/objects/index#objectmeta-meta-v1) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | ServiceSpec describes the attributes that a user creates on a service. |
 | `status` | `object` | ServiceStatus represents the current status of a service. |
 
@@ -50,7 +50,7 @@ Type
 | `loadBalancerIP` | `string` | Only applies to Service Type: LoadBalancer LoadBalancer will get created with the IP specified in this field. This feature depends on whether the underlying cloud-provider supports specifying the loadBalancerIP when a load balancer is created. This field will be ignored if the cloud-provider does not support the feature. |
 | `loadBalancerSourceRanges` | `array (string)` | If specified and supported by the platform, this will restrict traffic through the cloud-provider load-balancer will be restricted to the specified client IPs. This field will be ignored if the cloud-provider does not support the feature." More info: https://kubernetes.io/docs/tasks/access-application-cluster/create-external-load-balancer/ |
 | `ports` | [`array (ServicePort core/v1)`](/rest_api/objects/index#serviceport-core-v1) | The list of ports that are exposed by this service. More info: https://kubernetes.io/docs/concepts/services-networking/service/#virtual-ips-and-service-proxies |
-| `publishNotReadyAddresses` | `boolean` | publishNotReadyAddresses indicates that any agent which deals with endpoints for this Service should disregard any indications of ready/not-ready. The primary use case for setting this field is for a StatefulSet’s Headless Service to propagate SRV DNS records for its Pods for the purpose of peer discovery. The Kubernetes controllers that generate Endpoints and EndpointSlice resources for Services interpret this to mean that all endpoints are considered "ready" even if the Pods themselves are not. Agents which consume only Kubernetes generated endpoints through the Endpoints or EndpointSlice resources can safely assume this behavior. |
+| `publishNotReadyAddresses` | `boolean` | publishNotReadyAddresses indicates that any agent which deals with endpoints for this Service should disregard any indications of ready/not-ready. The primary use case for setting this field is for a StatefulSet's Headless Service to propagate SRV DNS records for its Pods for the purpose of peer discovery. The Kubernetes controllers that generate Endpoints and EndpointSlice resources for Services interpret this to mean that all endpoints are considered "ready" even if the Pods themselves are not. Agents which consume only Kubernetes generated endpoints through the Endpoints or EndpointSlice resources can safely assume this behavior. |
 | `selector` | `object (string)` | Route service traffic to pods with label keys and values matching this selector. If empty or not present, the service is assumed to have an external process managing its endpoints, which Kubernetes will not modify. Only applies to types ClusterIP, NodePort, and LoadBalancer. Ignored if type is ExternalName. More info: https://kubernetes.io/docs/concepts/services-networking/service/ |
 | `sessionAffinity` | `string` | Supports "ClientIP" and "None". Used to maintain session affinity. Enable client IP based session affinity. Must be ClientIP or None. Defaults to None. More info: https://kubernetes.io/docs/concepts/services-networking/service/#virtual-ips-and-service-proxies |
 | `sessionAffinityConfig` | [`SessionAffinityConfig core/v1`](/rest_api/objects/index#sessionaffinityconfig-core-v1) | sessionAffinityConfig contains the configurations of session affinity. |
@@ -153,7 +153,7 @@ Description
 | --- | --- |
 | 200 - OK | [`ServiceList core/v1`](/rest_api/objects/index#servicelist-core-v1) |
 
-### /api/v1/namespaces/{{ namespace }}/services {id="_apiv1namespaces_namespace_services"}
+### /api/v1/namespaces/{{ namespace }}/services {asciidoc-title="/api/v1/namespaces/{{ namespace }}/services"}
 
 **Global path parameters**
 
@@ -222,7 +222,7 @@ Description
 | --- | --- |
 | 200 - OK | [`Service core/v1`](/rest_api/network_apis/service-core-v1#service-core-v1) |
 
-### /api/v1/namespaces/{{ namespace }}/services/{{ name }} {id="_apiv1namespaces_namespace_services_name"}
+### /api/v1/namespaces/{{ namespace }}/services/{{ name }} {asciidoc-title="/api/v1/namespaces/{{ namespace }}/services/{{ name }}"}
 
 **Global path parameters**
 
@@ -335,7 +335,7 @@ Description
 | --- | --- |
 | 200 - OK | [`Service core/v1`](/rest_api/network_apis/service-core-v1#service-core-v1) |
 
-### /api/v1/namespaces/{{ namespace }}/services/{{ name }}/proxy {id="_apiv1namespaces_namespace_services_name_proxy"}
+### /api/v1/namespaces/{{ namespace }}/services/{{ name }}/proxy {asciidoc-title="/api/v1/namespaces/{{ namespace }}/services/{{ name }}/proxy"}
 
 **Global path parameters**
 
@@ -448,7 +448,7 @@ Description
 | --- | --- |
 | 200 - OK | `string` |
 
-### /api/v1/namespaces/{{ namespace }}/services/{{ name }}/status {id="_apiv1namespaces_namespace_services_name_status"}
+### /api/v1/namespaces/{{ namespace }}/services/{{ name }}/status {asciidoc-title="/api/v1/namespaces/{{ namespace }}/services/{{ name }}/status"}
 
 **Global path parameters**
 
@@ -532,7 +532,7 @@ Description
 | --- | --- |
 | 200 - OK | [`Service core/v1`](/rest_api/network_apis/service-core-v1#service-core-v1) |
 
-### /api/v1/namespaces/{{ namespace }}/services/{{ name }}/proxy/{{ path }} {id="_apiv1namespaces_namespace_services_name_proxy_path"}
+### /api/v1/namespaces/{{ namespace }}/services/{{ name }}/proxy/{{ path }} {asciidoc-title="/api/v1/namespaces/{{ namespace }}/services/{{ name }}/proxy/{{ path }}"}
 
 **Global path parameters**
 

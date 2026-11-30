@@ -138,7 +138,7 @@ Enhanced Security Context Constraints for SPIRE Agent
     ([SPIRE-60](https://issues.redhat.com/browse/SPIRE-60))
 
 SpireServer updates now propagate without Operator restart
-:   *   Before this update, the Operator failed to trigger reconciliation after updating the operand CR spec. As a consequence, user updates to `SpireServer` CR resources were not propagated to the `StatefulSet`, causing reconciliation to fail and changes to be ignored, leading to inconsistent resource allocation. With this release, the race condition between the manager and reconciler’s cache to trigger reconciliation after CR updates has been fixed. As a result, post installation patch operations on `SpireServer` CRs reliably trigger reconciliation, ensuring updated values are applied to the StatefulSet without manual Operator restart.
+:   *   Before this update, the Operator failed to trigger reconciliation after updating the operand CR spec. As a consequence, user updates to `SpireServer` CR resources were not propagated to the `StatefulSet`, causing reconciliation to fail and changes to be ignored, leading to inconsistent resource allocation. With this release, the race condition between the manager and reconciler's cache to trigger reconciliation after CR updates has been fixed. As a result, post installation patch operations on `SpireServer` CRs reliably trigger reconciliation, ensuring updated values are applied to the StatefulSet without manual Operator restart.
 
     ([SPIRE-68](https://issues.redhat.com/browse/SPIRE-68))
 

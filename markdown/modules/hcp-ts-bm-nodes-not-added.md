@@ -22,6 +22,6 @@ When you scale up a hosted cluster with nodes that were provisioned by using Ass
 
     :::note
 
-    To use {{ hcp }}, you must have {{ mce_short }} installed, either as a standalone Operator or as part of {{ rh_rhacm_title }}. Because the Operator has a close association with {{ rh_rhacm_title }}, the documentation for the Operator is published within that product’s documentation. Even if you do not use {{ rh_rhacm_title }}, the parts of its documentation that cover {{ mce_short }} are relevant to {{ hcp }}.
+    To use {{ hcp }}, you must have {{ mce_short }} installed, either as a standalone Operator or as part of {{ rh_rhacm_title }}. Because the Operator has a close association with {{ rh_rhacm_title }}, the documentation for the Operator is published within that product's documentation. Even if you do not use {{ rh_rhacm_title }}, the parts of its documentation that cover {{ mce_short }} are relevant to {{ hcp }}.
     
     :::

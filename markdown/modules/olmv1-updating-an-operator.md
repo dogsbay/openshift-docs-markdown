@@ -51,7 +51,7 @@ You can update your cluster extension or Operator by manually editing the custom
         "openshift-pipelines-operator-rh.v1.17.0"
         "openshift-pipelines-operator-rh.v1.17.1"
         ```
-1.  Find out what version or channel is specified in your Operator or extension’s CR by running the following command:
+1.  Find out what version or channel is specified in your Operator or extension's CR by running the following command:
     ```terminal
     $ oc get clusterextension <operator_name> -o yaml
     ```

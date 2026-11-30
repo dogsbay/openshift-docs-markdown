@@ -64,12 +64,12 @@ You can use the {{ oc_first }} tool to install your cert-manager Operator. {._ab
     ```terminal
     $ oc -n cert-manager delete pods -l app.kubernetes.io/name=cert-manager
     ```
-1.  Patch the Operator’s configuration to use external nameservers to prevent DNS-01 challenge resolution issues:
+1.  Patch the Operator's configuration to use external nameservers to prevent DNS-01 challenge resolution issues:
     ```terminal
     $ oc patch certmanager.operator.openshift.io/cluster --type merge \
       -p '{"spec":{"controllerConfig":{"overrideArgs":["--dns01-recursive-nameservers-only","--dns01-recursive-nameservers=1.1.1.1:53"]}}}'
     ```
-1.  Create a `ClusterIssuer` resource to use Let’s Encrypt by running the following command:
+1.  Create a `ClusterIssuer` resource to use Let's Encrypt by running the following command:
     ```terminal
     $ cat << EOF | oc apply -f -
     apiVersion: cert-manager.io/v1

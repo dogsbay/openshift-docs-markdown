@@ -12,7 +12,7 @@ You can create a local role and bind it to a user to define custom permissions w
     ```
 
     In this command, specify:
-    *   `<name>`, the local role’s name
+    *   `<name>`, the local role's name
     *   `<verb>`, a comma-separated list of the verbs to apply to the role
     *   `<resource>`, the resources that the role applies to
     *   `<project>`, the project name

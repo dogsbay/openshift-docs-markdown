@@ -35,9 +35,9 @@ Type
 | `dockerImageReference` | `string` | dockerImageReference is the string that can be used to pull this image. |
 | `dockerImageSignatures` | `array (string)` | dockerImageSignatures provides the signatures as opaque blobs. This is a part of manifest schema v1. |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `signatures` | `array` | signatures holds all signatures of the image. |
-| `signatures[]` | `object` | ImageSignature holds a signature of an image. It allows to verify image identity and possibly other claims as long as the signature is trusted. Based on this information it is possible to restrict runnable images to those matching cluster-wide policy. Mandatory fields should be parsed by clients doing image verification. The others are parsed from signature’s content by the server. They serve just an informative purpose.<br>Compatibility level 1: Stable within a major release for a minimum of 12 months or 3 minor releases (whichever is longer). |
+| `signatures[]` | `object` | ImageSignature holds a signature of an image. It allows to verify image identity and possibly other claims as long as the signature is trusted. Based on this information it is possible to restrict runnable images to those matching cluster-wide policy. Mandatory fields should be parsed by clients doing image verification. The others are parsed from signature's content by the server. They serve just an informative purpose.<br>Compatibility level 1: Stable within a major release for a minimum of 12 months or 3 minor releases (whichever is longer). |
 
 ### .dockerImageLayers {id="_dockerimagelayers"}
 
@@ -48,7 +48,7 @@ Description
 Type
 :     `array`
 
-### .dockerImageLayers[] {id="_dockerimagelayers"}
+### .dockerImageLayers[] {id="_dockerimagelayers_2"}
 
 Description
 :   ImageLayer represents a single layer of the image. Some images may have multiple layers. Some may have none.
@@ -78,7 +78,7 @@ Description
 Type
 :     `array`
 
-### .dockerImageManifests[] {id="_dockerimagemanifests"}
+### .dockerImageManifests[] {id="_dockerimagemanifests_2"}
 
 Description
 :   ImageManifest represents sub-manifests of a manifest list. The Digest field points to a regular Image object.
@@ -113,10 +113,10 @@ Description
 Type
 :     `array`
 
-### .signatures[] {id="_signatures"}
+### .signatures[] {id="_signatures_2"}
 
 Description
-:   ImageSignature holds a signature of an image. It allows to verify image identity and possibly other claims as long as the signature is trusted. Based on this information it is possible to restrict runnable images to those matching cluster-wide policy. Mandatory fields should be parsed by clients doing image verification. The others are parsed from signature’s content by the server. They serve just an informative purpose.
+:   ImageSignature holds a signature of an image. It allows to verify image identity and possibly other claims as long as the signature is trusted. Based on this information it is possible to restrict runnable images to those matching cluster-wide policy. Mandatory fields should be parsed by clients doing image verification. The others are parsed from signature's content by the server. They serve just an informative purpose.
 
 
     Compatibility level 1: Stable within a major release for a minimum of 12 months or 3 minor releases (whichever is longer).
@@ -133,28 +133,28 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
-| `conditions` | `array` | conditions represent the latest available observations of a signature’s current state. |
+| `conditions` | `array` | conditions represent the latest available observations of a signature's current state. |
 | `conditions[]` | `object` | SignatureCondition describes an image signature condition of particular kind at particular probe time. |
-| `content` | `string` | Required: An opaque binary string which is an image’s signature. |
-| `created` | [`Time`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | If specified, it is the time of signature’s creation. |
-| `imageIdentity` | `string` | A human readable string representing image’s identity. It could be a product name and version, or an image pull spec (e.g. "registry.access.redhat.com/rhel7/rhel:7.2"). |
+| `content` | `string` | Required: An opaque binary string which is an image's signature. |
+| `created` | [`Time`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | If specified, it is the time of signature's creation. |
+| `imageIdentity` | `string` | A human readable string representing image's identity. It could be a product name and version, or an image pull spec (e.g. "registry.access.redhat.com/rhel7/rhel:7.2"). |
 | `issuedBy` | `object` | SignatureIssuer holds information about an issuer of signing certificate or key. |
 | `issuedTo` | `object` | SignatureSubject holds information about a person or entity who created the signature. |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `signedClaims` | `object (string)` | Contains claims from the signature. |
 | `type` | `string` | Required: Describes a type of stored blob. |
 
-### .signatures[].conditions {id="_signaturesconditions"}
+### .signatures[].conditions {id="_signatures_conditions"}
 
 Description
-:   conditions represent the latest available observations of a signature’s current state.
+:   conditions represent the latest available observations of a signature's current state.
 
 
 Type
 :     `array`
 
-### .signatures[].conditions[] {id="_signaturesconditions"}
+### .signatures[].conditions[] {id="_signatures_conditions_2"}
 
 Description
 :   SignatureCondition describes an image signature condition of particular kind at particular probe time.
@@ -173,11 +173,11 @@ Required
 | `lastProbeTime` | [`Time`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | Last time the condition was checked. |
 | `lastTransitionTime` | [`Time`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | Last time the condition transit from one status to another. |
 | `message` | `string` | Human readable message indicating details about last transition. |
-| `reason` | `string` | (brief) reason for the condition’s last transition. |
+| `reason` | `string` | (brief) reason for the condition's last transition. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of signature condition, Complete or Failed. |
 
-### .signatures[].issuedBy {id="_signaturesissuedby"}
+### .signatures[].issuedBy {id="_signatures_issuedby"}
 
 Description
 :   SignatureIssuer holds information about an issuer of signing certificate or key.
@@ -191,7 +191,7 @@ Type
 | `commonName` | `string` | Common name (e.g. openshift-signing-service). |
 | `organization` | `string` | organization name. |
 
-### .signatures[].issuedTo {id="_signaturesissuedto"}
+### .signatures[].issuedTo {id="_signatures_issuedto"}
 
 Description
 :   SignatureSubject holds information about a person or entity who created the signature.
@@ -208,7 +208,7 @@ Required
 | --- | --- | --- |
 | `commonName` | `string` | Common name (e.g. openshift-signing-service). |
 | `organization` | `string` | organization name. |
-| `publicKeyID` | `string` | If present, it is a human readable key id of public key belonging to the subject used to verify image signature. It should contain at least 64 lowest bits of public key’s fingerprint (e.g. 0x685ebe62bf278440). |
+| `publicKeyID` | `string` | If present, it is a human readable key id of public key belonging to the subject used to verify image signature. It should contain at least 64 lowest bits of public key's fingerprint (e.g. 0x685ebe62bf278440). |
 
 ## API endpoints {id="_api_endpoints"}
 
@@ -228,7 +228,7 @@ The following API endpoints are available:
 *   `/apis/image.openshift.io/v1/watch/images/{{ name }}`{minja}
     *   `GET`: watch changes to an object of kind Image. deprecated: use the &#x27;watch&#x27; parameter with a list operation instead, filtered to a single item with the &#x27;fieldSelector&#x27; parameter.
 
-### /apis/image.openshift.io/v1/images {id="_apisimageopenshiftiov1images"}
+### /apis/image.openshift.io/v1/images {id="_apisimage_openshift_iov1images"}
 
 
 HTTP method
@@ -296,7 +296,7 @@ Description
 | 202 - Accepted | [`Image`](/rest_api/image_apis/image-image-openshift-io-v1#image-image-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/image.openshift.io/v1/watch/images {id="_apisimageopenshiftiov1watchimages"}
+### /apis/image.openshift.io/v1/watch/images {id="_apisimage_openshift_iov1watchimages"}
 
 
 HTTP method
@@ -313,7 +313,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/image.openshift.io/v1/images/{{ name }} {id="_apisimageopenshiftiov1images_name"}
+### /apis/image.openshift.io/v1/images/{{ name }} {asciidoc-title="/apis/image.openshift.io/v1/images/{{ name }}"}
 
 **Global path parameters**
 
@@ -410,7 +410,7 @@ Description
 | 201 - Created | [`Image`](/rest_api/image_apis/image-image-openshift-io-v1#image-image-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/image.openshift.io/v1/watch/images/{{ name }} {id="_apisimageopenshiftiov1watchimages_name"}
+### /apis/image.openshift.io/v1/watch/images/{{ name }} {asciidoc-title="/apis/image.openshift.io/v1/watch/images/{{ name }}"}
 
 **Global path parameters**
 

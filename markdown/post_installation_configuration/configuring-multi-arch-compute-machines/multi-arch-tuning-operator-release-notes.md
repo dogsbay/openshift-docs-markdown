@@ -15,6 +15,8 @@ The Multiarch Tuning Operator (MTO) optimizes workload management within multi-a
 *   [Configuring architecture placement rules by using CEL expressions](/post_installation_configuration/configuring-multi-arch-compute-machines/multiarch-tuning-operator#multi-arch-creating-namespace-podplacement-config-cel_multiarch-tuning-operator)
 *   [Network policies created by the Multiarch Tuning Operator](/post_installation_configuration/configuring-multi-arch-compute-machines/multiarch-tuning-operator#multi-arch-tuning-operator-network-policies_multiarch-tuning-operator)
 
+{% leveloffset +1 %}{% include "./modules/multi-arch-tuning-operator-release-notes-1-4-1.md" %}{% endleveloffset %}
+
 {% leveloffset +1 %}{% include "./modules/multi-arch-tuning-operator-release-notes-1-4-0.md" %}{% endleveloffset %}
 
 {% leveloffset +1 %}{% include "./modules/multi-arch-tuning-operator-release-notes-1-3-4.md" %}{% endleveloffset %}

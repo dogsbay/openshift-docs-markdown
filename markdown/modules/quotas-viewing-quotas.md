@@ -3,7 +3,7 @@
 
 View the usage statistics for the hard limits defined in a project quota to monitor resource consumption and plan cluster capacity. {._abstract}
 
-You can view quota usage statistics on the project’s **Quota** page in the web console or by using the CLI.
+You can view quota usage statistics on the project's **Quota** page in the web console or by using the CLI.
 
 **Procedure**
 

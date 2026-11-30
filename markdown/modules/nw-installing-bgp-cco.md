@@ -61,7 +61,7 @@ After you install the Operator, you can deploy the Operator through the {{ olm_f
         Confirm that the `PHASE` column displays `Succeeded`.
 1.  To install BGP Cloud Connector Operator by using the web console, complete the following steps:
     1.  Log in to the web console as a cluster administrator.
-    1.  Go to **Ecosystem** → **Software Catalog**
+    1.  Go to **Ecosystem** -> **Software Catalog**
     1.  Search for `BGP cloud connector`.
     1.  Click the **Install** button.
     1.  Select `bgp-cloud-connector` as the namespace.

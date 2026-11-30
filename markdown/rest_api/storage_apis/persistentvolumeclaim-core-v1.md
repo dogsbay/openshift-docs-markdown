@@ -7,7 +7,7 @@
 
 
 Description
-:   PersistentVolumeClaim is a user’s request for and claim to a persistent volume
+:   PersistentVolumeClaim is a user's request for and claim to a persistent volume
 
 
 Type
@@ -19,7 +19,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta meta/v1`](/rest_api/objects/index#objectmeta-meta-v1) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta meta/v1`](/rest_api/objects/index#objectmeta-meta-v1) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | PersistentVolumeClaimSpec describes the common attributes of storage devices and allows a Source for provider-specific attributes |
 | `status` | `object` | PersistentVolumeClaimStatus is the current status of a persistent volume claim. |
 
@@ -114,7 +114,7 @@ Description
 | --- | --- |
 | 200 - OK | [`PersistentVolumeClaimList core/v1`](/rest_api/objects/index#persistentvolumeclaimlist-core-v1) |
 
-### /api/v1/namespaces/{{ namespace }}/persistentvolumeclaims {id="_apiv1namespaces_namespace_persistentvolumeclaims"}
+### /api/v1/namespaces/{{ namespace }}/persistentvolumeclaims {asciidoc-title="/api/v1/namespaces/{{ namespace }}/persistentvolumeclaims"}
 
 **Global path parameters**
 
@@ -219,7 +219,7 @@ Description
 | --- | --- |
 | 200 - OK | [`PersistentVolumeClaim core/v1`](/rest_api/storage_apis/persistentvolumeclaim-core-v1#persistentvolumeclaim-core-v1) |
 
-### /api/v1/namespaces/{{ namespace }}/persistentvolumeclaims/{{ name }} {id="_apiv1namespaces_namespace_persistentvolumeclaims_name"}
+### /api/v1/namespaces/{{ namespace }}/persistentvolumeclaims/{{ name }} {asciidoc-title="/api/v1/namespaces/{{ namespace }}/persistentvolumeclaims/{{ name }}"}
 
 **Global path parameters**
 
@@ -332,7 +332,7 @@ Description
 | --- | --- |
 | 200 - OK | [`PersistentVolumeClaim core/v1`](/rest_api/storage_apis/persistentvolumeclaim-core-v1#persistentvolumeclaim-core-v1) |
 
-### /api/v1/namespaces/{{ namespace }}/persistentvolumeclaims/{{ name }}/status {id="_apiv1namespaces_namespace_persistentvolumeclaims_name_status"}
+### /api/v1/namespaces/{{ namespace }}/persistentvolumeclaims/{{ name }}/status {asciidoc-title="/api/v1/namespaces/{{ namespace }}/persistentvolumeclaims/{{ name }}/status"}
 
 **Global path parameters**
 

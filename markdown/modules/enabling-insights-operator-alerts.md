@@ -24,7 +24,7 @@ Previously, a cluster administrator would create or edit the {{ insights_operato
 
 **Procedure**
 
-1.  Go to **Workloads** → **ConfigMaps** and select **Project: openshift-insights**.
+1.  Go to **Workloads** -> **ConfigMaps** and select **Project: openshift-insights**.
 1.  Click on the `insights-config` `ConfigMap` object to open it.
 1.  Click **Actions** and select **Edit ConfigMap**.
 1.  Click the **YAML view** radio button.

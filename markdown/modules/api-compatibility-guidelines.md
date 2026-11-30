@@ -3,7 +3,7 @@
 
 Red Hat recommends that application developers adopt the following principles in order to improve compatibility with {{ product_title }}:
 
-*   Use APIs and components with support tiers that match the application’s need.
+*   Use APIs and components with support tiers that match the application's need.
 *   Build applications using the published client libraries where possible.
 *   Applications are only guaranteed to run correctly if they execute in an environment that is as new as the environment it was built to execute against. An application that was built for {{ product_title }} 4.14 is not guaranteed to function properly on {{ product_title }} 4.13.
 *   Do not design applications that rely on configuration files provided by system packages or other components. These files can change between versions unless the upstream community is explicitly committed to preserving them. Where appropriate, depend on any Red Hat provided interface abstraction over those configuration files in order to maintain forward compatibility. Direct file system modification of configuration files is discouraged, and users are strongly encouraged to integrate with an Operator provided API where available to avoid dual-writer conflicts.

@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "REFERENCE" %}
 # Available dynamic provisioning plugins {id="available-plug-ins_{{ context }}"}
 
-Provisioner plugins automatically create storage resources on-demand by connecting to your cloud provider’s API. This lets you dynamically provision persistent volumes (PVs) without manual intervention, adapting to your cluster’s storage needs as they arise. {._abstract}
+Provisioner plugins automatically create storage resources on-demand by connecting to your cloud provider's API. This lets you dynamically provision persistent volumes (PVs) without manual intervention, adapting to your cluster's storage needs as they arise. {._abstract}
 
 
 :::important

@@ -36,7 +36,7 @@ You can delete images from a disconnected environment using the oc-mirror plugin
 
     `delete.platform.channels.minVersion` and `delete.platform.channels.maxVersion`
     :   Specifies a version range of the images to delete within the channel, for example `4.15.0` for the minimum version and `4.15.1` for the maximum version.
-        To delete only one version’s images, use that version number for both the `minVersion` and `maxVersion` fields.
+        To delete only one version's images, use that version number for both the `minVersion` and `maxVersion` fields.
 
     `delete.operators.catalog`
     :   Specifies an Operator catalog image containing the Operators to delete, for example `registry.redhat.io/redhat/redhat-operator-index:v4.14`.

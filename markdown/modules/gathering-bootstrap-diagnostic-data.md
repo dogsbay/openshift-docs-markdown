@@ -7,14 +7,14 @@ When experiencing bootstrap-related issues, you can gather `bootkube.service` `j
 
 *   You have SSH access to your bootstrap node.
 *   You have the fully qualified domain name of the bootstrap node.
-*   If you are hosting Ignition configuration files by using an HTTP server, you must have the HTTP server’s fully qualified domain name and the port number. You must also have SSH access to the HTTP host.
+*   If you are hosting Ignition configuration files by using an HTTP server, you must have the HTTP server's fully qualified domain name and the port number. You must also have SSH access to the HTTP host.
 
 **Procedure**
 
-1.  If you have access to the bootstrap node’s console, monitor the console until the node reaches the login prompt.
+1.  If you have access to the bootstrap node's console, monitor the console until the node reaches the login prompt.
 1.  Verify the Ignition file configuration.
     *   If you are hosting Ignition configuration files by using an HTTP server.
-        1.  Verify the bootstrap node Ignition file URL. Replace `<http_server_fqdn>` with HTTP server’s fully qualified domain name:
+        1.  Verify the bootstrap node Ignition file URL. Replace `<http_server_fqdn>` with HTTP server's fully qualified domain name:
             ```terminal
             $ curl -I http://<http_server_fqdn>:<port>/bootstrap.ign
             ```
@@ -28,10 +28,10 @@ When experiencing bootstrap-related issues, you can gather `bootkube.service` `j
             If the bootstrap Ignition file is received, the associated `HTTP GET` log message will include a `200 OK` success status, indicating that the request succeeded.
         1.  If the Ignition file was not received, check that the Ignition files exist and that they have the appropriate file and web server permissions on the serving host directly.
     *   If you are using a cloud provider mechanism to inject Ignition configuration files into hosts as part of their initial deployment.
-        1.  Review the bootstrap node’s console to determine if the mechanism is injecting the bootstrap node Ignition file correctly.
-1.  Verify the availability of the bootstrap node’s assigned storage device.
+        1.  Review the bootstrap node's console to determine if the mechanism is injecting the bootstrap node Ignition file correctly.
+1.  Verify the availability of the bootstrap node's assigned storage device.
 1.  Verify that the bootstrap node has been assigned an IP address from the DHCP server.
-1.  Collect `bootkube.service` journald unit logs from the bootstrap node. Replace `<bootstrap_fqdn>` with the bootstrap node’s fully qualified domain name:
+1.  Collect `bootkube.service` journald unit logs from the bootstrap node. Replace `<bootstrap_fqdn>` with the bootstrap node's fully qualified domain name:
     ```terminal
     $ ssh core@<bootstrap_fqdn> journalctl -b -f -u bootkube.service
     ```
@@ -43,7 +43,7 @@ When experiencing bootstrap-related issues, you can gather `bootkube.service` `j
     :::
 
 1.  Collect logs from the bootstrap node containers.
-    1.  Collect the logs using `podman` on the bootstrap node. Replace `<bootstrap_fqdn>` with the bootstrap node’s fully qualified domain name:
+    1.  Collect the logs using `podman` on the bootstrap node. Replace `<bootstrap_fqdn>` with the bootstrap node's fully qualified domain name:
         ```terminal
         $ ssh core@<bootstrap_fqdn> 'for pod in $(sudo podman ps -a -q); do sudo podman logs $pod; done'
         ```

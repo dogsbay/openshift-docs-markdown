@@ -53,7 +53,7 @@ You can use network teaming as an alternative to bonding by using the `team=` pa
 
         `<name>` is the bonding device name (`bond0`), `<network_interfaces>` represents the virtual functions (VFs) by their known name in the kernel and shown in the output of the `ip link` command(`eno1f0`, `eno2f0`), and _options_ is a comma-separated list of bonding options. Enter `modinfo bonding` to see available options.
     *   When you create a bonded interface using `bond=`, you must specify how the IP address is assigned and other information for the bonded interface.
-        *   To configure the bonded interface to use DHCP, set the bond’s IP address to `dhcp`. For example:
+        *   To configure the bonded interface to use DHCP, set the bond's IP address to `dhcp`. For example:
             ```terminal
             bond=bond0:eno1f0,eno2f0:mode=active-backup
             ip=bond0:dhcp::AA:BB:CC:DD:EE:FF

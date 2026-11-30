@@ -26,7 +26,7 @@ Some applications lend themselves well to overcommitted environments, and some d
 
 The application pods can access a service either by using environment variables or DNS. If using environment variables, for each active service the variables are injected by the kubelet when a pod is run on a node. A cluster-aware DNS server watches the Kubernetes API for new services and creates a set of DNS records for each one. If DNS is enabled throughout your cluster, then all pods should automatically be able to resolve services by their DNS name. Service discovery using DNS can be used in case you must go beyond 5000 services. When using environment variables for service discovery, if the argument list exceeds the allowed length after 5000 services in a namespace, then the pods and deployments will start failing.
 
-Disable the service links in the deployment’s service specification file to overcome this. Consider the following example:
+Disable the service links in the deployment's service specification file to overcome this. Consider the following example:
 
 ```yaml
 Kind: Template

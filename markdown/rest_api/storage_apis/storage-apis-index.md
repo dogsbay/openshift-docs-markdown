@@ -7,7 +7,7 @@ title: Storage APIs
 {%- set toc = "macro" -%}
 {%- set toc_title = true %}
 
-## CSIDriver [storage.k8s.io/v1] {id="_csidriver_storagek8siov1"}
+## CSIDriver [storage.k8s.io/v1] {id="_csidriver_storage_k8s_iov1"}
 
 
 Description
@@ -17,17 +17,17 @@ Description
 Type
 :     `object`
 
-## CSINode [storage.k8s.io/v1] {id="_csinode_storagek8siov1"}
+## CSINode [storage.k8s.io/v1] {id="_csinode_storage_k8s_iov1"}
 
 
 Description
-:   CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the node-driver-registrar sidecar container, the kubelet will automatically populate the CSINode object for the CSI driver as part of kubelet plugin registration. CSINode has the same name as a node. If the object is missing, it means either there are no CSI Drivers available on the node, or the Kubelet version is low enough that it doesn’t create this object. CSINode has an OwnerReference that points to the corresponding node object.
+:   CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the node-driver-registrar sidecar container, the kubelet will automatically populate the CSINode object for the CSI driver as part of kubelet plugin registration. CSINode has the same name as a node. If the object is missing, it means either there are no CSI Drivers available on the node, or the Kubelet version is low enough that it doesn't create this object. CSINode has an OwnerReference that points to the corresponding node object.
 
 
 Type
 :     `object`
 
-## CSIStorageCapacity [storage.k8s.io/v1] {id="_csistoragecapacity_storagek8siov1"}
+## CSIStorageCapacity [storage.k8s.io/v1] {id="_csistoragecapacity_storage_k8s_iov1"}
 
 
 Description
@@ -63,13 +63,13 @@ Type
 
 
 Description
-:   PersistentVolumeClaim is a user’s request for and claim to a persistent volume
+:   PersistentVolumeClaim is a user's request for and claim to a persistent volume
 
 
 Type
 :     `object`
 
-## StorageClass [storage.k8s.io/v1] {id="_storageclass_storagek8siov1"}
+## StorageClass [storage.k8s.io/v1] {id="_storageclass_storage_k8s_iov1"}
 
 
 Description
@@ -82,7 +82,7 @@ Description
 Type
 :     `object`
 
-## StorageState [migration.k8s.io/v1alpha1] {id="_storagestate_migrationk8siov1alpha1"}
+## StorageState [migration.k8s.io/v1alpha1] {id="_storagestate_migration_k8s_iov1alpha1"}
 
 
 Description
@@ -92,7 +92,7 @@ Description
 Type
 :     `object`
 
-## StorageVersionMigration [migration.k8s.io/v1alpha1] {id="_storageversionmigration_migrationk8siov1alpha1"}
+## StorageVersionMigration [migration.k8s.io/v1alpha1] {id="_storageversionmigration_migration_k8s_iov1alpha1"}
 
 
 Description
@@ -102,7 +102,7 @@ Description
 Type
 :     `object`
 
-## VolumeAttachment [storage.k8s.io/v1] {id="_volumeattachment_storagek8siov1"}
+## VolumeAttachment [storage.k8s.io/v1] {id="_volumeattachment_storage_k8s_iov1"}
 
 
 Description
@@ -115,7 +115,7 @@ Description
 Type
 :     `object`
 
-## VolumeAttributesClass [storage.k8s.io/v1] {id="_volumeattributesclass_storagek8siov1"}
+## VolumeAttributesClass [storage.k8s.io/v1] {id="_volumeattributesclass_storage_k8s_iov1"}
 
 
 Description
@@ -125,7 +125,7 @@ Description
 Type
 :     `object`
 
-## VolumePopulator [populator.storage.k8s.io/v1beta1] {id="_volumepopulator_populatorstoragek8siov1beta1"}
+## VolumePopulator [populator.storage.k8s.io/v1beta1] {id="_volumepopulator_populator_storage_k8s_iov1beta1"}
 
 
 Description
@@ -135,18 +135,18 @@ Description
 Type
 :     `object`
 
-## VolumeSnapshot [snapshot.storage.k8s.io/v1] {id="_volumesnapshot_snapshotstoragek8siov1"}
+## VolumeSnapshot [snapshot.storage.k8s.io/v1] {id="_volumesnapshot_snapshot_storage_k8s_iov1"}
 
 
 Description
-:   VolumeSnapshot is a user’s request for either creating a point-in-time
+:   VolumeSnapshot is a user's request for either creating a point-in-time
     snapshot of a persistent volume, or binding to a pre-existing snapshot.
 
 
 Type
 :     `object`
 
-## VolumeSnapshotClass [snapshot.storage.k8s.io/v1] {id="_volumesnapshotclass_snapshotstoragek8siov1"}
+## VolumeSnapshotClass [snapshot.storage.k8s.io/v1] {id="_volumesnapshotclass_snapshot_storage_k8s_iov1"}
 
 
 Description
@@ -159,7 +159,7 @@ Description
 Type
 :     `object`
 
-## VolumeSnapshotContent [snapshot.storage.k8s.io/v1] {id="_volumesnapshotcontent_snapshotstoragek8siov1"}
+## VolumeSnapshotContent [snapshot.storage.k8s.io/v1] {id="_volumesnapshotcontent_snapshot_storage_k8s_iov1"}
 
 
 Description

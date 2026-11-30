@@ -22,7 +22,7 @@ Type
 | `data` | `object (string)` | Data contains the configuration data. Each key must consist of alphanumeric characters, '-', '_' or '.'. Values with non-UTF-8 byte sequences must use the BinaryData field. The keys stored in Data must not overlap with the keys in the BinaryData field, this is enforced during validation process. |
 | `immutable` | `boolean` | Immutable, if set to true, ensures that data stored in the ConfigMap cannot be updated (only object metadata can be modified). If not set to true, the field can be modified at any time. Defaulted to nil. |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta meta/v1`](/rest_api/objects/index#objectmeta-meta-v1) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta meta/v1`](/rest_api/objects/index#objectmeta-meta-v1) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 
 ## API endpoints {id="_api_endpoints"}
 
@@ -71,7 +71,7 @@ Description
 | --- | --- |
 | 200 - OK | [`ConfigMapList core/v1`](/rest_api/objects/index#configmaplist-core-v1) |
 
-### /api/v1/namespaces/{{ namespace }}/configmaps {id="_apiv1namespaces_namespace_configmaps"}
+### /api/v1/namespaces/{{ namespace }}/configmaps {asciidoc-title="/api/v1/namespaces/{{ namespace }}/configmaps"}
 
 **Global path parameters**
 
@@ -176,7 +176,7 @@ Description
 | --- | --- |
 | 200 - OK | [`ConfigMap core/v1`](/rest_api/metadata_apis/configmap-core-v1#configmap-core-v1) |
 
-### /api/v1/namespaces/{{ namespace }}/configmaps/{{ name }} {id="_apiv1namespaces_namespace_configmaps_name"}
+### /api/v1/namespaces/{{ namespace }}/configmaps/{{ name }} {asciidoc-title="/api/v1/namespaces/{{ namespace }}/configmaps/{{ name }}"}
 
 **Global path parameters**
 

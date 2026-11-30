@@ -37,7 +37,7 @@ support with your installation logs.
 **Procedure**
 
 1.  Copy the template from the **ARM template for the bootstrap machine** section of
-this topic and save it as `04_bootstrap.json` in your cluster’s installation directory. This template
+this topic and save it as `04_bootstrap.json` in your cluster's installation directory. This template
 describes the bootstrap machine that your cluster requires.
 1.  Export the bootstrap URL variable:
     ```terminal
@@ -81,7 +81,7 @@ describes the bootstrap machine that your cluster requires.
     :   Specifies the bootstrap Ignition content for the bootstrap cluster.
 
     `baseName`
-    :   Specifies the base name to be used in resource names; this is usually the cluster’s infrastructure ID.
+    :   Specifies the base name to be used in resource names; this is usually the cluster's infrastructure ID.
 
     `bootstrapVMSize`
     :   Specifies the size of the bootstrap VM. Use a VM size compatible with your specified architecture. If this value is not defined, the default value from the template is set. This parameter is optional.
@@ -101,7 +101,7 @@ describes the bootstrap machine that your cluster requires.
     :   Specifies the bootstrap Ignition content for the bootstrap cluster.
 
     `baseName`
-    :   Specifies the base name to be used in resource names; this is usually the cluster’s infrastructure ID.
+    :   Specifies the base name to be used in resource names; this is usually the cluster's infrastructure ID.
 
     `diagnosticsStorageAccountName`
     :   Specifies the name of the storage account for your cluster.

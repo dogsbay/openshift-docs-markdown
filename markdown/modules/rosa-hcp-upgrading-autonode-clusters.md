@@ -21,4 +21,4 @@ Unpinned `OpenshiftEC2NodeClass`
 
 
 Pinned `OpenshiftEC2NodeClass`
-:   In the `OpenshiftEC2NodeClass` resource, you can specify a valid {{ ocp_short }} version in `spec.version`. Specifying this version pins the cluster’s node pools to a specific version. Any pinned `OpenshiftEC2NodeClass` resources are not upgraded as part of the hosted control plane upgrade. You can update the `spec.version` of pinned `OpenshiftEC2NodeClass` resources to a valid version. Updating this `spec.version` field initiates the upgrade of all of the node pools that reference its corresponding `OpenshiftEC2NodeClass` resource.
+:   In the `OpenshiftEC2NodeClass` resource, you can specify a valid {{ ocp_short }} version in `spec.version`. Specifying this version pins the cluster's node pools to a specific version. Any pinned `OpenshiftEC2NodeClass` resources are not upgraded as part of the hosted control plane upgrade. You can update the `spec.version` of pinned `OpenshiftEC2NodeClass` resources to a valid version. Updating this `spec.version` field initiates the upgrade of all of the node pools that reference its corresponding `OpenshiftEC2NodeClass` resource.

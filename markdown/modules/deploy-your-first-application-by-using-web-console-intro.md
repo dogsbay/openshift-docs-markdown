@@ -7,7 +7,7 @@ To complete this tutorial, you will perform the following steps:
 
 1.  Create a project for the application.
 
-    This step allows your application to be isolated from other cluster user’s workloads.
+    This step allows your application to be isolated from other cluster user's workloads.
 1.  Grant view permissions.
 
     This step grants `view` permissions to interact with the OpenShift API to help discover services and other resources running within the project.

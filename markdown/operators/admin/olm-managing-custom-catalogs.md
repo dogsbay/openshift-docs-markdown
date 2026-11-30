@@ -79,8 +79,8 @@ For more information about working with file-based catalogs, see "Operator Frame
 **Additional resources**
 {._additional-resources}
 
-*   [Packaging format → Schemas → olm.deprecations schema](/operators/understanding/olm-packaging-format#olm-deprecations-schema_olm-packaging-format)
-*   [Mirroring images for a disconnected installation using the oc-mirror plugin → Keeping your mirror registry content updated](/disconnected/installing-mirroring-disconnected#updating-mirror-registry-content)
+*   [Packaging format -> Schemas -> olm.deprecations schema](/operators/understanding/olm-packaging-format#olm-deprecations-schema_olm-packaging-format)
+*   [Mirroring images for a disconnected installation using the oc-mirror plugin -> Keeping your mirror registry content updated](/disconnected/installing-mirroring-disconnected#updating-mirror-registry-content)
 *   [Adding a catalog source to a cluster](/disconnected/using-olm#olm-creating-catalog-from-index_olm-restricted-networks)
 {% endif %}
 
@@ -115,7 +115,7 @@ For more information about working with file-based catalogs, see "Operator Frame
 **Additional resources**
 {._additional-resources}
 
-*   [Operator Lifecycle Manager concepts and resources → Catalog source](/operators/understanding/olm/olm-understanding-olm#olm-catalogsource_olm-understanding-olm)
+*   [Operator Lifecycle Manager concepts and resources -> Catalog source](/operators/understanding/olm/olm-understanding-olm#olm-catalogsource_olm-understanding-olm)
 {%- if not (openshift_dedicated or openshift_rosa or openshift_rosa_hcp) %}
 *   [Accessing images for Operators from private registries](/operators/admin/olm-managing-custom-catalogs#olm-accessing-images-private-registries_olm-managing-custom-catalogs)
 *   [Image pull policy](/openshift_images/managing_images/image-pull-policy#image-pull-policy)

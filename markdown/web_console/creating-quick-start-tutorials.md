@@ -55,6 +55,6 @@ Quick start tutorials guide you through completing tasks in the {{ product_title
 
 ## Additional resources {id="quick-start-tutorials-additional-resources" ._additional-resources}
 
-*   [PatternFly’s brand voice and tone guidelines](https://www.patternfly.org/ux-writing/brand-voice-and-tone)
-*   [PatternFly’s UX writing style guide](https://www.patternfly.org/ux-writing/about)
+*   [PatternFly's brand voice and tone guidelines](https://www.patternfly.org/ux-writing/brand-voice-and-tone)
+*   [PatternFly's UX writing style guide](https://www.patternfly.org/ux-writing/about)
 {%- endif %}

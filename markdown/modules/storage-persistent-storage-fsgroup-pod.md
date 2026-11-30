@@ -15,7 +15,7 @@ This procedure describes how to set the `fsGroupChangePolicy` parameter in an ex
 1.  Click **Workloads** > **Deployments**.
 1.  On the **Deployment** page, click the desired deployment.
 1.  On the **Deployment details** page, click the **YAML** tab.
-1.  Edit the deployment’s YAML file under `spec.template.spec.securityContext` using the following example file:
+1.  Edit the deployment's YAML file under `spec.template.spec.securityContext` using the following example file:
     ```yaml title="Example deployment YAML file setting fsGroupChangePolicy"
     ...
     spec:

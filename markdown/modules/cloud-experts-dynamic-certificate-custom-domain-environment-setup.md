@@ -24,7 +24,7 @@ You can use environment variables to ensure consistency across the commands with
     :   replace with the custom domain you want to use for the `IngressController`.
 
     `EMAIL=email@example.com`
-    :   replace with the e-mail you want Let’s Encrypt to use to send notifications about your certificates.
+    :   replace with the e-mail you want Let's Encrypt to use to send notifications about your certificates.
 1.  Ensure all fields output correctly before moving to the next section:
     ```terminal
     $ echo "Cluster: ${CLUSTER}, Region: ${REGION}, OIDC Endpoint: ${OIDC_ENDPOINT}, AWS Account ID: ${AWS_ACCOUNT_ID}"
@@ -32,7 +32,7 @@ You can use environment variables to ensure consistency across the commands with
 
     :::note
 
-    The "Cluster" output from the previous command may be the name of your cluster, the internal ID of your cluster, or the cluster’s domain prefix. If you prefer to use another identifier, you can manually set this value by running the following command:
+    The "Cluster" output from the previous command may be the name of your cluster, the internal ID of your cluster, or the cluster's domain prefix. If you prefer to use another identifier, you can manually set this value by running the following command:
 
     ```terminal
     $ export CLUSTER=my-custom-value

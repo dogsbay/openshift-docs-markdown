@@ -30,7 +30,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec holds user settable values for configuration |
 | `status` | `object` | status holds observed values from the cluster. They may not be overridden. |
 
@@ -52,7 +52,7 @@ Type
 | `servingCerts` | `object` | servingCert is the TLS cert info for serving secure traffic. If not specified, operator managed certificates will be used for serving secure traffic. |
 | `tlsSecurityProfile` | `object` | tlsSecurityProfile specifies settings for TLS connections for externally exposed servers.<br>When omitted, this means no opinion and the platform is left to choose a reasonable default, which is subject to change over time. The current default is the Intermediate profile. |
 
-### .spec.audit {id="_specaudit"}
+### .spec.audit {id="_spec_audit"}
 
 Description
 :   audit specifies the settings for audit configuration to be applied to all OpenShift-provided
@@ -68,7 +68,7 @@ Type
 | `customRules[]` | `object` | AuditCustomRule describes a custom rule for an audit profile that takes precedence over the top-level profile. |
 | `profile` | `string` | profile specifies the name of the desired top-level audit profile to be applied to all requests sent to any of the OpenShift-provided API servers in the cluster (kube-apiserver, openshift-apiserver and oauth-apiserver), with the exception of those requests that match one or more of the customRules.<br>The following profiles are provided: - Default: default policy which means MetaData level logging with the exception of events   (not logged at all), oauthaccesstokens and oauthauthorizetokens (both logged at RequestBody   level). - WriteRequestBodies: like 'Default', but logs request and response HTTP payloads for write requests (create, update, patch). - AllRequestBodies: like 'WriteRequestBodies', but also logs request and response HTTP payloads for read requests (get, list). - None: no requests are logged at all, not even oauthaccesstokens and oauthauthorizetokens.<br>Warning: It is not recommended to disable audit logging by using the `None` profile unless you are fully aware of the risks of not logging data that can be beneficial when troubleshooting issues. If you disable audit logging and a support situation arises, you might need to enable audit logging and reproduce the issue in order to troubleshoot properly.<br>If unset, the 'Default' profile is used as the default. |
 
-### .spec.audit.customRules {id="_specauditcustomrules"}
+### .spec.audit.customRules {id="_spec_audit_customrules"}
 
 Description
 :   customRules specify profiles per group. These profile take precedence over the
@@ -79,7 +79,7 @@ Description
 Type
 :     `array`
 
-### .spec.audit.customRules[] {id="_specauditcustomrules"}
+### .spec.audit.customRules[] {id="_spec_audit_customrules_2"}
 
 Description
 :   AuditCustomRule describes a custom rule for an audit profile that takes precedence over
@@ -99,7 +99,7 @@ Required
 | `group` | `string` | group is a name of group a request user must be member of in order to this profile to apply. |
 | `profile` | `string` | profile specifies the name of the desired audit policy configuration to be deployed to all OpenShift-provided API servers in the cluster.<br>The following profiles are provided: - Default: the existing default policy. - WriteRequestBodies: like 'Default', but logs request and response HTTP payloads for write requests (create, update, patch). - AllRequestBodies: like 'WriteRequestBodies', but also logs request and response HTTP payloads for read requests (get, list). - None: no requests are logged at all, not even oauthaccesstokens and oauthauthorizetokens.<br>If unset, the 'Default' profile is used as the default. |
 
-### .spec.clientCA {id="_specclientca"}
+### .spec.clientCA {id="_spec_clientca"}
 
 Description
 :   clientCA references a ConfigMap containing a certificate bundle for the signers that will be recognized for
@@ -120,7 +120,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced config map |
 
-### .spec.encryption {id="_specencryption"}
+### .spec.encryption {id="_spec_encryption"}
 
 Description
 :   encryption allows the configuration of encryption of resources at the datastore layer.
@@ -133,7 +133,7 @@ Type
 | --- | --- | --- |
 | `type` | `string` | type defines what encryption type should be used to encrypt resources at the datastore layer. When this field is unset (i.e. when it is set to the empty string), identity is implied. The behavior of unset can and will change over time.  Even if encryption is enabled by default, the meaning of unset may change to a different encryption type based on changes in best practices.<br>When encryption is enabled, all sensitive resources shipped with the platform are encrypted. This list of sensitive resources can and will change over time.  The current authoritative list is:<br>  1. secrets   2. configmaps   3. routes.route.openshift.io   4. oauthaccesstokens.oauth.openshift.io   5. oauthauthorizetokens.oauth.openshift.io |
 
-### .spec.servingCerts {id="_specservingcerts"}
+### .spec.servingCerts {id="_spec_servingcerts"}
 
 Description
 :   servingCert is the TLS cert info for serving secure traffic. If not specified, operator managed certificates
@@ -148,7 +148,7 @@ Type
 | `namedCertificates` | `array` | namedCertificates references secrets containing the TLS cert info for serving secure traffic to specific hostnames. If no named certificates are provided, or no named certificates match the server name as understood by a client, the defaultServingCertificate will be used. |
 | `namedCertificates[]` | `object` | APIServerNamedServingCert maps a server DNS name, as understood by a client, to a certificate. |
 
-### .spec.servingCerts.namedCertificates {id="_specservingcertsnamedcertificates"}
+### .spec.servingCerts.namedCertificates {id="_spec_servingcerts_namedcertificates"}
 
 Description
 :   namedCertificates references secrets containing the TLS cert info for serving secure traffic to specific hostnames.
@@ -159,7 +159,7 @@ Description
 Type
 :     `array`
 
-### .spec.servingCerts.namedCertificates[] {id="_specservingcertsnamedcertificates"}
+### .spec.servingCerts.namedCertificates[] {id="_spec_servingcerts_namedcertificates_2"}
 
 Description
 :   APIServerNamedServingCert maps a server DNS name, as understood by a client, to a certificate.
@@ -173,7 +173,7 @@ Type
 | `names` | `array (string)` | names is a optional list of explicit DNS names (leading wildcards allowed) that should use this certificate to serve secure traffic. If no names are provided, the implicit names will be extracted from the certificates. Exact names trump over wildcard names. Explicit names defined here trump over extracted implicit names. |
 | `servingCertificate` | `object` | servingCertificate references a kubernetes.io/tls type secret containing the TLS cert info for serving secure traffic. The secret must exist in the openshift-config namespace and contain the following required fields: - Secret.Data["tls.key"] - TLS private key. - Secret.Data["tls.crt"] - TLS certificate. |
 
-### .spec.servingCerts.namedCertificates[].servingCertificate {id="_specservingcertsnamedcertificatesservingcertificate"}
+### .spec.servingCerts.namedCertificates[].servingCertificate {id="_spec_servingcerts_namedcertificates_servingcertificate"}
 
 Description
 :   servingCertificate references a kubernetes.io/tls type secret containing the TLS cert info for serving secure traffic.
@@ -193,7 +193,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced secret |
 
-### .spec.tlsSecurityProfile {id="_spectlssecurityprofile"}
+### .spec.tlsSecurityProfile {id="_spec_tlssecurityprofile"}
 
 Description
 :   tlsSecurityProfile specifies settings for TLS connections for externally exposed servers.
@@ -212,7 +212,7 @@ Type
 | `intermediate` | `` | intermediate is a TLS profile for use when you do not need compatibility with legacy clients and want to remain highly secure while being compatible with most clients currently in use.<br>This profile is equivalent to a Custom profile specified as:   minTLSVersion: VersionTLS12   ciphers:     - TLS_AES_128_GCM_SHA256     - TLS_AES_256_GCM_SHA384     - TLS_CHACHA20_POLY1305_SHA256     - ECDHE-ECDSA-AES128-GCM-SHA256     - ECDHE-RSA-AES128-GCM-SHA256     - ECDHE-ECDSA-AES256-GCM-SHA384     - ECDHE-RSA-AES256-GCM-SHA384     - ECDHE-ECDSA-CHACHA20-POLY1305     - ECDHE-RSA-CHACHA20-POLY1305 |
 | `modern` | `` | modern is a TLS security profile for use with clients that support TLS 1.3 and do not need backward compatibility for older clients.<br>This profile is equivalent to a Custom profile specified as:   minTLSVersion: VersionTLS13   ciphers:     - TLS_AES_128_GCM_SHA256     - TLS_AES_256_GCM_SHA384     - TLS_CHACHA20_POLY1305_SHA256 |
 | `old` | `` | old is a TLS profile for use when services need to be accessed by very old clients or libraries and should be used only as a last resort.<br>This profile is equivalent to a Custom profile specified as:   minTLSVersion: VersionTLS10   ciphers:     - TLS_AES_128_GCM_SHA256     - TLS_AES_256_GCM_SHA384     - TLS_CHACHA20_POLY1305_SHA256     - ECDHE-ECDSA-AES128-GCM-SHA256     - ECDHE-RSA-AES128-GCM-SHA256     - ECDHE-ECDSA-AES256-GCM-SHA384     - ECDHE-RSA-AES256-GCM-SHA384     - ECDHE-ECDSA-CHACHA20-POLY1305     - ECDHE-RSA-CHACHA20-POLY1305     - ECDHE-ECDSA-AES128-SHA256     - ECDHE-RSA-AES128-SHA256     - ECDHE-ECDSA-AES128-SHA     - ECDHE-RSA-AES128-SHA     - ECDHE-ECDSA-AES256-SHA     - ECDHE-RSA-AES256-SHA     - AES128-GCM-SHA256     - AES256-GCM-SHA384     - AES128-SHA256     - AES128-SHA     - AES256-SHA     - DES-CBC3-SHA |
-| `type` | `string` | type is one of Old, Intermediate, Modern or Custom. Custom provides the ability to specify individual TLS security profile parameters.<br>The profiles are based on version 5.7 of the Mozilla Server Side TLS configuration guidelines. The cipher lists consist of the configuration’s "ciphersuites" followed by the Go-specific "ciphers" from the guidelines. See: https://ssl-config.mozilla.org/guidelines/5.7.json<br>The profiles are intent based, so they may change over time as new ciphers are developed and existing ciphers are found to be insecure. Depending on precisely which ciphers are available to a process, the list may be reduced. |
+| `type` | `string` | type is one of Old, Intermediate, Modern or Custom. Custom provides the ability to specify individual TLS security profile parameters.<br>The profiles are based on version 5.7 of the Mozilla Server Side TLS configuration guidelines. The cipher lists consist of the configuration's "ciphersuites" followed by the Go-specific "ciphers" from the guidelines. See: https://ssl-config.mozilla.org/guidelines/5.7.json<br>The profiles are intent based, so they may change over time as new ciphers are developed and existing ciphers are found to be insecure. Depending on precisely which ciphers are available to a process, the list may be reduced. |
 
 ### .status {id="_status"}
 
@@ -241,7 +241,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified APIServer
     *   `PUT`: replace status of the specified APIServer
 
-### /apis/config.openshift.io/v1/apiservers {id="_apisconfigopenshiftiov1apiservers"}
+### /apis/config.openshift.io/v1/apiservers {id="_apisconfig_openshift_iov1apiservers"}
 
 
 HTTP method
@@ -303,7 +303,7 @@ Description
 | 202 - Accepted | [`APIServer`](/rest_api/config_apis/apiserver-config-openshift-io-v1#apiserver-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/apiservers/{{ name }} {id="_apisconfigopenshiftiov1apiservers_name"}
+### /apis/config.openshift.io/v1/apiservers/{{ name }} {asciidoc-title="/apis/config.openshift.io/v1/apiservers/{{ name }}"}
 
 **Global path parameters**
 
@@ -399,7 +399,7 @@ Description
 | 201 - Created | [`APIServer`](/rest_api/config_apis/apiserver-config-openshift-io-v1#apiserver-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/apiservers/{{ name }}/status {id="_apisconfigopenshiftiov1apiservers_name_status"}
+### /apis/config.openshift.io/v1/apiservers/{{ name }}/status {asciidoc-title="/apis/config.openshift.io/v1/apiservers/{{ name }}/status"}
 
 **Global path parameters**
 

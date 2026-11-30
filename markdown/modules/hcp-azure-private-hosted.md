@@ -46,7 +46,7 @@ Create a private hosted cluster to ensure that the communication between compute
 
             After you create a cluster, you cannot change it between `Public` endpoint and non-public (`PublicAndPrivate` or `Private`) endpoint access.
 
-            If you need to allow `Private` endpoint connections from {{ azure_short }} subscriptions other than the hosted cluster’s subscription, use the following flag: `--endpoint-access-private-additional-allowed-subscriptions "sub-id-1, sub-id-2"`.
+            If you need to allow `Private` endpoint connections from {{ azure_short }} subscriptions other than the hosted cluster's subscription, use the following flag: `--endpoint-access-private-additional-allowed-subscriptions "sub-id-1, sub-id-2"`.
 
 **Verification**
 

@@ -5,7 +5,7 @@ You can force the application that you deployed to malfunction to see how failur
 
 **Procedure**
 
-*   From the OSToy application, click **Toggle Health** in the **Toggle Health Status** tile. Watch **Current Health** switch to **I’m not feeling all that well**.
+*   From the OSToy application, click **Toggle Health** in the **Toggle Health Status** tile. Watch **Current Health** switch to **I'm not feeling all that well**.
     ![OSToy toggle health tile](/images/5-ostoy-togglehealth.png)
 
 **Verification**

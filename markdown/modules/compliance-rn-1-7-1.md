@@ -17,4 +17,4 @@ The OpenShift Compliance Operator 1.7.1 supports PCI-DSS versions 3.2.1 and 4.0.
 
 ## Bug fixes {id="compliance-operator-1-7-1-bug-fixes_{{ context }}"}
 
-*   Previously, the Compliance Operator’s `pauser` container could be terminated due to running out of memory, showing the status `OOMKilled`. With this update, the memory limit for the `pauser` container is increased to prevent the error and improve overall stability. ([OCPBUGS-50924](https://issues.redhat.com/browse/OCPBUGS-50924))
+*   Previously, the Compliance Operator's `pauser` container could be terminated due to running out of memory, showing the status `OOMKilled`. With this update, the memory limit for the `pauser` container is increased to prevent the error and improve overall stability. ([OCPBUGS-50924](https://issues.redhat.com/browse/OCPBUGS-50924))

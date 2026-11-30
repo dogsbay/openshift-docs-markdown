@@ -3,7 +3,7 @@
 
 You can use {{ cert_manager_operator }} to set up an Automated Certificate Management Environment (ACME) issuer to solve DNS-01 challenges by using explicit credentials on AWS. {._abstract}
 
-This procedure uses _Let’s Encrypt_ as the ACME certificate authority (CA) server and shows how to solve DNS-01 challenges with Amazon Route 53.
+This procedure uses _Let's Encrypt_ as the ACME certificate authority (CA) server and shows how to solve DNS-01 challenges with Amazon Route 53.
 
 **Prerequisites**
 
@@ -20,7 +20,7 @@ This procedure uses _Let’s Encrypt_ as the ACME certificate authority (CA) ser
 
 1.  Optional: Override the name server settings for the DNS-01 self check.
 
-    This step is required only when the target public-hosted zone overlaps with the cluster’s default private-hosted zone.
+    This step is required only when the target public-hosted zone overlaps with the cluster's default private-hosted zone.
     1.  Edit the `CertManager` resource by running the following command:
         ```terminal
         $ oc edit certmanager cluster
@@ -94,7 +94,7 @@ This procedure uses _Let’s Encrypt_ as the ACME certificate authority (CA) ser
         :   Specifies the namespace that you created for the issuer.
 
         `server`
-        :   Specifies the URL to access the ACME server’s `directory` endpoint. This example uses the _Let’s Encrypt_ staging environment.
+        :   Specifies the URL to access the ACME server's `directory` endpoint. This example uses the _Let's Encrypt_ staging environment.
 
         `<email_address>`
         :   Specifies your email address.

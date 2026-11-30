@@ -15,7 +15,7 @@ Enhanced Spot termination handling requires three AWS components:
 
 *   A Simple Queue Service (SQS) queue to receive interruption events.
 *   EventBridge rules to route EC2 Spot events to the queue.
-*   An SQS queue resource policy that grants access to EventBridge and the cluster’s NodePoolManagement role.
+*   An SQS queue resource policy that grants access to EventBridge and the cluster's NodePoolManagement role.
 
 
 :::note

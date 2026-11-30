@@ -206,7 +206,7 @@ Through {{ cluster_manager_url }}, you can create an {{ product_title }} cluster
         
         :::
 
-1.  If you opted to install the cluster in an existing {{ gcp_short }} VPC, provide your **Virtual Private Cloud (VPC) subnet settings** and select **Next**. You must ensure that your VPC is configured to allow outbound internet access to the domains required for the {{ product_title }} service. This outbound access is required for the {{ product_title }} service to communicate with Red&#160;Hat’s management plane and SRE tooling via secure and encrypted endpoints over the public internet.
+1.  If you opted to install the cluster in an existing {{ gcp_short }} VPC, provide your **Virtual Private Cloud (VPC) subnet settings** and select **Next**. You must ensure that your VPC is configured to allow outbound internet access to the domains required for the {{ product_title }} service. This outbound access is required for the {{ product_title }} service to communicate with Red&#160;Hat's management plane and SRE tooling via secure and encrypted endpoints over the public internet.
 1.  If you opted to configure a cluster-wide proxy, provide your proxy configuration details on the **Cluster-wide proxy** page:
     1.  Enter a value in at least one of the following fields:
         *   Specify a valid **HTTP proxy URL**.

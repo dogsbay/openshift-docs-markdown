@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | Specification of constraints of a scalable resource |
 | `status` | `object` | Most recently observed status of a scalable resource |
 
@@ -46,7 +46,7 @@ Required
 | `minReplicas` | `integer` | MinReplicas constrains the minimal number of replicas of a scalable resource |
 | `scaleTargetRef` | `object` | ScaleTargetRef holds reference to a scalable resource |
 
-### .spec.scaleTargetRef {id="_specscaletargetref"}
+### .spec.scaleTargetRef {id="_spec_scaletargetref"}
 
 Description
 :   ScaleTargetRef holds reference to a scalable resource
@@ -79,7 +79,7 @@ Type
 | --- | --- | --- |
 | `lastTargetRef` | `object` | LastTargetRef holds reference to the recently observed scalable resource |
 
-### .status.lastTargetRef {id="_statuslasttargetref"}
+### .status.lastTargetRef {id="_status_lasttargetref"}
 
 Description
 :   LastTargetRef holds reference to the recently observed scalable resource
@@ -119,7 +119,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified MachineAutoscaler
     *   `PUT`: replace status of the specified MachineAutoscaler
 
-### /apis/autoscaling.openshift.io/v1beta1/machineautoscalers {id="_apisautoscalingopenshiftiov1beta1machineautoscalers"}
+### /apis/autoscaling.openshift.io/v1beta1/machineautoscalers {id="_apisautoscaling_openshift_iov1beta1machineautoscalers"}
 
 
 HTTP method
@@ -136,7 +136,7 @@ Description
 | 200 - OK | [`MachineAutoscalerList`](/rest_api/objects/index#io-openshift-autoscaling-v1beta1-MachineAutoscalerList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/autoscaling.openshift.io/v1beta1/namespaces/{{ namespace }}/machineautoscalers {id="_apisautoscalingopenshiftiov1beta1namespaces_namespace_machineautoscalers"}
+### /apis/autoscaling.openshift.io/v1beta1/namespaces/{{ namespace }}/machineautoscalers {asciidoc-title="/apis/autoscaling.openshift.io/v1beta1/namespaces/{{ namespace }}/machineautoscalers"}
 
 
 HTTP method
@@ -198,7 +198,7 @@ Description
 | 202 - Accepted | [`MachineAutoscaler`](/rest_api/autoscale_apis/machineautoscaler-autoscaling-openshift-io-v1beta1#machineautoscaler-autoscaling-openshift-io-v1beta1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/autoscaling.openshift.io/v1beta1/namespaces/{{ namespace }}/machineautoscalers/{{ name }} {id="_apisautoscalingopenshiftiov1beta1namespaces_namespace_machineautoscalers_name"}
+### /apis/autoscaling.openshift.io/v1beta1/namespaces/{{ namespace }}/machineautoscalers/{{ name }} {asciidoc-title="/apis/autoscaling.openshift.io/v1beta1/namespaces/{{ namespace }}/machineautoscalers/{{ name }}"}
 
 **Global path parameters**
 
@@ -294,7 +294,7 @@ Description
 | 201 - Created | [`MachineAutoscaler`](/rest_api/autoscale_apis/machineautoscaler-autoscaling-openshift-io-v1beta1#machineautoscaler-autoscaling-openshift-io-v1beta1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/autoscaling.openshift.io/v1beta1/namespaces/{{ namespace }}/machineautoscalers/{{ name }}/status {id="_apisautoscalingopenshiftiov1beta1namespaces_namespace_machineautoscalers_name_status"}
+### /apis/autoscaling.openshift.io/v1beta1/namespaces/{{ namespace }}/machineautoscalers/{{ name }}/status {asciidoc-title="/apis/autoscaling.openshift.io/v1beta1/namespaces/{{ namespace }}/machineautoscalers/{{ name }}/status"}
 
 **Global path parameters**
 

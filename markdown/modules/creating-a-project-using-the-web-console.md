@@ -18,7 +18,7 @@ Projects starting with `openshift-` and `kube-` are considered critical by {{ pr
 **Procedure**
 
 *   If you are using the **Administrator** perspective:
-    1.  Navigate to **Home** → **Projects**.
+    1.  Navigate to **Home** -> **Projects**.
     1.  Click **Create Project**:
         1.  In the **Create Project** dialog box, enter a unique name, such as `myproject`, in the **Name** field.
         1.  Optional: Add the **Display name** and **Description** details for the project.

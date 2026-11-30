@@ -8,7 +8,7 @@ You can enable software Redundant Array of Independent Disks (RAID) partitioning
 
 :::note
 
-{{ product_title }} {{ product_version }} supports manually configuring a hybrid RAID on an installation drive. For a manually configured example, see "Configuring an Intel® Virtual RAID on CPU (VROC) data volume".
+{{ product_title }} {{ product_version }} supports manually configuring a hybrid RAID on an installation drive. For a manually configured example, see "Configuring an Intel(R) Virtual RAID on CPU (VROC) data volume".
 
 :::
 

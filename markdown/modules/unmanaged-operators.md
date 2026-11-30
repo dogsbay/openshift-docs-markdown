@@ -33,8 +33,8 @@ An Operator can be set to an unmanaged state using the following methods:
 
 *   **Cluster Version Operator (CVO) overrides**
 
-    The `spec.overrides` parameter can be added to the CVO’s configuration to allow
-    administrators to provide a list of overrides to the CVO’s behavior for a
+    The `spec.overrides` parameter can be added to the CVO's configuration to allow
+    administrators to provide a list of overrides to the CVO's behavior for a
     component. Setting the `spec.overrides[].unmanaged` parameter to `true` for a
     component blocks cluster upgrades and alerts the administrator after a CVO
     override has been set:

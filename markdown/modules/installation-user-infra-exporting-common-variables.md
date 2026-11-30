@@ -44,7 +44,7 @@ Specific Infrastructure Manager templates can also require additional exported v
         ```
 
         `<master_subnet_cidr>`
-        :   Specifies the network CIDR that your cluster’s control plane uses. For example, `10.0.0.0/17`.
+        :   Specifies the network CIDR that your cluster's control plane uses. For example, `10.0.0.0/17`.
 
     *   Export the `WORKER_SUBNET_CIDR` variable by running the following command:
         ```terminal
@@ -52,7 +52,7 @@ Specific Infrastructure Manager templates can also require additional exported v
         ```
 
         `<worker_subnet_cidr>`
-        :   Specifies the network CIDR that your cluster’s compute machines use. For example, `10.0.128.0/17`.
+        :   Specifies the network CIDR that your cluster's compute machines use. For example, `10.0.128.0/17`.
 
     *   Export the `KUBECONFIG` variable by running the following command:
         ```terminal

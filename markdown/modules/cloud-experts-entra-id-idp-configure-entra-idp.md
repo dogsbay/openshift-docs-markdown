@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Configure Entra ID as the cluster identity provider {id="cloud-experts-entra-id-idp-configure-entra-idp_{{ context }}"}
 
-Use the {{ rosa_cli_first }} to configure the cluster’s OAuth provider to use Entra ID as its identity provider, enabling users to log in with their Microsoft credentials and optional group-based access control. {._abstract}
+Use the {{ rosa_cli_first }} to configure the cluster's OAuth provider to use Entra ID as its identity provider, enabling users to log in with their Microsoft credentials and optional group-based access control. {._abstract}
 
 **Procedure**
 
@@ -30,7 +30,7 @@ Use the {{ rosa_cli_first }} to configure the cluster’s OAuth provider to use 
 
     `zzzzzzzz-zzzz-zzzz-zzzz-zzzzzzzzzzzz`
     :   Replace this with the Directory (tenant) ID.
-1.  Configure the cluster’s OAuth provider by running the following command. If you enabled group claims, ensure that you use the `--group-claims groups` argument.
+1.  Configure the cluster's OAuth provider by running the following command. If you enabled group claims, ensure that you use the `--group-claims groups` argument.
     *   If you enabled group claims, run the following command:
         ```terminal
         $ rosa create idp \

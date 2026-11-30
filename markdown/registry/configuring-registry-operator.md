@@ -11,7 +11,7 @@ title: Image Registry Operator in OpenShift Container Platform
 ## Image Registry on cloud platforms and OpenStack {id="image-registry-on-cloud" ._abstract}
 {% endif %}
 {% if openshift_dedicated or openshift_rosa or openshift_rosa_hcp %}
-## Image Registry on {{ product_title }} {id="_image_registry_on_product_title"}
+## Image Registry on {{ product_title }} {asciidoc-title="Image Registry on {{ product_title }}"}
 {% endif %}
 
 The Image Registry Operator installs a single instance of the {{ product_registry }} and manages all registry configuration, including setting up registry storage.
@@ -43,7 +43,7 @@ The Image Registry Operator runs in the `openshift-image-registry` namespace, an
 
 :::important
 
-The Image Registry Operator’s behavior for managing the pruner is orthogonal to the `managementState` specified on the `ClusterOperator` object for the Image Registry Operator. If the Image Registry Operator is not in the `Managed` state, the image pruner can still be configured and managed by the `Pruning` custom resource.
+The Image Registry Operator's behavior for managing the pruner is orthogonal to the `managementState` specified on the `ClusterOperator` object for the Image Registry Operator. If the Image Registry Operator is not in the `Managed` state, the image pruner can still be configured and managed by the `Pruning` custom resource.
 
 However, the `managementState` of the Image Registry Operator alters the behavior of the deployed image pruner job:
 
@@ -75,7 +75,7 @@ However, the `managementState` of the Image Registry Operator alters the behavio
 
 {% leveloffset +1 %}{% include "./modules/registry-operator-config-resources-storage-credentials.md" %}{% endleveloffset %}
 
-## Additional resources {id="_additional_resources" ._additional-resources}
+## Additional resources {id="_additional_resources_2" ._additional-resources}
 
 *   [Configuring the registry for AWS user-provisioned infrastructure](/registry/configuring_registry_storage/configuring-registry-storage-aws-user-infrastructure#configuring-registry-storage-aws-user-infrastructure)
 *   [Configuring the registry for {{ gcp_short }} user-provisioned infrastructure](/registry/configuring_registry_storage/configuring-registry-storage-gcp-user-infrastructure#configuring-registry-storage-gcp-user-infrastructure)

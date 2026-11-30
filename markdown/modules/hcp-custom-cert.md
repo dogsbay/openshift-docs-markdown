@@ -16,7 +16,7 @@ You can configure a custom certificate during either Day 1 or Day 2 operations. 
 
     This validation applies to all service publishing strategies, including `LoadBalancer` and `NodePort`. The only exception is when you use {{ aws_first }} as the provider with `Private` or `PublicAndPrivate` endpoint access configurations, where the platform manages the SAN conflict.
 *   The certificate must be valid for the external API endpoint.
-*   The validity period of the certificate aligns with your cluster’s expected life cycle.
+*   The validity period of the certificate aligns with your cluster's expected life cycle.
 
 **Procedure**
 

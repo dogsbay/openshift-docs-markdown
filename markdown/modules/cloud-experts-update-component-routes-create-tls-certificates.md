@@ -21,7 +21,7 @@ To prevent issues with HTTP/2 connection coalescing, you must use a separate ind
 
 **Procedure**
 
-*   Generate a certificate for each component route, taking care to set the certificate’s subject (`-subj`) to the custom domain of the component route you want to use:
+*   Generate a certificate for each component route, taking care to set the certificate's subject (`-subj`) to the custom domain of the component route you want to use:
     ```terminal title="Example"
     $ openssl req -newkey rsa:2048 -new -nodes -x509 -days 365 -keyout key-console.pem -out cert-console.pem -subj "/CN=console.my-new-domain.dev"
     ```

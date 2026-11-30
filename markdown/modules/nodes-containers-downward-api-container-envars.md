@@ -44,7 +44,7 @@ string.
 
 **Verification**
 
-*   Check the container’s logs for the `MY_ENV_VAR_REF_ENV` value by using the following command:
+*   Check the container's logs for the `MY_ENV_VAR_REF_ENV` value by using the following command:
     ```terminal
     $ oc logs -p dapi-env-test-pod
     ```

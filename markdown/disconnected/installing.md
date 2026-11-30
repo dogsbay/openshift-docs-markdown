@@ -15,7 +15,7 @@ The following sections outline all of the supported methods for installing a clu
 
 :::note
 
-To learn about other requirements for installing a cluster using a particular method, be sure to review other content in the procedure’s respective section of the documentation.
+To learn about other requirements for installing a cluster using a particular method, be sure to review other content in the procedure's respective section of the documentation.
 
 For example, if you plan to install a cluster on {{ aws_short }} with installer-provisioned infrastructure, see "Configuring an AWS account" and "Preparing to install a cluster on {{ aws_short }}".
 

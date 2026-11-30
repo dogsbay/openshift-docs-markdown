@@ -26,7 +26,7 @@ This will display detailed information about these fields, including their types
 ## Hierarchical Structure {id="_hierarchical_structure"}
 The command displays the structure of resource fields in a hierarchical format, clarifying the relationships between different configuration options.
 
-For instance, here’s how you can drill down into the `storage` configuration for a `LokiStack` custom resource:
+For instance, here's how you can drill down into the `storage` configuration for a `LokiStack` custom resource:
 
 ```terminal
 $ oc explain lokistacks.loki.grafana.com

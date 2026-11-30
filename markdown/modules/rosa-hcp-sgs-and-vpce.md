@@ -13,9 +13,9 @@ After creating your VPC, create your AWS security groups and VPC endpoints.
             --vpc-id <vpc_id> \ (1)
             --region <aws_region> \ (2)
     ```
-    1.  Enter your VPC’s ID.
+    1.  Enter your VPC's ID.
     1.  Enter the AWS region where the VPC was installed.
-1.  Grant access to the security group’s ingress by running the following command:
+1.  Grant access to the security group's ingress by running the following command:
     ```terminal
     $ aws ec2 authorize-security-group-ingress \
             --group-id <group_id> \ (1)
@@ -34,7 +34,7 @@ After creating your VPC, create your AWS security groups and VPC endpoints.
         --service-name com.amazonaws.<aws_region>.sts \ (2)
         --vpc-endpoint-type Interface
     ```
-    1.  Enter your VPC’s ID.
+    1.  Enter your VPC's ID.
     1.  Enter the AWS region where the VPC was installed.
 1.  Create your ECR VPC endpoints by running the following command:
     ```terminal

@@ -18,7 +18,7 @@ Red&#160;Hat services automatically send notifications when:
 
 SRE creates and sends notifications when:
 
-*   An incident results in a degradation or outage that impacts your cluster’s availability or performance, for example, your cloud provider has a regional outage. SRE sends subsequent notifications to inform you of incident resolution progress, and when the incident is resolved.
+*   An incident results in a degradation or outage that impacts your cluster's availability or performance, for example, your cloud provider has a regional outage. SRE sends subsequent notifications to inform you of incident resolution progress, and when the incident is resolved.
 *   A security vulnerability, security breach, or unusual activity is detected on your cluster.
 *   Red&#160;Hat detects that changes you have made are creating or may result in cluster instability.
 *   Red&#160;Hat detects that your workloads are causing performance degradation or instability in your cluster.

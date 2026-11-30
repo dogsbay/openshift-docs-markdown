@@ -29,7 +29,7 @@ pipeline {
 }
 ```
 
-## {{ pipelines_shortname }} pipeline {id="_pipelines_shortname_pipeline"}
+## {{ pipelines_shortname }} pipeline {asciidoc-title="{{ pipelines_shortname }} pipeline"}
 
 To create a pipeline in {{ pipelines_shortname }} that is equivalent to the preceding Jenkins pipeline, you create the following three tasks:
 

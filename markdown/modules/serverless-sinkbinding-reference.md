@@ -30,7 +30,7 @@ The `Subject` definition supports the following fields:
 | `selector` | Selector of the referents. | Do not use if you configure `name`. |
 | `selector.matchExpressions` | A list of label selector requirements. | Only use one of either `matchExpressions` or `matchLabels`. |
 | `selector.matchExpressions.key` | The label key that the selector applies to. | Required if using `matchExpressions`. |
-| `selector.matchExpressions.operator` | Represents a key’s relationship to a set of values. Valid operators are `In`, `NotIn`, `Exists` and `DoesNotExist`. | Required if using `matchExpressions`. |
+| `selector.matchExpressions.operator` | Represents a key's relationship to a set of values. Valid operators are `In`, `NotIn`, `Exists` and `DoesNotExist`. | Required if using `matchExpressions`. |
 | `selector.matchExpressions.values` | An array of string values. If the `operator` parameter value is `In` or `NotIn`, the values array must be non-empty. If the `operator` parameter value is `Exists` or `DoesNotExist`, the values array must be empty. This array is replaced during a strategic merge patch. | Required if using `matchExpressions`. |
 | `selector.matchLabels` | A map of key-value pairs. Each key-value pair in the `matchLabels` map is equivalent to an element of `matchExpressions`, where the key field is `matchLabels.<key>`, the `operator` is `In`, and the `values` array contains only `matchLabels.<value>`. | Only use one of either `matchExpressions` or `matchLabels`. |
 
@@ -94,7 +94,7 @@ spec:
 
 ## CloudEvent overrides {id="serverless-sinkbinding-reference-cloudevent-overrides_{{ context }}"}
 
-A `ceOverrides` definition provides overrides that control the CloudEvent’s output format and modifications sent to the sink. You can configure multiple fields for the `ceOverrides` definition.
+A `ceOverrides` definition provides overrides that control the CloudEvent's output format and modifications sent to the sink. You can configure multiple fields for the `ceOverrides` definition.
 
 A `ceOverrides` definition supports the following fields:
 

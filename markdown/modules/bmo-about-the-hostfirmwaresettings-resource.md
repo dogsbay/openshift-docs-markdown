@@ -3,7 +3,7 @@
 
 You can use the `HostFirmwareSettings` resource to retrieve and manage BIOS settings for a host, providing vendor-specific configuration beyond the basic firmware fields in the `BareMetalHost` resource. {._abstract}
 
-When a host moves to the `Available` state, Ironic reads the host’s BIOS settings and creates the `HostFirmwareSettings` resource. The resource contains the complete BIOS configuration returned from the baseboard management controller (BMC). Whereas, the `firmware` field in the `BareMetalHost` resource returns three vendor-independent fields, the `HostFirmwareSettings` resource typically comprises many BIOS settings of vendor-specific fields per host.
+When a host moves to the `Available` state, Ironic reads the host's BIOS settings and creates the `HostFirmwareSettings` resource. The resource contains the complete BIOS configuration returned from the baseboard management controller (BMC). Whereas, the `firmware` field in the `BareMetalHost` resource returns three vendor-independent fields, the `HostFirmwareSettings` resource typically comprises many BIOS settings of vendor-specific fields per host.
 
 The `HostFirmwareSettings` resource contains two sections:
 
@@ -20,7 +20,7 @@ Reading and modifying firmware settings is only supported for drivers based on t
 
 ## The `HostFirmwareSettings` spec {id="_the_hostfirmwaresettings_spec"}
 
-The `spec` section of the `HostFirmwareSettings` resource defines the desired state of the host’s BIOS, and it is empty by default. Ironic uses the settings in the `spec.settings` section to update the baseboard management controller (BMC) when the host is in the `Preparing` state. Use the `FirmwareSchema` resource to ensure that you do not send invalid name/value pairs to hosts. See "About the `FirmwareSchema` resource" for additional details.
+The `spec` section of the `HostFirmwareSettings` resource defines the desired state of the host's BIOS, and it is empty by default. Ironic uses the settings in the `spec.settings` section to update the baseboard management controller (BMC) when the host is in the `Preparing` state. Use the `FirmwareSchema` resource to ensure that you do not send invalid name/value pairs to hosts. See "About the `FirmwareSchema` resource" for additional details.
 
 ```terminal title="Example"
 spec:
@@ -42,7 +42,7 @@ Integer parameters listed in the `status` section appear as strings. For example
 
 ## The `HostFirmwareSettings` status {id="_the_hostfirmwaresettings_status"}
 
-The `status` represents the current state of the host’s BIOS.
+The `status` represents the current state of the host's BIOS.
 
 **HostFirmwareSettings**
 

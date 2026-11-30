@@ -30,4 +30,4 @@ Before you can enable arbitrary container users to read and write the volume, ch
         ```terminal
         # iptables -I INPUT 1 -p tcp --dport 111 -j ACCEPT
         ```
-*   The NFS export and directory must be set up so that they are accessible by the target pods. Either set the export to be owned by the container’s primary UID, or supply the pod group access using `supplementalGroups`, as shown in the group IDs above.
+*   The NFS export and directory must be set up so that they are accessible by the target pods. Either set the export to be owned by the container's primary UID, or supply the pod group access using `supplementalGroups`, as shown in the group IDs above.

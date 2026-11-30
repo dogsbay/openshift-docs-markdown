@@ -7,12 +7,12 @@ Clusters using a restricted network must import the default must-gather image to
 
 **Procedure**
 
-1.  If you have not added your mirror registry’s trusted CA to your cluster’s image configuration object as part of the Cluster Samples Operator configuration, perform the following steps:
-    1.  Create the cluster’s image configuration object:
+1.  If you have not added your mirror registry's trusted CA to your cluster's image configuration object as part of the Cluster Samples Operator configuration, perform the following steps:
+    1.  Create the cluster's image configuration object:
         ```terminal
         $ oc create configmap registry-config --from-file=${MIRROR_ADDR_HOSTNAME}..5000=$path/ca.crt -n openshift-config
         ```
-    1.  Add the required trusted CAs for the mirror in the cluster’s image
+    1.  Add the required trusted CAs for the mirror in the cluster's image
     configuration object:
         ```terminal
         $ oc patch image.config.openshift.io/cluster --patch '{"spec":{"additionalTrustedCA":{"name":"registry-config"}}}' --type=merge

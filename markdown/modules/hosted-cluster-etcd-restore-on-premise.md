@@ -26,7 +26,7 @@ After you back up the hosted cluster, Red Hat recommends to also back up any wor
     ```terminal
     $ oc delete -n ${CONTROL_PLANE_NAMESPACE} pvc/data-etcd-1 pvc/data-etcd-2
     ```
-1.  Create a pod to access the first etcd member’s data:
+1.  Create a pod to access the first etcd member's data:
     1.  Get the etcd image by entering the following command:
         ```terminal
         $ ETCD_IMAGE=$(oc get -n ${CONTROL_PLANE_NAMESPACE} statefulset/etcd \

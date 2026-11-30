@@ -66,7 +66,7 @@ The Operator pulls the seed image to the target cluster with additional containe
 The {{ lcao }} checks if there is enough space on the container storage disk and if necessary, the Operator deletes unpinned images until the disk usage is below the specified threshold.
 For more information about how to configure or disable the cleaning up of the container storage disk, see "Configuring the automatic image cleanup of the container storage disk".
 
-You also prepare backup resources with the {{ oadp_short }} Operator’s `Backup` and `Restore` CRs.
+You also prepare backup resources with the {{ oadp_short }} Operator's `Backup` and `Restore` CRs.
 These CRs are used in the `Upgrade` stage to reconfigure the cluster, register the cluster with {{ rh_rhacm }}, and restore application artifacts.
 
 In addition to the {{ oadp_short }} Operator, the {{ lcao }} uses the `ostree` versioning system to create a backup, which allows complete cluster reconfiguration after both upgrade and rollback.
@@ -87,7 +87,7 @@ pre-pivot
 :   Just before pivoting to the new stateroot, the {{ lcao }} collects the required cluster specific artifacts and stores them in the new stateroot. The backup of your cluster resources specified in the `Prep` stage are created on a compatible Object storage solution. The {{ lcao }} exports CRs specified in the `extraManifests` field in the `ImageBasedUpgrade` CR or the CRs described in the ZTP policies that are bound to the target cluster. After pre-pivot phase has completed, the {{ lcao }} sets the new stateroot deployment as the default boot entry and reboots the node.
 
 post-pivot
-:   After booting from the new stateroot, the {{ lcao }} also regenerates the seed image’s cluster cryptography.
+:   After booting from the new stateroot, the {{ lcao }} also regenerates the seed image's cluster cryptography.
     This ensures that each {{ sno }} cluster upgraded with the same seed image has unique and valid cryptographic objects.
     The Operator then reconfigures the cluster by applying cluster-specific artifacts that were collected in the pre-pivot phase.
     The Operator applies all saved CRs, and restores the backups.

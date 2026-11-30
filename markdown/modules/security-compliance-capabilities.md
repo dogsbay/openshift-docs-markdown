@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "REFERENCE" %}
 # Compliance overview {id="compliance-overview_{{ context }}"}
 
-For many {{ product_title }} customers, regulatory readiness, or compliance, on some level is required before any systems can be put into production. That regulatory readiness can be imposed by national standards, industry standards, or the organization’s corporate governance framework. {._abstract}
+For many {{ product_title }} customers, regulatory readiness, or compliance, on some level is required before any systems can be put into production. That regulatory readiness can be imposed by national standards, industry standards, or the organization's corporate governance framework. {._abstract}
 
 ## Compliance checking {id="compliance-checking_{{ context }}"}
 

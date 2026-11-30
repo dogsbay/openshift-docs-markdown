@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Configuring image registry settings for {{ product_title }} {id="images-configuring-image-registry-settings-hcp_{{ context }}"}
 
-You can configure image registry settings at cluster creation. The cluster’s nodes will use the required configuration after creation. {._abstract}
+You can configure image registry settings at cluster creation. The cluster's nodes will use the required configuration after creation. {._abstract}
 
 **Procedure**
 

@@ -3,7 +3,7 @@
 
 Cluster Operators are the architectural foundation for {{ product_title }} and are installed and managed by default by the Cluster Version Operator (CVO). {._abstract}
 
-Cluster administrators can view cluster Operators in the {{ product_title }} web console from the **Administration** → **Cluster Settings** page.
+Cluster administrators can view cluster Operators in the {{ product_title }} web console from the **Administration** -> **Cluster Settings** page.
 
 
 :::note

@@ -5,7 +5,7 @@ In {{ SMProductName }}, the Ingress Gateway enables features such as monitoring,
 
 ## Determining the ingress IP and ports {id="ossm-routing-determine-ingress_{{ context }}"}
 
-Ingress configuration differs depending on if your environment supports an external load balancer. An external load balancer is set in the ingress IP and ports for the cluster. To determine if your cluster’s IP and ports are configured for external load balancers, run the following command. In this example, `istio-system` is the name of the {{ SMProductShortName }} control plane project.
+Ingress configuration differs depending on if your environment supports an external load balancer. An external load balancer is set in the ingress IP and ports for the cluster. To determine if your cluster's IP and ports are configured for external load balancers, run the following command. In this example, `istio-system` is the name of the {{ SMProductShortName }} control plane project.
 
 ```terminal
 $ oc get svc istio-ingressgateway -n istio-system
@@ -43,7 +43,7 @@ Follow these instructions if your environment has an external load balancer.
 
     :::note
 
-    In some environments, the load balancer may be exposed using a hostname instead of an IP address. For that case, the ingress gateway’s `EXTERNAL-IP` value is not an IP address. Instead, it is a hostname, and the previous command fails to set the `INGRESS_HOST` environment variable.
+    In some environments, the load balancer may be exposed using a hostname instead of an IP address. For that case, the ingress gateway's `EXTERNAL-IP` value is not an IP address. Instead, it is a hostname, and the previous command fails to set the `INGRESS_HOST` environment variable.
 
     In that case, use the following command to correct the `INGRESS_HOST` value:
     

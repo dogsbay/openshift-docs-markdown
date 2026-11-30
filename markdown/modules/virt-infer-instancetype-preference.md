@@ -18,7 +18,7 @@ You can use the `--infer-instancetype` and `--infer-preference` flags to infer w
     ```terminal
     $ virtctl create vm --volume-import type:pvc,src:my-ns/my-pvc --infer-instancetype --infer-preference
     ```
-*   To infer an instance type or preference from a volume other than the volume used to boot the VM, use the `--infer-instancetype-from` and `--infer-preference-from` flags to specify any of the virtual machine’s volumes. In the example below, the virtual machine boots from `volume-a` but infers the instancetype and preference from `volume-b`.
+*   To infer an instance type or preference from a volume other than the volume used to boot the VM, use the `--infer-instancetype-from` and `--infer-preference-from` flags to specify any of the virtual machine's volumes. In the example below, the virtual machine boots from `volume-a` but infers the instancetype and preference from `volume-b`.
     ```terminal
     $ virtctl create vm \
       --volume-import=type:pvc,src:my-ns/my-pvc-a,name:volume-a \

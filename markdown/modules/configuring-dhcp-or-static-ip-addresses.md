@@ -5,7 +5,7 @@ You can configure an IP address by using either DHCP or an individual static IP 
 
 The configuration examples in the procedure, update the IP addresses for the following components:
 
-*   The node’s IP address to `10.10.10.2`
+*   The node's IP address to `10.10.10.2`
 *   The gateway address to `10.10.10.254`
 *   The netmask to `255.255.255.0`
 *   The hostname to `core0.example.com`

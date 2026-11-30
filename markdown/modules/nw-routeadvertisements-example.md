@@ -61,7 +61,7 @@ In the example generated `FRRConfiguration` object, `<default_network_host_subne
 
 ## Advertising pod IPs from a cluster user-defined network over BGP {id="advertising-pod-ips-from-a-user-defined-network-over-bgp_{{ context }}"}
 
-In this scenario, the blue cluster user-defined network (CUDN) is exposed to the external network so that the network’s pod IP addresses and EgressIPs are advertised to the provider network.
+In this scenario, the blue cluster user-defined network (CUDN) is exposed to the external network so that the network's pod IP addresses and EgressIPs are advertised to the provider network.
 
 This scenario relies upon the following `FRRConfiguration` object:
 

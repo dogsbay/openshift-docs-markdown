@@ -25,6 +25,6 @@ Cluster administrators can add unauthenticated users to the following cluster ro
 
 :::important
 
-Always verify compliance with your organization’s security standards when modifying unauthenticated access.
+Always verify compliance with your organization's security standards when modifying unauthenticated access.
 
 :::

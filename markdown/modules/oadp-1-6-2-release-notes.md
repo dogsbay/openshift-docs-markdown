@@ -12,7 +12,7 @@ The following Red Hat Security Advisory (RHSA) is available for {{ oadp_short }}
 
 
 {{ oadp_short }} backs up the trusted CA `ConfigMap` with cluster Proxy resources
-:   When a backup includes a cluster Proxy resource, {{ oadp_short }} also includes the `ConfigMap` referenced by its `spec.trustedCA` field in the `openshift-config` namespace. This preserves the Proxy’s trusted Certificate Authority (CA) configuration for restore, even when namespace or resource filters exclude the `ConfigMap`.
+:   When a backup includes a cluster Proxy resource, {{ oadp_short }} also includes the `ConfigMap` referenced by its `spec.trustedCA` field in the `openshift-config` namespace. This preserves the Proxy's trusted Certificate Authority (CA) configuration for restore, even when namespace or resource filters exclude the `ConfigMap`.
 
     [OADP-8792](https://redhat.atlassian.net/browse/OADP-8792)
 
@@ -32,7 +32,7 @@ Secret-backed CA certificates support rotation without editing the backup storag
 
 
 `VolumeGroupSnapshot` backups no longer fail when snapshots are deleted too early
-:   Before this update, {{ oadp_short }} deleted a `VolumeGroupSnapshot` (VGS) and its bound `VolumeGroupSnapshotContent` (VGSC) while it was still processing the group’s member `VolumeSnapshots`. The Container Storage Interface (CSI) snapshot controller could then remove `VolumeSnapshot` resources that {{ oadp_short }} still needed to complete the backup. As a consequence, the backup could fail partially with a `VolumeSnapshot not found` error. With this release, {{ oadp_short }} defers VGS and VGSC cleanup until the backup reaches a terminal state. As a result, {{ oadp_short }} can finish processing the group members before cleanup, and the backup can complete successfully.
+:   Before this update, {{ oadp_short }} deleted a `VolumeGroupSnapshot` (VGS) and its bound `VolumeGroupSnapshotContent` (VGSC) while it was still processing the group's member `VolumeSnapshots`. The Container Storage Interface (CSI) snapshot controller could then remove `VolumeSnapshot` resources that {{ oadp_short }} still needed to complete the backup. As a consequence, the backup could fail partially with a `VolumeSnapshot not found` error. With this release, {{ oadp_short }} defers VGS and VGSC cleanup until the backup reaches a terminal state. As a result, {{ oadp_short }} can finish processing the group members before cleanup, and the backup can complete successfully.
 
     [OADP-8861](https://redhat.atlassian.net/browse/OADP-8861)
 
@@ -128,13 +128,13 @@ CSI `VolumeGroupSnapshot` restore no longer fails with Ceph RBD storage class
 
 
 VM file restores complete in a user-specified namespace
-:   Before this update, when a VM file restore specified `spec.restoreNamespace`, the VM File Restore controller did not create the file server’s service account and privileged security context constraint (SCC) role binding in that namespace. As a consequence, file-server pod creation failed because the service account was missing, and the restore failed. With this release, the controller creates the required access resources in the specified namespace and has permission to remove restored persistent volume claims (PVCs) during cleanup. As a result, the file restore completes and the controller can clean up its resources without deleting the user-provided namespace.
+:   Before this update, when a VM file restore specified `spec.restoreNamespace`, the VM File Restore controller did not create the file server's service account and privileged security context constraint (SCC) role binding in that namespace. As a consequence, file-server pod creation failed because the service account was missing, and the restore failed. With this release, the controller creates the required access resources in the specified namespace and has permission to remove restored persistent volume claims (PVCs) during cleanup. As a result, the file restore completes and the controller can clean up its resources without deleting the user-provided namespace.
 
     [OADP-7467](https://redhat.atlassian.net/browse/OADP-7467)
 
 
-`ImageStream` backups fail when a promoted image’s source tag is pruned
-:   Before this update, when you backed up an `ImageStream` containing an image promoted from another namespace, {{ oadp_short }} used the source namespace’s image repository to copy the image. If a retention policy had removed the source tag, that repository no longer served the image digest. As a consequence, the backup failed with a manifest unknown error. With this release, {{ oadp_short }} copies the image from the repository for the `ImageStream` being backed up. As a result, the backup can complete even after the source tag is pruned.
+`ImageStream` backups fail when a promoted image's source tag is pruned
+:   Before this update, when you backed up an `ImageStream` containing an image promoted from another namespace, {{ oadp_short }} used the source namespace's image repository to copy the image. If a retention policy had removed the source tag, that repository no longer served the image digest. As a consequence, the backup failed with a manifest unknown error. With this release, {{ oadp_short }} copies the image from the repository for the `ImageStream` being backed up. As a result, the backup can complete even after the source tag is pruned.
 
     [OADP-7384](https://redhat.atlassian.net/browse/OADP-7384)
 

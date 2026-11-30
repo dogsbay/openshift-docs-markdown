@@ -65,4 +65,4 @@ They can only be referenced by pods in the same project.
 
 **The Kubelet only supports the use of a config map for pods it gets from the API server.**
 
-This includes any pods created by using the CLI, or indirectly from a replication controller. It does not include pods created by using the {{ product_title }} node’s `--manifest-url` flag, its `--config` flag, or its REST API because these are not common ways to create pods.
+This includes any pods created by using the CLI, or indirectly from a replication controller. It does not include pods created by using the {{ product_title }} node's `--manifest-url` flag, its `--config` flag, or its REST API because these are not common ways to create pods.

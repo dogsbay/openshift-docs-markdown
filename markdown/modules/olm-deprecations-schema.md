@@ -52,7 +52,7 @@ The deprecation feature does not consider overlapping deprecation, for example p
 :::
 
 
-Operator authors can save `olm.deprecations` schema entries as a `deprecations.yaml` file in the same directory as the package’s `index.yaml` file:
+Operator authors can save `olm.deprecations` schema entries as a `deprecations.yaml` file in the same directory as the package's `index.yaml` file:
 
 ```terminal title="Example directory structure for a catalog with deprecations"
 my-catalog

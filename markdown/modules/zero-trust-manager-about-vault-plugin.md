@@ -11,7 +11,7 @@ The SPIRE Vault UpstreamAuthority plugin provides the following features:
 *   Support for `Kubernetes auth` Vault authentication methods
 *   Automatic signing of SPIRE intermediate CA certificates
 *   Vault Enterprise namespace support
-*   Secure certificate management using Vault’s security features
+*   Secure certificate management using Vault's security features
 
 
 :::important

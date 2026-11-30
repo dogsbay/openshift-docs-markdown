@@ -10,7 +10,7 @@ If you experience bootstrap-related issues, you can gather `bootkube.service` `j
 
 **Procedure**
 
-1.  Query `bootkube.service` `journald` unit logs from a bootstrap node during {{ product_title }} installation. Replace `<bootstrap_fqdn>` with the bootstrap node’s fully qualified domain name:
+1.  Query `bootkube.service` `journald` unit logs from a bootstrap node during {{ product_title }} installation. Replace `<bootstrap_fqdn>` with the bootstrap node's fully qualified domain name:
     ```terminal
     $ ssh core@<bootstrap_fqdn> journalctl -b -f -u bootkube.service
     ```
@@ -21,7 +21,7 @@ If you experience bootstrap-related issues, you can gather `bootkube.service` `j
     
     :::
 
-1.  Collect logs from the bootstrap node containers using `podman` on the bootstrap node. Replace `<bootstrap_fqdn>` with the bootstrap node’s fully qualified domain name:
+1.  Collect logs from the bootstrap node containers using `podman` on the bootstrap node. Replace `<bootstrap_fqdn>` with the bootstrap node's fully qualified domain name:
     ```terminal
     $ ssh core@<bootstrap_fqdn> 'for pod in $(sudo podman ps -a -q); do sudo podman logs $pod; done'
     ```

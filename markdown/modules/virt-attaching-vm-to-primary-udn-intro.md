@@ -7,7 +7,7 @@ You can connect a virtual machine (VM) to the primary user-defined network (UDN)
 
 
 Layer 2 bridge
-:   The Layer 2 bridge binding creates a direct Layer 2 connection between the VM’s virtual interface and the virtual switch of the UDN.
+:   The Layer 2 bridge binding creates a direct Layer 2 connection between the VM's virtual interface and the virtual switch of the UDN.
 
 
 Passt

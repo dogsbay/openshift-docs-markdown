@@ -26,7 +26,7 @@ The user role needs to be created so that {{ product_title }} can verify your AW
 
     :::note
 
-    As before, you can define `--mode manual` if you’d prefer to run the AWS CLI commands yourself. The CLI outputs the AWS commands and the relevant JSON files are created in the current directory. Make sure to link the role.
+    As before, you can define `--mode manual` if you'd prefer to run the AWS CLI commands yourself. The CLI outputs the AWS commands and the relevant JSON files are created in the current directory. Make sure to link the role.
     
     :::
 

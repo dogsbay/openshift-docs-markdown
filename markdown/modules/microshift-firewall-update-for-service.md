@@ -12,7 +12,7 @@ There are several options for opening your ports:
     In these cases, OVN-Kubernetes adds iptables rules so the traffic to the node IP address is delivered to the relevant ports. This is done using the PREROUTING rule chain and is then forwarded to the OVN-K to bypass the firewalld rules for local host ports and services. Iptables and firewalld are backed by nftables in {{ op_system_base_full }} {{ op_system_version_major }}. The nftables rules, which the iptables generates, always have priority over the rules that the firewalld generates.
 *   Pods with the `HostPort` parameter settings are automatically available. This also includes the `router-default` pod, which uses ports 80 and 443.
 
-    For `HostPort` pods, the CRI-O config sets up iptables DNAT (Destination Network Address Translation) to the pod’s IP address and port.
+    For `HostPort` pods, the CRI-O config sets up iptables DNAT (Destination Network Address Translation) to the pod's IP address and port.
 
 These methods function for clients whether they are on the same host or on a remote host. The iptables rules, which are added by OVN-Kubernetes and CRI-O, attach to the PREROUTING and OUTPUT chains. The local traffic goes through the OUTPUT chain with the interface set to the `lo` type. The DNAT runs before it hits filler rules in the INPUT chain.
 

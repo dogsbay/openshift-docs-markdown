@@ -16,7 +16,7 @@ If the importing of simple content access entitlements is disabled, the {{ insig
 
 **Procedure**
 
-1.  Go to **Workloads** → **ConfigMaps** and select **Project: openshift-insights**.
+1.  Go to **Workloads** -> **ConfigMaps** and select **Project: openshift-insights**.
 1.  Click on the **insights-config** `ConfigMap` object to open it.
 1.  Click **Actions** and select **Edit ConfigMap**.
 1.  Click the **YAML view** radio button.

@@ -31,3 +31,4 @@ If you updated your cluster from a version earlier than 4.21, automatic allocati
 
 *   [Create a KubeletConfig CR to edit kubelet parameters](/machine_configuration/machine-configs-custom#create-a-kubeletconfig-crd-to-edit-kubelet-parameters_machine-configs-custom)
 *   [Node metrics data (Kubernetes documentation)](https://kubernetes.io/docs/reference/instrumentation/node-metrics/)
+*   [Configuring MCO-related custom resources](/machine_configuration/machine-configs-custom#machine-configs-custom)

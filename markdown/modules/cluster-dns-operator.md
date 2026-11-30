@@ -3,7 +3,7 @@
 
 The DNS Operator deploys and manages CoreDNS to provide a name resolution service to pods that enables DNS-based Kubernetes Service discovery in {{ product_title }}. {._abstract}
 
-The Operator creates a working default deployment based on the cluster’s configuration.
+The Operator creates a working default deployment based on the cluster's configuration.
 
 *   The default cluster domain is `cluster.local`.
 *   Configuration of the CoreDNS Corefile or Kubernetes plugin is not yet supported.

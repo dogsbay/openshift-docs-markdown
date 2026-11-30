@@ -3,7 +3,7 @@
 
 You can use Shielded VMs when installing your {{ product_title }} cluster. Shielded VMs have extra security features including secure boot, firmware and integrity monitoring, and rootkit detection. {._abstract}
 
-For more information, see Google’s documentation on [Shielded VMs](https://cloud.google.com/shielded-vm).
+For more information, see Google's documentation on [Shielded VMs](https://cloud.google.com/shielded-vm).
 
 
 :::note

@@ -5,7 +5,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Enable customer-managed encryption keys for a machine set on Google Cloud Compute Engine {id="machineset-gcp-enabling-customer-managed-encryption_{{ context }}"}
 
-Use {{ gcp_first }} Compute Engine to supply an encryption key to encrypt data on disks at rest. The key is used to encrypt the data encryption key, not to encrypt the customer’s data. By default, Compute Engine encrypts this data by using Compute Engine keys. {._abstract}
+Use {{ gcp_first }} Compute Engine to supply an encryption key to encrypt data on disks at rest. The key is used to encrypt the data encryption key, not to encrypt the customer's data. By default, Compute Engine encrypts this data by using Compute Engine keys. {._abstract}
 
 You can enable encryption with a customer-managed key in clusters that use the Machine API. You must first [create a KMS key](https://cloud.google.com/compute/docs/disks/customer-managed-encryption#before_you_begin) and assign the correct permissions to a service account. The KMS key name, key ring name, and location are required to allow a service account to use your key.
 

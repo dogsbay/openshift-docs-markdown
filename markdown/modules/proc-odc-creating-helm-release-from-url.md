@@ -13,7 +13,7 @@ Installing a Helm chart from a direct URL bypasses the validation checks provide
 
 **Prerequisites**
 
-*   You’ve logged in to the {{ product_title }} web console.
+*   You've logged in to the {{ product_title }} web console.
 *   You have the necessary project permissions to install a Helm chart.
 *   You have a URL for a Helm chart.
 

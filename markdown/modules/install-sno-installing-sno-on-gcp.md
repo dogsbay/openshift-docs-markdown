@@ -4,7 +4,7 @@
 
 {% endif %}
 {% if openshift_origin %}
-# Installing {{ sno_okd }} on {{ gcp_short }} {id="_installing_sno_okd_on_gcp_short"}
+# Installing {{ sno_okd }} on {{ gcp_short }} {asciidoc-title="Installing {{ sno_okd }} on {{ gcp_short }}"}
 
 {% endif %}
 

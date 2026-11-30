@@ -25,7 +25,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | AdminPolicyBasedExternalRouteSpec defines the desired state of AdminPolicyBasedExternalRoute |
 | `status` | `object` | AdminPolicyBasedRouteStatus contains the observed status of the AdminPolicyBased route types. |
 
@@ -48,7 +48,7 @@ Required
 | `from` | `object` | From defines the selectors that will determine the target namespaces to this CR. |
 | `nextHops` | `object` | NextHops defines two types of hops: Static and Dynamic. Each hop defines at least one external gateway IP. |
 
-### .spec.from {id="_specfrom"}
+### .spec.from {id="_spec_from"}
 
 Description
 :   From defines the selectors that will determine the target namespaces to this CR.
@@ -65,7 +65,7 @@ Required
 | --- | --- | --- |
 | `namespaceSelector` | `object` | NamespaceSelector defines a selector to be used to determine which namespaces will be targeted by this CR |
 
-### .spec.from.namespaceSelector {id="_specfromnamespaceselector"}
+### .spec.from.namespaceSelector {id="_spec_from_namespaceselector"}
 
 Description
 :   NamespaceSelector defines a selector to be used to determine which namespaces will be targeted by this CR
@@ -80,7 +80,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.from.namespaceSelector.matchExpressions {id="_specfromnamespaceselectormatchexpressions"}
+### .spec.from.namespaceSelector.matchExpressions {id="_spec_from_namespaceselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -89,7 +89,7 @@ Description
 Type
 :     `array`
 
-### .spec.from.namespaceSelector.matchExpressions[] {id="_specfromnamespaceselectormatchexpressions"}
+### .spec.from.namespaceSelector.matchExpressions[] {id="_spec_from_namespaceselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values.
@@ -106,10 +106,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.nextHops {id="_specnexthops"}
+### .spec.nextHops {id="_spec_nexthops"}
 
 Description
 :   NextHops defines two types of hops: Static and Dynamic. Each hop defines at least one external gateway IP.
@@ -125,7 +125,7 @@ Type
 | `static` | `array` | StaticHops defines a slice of StaticHop. This field is optional. |
 | `static[]` | `object` | StaticHop defines the configuration of a static IP that acts as an external Gateway Interface. IP field is mandatory. |
 
-### .spec.nextHops.dynamic {id="_specnexthopsdynamic"}
+### .spec.nextHops.dynamic {id="_spec_nexthops_dynamic"}
 
 Description
 :   DynamicHops defines a slices of DynamicHop. This field is optional.
@@ -134,7 +134,7 @@ Description
 Type
 :     `array`
 
-### .spec.nextHops.dynamic[] {id="_specnexthopsdynamic"}
+### .spec.nextHops.dynamic[] {id="_spec_nexthops_dynamic_2"}
 
 Description
 :   DynamicHop defines the configuration for a dynamic external gateway interface. These interfaces are wrapped around a pod object that resides inside the cluster. The field NetworkAttachmentName captures the name of the multus network name to use when retrieving the gateway IP to use. The PodSelector and the NamespaceSelector are mandatory fields.
@@ -152,10 +152,10 @@ Required
 | --- | --- | --- |
 | `bfdEnabled` | `boolean` | BFDEnabled determines if the interface implements the Bidirectional Forward Detection protocol. Defaults to false. |
 | `namespaceSelector` | `object` | NamespaceSelector defines a selector to filter the namespaces where the pod gateways are located. |
-| `networkAttachmentName` | `string` | NetworkAttachmentName determines the multus network name to use when retrieving the pod IPs that will be used as the gateway IP. When this field is empty, the logic assumes that the pod is configured with HostNetwork and is using the node’s IP as gateway. |
+| `networkAttachmentName` | `string` | NetworkAttachmentName determines the multus network name to use when retrieving the pod IPs that will be used as the gateway IP. When this field is empty, the logic assumes that the pod is configured with HostNetwork and is using the node's IP as gateway. |
 | `podSelector` | `object` | PodSelector defines the selector to filter the pods that are external gateways. |
 
-### .spec.nextHops.dynamic[].namespaceSelector {id="_specnexthopsdynamicnamespaceselector"}
+### .spec.nextHops.dynamic[].namespaceSelector {id="_spec_nexthops_dynamic_namespaceselector"}
 
 Description
 :   NamespaceSelector defines a selector to filter the namespaces where the pod gateways are located.
@@ -170,7 +170,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.nextHops.dynamic[].namespaceSelector.matchExpressions {id="_specnexthopsdynamicnamespaceselectormatchexpressions"}
+### .spec.nextHops.dynamic[].namespaceSelector.matchExpressions {id="_spec_nexthops_dynamic_namespaceselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -179,7 +179,7 @@ Description
 Type
 :     `array`
 
-### .spec.nextHops.dynamic[].namespaceSelector.matchExpressions[] {id="_specnexthopsdynamicnamespaceselectormatchexpressions"}
+### .spec.nextHops.dynamic[].namespaceSelector.matchExpressions[] {id="_spec_nexthops_dynamic_namespaceselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values.
@@ -196,10 +196,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.nextHops.dynamic[].podSelector {id="_specnexthopsdynamicpodselector"}
+### .spec.nextHops.dynamic[].podSelector {id="_spec_nexthops_dynamic_podselector"}
 
 Description
 :   PodSelector defines the selector to filter the pods that are external gateways.
@@ -214,7 +214,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.nextHops.dynamic[].podSelector.matchExpressions {id="_specnexthopsdynamicpodselectormatchexpressions"}
+### .spec.nextHops.dynamic[].podSelector.matchExpressions {id="_spec_nexthops_dynamic_podselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -223,7 +223,7 @@ Description
 Type
 :     `array`
 
-### .spec.nextHops.dynamic[].podSelector.matchExpressions[] {id="_specnexthopsdynamicpodselectormatchexpressions"}
+### .spec.nextHops.dynamic[].podSelector.matchExpressions[] {id="_spec_nexthops_dynamic_podselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values.
@@ -240,10 +240,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.nextHops.static {id="_specnexthopsstatic"}
+### .spec.nextHops.static {id="_spec_nexthops_static"}
 
 Description
 :   StaticHops defines a slice of StaticHop. This field is optional.
@@ -252,7 +252,7 @@ Description
 Type
 :     `array`
 
-### .spec.nextHops.static[] {id="_specnexthopsstatic"}
+### .spec.nextHops.static[] {id="_spec_nexthops_static_2"}
 
 Description
 :   StaticHop defines the configuration of a static IP that acts as an external Gateway Interface. IP field is mandatory.
@@ -303,7 +303,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified AdminPolicyBasedExternalRoute
     *   `PUT`: replace status of the specified AdminPolicyBasedExternalRoute
 
-### /apis/k8s.ovn.org/v1/adminpolicybasedexternalroutes {id="_apisk8sovnorgv1adminpolicybasedexternalroutes"}
+### /apis/k8s.ovn.org/v1/adminpolicybasedexternalroutes {id="_apisk8s_ovn_orgv1adminpolicybasedexternalroutes"}
 
 
 HTTP method
@@ -365,7 +365,7 @@ Description
 | 202 - Accepted | [`AdminPolicyBasedExternalRoute`](/rest_api/network_apis/adminpolicybasedexternalroute-k8s-ovn-org-v1#adminpolicybasedexternalroute-k8s-ovn-org-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.ovn.org/v1/adminpolicybasedexternalroutes/{{ name }} {id="_apisk8sovnorgv1adminpolicybasedexternalroutes_name"}
+### /apis/k8s.ovn.org/v1/adminpolicybasedexternalroutes/{{ name }} {asciidoc-title="/apis/k8s.ovn.org/v1/adminpolicybasedexternalroutes/{{ name }}"}
 
 **Global path parameters**
 
@@ -461,7 +461,7 @@ Description
 | 201 - Created | [`AdminPolicyBasedExternalRoute`](/rest_api/network_apis/adminpolicybasedexternalroute-k8s-ovn-org-v1#adminpolicybasedexternalroute-k8s-ovn-org-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.ovn.org/v1/adminpolicybasedexternalroutes/{{ name }}/status {id="_apisk8sovnorgv1adminpolicybasedexternalroutes_name_status"}
+### /apis/k8s.ovn.org/v1/adminpolicybasedexternalroutes/{{ name }}/status {asciidoc-title="/apis/k8s.ovn.org/v1/adminpolicybasedexternalroutes/{{ name }}/status"}
 
 **Global path parameters**
 

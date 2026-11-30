@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | Specification of the migration. |
 | `status` | `object` | Status of the migration. |
 
@@ -43,7 +43,7 @@ Required
 | `continueToken` | `string` | The token used in the list options to get the next chunk of objects to migrate. When the .status.conditions indicates the migration is "Running", users can use this token to check the progress of the migration. |
 | `resource` | `object` | The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable. |
 
-### .spec.resource {id="_specresource"}
+### .spec.resource {id="_spec_resource"}
 
 Description
 :   The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
@@ -69,19 +69,19 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `conditions` | `array` | The latest available observations of the migration’s current state. |
+| `conditions` | `array` | The latest available observations of the migration's current state. |
 | `conditions[]` | `object` | Describes the state of a migration at a certain point. |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
-:   The latest available observations of the migration’s current state.
+:   The latest available observations of the migration's current state.
 
 
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   Describes the state of a migration at a certain point.
@@ -99,7 +99,7 @@ Required
 | --- | --- | --- |
 | `lastUpdateTime` | `string` | The last time this condition was updated. |
 | `message` | `string` | A human readable message indicating details about the transition. |
-| `reason` | `string` | The reason for the condition’s last transition. |
+| `reason` | `string` | The reason for the condition's last transition. |
 | `status` | `string` | Status of the condition, one of True, False, Unknown. |
 | `type` | `string` | Type of the condition. |
 
@@ -121,7 +121,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified StorageVersionMigration
     *   `PUT`: replace status of the specified StorageVersionMigration
 
-### /apis/migration.k8s.io/v1alpha1/storageversionmigrations {id="_apismigrationk8siov1alpha1storageversionmigrations"}
+### /apis/migration.k8s.io/v1alpha1/storageversionmigrations {id="_apismigration_k8s_iov1alpha1storageversionmigrations"}
 
 
 HTTP method
@@ -183,7 +183,7 @@ Description
 | 202 - Accepted | [`StorageVersionMigration`](/rest_api/storage_apis/storageversionmigration-migration-k8s-io-v1alpha1#storageversionmigration-migration-k8s-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/migration.k8s.io/v1alpha1/storageversionmigrations/{{ name }} {id="_apismigrationk8siov1alpha1storageversionmigrations_name"}
+### /apis/migration.k8s.io/v1alpha1/storageversionmigrations/{{ name }} {asciidoc-title="/apis/migration.k8s.io/v1alpha1/storageversionmigrations/{{ name }}"}
 
 **Global path parameters**
 
@@ -279,7 +279,7 @@ Description
 | 201 - Created | [`StorageVersionMigration`](/rest_api/storage_apis/storageversionmigration-migration-k8s-io-v1alpha1#storageversionmigration-migration-k8s-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/migration.k8s.io/v1alpha1/storageversionmigrations/{{ name }}/status {id="_apismigrationk8siov1alpha1storageversionmigrations_name_status"}
+### /apis/migration.k8s.io/v1alpha1/storageversionmigrations/{{ name }}/status {asciidoc-title="/apis/migration.k8s.io/v1alpha1/storageversionmigrations/{{ name }}/status"}
 
 **Global path parameters**
 

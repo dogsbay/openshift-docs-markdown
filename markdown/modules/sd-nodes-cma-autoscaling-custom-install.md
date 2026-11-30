@@ -35,7 +35,7 @@ Install the Custom Metrics Autoscaler Operator to enable autoscaling of your wor
 
 **Procedure**
 
-1.  In the {{ product_title }} web console, click **Ecosystem** → **Software Catalog**.
+1.  In the {{ product_title }} web console, click **Ecosystem** -> **Software Catalog**.
 1.  From the list of available Operators, choose **Custom Metrics Autoscaler**, and click **Install**.
 1.  On the **Install Operator** page, ensure that the **A specific namespace on the cluster** option is selected for **Installation Mode**.
 1.  For **Installed Namespace**, click **Select a namespace**.
@@ -49,9 +49,9 @@ Install the Custom Metrics Autoscaler Operator to enable autoscaling of your wor
         1.  Click **Create**.
 1.  Click **Install**.
 1.  Verify the installation by listing the Custom Metrics Autoscaler Operator components:
-    1.  Navigate to **Workloads** → **Pods**.
+    1.  Navigate to **Workloads** -> **Pods**.
     1.  Select the `keda` project from the drop-down menu and verify that the `custom-metrics-autoscaler-operator-*` pod is running.
-    1.  Navigate to **Workloads** → **Deployments** to verify that the `custom-metrics-autoscaler-operator` deployment is running.
+    1.  Navigate to **Workloads** -> **Deployments** to verify that the `custom-metrics-autoscaler-operator` deployment is running.
 1.  Optional: Verify the installation in the {{ oc_first }} using the following command:
     ```terminal
     $ oc get all -n keda

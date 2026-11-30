@@ -38,7 +38,7 @@ spec:
 
 ## CloudEvent overrides {id="serverless-containersource-reference-cloudevent-overrides_{{ context }}"}
 
-A `ceOverrides` definition provides overrides that control the CloudEvent’s output format and modifications sent to the sink. You can configure multiple fields for the `ceOverrides` definition.
+A `ceOverrides` definition provides overrides that control the CloudEvent's output format and modifications sent to the sink. You can configure multiple fields for the `ceOverrides` definition.
 
 A `ceOverrides` definition supports the following fields:
 

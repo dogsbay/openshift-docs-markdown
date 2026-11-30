@@ -5,7 +5,7 @@ The following items were added during the fourth quarter of 2024. {._abstract}
 
 
 Workload Identity Federation (WIF) authentication type is now available
-:   {{ product_title }} on {{ gcp_first }} customers can now use WIF as an authentication type when creating a cluster. WIF is a {{ gcp_short }} Identity and Access Management (IAM) feature that provides third parties a secure method to access resources on a customer’s cloud account. WIF is {{ gcp_full }}'s preferred method for credential authentication.
+:   {{ product_title }} on {{ gcp_first }} customers can now use WIF as an authentication type when creating a cluster. WIF is a {{ gcp_short }} Identity and Access Management (IAM) feature that provides third parties a secure method to access resources on a customer's cloud account. WIF is {{ gcp_full }}'s preferred method for credential authentication.
 
     For more information, see
     [Creating a cluster on {{ gcp_short }} with Workload Identity Federation authentication](https://docs.redhat.com/en/documentation/openshift_dedicated/4/html/openshift_dedicated_clusters_on_google_cloud/osd-creating-a-cluster-on-gcp-with-workload-identity-federation).

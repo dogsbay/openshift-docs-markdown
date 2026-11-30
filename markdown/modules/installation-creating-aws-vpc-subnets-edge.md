@@ -78,13 +78,13 @@ If you do not use the provided CloudFormation template to create your AWS infras
     :   Specifies the value of {{ zone_type }} name to create the subnets.
 
     `${{ ROUTE_TABLE_PUB }}`{minja}
-    :   Specifies the Public Route Table Id extracted from the CloudFormation template. For Local Zones, the public route table is extracted from the VPC CloudFormation Stack. For Wavelength Zones, the value must be extracted from the output of the VPC’s carrier gateway CloudFormation stack.
+    :   Specifies the Public Route Table Id extracted from the CloudFormation template. For Local Zones, the public route table is extracted from the VPC CloudFormation Stack. For Wavelength Zones, the value must be extracted from the output of the VPC's carrier gateway CloudFormation stack.
 
     `${{ SUBNET_CIDR_PUB }}`{minja}
     :   Specifies a valid CIDR block that is used to create the public subnet. This block must be part of the VPC CIDR block `VpcCidr`.
 
     `${{ ROUTE_TABLE_PVT }}`{minja}
-    :   Specifies the **PrivateRouteTableId** extracted from the output of the VPC’s CloudFormation stack.
+    :   Specifies the **PrivateRouteTableId** extracted from the output of the VPC's CloudFormation stack.
 
     `${{ SUBNET_CIDR_PVT }}`{minja}
     :   Specifies a valid CIDR block that is used to create the private subnet. This block must be part of the VPC CIDR block `VpcCidr`.

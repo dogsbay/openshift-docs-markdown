@@ -13,13 +13,13 @@ The Authentication Operator in {{ product_title }} requires that the configured 
 
 Claims are read from the JWT `id_token` returned from the OpenID identity provider and, if specified, from the JSON returned by the Issuer URL.
 
-At least one claim must be configured to use as the user’s identity.
+At least one claim must be configured to use as the user's identity.
 
-You can also indicate which claims to use as the user’s preferred user name, display name, and email address. If multiple claims are specified, the first one with a non-empty value is used. The standard claims are:
+You can also indicate which claims to use as the user's preferred user name, display name, and email address. If multiple claims are specified, the first one with a non-empty value is used. The standard claims are:
 
 | Claim | Description |
 | --- | --- |
-| `preferred_username` | The preferred user name when provisioning a user. A shorthand name that the user wants to be referred to as, such as `janedoe`. Typically a value that corresponds to the user’s login or username in the authentication system, such as username or email. |
+| `preferred_username` | The preferred user name when provisioning a user. A shorthand name that the user wants to be referred to as, such as `janedoe`. Typically a value that corresponds to the user's login or username in the authentication system, such as username or email. |
 | `email` | Email address. |
 | `name` | Display name. |
 

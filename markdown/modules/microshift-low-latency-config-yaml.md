@@ -71,7 +71,7 @@ To enable low latency on a {{ microshift_short }} node, add the required setting
     :   In this example, the `evictionHard.nodefs.available` parameter means that the pods are evicted when the main filesystem of the node has less than 10% available space.
 
     `kubelet.evictionHard.nodefs.inodesFree`
-    :   In this example, the `evictionHard.nodefs.inodesFree` parameter means that the pods are evicted when more than 15% of the node’s main filesystem’s inodes are in use.
+    :   In this example, the `evictionHard.nodefs.inodesFree` parameter means that the pods are evicted when more than 15% of the node's main filesystem's inodes are in use.
 
     `kubelet.evictionPressureTransitionPeriod`
     :   For container garbage collection: The duration to wait before transitioning out of an eviction pressure condition. Setting the `evictionPressureTransitionPeriod` parameter to `0` configures the default value of 5 minutes.

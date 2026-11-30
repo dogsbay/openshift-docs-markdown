@@ -457,7 +457,7 @@ NUMA-aware scheduler supports clusters with up to 500 nodes
 
 
 CRI-O ExecCPUAffinity protects low-latency workloads from exec process interruption
-:   With this release, you can protect latency-sensitive workloads from performance degradation caused by `oc exec` and shell processes. When you apply a `PerformanceProfile`, the CRI-O `ExecCPUAffinity` feature automatically pins exec processes to a designated CPU within the container’s allocated set, preventing them from running on your workload CPUs. This feature is enabled by default for `Guaranteed` QoS pods with whole-integer CPU requests and requires no additional configuration. You can disable it per profile by adding the `performance.openshift.io/exec-cpu-affinity: "disable"` annotation to the `PerformanceProfile`.
+:   With this release, you can protect latency-sensitive workloads from performance degradation caused by `oc exec` and shell processes. When you apply a `PerformanceProfile`, the CRI-O `ExecCPUAffinity` feature automatically pins exec processes to a designated CPU within the container's allocated set, preventing them from running on your workload CPUs. This feature is enabled by default for `Guaranteed` QoS pods with whole-integer CPU requests and requires no additional configuration. You can disable it per profile by adding the `performance.openshift.io/exec-cpu-affinity: "disable"` annotation to the `PerformanceProfile`.
 
     For more information, see [How `ExecCPUAffinity` prevents latency spikes from exec operations](/scalability_and_performance/cnf-tuning-low-latency-nodes-with-perf-profile#cnf-exec-cpu-affinity_cnf-tuning-low-latency-nodes-with-perf-profile).
 
@@ -542,7 +542,7 @@ For more information about EUSC, see [Support for European Sovereign Cloud (EUSC
 
 
 Support for integrated OCI chart interaction
-:   The {{ product_title }} web console now fully supports browsing, inspecting, and installing Open Container Initiative (OCI)-based Helm charts directly from configured repositories to provide functional parity with traditional HTTP(S) Helm charts. This enhancement removes the previous discovery-only limitation, enabling users to interact with and deploy OCI-based charts seamlessly within the console’s repository views.
+:   The {{ product_title }} web console now fully supports browsing, inspecting, and installing Open Container Initiative (OCI)-based Helm charts directly from configured repositories to provide functional parity with traditional HTTP(S) Helm charts. This enhancement removes the previous discovery-only limitation, enabling users to interact with and deploy OCI-based charts seamlessly within the console's repository views.
 
     For more information, see [Configuring custom Helm chart repositories](/applications/working_with_helm_charts/configuring-custom-helm-chart-repositories#configuring-custom-helm-chart-repositories).
 

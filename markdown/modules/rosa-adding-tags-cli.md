@@ -14,7 +14,7 @@ On clusters that run version 4.20.0 and later, you can edit the tags after you c
 
 You must ensure that your tag keys are not `aws`, `red-hat-managed`, `red-hat-clustertype`, or `Name`, which are existing reserved tags. Red&#160;Hat reserves the right to add additional reserved tags in the future. In addition, you must not set a tag key that begins with `kubernetes.io/cluster/`.
 
-Your tag’s key cannot be longer than 128 characters, while your tag’s value cannot be longer than 256 characters.
+Your tag's key cannot be longer than 128 characters, while your tag's value cannot be longer than 256 characters.
 {%- if openshift_rosa %}
 Tag keys and values can contain only ASCII letters (A–Z, a–z), digits (0–9), and the following symbols: _ . : / = + - @. Tag values may be empty.
 {%- endif %}

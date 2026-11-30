@@ -15,7 +15,7 @@
 
 {% endif %}
 {% if wavelength_zone %}
-# Opting in to an AWS {{ zone_type }} {id="_opting_in_to_an_aws_zone_type"}
+# Opting in to an AWS {{ zone_type }} {asciidoc-title="Opting in to an AWS {{ zone_type }}"}
 
 {% endif %}
 {% if post_aws_zones %}

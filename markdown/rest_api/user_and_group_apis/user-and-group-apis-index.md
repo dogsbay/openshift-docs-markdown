@@ -7,7 +7,7 @@ title: User and group APIs
 {%- set toc = "macro" -%}
 {%- set toc_title = true %}
 
-## Group [user.openshift.io/v1] {id="_group_useropenshiftiov1"}
+## Group [user.openshift.io/v1] {id="_group_user_openshift_iov1"}
 
 
 Description
@@ -20,7 +20,7 @@ Description
 Type
 :     `object`
 
-## Identity [user.openshift.io/v1] {id="_identity_useropenshiftiov1"}
+## Identity [user.openshift.io/v1] {id="_identity_user_openshift_iov1"}
 
 
 Description
@@ -33,7 +33,7 @@ Description
 Type
 :     `object`
 
-## UserIdentityMapping [user.openshift.io/v1] {id="_useridentitymapping_useropenshiftiov1"}
+## UserIdentityMapping [user.openshift.io/v1] {id="_useridentitymapping_user_openshift_iov1"}
 
 
 Description
@@ -46,7 +46,7 @@ Description
 Type
 :     `object`
 
-## User [user.openshift.io/v1] {id="_user_useropenshiftiov1"}
+## User [user.openshift.io/v1] {id="_user_user_openshift_iov1"}
 
 
 Description

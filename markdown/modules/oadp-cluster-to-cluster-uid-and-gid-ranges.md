@@ -5,7 +5,7 @@ Address potential User ID (UID) and Group ID (GID) range conflicts when moving d
 
 
 Summary of the issues
-:   The namespace UID and GID ranges might change depending on the destination cluster. OADP does not back up and restore OpenShift UID range metadata. If the backed up application requires a specific UID, ensure the range is available upon restore. For more information about OpenShift’s UID and GID ranges, see _A Guide to OpenShift and UIDs_.
+:   The namespace UID and GID ranges might change depending on the destination cluster. OADP does not back up and restore OpenShift UID range metadata. If the backed up application requires a specific UID, ensure the range is available upon restore. For more information about OpenShift's UID and GID ranges, see _A Guide to OpenShift and UIDs_.
 
 
 Detailed description of the issues

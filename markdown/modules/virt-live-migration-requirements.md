@@ -28,7 +28,7 @@ Live migration requirements
     
     :::
 
-    *   If the virtual machine uses a host model CPU, the nodes must support the virtual machine’s host model CPU.
+    *   If the virtual machine uses a host model CPU, the nodes must support the virtual machine's host model CPU.
 
 {% if not openshift_dedicated %}
 

@@ -7,7 +7,7 @@
 # Account roles Terraform example {id="sd-terraform-account-roles_{{ context }}"}
 {% endif %}
 {% if not tf_full %}
-# Creating your account-wide IAM roles with Terraform {id="_creating_your_account-wide_iam_roles_with_terraform"}
+# Creating your account-wide IAM roles with Terraform {id="_creating_your_account_wide_iam_roles_with_terraform"}
 {% endif %}
 
 The following example shows how Terraform can be used to create your Amazon Web Services (AWS) Identity and Access Management (IAM) account roles for ROSA.
@@ -111,7 +111,7 @@ The following example shows how Terraform can be used to create your Amazon Web 
           }
         EOF
         ```
-    1.  The `variables.tf` allows you to specify values you want for select variables. If you exported a variable for the `account_role_prefix` earlier, leave this variable’s default value blank. Setting the variable in both places with different values can produce unexpected results. Run the following command to create your `variables.tf` file:
+    1.  The `variables.tf` allows you to specify values you want for select variables. If you exported a variable for the `account_role_prefix` earlier, leave this variable's default value blank. Setting the variable in both places with different values can produce unexpected results. Run the following command to create your `variables.tf` file:
 
         :::important
 

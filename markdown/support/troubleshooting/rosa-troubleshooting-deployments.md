@@ -25,11 +25,11 @@ Troubleshoot cluster deployment errors by completing the following instructions.
 {% leveloffset +1 %}{% include "./modules/rosa-troubleshooting-multipleroute53zonesfound-failure-deployment.md" %}{% endleveloffset %}
 {% leveloffset +1 %}{% include "./modules/rosa-troubleshooting-invalidinstallconfigsubnet-failure-deployment.md" %}{% endleveloffset %}
 
-## Additional resources {id="_additional_resources" ._additional-resources}
+## Additional resources {id="_additional_resources_2" ._additional-resources}
 *   [CIDR range definitions](/networking/networking_overview/cidr-range-definitions#cidr-range-definitions)
 
 {% leveloffset +1 %}{% include "./modules/rosa-troubleshooting-awsinsufficientpermission-failure-deployment.md" %}{% endleveloffset %}
-## Additional resources {id="_additional_resources" ._additional-resources}
+## Additional resources {id="_additional_resources_3" ._additional-resources}
 *   [Detailed requirements for deploying {{ product_title }} using STS](/rosa_planning/rosa-sts-aws-prereqs#rosa-sts-aws-prereqs)
 
 {% leveloffset +1 %}{% include "./modules/rosa-troubleshooting-deleteiamrole-deployment.md" %}{% endleveloffset %}

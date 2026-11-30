@@ -40,7 +40,7 @@ Memory limits cannot be decreased unless the resize policy for `memory` is `Rest
 :::
 
 
-You cannot add or modify a resize policy to an existing pod, but you can add or edit the policy in the pod’s owner object, such as a deployment, if the pod has an owner object. 
+You cannot add or modify a resize policy to an existing pod, but you can add or edit the policy in the pod's owner object, such as a deployment, if the pod has an owner object. 
 
 Using in-place pod resizing requires that you use the `--subresource resize` flag when editing a pod in the {{ oc_first }}, as shown in the following examples:
 

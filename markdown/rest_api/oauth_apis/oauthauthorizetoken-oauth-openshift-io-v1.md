@@ -28,7 +28,7 @@ Type
 | `codeChallengeMethod` | `string` | codeChallengeMethod is the optional code_challenge_method associated with this authorization code, as described in rfc7636 |
 | `expiresIn` | `integer` | expiresIn is the seconds from CreationTime before this token expires. |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `redirectURI` | `string` | redirectURI is the redirection associated with the token. |
 | `scopes` | `array (string)` | scopes is an array of the requested scopes. |
 | `state` | `string` | state data from request |
@@ -53,7 +53,7 @@ The following API endpoints are available:
 *   `/apis/oauth.openshift.io/v1/watch/oauthauthorizetokens/{{ name }}`{minja}
     *   `GET`: watch changes to an object of kind OAuthAuthorizeToken. deprecated: use the &#x27;watch&#x27; parameter with a list operation instead, filtered to a single item with the &#x27;fieldSelector&#x27; parameter.
 
-### /apis/oauth.openshift.io/v1/oauthauthorizetokens {id="_apisoauthopenshiftiov1oauthauthorizetokens"}
+### /apis/oauth.openshift.io/v1/oauthauthorizetokens {id="_apisoauth_openshift_iov1oauthauthorizetokens"}
 
 
 HTTP method
@@ -121,7 +121,7 @@ Description
 | 202 - Accepted | [`OAuthAuthorizeToken`](/rest_api/oauth_apis/oauthauthorizetoken-oauth-openshift-io-v1#oauthauthorizetoken-oauth-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/oauth.openshift.io/v1/watch/oauthauthorizetokens {id="_apisoauthopenshiftiov1watchoauthauthorizetokens"}
+### /apis/oauth.openshift.io/v1/watch/oauthauthorizetokens {id="_apisoauth_openshift_iov1watchoauthauthorizetokens"}
 
 
 HTTP method
@@ -138,7 +138,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/oauth.openshift.io/v1/oauthauthorizetokens/{{ name }} {id="_apisoauthopenshiftiov1oauthauthorizetokens_name"}
+### /apis/oauth.openshift.io/v1/oauthauthorizetokens/{{ name }} {asciidoc-title="/apis/oauth.openshift.io/v1/oauthauthorizetokens/{{ name }}"}
 
 **Global path parameters**
 
@@ -235,7 +235,7 @@ Description
 | 201 - Created | [`OAuthAuthorizeToken`](/rest_api/oauth_apis/oauthauthorizetoken-oauth-openshift-io-v1#oauthauthorizetoken-oauth-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/oauth.openshift.io/v1/watch/oauthauthorizetokens/{{ name }} {id="_apisoauthopenshiftiov1watchoauthauthorizetokens_name"}
+### /apis/oauth.openshift.io/v1/watch/oauthauthorizetokens/{{ name }} {asciidoc-title="/apis/oauth.openshift.io/v1/watch/oauthauthorizetokens/{{ name }}"}
 
 **Global path parameters**
 

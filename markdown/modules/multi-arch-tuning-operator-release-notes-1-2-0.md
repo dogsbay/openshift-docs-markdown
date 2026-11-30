@@ -7,7 +7,7 @@ Issued: 22 October 2025
 
 ## New features and enhancements {id="multi-arch-tuning-operator-1-2-0-new-features-and-enhancements_{{ context }}"}
 
-*   With this release, you can enable the `exec format error monitor` plugin for the Multiarch Tuning Operator. This plugin detects `ENOEXEC` errors, which occur when a pod attempts to execute a binary incompatible with the node’s architecture. You enable this plugin by setting the `plugins.execFormatErrorMonitor.enabled` parameter to `true` in the `ClusterPodPlacementConfig` object. For more information, see [Creating the ClusterPodPlacementConfig object](/post_installation_configuration/configuring-multi-arch-compute-machines/multiarch-tuning-operator#multi-architecture-creating-podplacement-config_multiarch-tuning-operator).
+*   With this release, you can enable the `exec format error monitor` plugin for the Multiarch Tuning Operator. This plugin detects `ENOEXEC` errors, which occur when a pod attempts to execute a binary incompatible with the node's architecture. You enable this plugin by setting the `plugins.execFormatErrorMonitor.enabled` parameter to `true` in the `ClusterPodPlacementConfig` object. For more information, see [Creating the ClusterPodPlacementConfig object](/post_installation_configuration/configuring-multi-arch-compute-machines/multiarch-tuning-operator#multi-architecture-creating-podplacement-config_multiarch-tuning-operator).
 
 ## Bug fixes {id="multi-arch-tuning-operator-1-2-0-bug-fixes_{{ context }}"}
 

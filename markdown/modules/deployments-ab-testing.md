@@ -11,7 +11,7 @@ to provide the expected performance.
 
 In addition to upgrading software, you can use this feature to experiment with
 versions of the user interface. Since some users get the old version and some
-the new, you can evaluate the user’s reaction to the different versions to
+the new, you can evaluate the user's reaction to the different versions to
 inform design decisions.
 
 For this to be effective, both the old and new versions must be similar enough

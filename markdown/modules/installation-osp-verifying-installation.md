@@ -14,4 +14,4 @@ Verify that the {{ product_title }} installation is complete. {._abstract}
     $ openshift-install --log-level debug wait-for install-complete
     ```
 
-    The program outputs the console URL, as well as the administrator’s login information.
+    The program outputs the console URL, as well as the administrator's login information.

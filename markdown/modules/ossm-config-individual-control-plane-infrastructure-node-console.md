@@ -18,7 +18,7 @@ If the control plane will run on a worker node, skip this task.
 **Procedure**
 
 1.  Log in to the {{ product_title }} web console.
-1.  Navigate to **Ecosystem** → **Installed Operators**.
+1.  Navigate to **Ecosystem** -> **Installed Operators**.
 1.  Click the {{ SMProductName }} Operator, and then click **Istio Service Mesh Control Plane**.
 1.  Click the name of the control plane resource. For example, `basic`.
 1.  Click **YAML**.

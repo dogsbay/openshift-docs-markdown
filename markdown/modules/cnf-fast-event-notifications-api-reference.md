@@ -22,11 +22,11 @@ Returns a list of subscriptions. If subscriptions exist, a `200 OK` status code 
 ]
 ```
 
-### HTTP method {id="_http_method"}
+### HTTP method {id="_http_method_2"}
 
 `POST api/ocloudNotifications/v1/subscriptions`
 
-### Description {id="_description"}
+### Description {id="_description_2"}
 
 Creates a new subscription for the required event by passing the appropriate payload.
 If a subscription is successfully created, or if it already exists, a `201 Created` status code is returned.
@@ -86,11 +86,11 @@ You can subscribe to the following PTP events:
 }
 ```
 
-### HTTP method {id="_http_method"}
+### HTTP method {id="_http_method_3"}
 
 `DELETE api/ocloudNotifications/v1/subscriptions`
 
-### Description {id="_description"}
+### Description {id="_description_3"}
 
 Deletes all subscriptions.
 
@@ -102,11 +102,11 @@ Deletes all subscriptions.
 
 ## api/ocloudNotifications/v1/subscriptions/{{ subscription_id }} {id="api-ocloud-notifications-v1-subscriptions-subscription_id_{{ context }}"}
 
-### HTTP method {id="_http_method"}
+### HTTP method {id="_http_method_4"}
 
 `GET api/ocloudNotifications/v1/subscriptions/{{ subscription_id }}`{minja}
 
-### Description {id="_description"}
+### Description {id="_description_4"}
 
 Returns details for the subscription with ID `subscription_id`.
 
@@ -125,11 +125,11 @@ Returns details for the subscription with ID `subscription_id`.
 }
 ```
 
-### HTTP method {id="_http_method"}
+### HTTP method {id="_http_method_5"}
 
 `DELETE api/ocloudNotifications/v1/subscriptions/{{ subscription_id }}`{minja}
 
-### Description {id="_description"}
+### Description {id="_description_5"}
 
 Deletes the subscription with ID `subscription_id`.
 
@@ -147,11 +147,11 @@ Deletes the subscription with ID `subscription_id`.
 
 ## api/ocloudNotifications/v1/health {id="api-ocloudnotifications-v1-health_{{ context }}"}
 
-### HTTP method {id="_http_method"}
+### HTTP method {id="_http_method_6"}
 
 `GET api/ocloudNotifications/v1/health/`
 
-### Description {id="_description"}
+### Description {id="_description_6"}
 
 Returns the health status for the `ocloudNotifications` REST API.
 
@@ -170,11 +170,11 @@ It is not available for consumer applications in the application pod.
 :::
 
 
-### HTTP method {id="_http_method"}
+### HTTP method {id="_http_method_7"}
 
 `GET api/ocloudNotifications/v1/publishers`
 
-### Description {id="_description"}
+### Description {id="_description_7"}
 
 Returns a list of publisher details for the cluster node.
 The system generates notifications when the relevant equipment state changes.
@@ -212,7 +212,7 @@ You can use equipment synchronization status subscriptions together to deliver a
 
 ## api/ocloudNotifications/v1/{{ resource_address }}/CurrentState {id="resource-address-current-state_{{ context }}"}
 
-### HTTP method {id="_http_method"}
+### HTTP method {id="_http_method_8"}
 
 `GET api/ocloudNotifications/v1/cluster/node/{{ node_name }}/sync/ptp-status/lock-state/CurrentState`{minja}
 
@@ -224,7 +224,7 @@ You can use equipment synchronization status subscriptions together to deliver a
 
 `GET api/ocloudNotifications/v1/cluster/node/{{ node_name }}/sync/gnss-status/gnss-sync-state/CurrentState`{minja}
 
-### Description {id="_description"}
+### Description {id="_description_8"}
 
 Returns the current state of the `os-clock-sync-state`, `clock-class`, `lock-state`, `gnss-sync-status`, or `sync-state` events for the cluster node.
 

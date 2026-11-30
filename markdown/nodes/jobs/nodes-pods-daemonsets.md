@@ -28,7 +28,7 @@ For security reasons, the cluster administrators and the project administrators 
 
 :::important
 
-Daemon set scheduling is incompatible with the project’s default node selector.
+Daemon set scheduling is incompatible with the project's default node selector.
 If you fail to disable it, the daemon set gets restricted by merging with the default node selector.
 This results in frequent pod recreates on the nodes that got unselected by the merged node selector, which in turn puts unwanted load on the cluster.
 

@@ -29,12 +29,12 @@ When providing information to Red Hat Support, it is helpful to provide the uniq
 
 {% if openshift_origin %}
 *   To open a bug and have your cluster ID autofilled using the web console:
-    1.  From the toolbar, navigate to **(?) Help** → **Report Bug**.
+    1.  From the toolbar, navigate to **(?) Help** -> **Report Bug**.
     1.  The **Cluster ID** value is autofilled after you click `Submit Bug`.
 {% endif %}
 
 *   To manually obtain your cluster ID using the web console:
-    1.  Navigate to **Home** → **Overview**.
+    1.  Navigate to **Home** -> **Overview**.
     1.  The value is available in the **Cluster ID** field of the **Details** section.
 *   To obtain your cluster ID using the OpenShift CLI (`oc`), run the following command:
     ```terminal

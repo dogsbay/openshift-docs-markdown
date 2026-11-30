@@ -9,7 +9,7 @@
 {% endif %}
 
 {% if non_bm %}
-# Enabling machine health checks on non-bare-metal agent machines {id="_enabling_machine_health_checks_on_non-bare-metal_agent_machines"}
+# Enabling machine health checks on non-bare-metal agent machines {id="_enabling_machine_health_checks_on_non_bare_metal_agent_machines"}
 
 {% endif %}
 

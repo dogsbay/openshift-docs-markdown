@@ -4,7 +4,7 @@
 {{ product_title }} creates a cluster administrator, `kubeadmin`, after the
 installation process completes. This user has the `cluster-admin` role automatically applied and is treated as the root user for the cluster. {._abstract}
 
-The password is dynamically generated and unique to your {{ product_title }} environment. After the installation completes, the password is provided in the installation program’s output.
+The password is dynamically generated and unique to your {{ product_title }} environment. After the installation completes, the password is provided in the installation program's output.
 For example:
 
 ```terminal

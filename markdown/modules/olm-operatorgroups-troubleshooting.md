@@ -5,9 +5,9 @@ Use the following information to troubleshoot common Operator group issues in Op
 
 ## Membership {id="olm-operatorgroups-troubleshooting-membership_{{ context }}"}
 
-*   An install plan’s namespace must contain only one Operator group. When attempting to generate a cluster service version (CSV) in a namespace, an install plan considers an Operator group invalid in the following scenarios:
-    *   No Operator groups exist in the install plan’s namespace.
-    *   Multiple Operator groups exist in the install plan’s namespace.
+*   An install plan's namespace must contain only one Operator group. When attempting to generate a cluster service version (CSV) in a namespace, an install plan considers an Operator group invalid in the following scenarios:
+    *   No Operator groups exist in the install plan's namespace.
+    *   Multiple Operator groups exist in the install plan's namespace.
     *   An incorrect or non-existent service account name is specified in the Operator group.
 
     If an install plan encounters an invalid Operator group, the CSV is not generated and the `InstallPlan` resource continues to install with a relevant message. For example, the following message is provided if more than one Operator group exists in the same namespace:

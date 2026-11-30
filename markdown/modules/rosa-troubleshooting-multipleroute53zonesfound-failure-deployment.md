@@ -8,9 +8,9 @@ Provisioning Error Code:    OCM3049
 Provisioning Error Message: DNS zone conflicts encountered.
 ```
 
-The problem occurs because a previous cluster did not have had its Route 53 hosted zone removed during uninstallation. As a result, the existing Route 53 entries are conflicting with the cluster’s DNS.
+The problem occurs because a previous cluster did not have had its Route 53 hosted zone removed during uninstallation. As a result, the existing Route 53 entries are conflicting with the cluster's DNS.
 
-The cluster’s installation is blocked because a duplicate Route 53 hosted zone already exists in your account.
+The cluster's installation is blocked because a duplicate Route 53 hosted zone already exists in your account.
 
 **Procedure**
 

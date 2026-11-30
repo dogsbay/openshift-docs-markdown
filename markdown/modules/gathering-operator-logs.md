@@ -17,7 +17,7 @@ If you experience Operator issues, you can gather detailed diagnostic informatio
 
 **Procedure**
 
-1.  List the Operator pods that are running in the Operator’s namespace, plus the pod status, restarts, and age:
+1.  List the Operator pods that are running in the Operator's namespace, plus the pod status, restarts, and age:
     ```terminal
     $ oc get pods -n <operator_namespace>
     ```
@@ -36,7 +36,7 @@ If you experience Operator issues, you can gather detailed diagnostic informatio
         ```terminal
         $ ssh core@<master-node>.<cluster_name>.<base_domain> sudo crictl pods
         ```
-    1.  For any Operator pods not showing a `Ready` status, inspect the pod’s status in detail. Replace `<operator_pod_id>` with the Operator pod’s ID listed in the output of the preceding command:
+    1.  For any Operator pods not showing a `Ready` status, inspect the pod's status in detail. Replace `<operator_pod_id>` with the Operator pod's ID listed in the output of the preceding command:
         ```terminal
         $ ssh core@<master-node>.<cluster_name>.<base_domain> sudo crictl inspectp <operator_pod_id>
         ```
@@ -44,7 +44,7 @@ If you experience Operator issues, you can gather detailed diagnostic informatio
         ```terminal
         $ ssh core@<master-node>.<cluster_name>.<base_domain> sudo crictl ps --pod=<operator_pod_id>
         ```
-    1.  For any Operator container not showing a `Ready` status, inspect the container’s status in detail. Replace `<container_id>` with a container ID listed in the output of the preceding command:
+    1.  For any Operator container not showing a `Ready` status, inspect the container's status in detail. Replace `<container_id>` with a container ID listed in the output of the preceding command:
         ```terminal
         $ ssh core@<master-node>.<cluster_name>.<base_domain> sudo crictl inspect <container_id>
         ```

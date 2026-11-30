@@ -7,7 +7,7 @@ title: Configure shared volumes for virtual machines
 # Configure shared volumes for virtual machines {id="virt-configuring-shared-volumes-for-vms"}
 {%- set context = "virt-configuring-shared-volumes-for-vms" %}
 
-Enable high-availability scenarios like Windows Failover Clustering by configuring shared disks to allow multiple virtual machines to access the same storage volume. A shared disk’s volume must be block mode. {._abstract}
+Enable high-availability scenarios like Windows Failover Clustering by configuring shared disks to allow multiple virtual machines to access the same storage volume. A shared disk's volume must be block mode. {._abstract}
 
 You configure disk sharing by exposing the storage as either of these types:
 

@@ -21,7 +21,7 @@ The {{ product_title }} installation program offers four methods for deploying a
 
 *   **Interactive**: You can deploy a cluster with the web-based {{ ai_full }}. This is the recommended approach for clusters with networks connected to the internet. The {{ ai_full }} is the easiest way to install {{ product_title }}, it provides smart defaults, and it performs pre-flight validations before installing the cluster. It also provides a RESTful API for automation and advanced configuration scenarios.
 *   **Local Agent-based**: You can deploy a cluster locally with the agent-based installer for air-gapped or restricted networks. It provides many of the benefits of the {{ ai_full }}, but you must download and configure the agent-based installer first. Configuration is done with a commandline interface. This approach is ideal for air-gapped or restricted networks.
-*   **Automated**: You can deploy a cluster on installer-provisioned infrastructure and the cluster it maintains. The installation program uses each cluster host’s baseboard management controller (BMC) for provisioning. You can deploy clusters with both connected or air-gapped or restricted networks.
+*   **Automated**: You can deploy a cluster on installer-provisioned infrastructure and the cluster it maintains. The installation program uses each cluster host's baseboard management controller (BMC) for provisioning. You can deploy clusters with both connected or air-gapped or restricted networks.
 *   **Full control**: You can deploy a cluster on infrastructure that you prepare and maintain, which provides maximum customizability. You can deploy clusters with both connected or air-gapped or restricted networks.
 
 The clusters have the following characteristics:

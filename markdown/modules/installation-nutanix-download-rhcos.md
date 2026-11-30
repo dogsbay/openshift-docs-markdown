@@ -24,7 +24,7 @@ Prism Central requires access to the {{ op_system_first }} image to install the 
             "sha256": "42e227cac6f11ac37ee8a2f9528bb3665146566890577fd55f9b950949e5a54b"
     ```
 1.  Make the image available through an internal HTTP server or Nutanix Objects.
-1.  Note the location of the downloaded image. You update the `platform` section in the installation configuration file (`install-config.yaml`) with the image’s location before deploying the cluster.
+1.  Note the location of the downloaded image. You update the `platform` section in the installation configuration file (`install-config.yaml`) with the image's location before deploying the cluster.
     ```yaml title="Snippet of an install-config.yaml file that specifies the {{ op_system }} image"
     platform:
       nutanix:

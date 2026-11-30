@@ -13,7 +13,7 @@ Creating a cluster with {{ hcp }} can take around 10 minutes.
 
 **Procedure**
 
-1.  Create a VPC with at least one private subnet. Ensure that your machine’s classless inter-domain routing (CIDR) matches your virtual private cloud’s CIDR. For more information, see [Requirements for using your VPC](https://docs.redhat.com/en/documentation/openshift_container_platform/latest/html-single/installing_on_aws/index#installation-custom-aws-vpc-requirements_installing-aws-vpc) and [VPC validation](https://docs.redhat.com/en/documentation/openshift_container_platform/latest/html-single/installing_on_aws/index#installation-custom-aws-vpc-validation_installing-aws-vpc).
+1.  Create a VPC with at least one private subnet. Ensure that your machine's classless inter-domain routing (CIDR) matches your virtual private cloud's CIDR. For more information, see [Requirements for using your VPC](https://docs.redhat.com/en/documentation/openshift_container_platform/latest/html-single/installing_on_aws/index#installation-custom-aws-vpc-requirements_installing-aws-vpc) and [VPC validation](https://docs.redhat.com/en/documentation/openshift_container_platform/latest/html-single/installing_on_aws/index#installation-custom-aws-vpc-validation_installing-aws-vpc).
 
     :::important
 

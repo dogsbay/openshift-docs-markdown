@@ -34,7 +34,7 @@ When creating your plugin, follow these general guidelines:
       return <h1>{t('Hello, World!')}</h1>;
     };
     ```
-*   Avoid selectors that could affect markup outside of your plugin’s components, such as element selectors. These are not APIs and are subject to change. Using them might break your plugin.
+*   Avoid selectors that could affect markup outside of your plugin's components, such as element selectors. These are not APIs and are subject to change. Using them might break your plugin.
 *   Provide valid JavaScript Multipurpose Internet Mail Extension (MIME) type using the `Content-Type` response header for all assets served by your plugin web server. Each plugin deployment should include a web server that hosts the generated assets of the given plugin.
 *   You must build your plugin with Webpack using Webpack version 5 and later.
 
@@ -51,7 +51,7 @@ When creating your plugin, follow these guidelines for using PatternFly:
 {% if openshift_rosa_hcp %}
     *   Use PatternFly 5.x.
 {%- endif %}
-*   Make your plugin accessible by following PatternFly’s accessibility fundamentals, linked in Additional resources.
+*   Make your plugin accessible by following PatternFly's accessibility fundamentals, linked in Additional resources.
 *   Avoid using other CSS libraries such as Bootstrap or Tailwind. They might conflict with PatternFly and not match the rest of the console. Plugins should only include styles that are specific to their user interfaces to be evaluated on top of base PatternFly styles. Do not import styles directly from `@patternfly/react-styles/**/*.css` or `@patternfly/patternfly`. Instead, use components and CSS variables provided by the console SDK.
 *   The console application is responsible for loading base styles for all supported PatternFly versions.
 
@@ -64,4 +64,4 @@ When creating your plugin, follow these guidelines for using PatternFly:
 *   [yarn](https://yarnpkg.com/)
 *   [react-i18next localization guidelines](https://www.i18next.com/)
 *   [PatternFly components](https://www.patternfly.org/components/all-components/)
-*   [PatternFly’s accessibility fundamentals](https://www.patternfly.org/accessibility/accessibility-fundamentals/)
+*   [PatternFly's accessibility fundamentals](https://www.patternfly.org/accessibility/accessibility-fundamentals/)

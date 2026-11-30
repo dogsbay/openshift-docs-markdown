@@ -47,7 +47,7 @@ Your control plane only supports machine pools within two minor y-stream version
     ```terminal
     $ rosa edit cluster -c <cluster_name_or_id> --channel stable-4.19
     ```
-1.  Update the cluster’s hosted control plane by running the following command:
+1.  Update the cluster's hosted control plane by running the following command:
     ```terminal
     $ rosa upgrade cluster -c <cluster_name_or_id> [--schedule-date=<yyyy-mm-dd> --schedule-time=<HH:mm>] --version <version_number>
     ```

@@ -80,7 +80,7 @@ with the name of the `Pod` resource to edit.
 
     :::note
 
-    You may also reference the pod’s `k8s.v1.cni.cncf.io/network-status` to see which secondary network has been
+    You may also reference the pod's `k8s.v1.cni.cncf.io/network-status` to see which secondary network has been
     assigned the default route, by the presence of the `default-route` key in the JSON-formatted list of objects.
     
     :::

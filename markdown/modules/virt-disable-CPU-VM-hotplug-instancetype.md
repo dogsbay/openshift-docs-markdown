@@ -36,7 +36,7 @@ When a VM is created by using an instance type where the CPU hot plug is disable
     where:
 
     `spec.cpu.dedicatedCPUPlacement`
-    :   Specifies whether dedicated resources are allocated to the VM instance. If this is set to `true`, the VM’s VCPUs are pinned to physical host CPUs. This is often used for high-performance workloads to minimize scheduling jitter.
+    :   Specifies whether dedicated resources are allocated to the VM instance. If this is set to `true`, the VM's VCPUs are pinned to physical host CPUs. This is often used for high-performance workloads to minimize scheduling jitter.
 
 
     `spec.cpu.isolateEmulatorThread`
@@ -48,7 +48,7 @@ When a VM is created by using an instance type where the CPU hot plug is disable
 
 
     `spec.cpu.numa.guestMappingPassthrough`
-    :   Specifies that the VM’s NUMA topology should directly pass through the NUMA topology of the underlying host machine. This is critical for applications that are NUMA-aware and require optimal performance.
+    :   Specifies that the VM's NUMA topology should directly pass through the NUMA topology of the underlying host machine. This is critical for applications that are NUMA-aware and require optimal performance.
 
 
     `spec.cpu.guest`
@@ -72,7 +72,7 @@ When a VM is created by using an instance type where the CPU hot plug is disable
 
 
     `spec.memory.hugepages.pageSize`
-    :   Specifies the size of the hugepages to be used for the VM’s memory.
+    :   Specifies the size of the hugepages to be used for the VM's memory.
 1.  Create the `VirtualMachineClusterInstancetype` CR by running the following command:
     ```terminal
     $ oc create -f <filename>.yaml

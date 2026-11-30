@@ -196,7 +196,7 @@ In addition to the fixes and stability improvements, the following sections high
 
 ## Known issues {id="known-issues-1-5_{{ context }}"}
 
-*   The [git-cli](https://github.com/tektoncd/catalog/tree/main/task/git-cli/0.1) cluster task is built off the [alpine/git](https://github.com/tektoncd/catalog/blob/68e44c629c9ee287393681030ed391d2c2e856cd/task/git-cli/0.1/git-cli.yaml#L32) base image, which expects `/root` as the user’s home directory. However, this is not explicitly set in the `git-cli` cluster task.
+*   The [git-cli](https://github.com/tektoncd/catalog/tree/main/task/git-cli/0.1) cluster task is built off the [alpine/git](https://github.com/tektoncd/catalog/blob/68e44c629c9ee287393681030ed391d2c2e856cd/task/git-cli/0.1/git-cli.yaml#L32) base image, which expects `/root` as the user's home directory. However, this is not explicitly set in the `git-cli` cluster task.
 
     In Tekton, the default home directory is overwritten with `/tekton/home` for every step of a task, unless otherwise specified. This overwriting of the `$HOME` environment variable of the base image causes the `git-cli` cluster task to fail.
 

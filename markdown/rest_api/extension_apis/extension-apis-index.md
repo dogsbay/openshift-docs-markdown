@@ -7,7 +7,7 @@ title: Extension APIs
 {%- set toc = "macro" -%}
 {%- set toc_title = true %}
 
-## APIService [apiregistration.k8s.io/v1] {id="_apiservice_apiregistrationk8siov1"}
+## APIService [apiregistration.k8s.io/v1] {id="_apiservice_apiregistration_k8s_iov1"}
 
 
 Description
@@ -17,7 +17,7 @@ Description
 Type
 :     `object`
 
-## CustomResourceDefinition [apiextensions.k8s.io/v1] {id="_customresourcedefinition_apiextensionsk8siov1"}
+## CustomResourceDefinition [apiextensions.k8s.io/v1] {id="_customresourcedefinition_apiextensions_k8s_iov1"}
 
 
 Description
@@ -27,7 +27,7 @@ Description
 Type
 :     `object`
 
-## MutatingWebhookConfiguration [admissionregistration.k8s.io/v1] {id="_mutatingwebhookconfiguration_admissionregistrationk8siov1"}
+## MutatingWebhookConfiguration [admissionregistration.k8s.io/v1] {id="_mutatingwebhookconfiguration_admissionregistration_k8s_iov1"}
 
 
 Description
@@ -37,7 +37,7 @@ Description
 Type
 :     `object`
 
-## TestExtensionAdmission [testextension.redhat.io/v1] {id="_testextensionadmission_testextensionredhatiov1"}
+## TestExtensionAdmission [testextension.redhat.io/v1] {id="_testextensionadmission_testextension_redhat_iov1"}
 
 
 Description
@@ -47,7 +47,7 @@ Description
 Type
 :     `object`
 
-## ValidatingAdmissionPolicy [admissionregistration.k8s.io/v1] {id="_validatingadmissionpolicy_admissionregistrationk8siov1"}
+## ValidatingAdmissionPolicy [admissionregistration.k8s.io/v1] {id="_validatingadmissionpolicy_admissionregistration_k8s_iov1"}
 
 
 Description
@@ -57,14 +57,14 @@ Description
 Type
 :     `object`
 
-## ValidatingAdmissionPolicyBinding [admissionregistration.k8s.io/v1] {id="_validatingadmissionpolicybinding_admissionregistrationk8siov1"}
+## ValidatingAdmissionPolicyBinding [admissionregistration.k8s.io/v1] {id="_validatingadmissionpolicybinding_admissionregistration_k8s_iov1"}
 
 
 Description
 :   ValidatingAdmissionPolicyBinding binds the ValidatingAdmissionPolicy with paramerized resources. ValidatingAdmissionPolicyBinding and parameter CRDs together define how cluster administrators configure policies for clusters.
 
 
-    For a given admission request, each binding will cause its policy to be evaluated N times, where N is 1 for policies/bindings that don’t use params, otherwise N is the number of parameters selected by the binding.
+    For a given admission request, each binding will cause its policy to be evaluated N times, where N is 1 for policies/bindings that don't use params, otherwise N is the number of parameters selected by the binding.
 
 
     The CEL expressions of a policy must have a computed CEL cost below the maximum CEL budget. Each evaluation of the policy is given an independent CEL cost budget. Adding/removing policies, bindings, or params can not affect whether a given (policy, binding, param) combination is within its own CEL budget.
@@ -73,7 +73,7 @@ Description
 Type
 :     `object`
 
-## ValidatingWebhookConfiguration [admissionregistration.k8s.io/v1] {id="_validatingwebhookconfiguration_admissionregistrationk8siov1"}
+## ValidatingWebhookConfiguration [admissionregistration.k8s.io/v1] {id="_validatingwebhookconfiguration_admissionregistration_k8s_iov1"}
 
 
 Description

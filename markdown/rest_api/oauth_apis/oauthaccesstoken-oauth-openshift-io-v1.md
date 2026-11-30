@@ -31,7 +31,7 @@ Type
 | `expiresIn` | `integer` | expiresIn is the seconds from CreationTime before this token expires. |
 | `inactivityTimeoutSeconds` | `integer` | inactivityTimeoutSeconds is the value in seconds, from the CreationTimestamp, after which this token can no longer be used. The value is automatically incremented when the token is used. |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `redirectURI` | `string` | redirectURI is the redirection associated with the token. |
 | `refreshToken` | `string` | refreshToken is the value by which this token can be renewed. Can be blank. |
 | `scopes` | `array (string)` | scopes is an array of the requested scopes. |
@@ -56,7 +56,7 @@ The following API endpoints are available:
 *   `/apis/oauth.openshift.io/v1/watch/oauthaccesstokens/{{ name }}`{minja}
     *   `GET`: watch changes to an object of kind OAuthAccessToken. deprecated: use the &#x27;watch&#x27; parameter with a list operation instead, filtered to a single item with the &#x27;fieldSelector&#x27; parameter.
 
-### /apis/oauth.openshift.io/v1/oauthaccesstokens {id="_apisoauthopenshiftiov1oauthaccesstokens"}
+### /apis/oauth.openshift.io/v1/oauthaccesstokens {id="_apisoauth_openshift_iov1oauthaccesstokens"}
 
 
 HTTP method
@@ -124,7 +124,7 @@ Description
 | 202 - Accepted | [`OAuthAccessToken`](/rest_api/oauth_apis/oauthaccesstoken-oauth-openshift-io-v1#oauthaccesstoken-oauth-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/oauth.openshift.io/v1/watch/oauthaccesstokens {id="_apisoauthopenshiftiov1watchoauthaccesstokens"}
+### /apis/oauth.openshift.io/v1/watch/oauthaccesstokens {id="_apisoauth_openshift_iov1watchoauthaccesstokens"}
 
 
 HTTP method
@@ -141,7 +141,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/oauth.openshift.io/v1/oauthaccesstokens/{{ name }} {id="_apisoauthopenshiftiov1oauthaccesstokens_name"}
+### /apis/oauth.openshift.io/v1/oauthaccesstokens/{{ name }} {asciidoc-title="/apis/oauth.openshift.io/v1/oauthaccesstokens/{{ name }}"}
 
 **Global path parameters**
 
@@ -238,7 +238,7 @@ Description
 | 201 - Created | [`OAuthAccessToken`](/rest_api/oauth_apis/oauthaccesstoken-oauth-openshift-io-v1#oauthaccesstoken-oauth-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/oauth.openshift.io/v1/watch/oauthaccesstokens/{{ name }} {id="_apisoauthopenshiftiov1watchoauthaccesstokens_name"}
+### /apis/oauth.openshift.io/v1/watch/oauthaccesstokens/{{ name }} {asciidoc-title="/apis/oauth.openshift.io/v1/watch/oauthaccesstokens/{{ name }}"}
 
 **Global path parameters**
 

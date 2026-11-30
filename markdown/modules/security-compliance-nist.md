@@ -7,4 +7,4 @@ FIPS compliance is one of the most critical components required in highly secure
 {% include "./snippets/fips-snippet.md" %}
 {% endif %}
 
-To understand Red Hat’s view of {{ product_title }} compliance frameworks, refer to the Risk Management and Regulatory Readiness chapter of the OpenShift Security Guide Book.
+To understand Red Hat's view of {{ product_title }} compliance frameworks, refer to the Risk Management and Regulatory Readiness chapter of the OpenShift Security Guide Book.

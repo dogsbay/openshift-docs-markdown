@@ -31,12 +31,12 @@ Required
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
 | `lastTimestamp` | [`Time meta/v1`](/rest_api/objects/index#time-meta-v1) | The time at which the most recent occurrence of this event was recorded. |
 | `message` | `string` | A human-readable description of the status of this operation. |
-| `metadata` | [`ObjectMeta meta/v1`](/rest_api/objects/index#objectmeta-meta-v1) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
-| `reason` | `string` | This should be a short, machine understandable string that gives the reason for the transition into the object’s current status. |
+| `metadata` | [`ObjectMeta meta/v1`](/rest_api/objects/index#objectmeta-meta-v1) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `reason` | `string` | This should be a short, machine understandable string that gives the reason for the transition into the object's current status. |
 | `related` | [`ObjectReference core/v1`](/rest_api/objects/index#objectreference-core-v1) | Optional secondary object for more complex actions. |
 | `reportingComponent` | `string` | Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`. |
 | `reportingInstance` | `string` | ID of the controller instance, e.g. `kubelet-xyzf`. |
-| `series` | [`EventSeries core/v1`](/rest_api/objects/index#eventseries-core-v1) | Data about the Event series this event represents or nil if it’s a singleton Event. |
+| `series` | [`EventSeries core/v1`](/rest_api/objects/index#eventseries-core-v1) | Data about the Event series this event represents or nil if it's a singleton Event. |
 | `source` | [`EventSource core/v1`](/rest_api/objects/index#eventsource-core-v1) | The component reporting this event. Should be a short machine understandable string. |
 | `type` | `string` | Type of this event (Normal, Warning), new types could be added in the future |
 
@@ -87,7 +87,7 @@ Description
 | --- | --- |
 | 200 - OK | [`EventList core/v1`](/rest_api/objects/index#eventlist-core-v1) |
 
-### /api/v1/namespaces/{{ namespace }}/events {id="_apiv1namespaces_namespace_events"}
+### /api/v1/namespaces/{{ namespace }}/events {asciidoc-title="/api/v1/namespaces/{{ namespace }}/events"}
 
 **Global path parameters**
 
@@ -192,7 +192,7 @@ Description
 | --- | --- |
 | 200 - OK | [`Event core/v1`](/rest_api/metadata_apis/event-core-v1#event-core-v1) |
 
-### /api/v1/namespaces/{{ namespace }}/events/{{ name }} {id="_apiv1namespaces_namespace_events_name"}
+### /api/v1/namespaces/{{ namespace }}/events/{{ name }} {asciidoc-title="/api/v1/namespaces/{{ namespace }}/events/{{ name }}"}
 
 **Global path parameters**
 

@@ -4,7 +4,7 @@
 
 In {{ olmv0_first }}, a single service account with cluster administrator privileges manages all cluster extensions. {._abstract}
 
-{{ olmv1 }} is designed to be more secure than {{ olmv0 }} by default. {{ olmv1 }} manages a cluster extension by using the service account specified in an extension’s custom resource (CR). Cluster administrators can create a service account for each cluster extension. As a result, administrators can follow the principle of least privilege and assign only the role-based access controls (RBAC) to install and manage that extension.
+{{ olmv1 }} is designed to be more secure than {{ olmv0 }} by default. {{ olmv1 }} manages a cluster extension by using the service account specified in an extension's custom resource (CR). Cluster administrators can create a service account for each cluster extension. As a result, administrators can follow the principle of least privilege and assign only the role-based access controls (RBAC) to install and manage that extension.
 
 You must add each permission to either a cluster role or role. Then you must bind the cluster role or role to the service account with a cluster role binding or role binding.
 

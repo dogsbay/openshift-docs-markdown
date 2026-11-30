@@ -6,5 +6,5 @@ Create an {{ product_title }} cluster on Amazon Web Services (AWS) by using your
 Creating a cluster on AWS helps you to do the following:
 
 *   Run {{ product_title }} on AWS infrastructure that you own and manage.
-*   Apply your organization’s AWS account, network, and security standards to the cluster.
+*   Apply your organization's AWS account, network, and security standards to the cluster.
 *   Control the full lifecycle of the cluster, from creation through deletion.

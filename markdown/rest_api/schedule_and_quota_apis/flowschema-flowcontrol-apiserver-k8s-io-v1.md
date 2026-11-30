@@ -21,14 +21,14 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | `metadata` is the standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
-| `spec` | `object` | FlowSchemaSpec describes how the FlowSchema’s specification looks like. |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | `metadata` is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `spec` | `object` | FlowSchemaSpec describes how the FlowSchema's specification looks like. |
 | `status` | `object` | FlowSchemaStatus represents the current state of a FlowSchema. |
 
 ### .spec {id="_spec"}
 
 Description
-:   FlowSchemaSpec describes how the FlowSchema’s specification looks like.
+:   FlowSchemaSpec describes how the FlowSchema's specification looks like.
 
 
 Type
@@ -46,7 +46,7 @@ Required
 | `rules` | `array` | `rules` describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema. |
 | `rules[]` | `object` | PolicyRulesWithSubjects prescribes a test that applies to a request to an apiserver. The test considers the subject making the request, the verb being requested, and the resource to be acted upon. This PolicyRulesWithSubjects matches a request if and only if both (a) at least one member of subjects matches the request and (b) at least one member of resourceRules or nonResourceRules matches the request. |
 
-### .spec.distinguisherMethod {id="_specdistinguishermethod"}
+### .spec.distinguisherMethod {id="_spec_distinguishermethod"}
 
 Description
 :   FlowDistinguisherMethod specifies the method of a flow distinguisher.
@@ -63,7 +63,7 @@ Required
 | --- | --- | --- |
 | `type` | `string` | `type` is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required. |
 
-### .spec.priorityLevelConfiguration {id="_specprioritylevelconfiguration"}
+### .spec.priorityLevelConfiguration {id="_spec_prioritylevelconfiguration"}
 
 Description
 :   PriorityLevelConfigurationReference contains information that points to the "request-priority" being used.
@@ -80,7 +80,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | `name` is the name of the priority level configuration being referenced Required. |
 
-### .spec.rules {id="_specrules"}
+### .spec.rules {id="_spec_rules"}
 
 Description
 :   `rules` describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
@@ -89,7 +89,7 @@ Description
 Type
 :     `array`
 
-### .spec.rules[] {id="_specrules"}
+### .spec.rules[] {id="_spec_rules_2"}
 
 Description
 :   PolicyRulesWithSubjects prescribes a test that applies to a request to an apiserver. The test considers the subject making the request, the verb being requested, and the resource to be acted upon. This PolicyRulesWithSubjects matches a request if and only if both (a) at least one member of subjects matches the request and (b) at least one member of resourceRules or nonResourceRules matches the request.
@@ -107,11 +107,11 @@ Required
 | `nonResourceRules` | `array` | `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL. |
 | `nonResourceRules[]` | `object` | NonResourcePolicyRule is a predicate that matches non-resource requests according to their verb and the target non-resource URL. A NonResourcePolicyRule matches a request if and only if both (a) at least one member of verbs matches the request and (b) at least one member of nonResourceURLs matches the request. |
 | `resourceRules` | `array` | `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty. |
-| `resourceRules[]` | `object` | ResourcePolicyRule is a predicate that matches some resource requests, testing the request’s verb and the target resource. A ResourcePolicyRule matches a resource request if and only if: (a) at least one member of verbs matches the request, (b) at least one member of apiGroups matches the request, (c) at least one member of resources matches the request, and (d) either (d1) the request does not specify a namespace (i.e., `Namespace==""`) and clusterScope is true or (d2) the request specifies a namespace and least one member of namespaces matches the request’s namespace. |
+| `resourceRules[]` | `object` | ResourcePolicyRule is a predicate that matches some resource requests, testing the request's verb and the target resource. A ResourcePolicyRule matches a resource request if and only if: (a) at least one member of verbs matches the request, (b) at least one member of apiGroups matches the request, (c) at least one member of resources matches the request, and (d) either (d1) the request does not specify a namespace (i.e., `Namespace==""`) and clusterScope is true or (d2) the request specifies a namespace and least one member of namespaces matches the request's namespace. |
 | `subjects` | `array` | subjects is the list of normal user, serviceaccount, or group that this rule cares about. There must be at least one member in this slice. A slice that includes both the system:authenticated and system:unauthenticated user groups matches every request. Required. |
 | `subjects[]` | `object` | Subject matches the originator of a request, as identified by the request authentication system. There are three ways of matching an originator; by user, group, or service account. |
 
-### .spec.rules[].nonResourceRules {id="_specrulesnonresourcerules"}
+### .spec.rules[].nonResourceRules {id="_spec_rules_nonresourcerules"}
 
 Description
 :   `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
@@ -120,7 +120,7 @@ Description
 Type
 :     `array`
 
-### .spec.rules[].nonResourceRules[] {id="_specrulesnonresourcerules"}
+### .spec.rules[].nonResourceRules[] {id="_spec_rules_nonresourcerules_2"}
 
 Description
 :   NonResourcePolicyRule is a predicate that matches non-resource requests according to their verb and the target non-resource URL. A NonResourcePolicyRule matches a request if and only if both (a) at least one member of verbs matches the request and (b) at least one member of nonResourceURLs matches the request.
@@ -139,7 +139,7 @@ Required
 | `nonResourceURLs` | `array (string)` | `nonResourceURLs` is a set of url prefixes that a user should have access to and may not be empty. For example:   - "/healthz" is legal   - "/hea*" is illegal   - "/hea" is legal but matches nothing   - "/hea/*" also matches nothing   - "/healthz/*" matches all per-component health checks. "*" matches all non-resource urls. if it is present, it must be the only entry. Required. |
 | `verbs` | `array (string)` | `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required. |
 
-### .spec.rules[].resourceRules {id="_specrulesresourcerules"}
+### .spec.rules[].resourceRules {id="_spec_rules_resourcerules"}
 
 Description
 :   `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
@@ -148,10 +148,10 @@ Description
 Type
 :     `array`
 
-### .spec.rules[].resourceRules[] {id="_specrulesresourcerules"}
+### .spec.rules[].resourceRules[] {id="_spec_rules_resourcerules_2"}
 
 Description
-:   ResourcePolicyRule is a predicate that matches some resource requests, testing the request’s verb and the target resource. A ResourcePolicyRule matches a resource request if and only if: (a) at least one member of verbs matches the request, (b) at least one member of apiGroups matches the request, (c) at least one member of resources matches the request, and (d) either (d1) the request does not specify a namespace (i.e., `Namespace==""`) and clusterScope is true or (d2) the request specifies a namespace and least one member of namespaces matches the request’s namespace.
+:   ResourcePolicyRule is a predicate that matches some resource requests, testing the request's verb and the target resource. A ResourcePolicyRule matches a resource request if and only if: (a) at least one member of verbs matches the request, (b) at least one member of apiGroups matches the request, (c) at least one member of resources matches the request, and (d) either (d1) the request does not specify a namespace (i.e., `Namespace==""`) and clusterScope is true or (d2) the request specifies a namespace and least one member of namespaces matches the request's namespace.
 
 
 Type
@@ -171,7 +171,7 @@ Required
 | `resources` | `array (string)` | `resources` is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required. |
 | `verbs` | `array (string)` | `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required. |
 
-### .spec.rules[].subjects {id="_specrulessubjects"}
+### .spec.rules[].subjects {id="_spec_rules_subjects"}
 
 Description
 :   subjects is the list of normal user, serviceaccount, or group that this rule cares about. There must be at least one member in this slice. A slice that includes both the system:authenticated and system:unauthenticated user groups matches every request. Required.
@@ -180,7 +180,7 @@ Description
 Type
 :     `array`
 
-### .spec.rules[].subjects[] {id="_specrulessubjects"}
+### .spec.rules[].subjects[] {id="_spec_rules_subjects_2"}
 
 Description
 :   Subject matches the originator of a request, as identified by the request authentication system. There are three ways of matching an originator; by user, group, or service account.
@@ -200,7 +200,7 @@ Required
 | `serviceAccount` | `object` | ServiceAccountSubject holds detailed information for service-account-kind subject. |
 | `user` | `object` | UserSubject holds detailed information for user-kind subject. |
 
-### .spec.rules[].subjects[].group {id="_specrulessubjectsgroup"}
+### .spec.rules[].subjects[].group {id="_spec_rules_subjects_group"}
 
 Description
 :   GroupSubject holds detailed information for group-kind subject.
@@ -217,7 +217,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the user group that matches, or "*" to match all user groups. See https://github.com/kubernetes/apiserver/blob/master/pkg/authentication/user/user.go for some well-known group names. Required. |
 
-### .spec.rules[].subjects[].serviceAccount {id="_specrulessubjectsserviceaccount"}
+### .spec.rules[].subjects[].serviceAccount {id="_spec_rules_subjects_serviceaccount"}
 
 Description
 :   ServiceAccountSubject holds detailed information for service-account-kind subject.
@@ -236,7 +236,7 @@ Required
 | `name` | `string` | `name` is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required. |
 | `namespace` | `string` | `namespace` is the namespace of matching ServiceAccount objects. Required. |
 
-### .spec.rules[].subjects[].user {id="_specrulessubjectsuser"}
+### .spec.rules[].subjects[].user {id="_spec_rules_subjects_user"}
 
 Description
 :   UserSubject holds detailed information for user-kind subject.
@@ -267,7 +267,7 @@ Type
 | `conditions` | `array` | `conditions` is a list of the current states of FlowSchema. |
 | `conditions[]` | `object` | FlowSchemaCondition describes conditions for a FlowSchema. |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   `conditions` is a list of the current states of FlowSchema.
@@ -276,7 +276,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   FlowSchemaCondition describes conditions for a FlowSchema.
@@ -289,7 +289,7 @@ Type
 | --- | --- | --- |
 | `lastTransitionTime` | [`Time`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | `lastTransitionTime` is the last time the condition transitioned from one status to another. |
 | `message` | `string` | `message` is a human-readable message indicating details about last transition. |
-| `reason` | `string` | `reason` is a unique, one-word, CamelCase reason for the condition’s last transition. |
+| `reason` | `string` | `reason` is a unique, one-word, CamelCase reason for the condition's last transition. |
 | `status` | `string` | `status` is the status of the condition. Can be True, False, Unknown. Required. |
 | `type` | `string` | `type` is the type of the condition. Required. |
 
@@ -315,7 +315,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified FlowSchema
     *   `PUT`: replace status of the specified FlowSchema
 
-### /apis/flowcontrol.apiserver.k8s.io/v1/flowschemas {id="_apisflowcontrolapiserverk8siov1flowschemas"}
+### /apis/flowcontrol.apiserver.k8s.io/v1/flowschemas {id="_apisflowcontrol_apiserver_k8s_iov1flowschemas"}
 
 
 HTTP method
@@ -383,7 +383,7 @@ Description
 | 202 - Accepted | [`FlowSchema`](/rest_api/schedule_and_quota_apis/flowschema-flowcontrol-apiserver-k8s-io-v1#flowschema-flowcontrol-apiserver-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/flowcontrol.apiserver.k8s.io/v1/watch/flowschemas {id="_apisflowcontrolapiserverk8siov1watchflowschemas"}
+### /apis/flowcontrol.apiserver.k8s.io/v1/watch/flowschemas {id="_apisflowcontrol_apiserver_k8s_iov1watchflowschemas"}
 
 
 HTTP method
@@ -400,7 +400,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/flowcontrol.apiserver.k8s.io/v1/flowschemas/{{ name }} {id="_apisflowcontrolapiserverk8siov1flowschemas_name"}
+### /apis/flowcontrol.apiserver.k8s.io/v1/flowschemas/{{ name }} {asciidoc-title="/apis/flowcontrol.apiserver.k8s.io/v1/flowschemas/{{ name }}"}
 
 **Global path parameters**
 
@@ -497,7 +497,7 @@ Description
 | 201 - Created | [`FlowSchema`](/rest_api/schedule_and_quota_apis/flowschema-flowcontrol-apiserver-k8s-io-v1#flowschema-flowcontrol-apiserver-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/flowcontrol.apiserver.k8s.io/v1/watch/flowschemas/{{ name }} {id="_apisflowcontrolapiserverk8siov1watchflowschemas_name"}
+### /apis/flowcontrol.apiserver.k8s.io/v1/watch/flowschemas/{{ name }} {asciidoc-title="/apis/flowcontrol.apiserver.k8s.io/v1/watch/flowschemas/{{ name }}"}
 
 **Global path parameters**
 
@@ -520,7 +520,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/flowcontrol.apiserver.k8s.io/v1/flowschemas/{{ name }}/status {id="_apisflowcontrolapiserverk8siov1flowschemas_name_status"}
+### /apis/flowcontrol.apiserver.k8s.io/v1/flowschemas/{{ name }}/status {asciidoc-title="/apis/flowcontrol.apiserver.k8s.io/v1/flowschemas/{{ name }}/status"}
 
 **Global path parameters**
 

@@ -24,7 +24,7 @@ If you experience Operator issues, verify Operator subscription status. Check Op
 {._additional-resources}
 
 {% if not (openshift_dedicated or openshift_rosa or openshift_rosa_hcp) %}
-*   [Operator Lifecycle Manager concepts and resources → Catalog source](/operators/understanding/olm/olm-understanding-olm#olm-catalogsource_olm-understanding-olm)
+*   [Operator Lifecycle Manager concepts and resources -> Catalog source](/operators/understanding/olm/olm-understanding-olm#olm-catalogsource_olm-understanding-olm)
 {%- endif %}
 *   [gRPC documentation: States of Connectivity](https://grpc.github.io/grpc/core/md_doc_connectivity-semantics-and-api.html)
 {%- if not (openshift_dedicated or openshift_rosa or openshift_rosa_hcp) %}

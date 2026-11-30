@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "CONCEPT" %}
 # Sample install-config.yaml file for bare metal {id="installation-bare-metal-agent-installer-config-yaml_{{ context }}"}
 
-You can customize the `install-config.yaml` file to specify more details about your {{ product_title }} cluster’s platform or modify the values of the required parameters. {._abstract}
+You can customize the `install-config.yaml` file to specify more details about your {{ product_title }} cluster's platform or modify the values of the required parameters. {._abstract}
 
 ```yaml title="Sample install-config.yaml file for bare metal"
 apiVersion: v1

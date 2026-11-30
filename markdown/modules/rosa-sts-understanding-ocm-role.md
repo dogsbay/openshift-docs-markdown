@@ -24,7 +24,7 @@ The following tables show the associated basic and administrative permissions fo
 | Resource | Description |
 | --- | --- |
 | `iam:GetOpenIDConnectProvider` | This permission allows the basic role to retrieve information about the specified OpenID Connect (OIDC) provider. |
-| `iam:GetRole` | This permission allows the basic role to retrieve any information for a specified role. Some of the data returned include the role’s path, GUID, ARN, and the role’s trust policy that grants permission to assume the role. |
+| `iam:GetRole` | This permission allows the basic role to retrieve any information for a specified role. Some of the data returned include the role's path, GUID, ARN, and the role's trust policy that grants permission to assume the role. |
 | `iam:ListRoles` | This permission allows the basic role to list the roles within a path prefix. |
 | `iam:ListRoleTags` | This permission allows the basic role to list the tags on a specified role. |
 | `ec2:DescribeRegions` | This permission allows the basic role to return information about all of the enabled regions on your account. |

@@ -34,7 +34,7 @@ Plain text packet capture reveals unencrypted content from TLS connections, whic
 1.  Pause the capture by pressing <kbd>Ctrl+Space</kbd>.
 1.  Navigate the packet capture output:
     *   Use the arrow keys (<kbd>↑</kbd> <kbd>↓</kbd>) to select a packet.
-    *   When the capture is paused, the selected packet’s payload is displayed in the detail panel.
+    *   When the capture is paused, the selected packet's payload is displayed in the detail panel.
     *   Press <kbd>Tab</kbd> to cycle focus between the filter input, packet table, and detail panel.
     *   Press <kbd>Esc</kbd> to resume the capture.
     *   You can also use the mouse to select packets and move focus between panels.

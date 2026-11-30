@@ -42,7 +42,7 @@ You expose the `/dev/fuse` device by adding the `io.kubernetes.cri-o.Devices: "/
 
         :::note
 
-        Depending on your cluster’s Security Context Constraints (SCCs) or other policies, you might need to further adjust the `securityContext` specification, for example, by allowing specific capabilities if `/dev/fuse` alone is not sufficient for `fuse-overlayfs` to operate.
+        Depending on your cluster's Security Context Constraints (SCCs) or other policies, you might need to further adjust the `securityContext` specification, for example, by allowing specific capabilities if `/dev/fuse` alone is not sufficient for `fuse-overlayfs` to operate.
         
         :::
 
@@ -73,7 +73,7 @@ You expose the `/dev/fuse` device by adding the `io.kubernetes.cri-o.Devices: "/
         ```
 1.  Create a dockerfile and build an image by using Podman:
 
-    Inside the pod’s shell and within the `/tmp` directory, you can now create a `Dockerfile` and use `podman` to build a container image. If `fuse-overlayfs` is the default or configured storage driver, Podman is able to leverage `fuse-overlayfs` because of the available `/dev/fuse` device.
+    Inside the pod's shell and within the `/tmp` directory, you can now create a `Dockerfile` and use `podman` to build a container image. If `fuse-overlayfs` is the default or configured storage driver, Podman is able to leverage `fuse-overlayfs` because of the available `/dev/fuse` device.
     1.  Create a sample `Dockerfile`:
         ```terminal
         $ cat > Dockerfile <<EOF

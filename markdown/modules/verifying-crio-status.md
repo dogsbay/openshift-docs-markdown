@@ -20,7 +20,7 @@ You can verify CRI-O container runtime engine status on each cluster node. {._ab
         ```terminal
         $ oc debug node/my-node
         ```
-    1.  Set `/host` as the root directory within the debug shell. The debug pod mounts the host’s root file system in `/host` within the pod. By changing the root directory to `/host`, you can run binaries contained in the host’s executable paths:
+    1.  Set `/host` as the root directory within the debug shell. The debug pod mounts the host's root file system in `/host` within the pod. By changing the root directory to `/host`, you can run binaries contained in the host's executable paths:
         ```terminal
         # chroot /host
         ```

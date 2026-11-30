@@ -7,7 +7,7 @@ You can manually configure TLS encryption for Redis by creating the `argocd-oper
 
 1.  Log in to the {{ product_title }} web console.
 1.  Create an Argo CD instance:
-    1.  In the **Administrator** perspective of the web console, use the left navigation panel to go to **Administration** → **CustomResourceDefinitions**.
+    1.  In the **Administrator** perspective of the web console, use the left navigation panel to go to **Administration** -> **CustomResourceDefinitions**.
     1.  Search for `argocds.argoproj.io` and click `ArgoCD` custom resource definition (CRD).
     1.  On the **CustomResourceDefinition details** page, click the **Instances** tab, and then click **Create ArgoCD**.
     1.  Edit or replace the YAML similar to the following example:

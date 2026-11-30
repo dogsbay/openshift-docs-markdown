@@ -21,7 +21,7 @@ By default, pods related to the Operator deployment mount a `serviceAccountToken
 
 **Procedure**
 
-1.  Update your Operator project’s `ClusterServiceVersion` (CSV) object:
+1.  Update your Operator project's `ClusterServiceVersion` (CSV) object:
     1.  Ensure Operator deployment in the CSV has the following `volumeMounts` and `volumes` fields so that the Operator can assume the role with web identity:
         ```yaml title="Example volumeMounts and volumes fields"
         # ...

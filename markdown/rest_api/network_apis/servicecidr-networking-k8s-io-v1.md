@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | ServiceCIDRSpec define the CIDRs the user wants to use for allocating ClusterIPs for Services. |
 | `status` | `object` | ServiceCIDRStatus describes the current state of the ServiceCIDR. |
 
@@ -73,7 +73,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified ServiceCIDR
     *   `PUT`: replace status of the specified ServiceCIDR
 
-### /apis/networking.k8s.io/v1/servicecidrs {id="_apisnetworkingk8siov1servicecidrs"}
+### /apis/networking.k8s.io/v1/servicecidrs {id="_apisnetworking_k8s_iov1servicecidrs"}
 
 
 HTTP method
@@ -141,7 +141,7 @@ Description
 | 202 - Accepted | [`ServiceCIDR`](/rest_api/network_apis/servicecidr-networking-k8s-io-v1#servicecidr-networking-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/networking.k8s.io/v1/watch/servicecidrs {id="_apisnetworkingk8siov1watchservicecidrs"}
+### /apis/networking.k8s.io/v1/watch/servicecidrs {id="_apisnetworking_k8s_iov1watchservicecidrs"}
 
 
 HTTP method
@@ -158,7 +158,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/networking.k8s.io/v1/servicecidrs/{{ name }} {id="_apisnetworkingk8siov1servicecidrs_name"}
+### /apis/networking.k8s.io/v1/servicecidrs/{{ name }} {asciidoc-title="/apis/networking.k8s.io/v1/servicecidrs/{{ name }}"}
 
 **Global path parameters**
 
@@ -255,7 +255,7 @@ Description
 | 201 - Created | [`ServiceCIDR`](/rest_api/network_apis/servicecidr-networking-k8s-io-v1#servicecidr-networking-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/networking.k8s.io/v1/watch/servicecidrs/{{ name }} {id="_apisnetworkingk8siov1watchservicecidrs_name"}
+### /apis/networking.k8s.io/v1/watch/servicecidrs/{{ name }} {asciidoc-title="/apis/networking.k8s.io/v1/watch/servicecidrs/{{ name }}"}
 
 **Global path parameters**
 
@@ -278,7 +278,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/networking.k8s.io/v1/servicecidrs/{{ name }}/status {id="_apisnetworkingk8siov1servicecidrs_name_status"}
+### /apis/networking.k8s.io/v1/servicecidrs/{{ name }}/status {asciidoc-title="/apis/networking.k8s.io/v1/servicecidrs/{{ name }}/status"}
 
 **Global path parameters**
 

@@ -2,7 +2,7 @@
 
 # Configure the SQS queue resource policy {id="rosa-hcp-config-spot-instance-terraform-sqs-queue-policy_{{ context }}"}
 
-Set up the SQS resource policy to grant access to EventBridge and the cluster’s NodePoolManagement role {._abstract}
+Set up the SQS resource policy to grant access to EventBridge and the cluster's NodePoolManagement role {._abstract}
 
 **Procedure**
 

@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | APIServiceSpec contains information for locating and communicating with a server. Only https is supported, though you are able to disable certificate verification. |
 | `status` | `object` | APIServiceStatus contains derived information about an API server |
 
@@ -41,15 +41,15 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `caBundle` | `string` | CABundle is a PEM encoded CA bundle which will be used to validate an API server’s serving certificate. If unspecified, system trust roots on the apiserver are used. |
+| `caBundle` | `string` | CABundle is a PEM encoded CA bundle which will be used to validate an API server's serving certificate. If unspecified, system trust roots on the apiserver are used. |
 | `group` | `string` | Group is the API group name this server hosts |
-| `groupPriorityMinimum` | `integer` | GroupPriorityMinimum is the priority this group should have at least. Higher priority means that the group is preferred by clients over lower priority ones. Note that other versions of this group might specify even higher GroupPriorityMinimum values such that the whole group gets a higher priority. The primary sort is based on GroupPriorityMinimum, ordered highest number to lowest (20 before 10). The secondary sort is based on the alphabetical comparison of the name of the object.  (v1.bar before v1.foo) We’d recommend something like: *.k8s.io (except extensions) at 18000 and PaaSes (OpenShift, Deis) are recommended to be in the 2000s |
+| `groupPriorityMinimum` | `integer` | GroupPriorityMinimum is the priority this group should have at least. Higher priority means that the group is preferred by clients over lower priority ones. Note that other versions of this group might specify even higher GroupPriorityMinimum values such that the whole group gets a higher priority. The primary sort is based on GroupPriorityMinimum, ordered highest number to lowest (20 before 10). The secondary sort is based on the alphabetical comparison of the name of the object.  (v1.bar before v1.foo) We'd recommend something like: *.k8s.io (except extensions) at 18000 and PaaSes (OpenShift, Deis) are recommended to be in the 2000s |
 | `insecureSkipTLSVerify` | `boolean` | InsecureSkipTLSVerify disables TLS certificate verification when communicating with this server. This is strongly discouraged.  You should use the CABundle instead. |
 | `service` | `object` | ServiceReference holds a reference to Service.legacy.k8s.io |
 | `version` | `string` | Version is the API version this server hosts.  For example, "v1" |
-| `versionPriority` | `integer` | VersionPriority controls the ordering of this API version inside of its group.  Must be greater than zero. The primary sort is based on VersionPriority, ordered highest to lowest (20 before 10). Since it’s inside of a group, the number can be small, probably in the 10s. In case of equal version priorities, the version string will be used to compute the order inside a group. If the version string is "kube-like", it will sort above non "kube-like" version strings, which are ordered lexicographically. "Kube-like" versions start with a "v", then are followed by a number (the major version), then optionally the string "alpha" or "beta" and another number (the minor version). These are sorted first by GA > beta > alpha (where GA is a version with no suffix such as beta or alpha), and then by comparing major version, then minor version. An example sorted list of versions: v10, v2, v1, v11beta2, v10beta3, v3beta1, v12alpha1, v11alpha2, foo1, foo10. |
+| `versionPriority` | `integer` | VersionPriority controls the ordering of this API version inside of its group.  Must be greater than zero. The primary sort is based on VersionPriority, ordered highest to lowest (20 before 10). Since it's inside of a group, the number can be small, probably in the 10s. In case of equal version priorities, the version string will be used to compute the order inside a group. If the version string is "kube-like", it will sort above non "kube-like" version strings, which are ordered lexicographically. "Kube-like" versions start with a "v", then are followed by a number (the major version), then optionally the string "alpha" or "beta" and another number (the minor version). These are sorted first by GA > beta > alpha (where GA is a version with no suffix such as beta or alpha), and then by comparing major version, then minor version. An example sorted list of versions: v10, v2, v1, v11beta2, v10beta3, v3beta1, v12alpha1, v11alpha2, foo1, foo10. |
 
-### .spec.service {id="_specservice"}
+### .spec.service {id="_spec_service"}
 
 Description
 :   ServiceReference holds a reference to Service.legacy.k8s.io
@@ -78,7 +78,7 @@ Type
 | `conditions` | `array` | Current service state of apiService. |
 | `conditions[]` | `object` | APIServiceCondition describes the state of an APIService at a particular point |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   Current service state of apiService.
@@ -87,7 +87,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   APIServiceCondition describes the state of an APIService at a particular point
@@ -105,7 +105,7 @@ Required
 | --- | --- | --- |
 | `lastTransitionTime` | [`Time`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | Last time the condition transitioned from one status to another. |
 | `message` | `string` | Human-readable message indicating details about last transition. |
-| `reason` | `string` | Unique, one-word, CamelCase reason for the condition’s last transition. |
+| `reason` | `string` | Unique, one-word, CamelCase reason for the condition's last transition. |
 | `status` | `string` | Status is the status of the condition. Can be True, False, Unknown. |
 | `type` | `string` | Type is the type of the condition. |
 
@@ -131,7 +131,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified APIService
     *   `PUT`: replace status of the specified APIService
 
-### /apis/apiregistration.k8s.io/v1/apiservices {id="_apisapiregistrationk8siov1apiservices"}
+### /apis/apiregistration.k8s.io/v1/apiservices {id="_apisapiregistration_k8s_iov1apiservices"}
 
 
 HTTP method
@@ -199,7 +199,7 @@ Description
 | 202 - Accepted | [`APIService`](/rest_api/extension_apis/apiservice-apiregistration-k8s-io-v1#apiservice-apiregistration-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apiregistration.k8s.io/v1/watch/apiservices {id="_apisapiregistrationk8siov1watchapiservices"}
+### /apis/apiregistration.k8s.io/v1/watch/apiservices {id="_apisapiregistration_k8s_iov1watchapiservices"}
 
 
 HTTP method
@@ -216,7 +216,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apiregistration.k8s.io/v1/apiservices/{{ name }} {id="_apisapiregistrationk8siov1apiservices_name"}
+### /apis/apiregistration.k8s.io/v1/apiservices/{{ name }} {asciidoc-title="/apis/apiregistration.k8s.io/v1/apiservices/{{ name }}"}
 
 **Global path parameters**
 
@@ -313,7 +313,7 @@ Description
 | 201 - Created | [`APIService`](/rest_api/extension_apis/apiservice-apiregistration-k8s-io-v1#apiservice-apiregistration-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apiregistration.k8s.io/v1/watch/apiservices/{{ name }} {id="_apisapiregistrationk8siov1watchapiservices_name"}
+### /apis/apiregistration.k8s.io/v1/watch/apiservices/{{ name }} {asciidoc-title="/apis/apiregistration.k8s.io/v1/watch/apiservices/{{ name }}"}
 
 **Global path parameters**
 
@@ -336,7 +336,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apiregistration.k8s.io/v1/apiservices/{{ name }}/status {id="_apisapiregistrationk8siov1apiservices_name_status"}
+### /apis/apiregistration.k8s.io/v1/apiservices/{{ name }}/status {asciidoc-title="/apis/apiregistration.k8s.io/v1/apiservices/{{ name }}/status"}
 
 **Global path parameters**
 

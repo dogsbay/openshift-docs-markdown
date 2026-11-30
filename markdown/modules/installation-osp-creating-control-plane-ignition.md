@@ -13,7 +13,7 @@ As with the bootstrap Ignition configuration, you must explicitly define a hostn
 
 **Prerequisites**
 
-*   The infrastructure ID from the installation program’s metadata file is set as an environment variable (`$INFRA_ID`).
+*   The infrastructure ID from the installation program's metadata file is set as an environment variable (`$INFRA_ID`).
     *   If the variable is not set, see "Creating the Kubernetes manifest and Ignition config files".
 
 **Procedure**

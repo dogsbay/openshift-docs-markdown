@@ -26,7 +26,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec describes the configuration of the machine os build. It is immutable once set. |
 | `status` | `object` | status describes the last observed state of this machine os build. |
 
@@ -52,7 +52,7 @@ Required
 | `machineOSConfig` | `object` | machineOSConfig references the MachineOSConfig resource that this image build extends. |
 | `renderedImagePushSpec` | `string` | renderedImagePushSpec is set by the Machine Config Operator from the MachineOSConfig object this build is attached to. This field describes the location of the final image, which will be pushed by the build once complete. The format of the image push spec is: host[:port][/namespace]/name:&lt;tag> or svc_name.namespace.svc[:port]/repository/name:&lt;tag>. The length of the push spec must be between 1 to 447 characters. |
 
-### .spec.machineConfig {id="_specmachineconfig"}
+### .spec.machineConfig {id="_spec_machineconfig"}
 
 Description
 :   machineConfig points to the rendered MachineConfig resource to be included in this image build.
@@ -69,7 +69,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the name of the rendered MachineConfig object. This value should be between 10 and 253 characters, and must contain only lowercase alphanumeric characters, hyphens and periods, and should start and end with an alphanumeric character. |
 
-### .spec.machineOSConfig {id="_specmachineosconfig"}
+### .spec.machineOSConfig {id="_spec_machineosconfig"}
 
 Description
 :   machineOSConfig references the MachineOSConfig resource that this image build extends.
@@ -106,7 +106,7 @@ Type
 | `relatedObjects` | `array` | relatedObjects is a list of references to ephemeral objects such as ConfigMaps or Secrets that are meant to be consumed while the build process runs. After a successful build or when this MachineOSBuild is deleted, these ephemeral objects will be removed. In the event of a failed build, the objects will remain until the build is removed to allow for inspection. |
 | `relatedObjects[]` | `object` | ObjectReference contains enough information to let you inspect or modify the referred object. |
 
-### .status.builder {id="_statusbuilder"}
+### .status.builder {id="_status_builder"}
 
 Description
 :   builder describes the image builder backend used for this build.
@@ -124,7 +124,7 @@ Required
 | `imageBuilderType` | `string` | imageBuilderType describes the type of image builder used to build this image. Valid values are Job only. When set to Job, a pod based builder, using buildah, is launched to build the specified image. |
 | `job` | `object` | job is a reference to the job object that is managing the image build. This is required if the imageBuilderType is Job, and forbidden otherwise. |
 
-### .status.builder.job {id="_statusbuilderjob"}
+### .status.builder.job {id="_status_builder_job"}
 
 Description
 :   job is a reference to the job object that is managing the image build.
@@ -147,7 +147,7 @@ Required
 | `namespace` | `string` | namespace of the referent. This value should consist of at most 63 characters, and of only lowercase alphanumeric characters and hyphens, and should start and end with an alphanumeric character. |
 | `resource` | `string` | resource of the referent. This value should consist of at most 63 characters, and of only lowercase alphanumeric characters and hyphens, and should start with an alphabetic character and end with an alphanumeric character. Example: "deployments", "deploymentconfigs", "pods", etc. |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   conditions are state related conditions for the build. Valid types are:
@@ -158,7 +158,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   Condition contains details for one aspect of the current state of this API Resource.
@@ -180,11 +180,11 @@ Required
 | `lastTransitionTime` | `string` | lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable. |
 | `message` | `string` | message is a human readable message indicating details about the transition. This may be an empty string. |
 | `observedGeneration` | `integer` | observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. |
-| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition’s last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
+| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.relatedObjects {id="_statusrelatedobjects"}
+### .status.relatedObjects {id="_status_relatedobjects"}
 
 Description
 :   relatedObjects is a list of references to ephemeral objects such as ConfigMaps or Secrets that are meant to be consumed while the build process runs.
@@ -195,7 +195,7 @@ Description
 Type
 :     `array`
 
-### .status.relatedObjects[] {id="_statusrelatedobjects"}
+### .status.relatedObjects[] {id="_status_relatedobjects_2"}
 
 Description
 :   ObjectReference contains enough information to let you inspect or modify the referred object.
@@ -235,7 +235,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified MachineOSBuild
     *   `PUT`: replace status of the specified MachineOSBuild
 
-### /apis/machineconfiguration.openshift.io/v1/machineosbuilds {id="_apismachineconfigurationopenshiftiov1machineosbuilds"}
+### /apis/machineconfiguration.openshift.io/v1/machineosbuilds {id="_apismachineconfiguration_openshift_iov1machineosbuilds"}
 
 
 HTTP method
@@ -297,7 +297,7 @@ Description
 | 202 - Accepted | [`MachineOSBuild`](/rest_api/machine_apis/machineosbuild-machineconfiguration-openshift-io-v1#machineosbuild-machineconfiguration-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machineconfiguration.openshift.io/v1/machineosbuilds/{{ name }} {id="_apismachineconfigurationopenshiftiov1machineosbuilds_name"}
+### /apis/machineconfiguration.openshift.io/v1/machineosbuilds/{{ name }} {asciidoc-title="/apis/machineconfiguration.openshift.io/v1/machineosbuilds/{{ name }}"}
 
 **Global path parameters**
 
@@ -393,7 +393,7 @@ Description
 | 201 - Created | [`MachineOSBuild`](/rest_api/machine_apis/machineosbuild-machineconfiguration-openshift-io-v1#machineosbuild-machineconfiguration-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machineconfiguration.openshift.io/v1/machineosbuilds/{{ name }}/status {id="_apismachineconfigurationopenshiftiov1machineosbuilds_name_status"}
+### /apis/machineconfiguration.openshift.io/v1/machineosbuilds/{{ name }}/status {asciidoc-title="/apis/machineconfiguration.openshift.io/v1/machineosbuilds/{{ name }}/status"}
 
 **Global path parameters**
 

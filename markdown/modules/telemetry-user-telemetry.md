@@ -6,5 +6,5 @@ Red Hat collects anonymized user data from your browser. This anonymized data in
 Other considerations:
 
 *   User events are grouped as a SHA-1 hash.
-*   User’s IP address is saved as `0.0.0.0`.
+*   User's IP address is saved as `0.0.0.0`.
 *   User names and IP addresses are never saved as separate values.

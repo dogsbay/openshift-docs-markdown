@@ -27,7 +27,7 @@ After Red&#160;Hat contacts you, you must provide the following information:
         :::
 
     *   _Customer-managed Identity Provider (IdP), integrated through OpenID Connect (OIDC)_, where you must provide the following:
-        *   **Discovery endpoint:** The IdP’s OIDC discovery URL (typically ending in `/.well-known/openid-configuration`). Keycloak uses this URL to automatically fetch most of the IdP settings.
+        *   **Discovery endpoint:** The IdP's OIDC discovery URL (typically ending in `/.well-known/openid-configuration`). Keycloak uses this URL to automatically fetch most of the IdP settings.
         *   **Client ID and secret:** Credentials that allow Keycloak to authenticate with your IdP.
         *   **Email domain(s):** A list of approved email domains. Only users with an email address from one of these domains can log in.
-        *   **Essential claim:** A specific key-value pair (for example, `"rh-approved": "true"`) that must be present in a user’s token from the IdP to grant them access. In this configuration, you are responsible for implementing FIPS 140-2 validated MFA.
+        *   **Essential claim:** A specific key-value pair (for example, `"rh-approved": "true"`) that must be present in a user's token from the IdP to grant them access. In this configuration, you are responsible for implementing FIPS 140-2 validated MFA.

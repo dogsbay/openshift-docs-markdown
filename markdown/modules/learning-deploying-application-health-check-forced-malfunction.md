@@ -1,11 +1,11 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Making the application malfunction {id="learning-deploying-application-health-check-forced-malfunction_{{ context }}"}
 
-You can test your application’s failure responses by purposefully causing the application to malfunction. By causing this failure, you can observe how your system handles unexpected errors and verify that it recovers correctly. {._abstract}
+You can test your application's failure responses by purposefully causing the application to malfunction. By causing this failure, you can observe how your system handles unexpected errors and verify that it recovers correctly. {._abstract}
 
 **Procedure**
 
-*   From the OSToy application, click **Toggle Health** in the **Toggle Health Status** tile. Watch **Current Health** switch to **I’m not feeling all that well**.
+*   From the OSToy application, click **Toggle Health** in the **Toggle Health Status** tile. Watch **Current Health** switch to **I'm not feeling all that well**.
     ![OSToy toggle health tile](/images/5-ostoy-togglehealth.png)
 
 **Verification**

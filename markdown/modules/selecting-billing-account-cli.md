@@ -21,7 +21,7 @@ When deploying your cluster using {{ rosa_cli_first }}, you must select the corr
         If no profile is specified, the default AWS CLI profile determines the AWS infrastructure profile into which the cluster is deployed.
 1.  Specify the billing AWS account.
     ![rosa-create-cli-billing-17](/images/rosa-create-cli-billing-17.png)
-    *   Only AWS accounts that are linked to the user’s logged in Red&#160;Hat account are shown.
+    *   Only AWS accounts that are linked to the user's logged in Red&#160;Hat account are shown.
     *   The specified AWS account is charged for using the {{ product_title }} service.
     *   An indicator shows if the {{ product_title }} contract is enabled or not enabled for a given AWS billing account.
         *   If you select an AWS billing account that shows the _Contract enabled_ label, on-demand consumption rates are charged only after the capacity of your pre-paid contract is consumed.

@@ -9,7 +9,7 @@ Edit the file and upload it. Then, create a secondary bootstrap Ignition configu
 **Prerequisites**
 
 *   You have the bootstrap Ignition file that the installer program generates, `bootstrap.ign`.
-*   The infrastructure ID from the installer’s metadata file is set as an environment variable (`$INFRA_ID`).
+*   The infrastructure ID from the installer's metadata file is set as an environment variable (`$INFRA_ID`).
     *   If the variable is not set, see **Creating the Kubernetes manifest and Ignition config files**.
 *   You have an HTTP(S)-accessible way to store the bootstrap Ignition file.
     *   The documented procedure uses the {{ rh_openstack }} image service (Glance), but you can also use the {{ rh_openstack }} storage service (Swift), Amazon S3, an internal HTTP server, or an ad hoc Nova server.
@@ -62,7 +62,7 @@ Edit the file and upload it. Then, create a secondary bootstrap Ignition configu
     ```terminal
     $ openstack image create --disk-format=raw --container-format=bare --file bootstrap.ign <image_name>
     ```
-1.  Get the image’s details:
+1.  Get the image's details:
     ```terminal
     $ openstack image show <image_name>
     ```
@@ -75,7 +75,7 @@ Edit the file and upload it. Then, create a secondary bootstrap Ignition configu
     
     :::
 
-1.  Retrieve the image service’s public address:
+1.  Retrieve the image service's public address:
     ```terminal
     $ openstack catalog show image
     ```
@@ -118,7 +118,7 @@ Edit the file and upload it. Then, create a secondary bootstrap Ignition configu
     :   Specifies `name` in `httpHeaders` to `"X-Auth-Token"`.
 
     `ignition.config.merge.source.httpHeaders.value`
-    :   Specifies `value` in `httpHeaders` to your token’s ID.
+    :   Specifies `value` in `httpHeaders` to your token's ID.
 
     `security.tls.certificateAuthorities.source`
     :   If the bootstrap Ignition file server uses a self-signed certificate, include the base64-encoded certificate.

@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | DaemonSetSpec is the specification of a daemon set. |
 | `status` | `object` | DaemonSetStatus represents the current status of a daemon set. |
 
@@ -43,11 +43,11 @@ Required
 | --- | --- | --- |
 | `minReadySeconds` | `integer` | The minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready). |
 | `revisionHistoryLimit` | `integer` | The number of old history to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10. |
-| `selector` | [`LabelSelector`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-LabelSelector) | A label query over pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template’s labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors |
-| `template` | [`PodTemplateSpec`](/rest_api/objects/index#io-k8s-api-core-v1-PodTemplateSpec) | An object that describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template’s node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template |
+| `selector` | [`LabelSelector`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-LabelSelector) | A label query over pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors |
+| `template` | [`PodTemplateSpec`](/rest_api/objects/index#io-k8s-api-core-v1-PodTemplateSpec) | An object that describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template |
 | `updateStrategy` | `object` | DaemonSetUpdateStrategy is a struct used to control the update strategy for a DaemonSet. |
 
-### .spec.updateStrategy {id="_specupdatestrategy"}
+### .spec.updateStrategy {id="_spec_updatestrategy"}
 
 Description
 :   DaemonSetUpdateStrategy is a struct used to control the update strategy for a DaemonSet.
@@ -59,9 +59,9 @@ Type
 | Property | Type | Description |
 | --- | --- | --- |
 | `rollingUpdate` | `object` | Spec to control the desired behavior of daemon set rolling update. |
-| `type` | `string` | Type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.<br>Possible enum values:  - `"OnDelete"` Replace the old daemons only when it’s killed  - `"RollingUpdate"` Replace the old daemons by new ones using rolling update i.e replace them on each node one after the other. |
+| `type` | `string` | Type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.<br>Possible enum values:  - `"OnDelete"` Replace the old daemons only when it's killed  - `"RollingUpdate"` Replace the old daemons by new ones using rolling update i.e replace them on each node one after the other. |
 
-### .spec.updateStrategy.rollingUpdate {id="_specupdatestrategyrollingupdate"}
+### .spec.updateStrategy.rollingUpdate {id="_spec_updatestrategy_rollingupdate"}
 
 Description
 :   Spec to control the desired behavior of daemon set rolling update.
@@ -94,7 +94,7 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `collisionCount` | `integer` | Count of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision. |
-| `conditions` | `array` | Represents the latest available observations of a DaemonSet’s current state. |
+| `conditions` | `array` | Represents the latest available observations of a DaemonSet's current state. |
 | `conditions[]` | `object` | DaemonSetCondition describes the state of a DaemonSet at a certain point. |
 | `currentNumberScheduled` | `integer` | The number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/ |
 | `desiredNumberScheduled` | `integer` | The total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/ |
@@ -105,16 +105,16 @@ Required
 | `observedGeneration` | `integer` | The most recent generation observed by the daemon set controller. |
 | `updatedNumberScheduled` | `integer` | The total number of nodes that are running updated daemon pod |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
-:   Represents the latest available observations of a DaemonSet’s current state.
+:   Represents the latest available observations of a DaemonSet's current state.
 
 
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   DaemonSetCondition describes the state of a DaemonSet at a certain point.
@@ -132,7 +132,7 @@ Required
 | --- | --- | --- |
 | `lastTransitionTime` | [`Time`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | Last time the condition transitioned from one status to another. |
 | `message` | `string` | A human readable message indicating details about the transition. |
-| `reason` | `string` | The reason for the condition’s last transition. |
+| `reason` | `string` | The reason for the condition's last transition. |
 | `status` | `string` | Status of the condition, one of True, False, Unknown. |
 | `type` | `string` | Type of DaemonSet condition. |
 
@@ -196,7 +196,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/namespaces/{{ namespace }}/daemonsets {id="_apisappsv1namespaces_namespace_daemonsets"}
+### /apis/apps/v1/namespaces/{{ namespace }}/daemonsets {asciidoc-title="/apis/apps/v1/namespaces/{{ namespace }}/daemonsets"}
 
 
 HTTP method
@@ -264,7 +264,7 @@ Description
 | 202 - Accepted | [`DaemonSet`](/rest_api/workloads_apis/daemonset-apps-v1#daemonset-apps-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/watch/namespaces/{{ namespace }}/daemonsets {id="_apisappsv1watchnamespaces_namespace_daemonsets"}
+### /apis/apps/v1/watch/namespaces/{{ namespace }}/daemonsets {asciidoc-title="/apis/apps/v1/watch/namespaces/{{ namespace }}/daemonsets"}
 
 
 HTTP method
@@ -281,7 +281,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/namespaces/{{ namespace }}/daemonsets/{{ name }} {id="_apisappsv1namespaces_namespace_daemonsets_name"}
+### /apis/apps/v1/namespaces/{{ namespace }}/daemonsets/{{ name }} {asciidoc-title="/apis/apps/v1/namespaces/{{ namespace }}/daemonsets/{{ name }}"}
 
 **Global path parameters**
 
@@ -378,7 +378,7 @@ Description
 | 201 - Created | [`DaemonSet`](/rest_api/workloads_apis/daemonset-apps-v1#daemonset-apps-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/watch/namespaces/{{ namespace }}/daemonsets/{{ name }} {id="_apisappsv1watchnamespaces_namespace_daemonsets_name"}
+### /apis/apps/v1/watch/namespaces/{{ namespace }}/daemonsets/{{ name }} {asciidoc-title="/apis/apps/v1/watch/namespaces/{{ namespace }}/daemonsets/{{ name }}"}
 
 **Global path parameters**
 
@@ -401,7 +401,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/apps/v1/namespaces/{{ namespace }}/daemonsets/{{ name }}/status {id="_apisappsv1namespaces_namespace_daemonsets_name_status"}
+### /apis/apps/v1/namespaces/{{ namespace }}/daemonsets/{{ name }}/status {asciidoc-title="/apis/apps/v1/namespaces/{{ namespace }}/daemonsets/{{ name }}/status"}
 
 **Global path parameters**
 

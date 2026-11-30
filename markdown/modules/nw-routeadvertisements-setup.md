@@ -66,7 +66,7 @@ BGP routing is supported only on bare-metal infrastructure.
     ```terminal
     $ ip -j -d route get <a cluster node's IP> | jq -r '.[] | .dev' | xargs ip -d -j address show | jq -r '.[] | .addr_info[0].local'
     ```
-1.  Create a `frr.conf` file for FRR that includes each node’s IP address, as shown in the following example:
+1.  Create a `frr.conf` file for FRR that includes each node's IP address, as shown in the following example:
     ```text title="Example frr.conf configuration file"
     router bgp 64512
      no bgp default ipv4-unicast
@@ -281,7 +281,7 @@ BGP routing is supported only on bare-metal infrastructure.
     ```text title="Example output"
     22cfc713890e  quay.io/frrouting/frr:9.1.0              /usr/lib/frr/dock...  5 hours ago   Up 5 hours ago               frr
     ```
-1.  Use the container ID that you obtained in the previous step to check the BGP neighbor and routes in the external FRR container’s `vtysh` session. Run the following command:
+1.  Use the container ID that you obtained in the previous step to check the BGP neighbor and routes in the external FRR container's `vtysh` session. Run the following command:
     ```terminal
     $ sudo podman exec -it <container_id> vtysh -c "show ip bgp"
     ```
@@ -322,7 +322,7 @@ BGP routing is supported only on bare-metal infrastructure.
     frr-k8s-webhook-server-6cd8b8d769-kmctw   1/1     Running   0          25h   10.131.2.9       node3.example.com   <none>           <none>
     frr-k8s-zwmgh                             6/6     Running   0          25h   192.168.111.23   worker-0                                   <none>           <none>
     ```
-1.  From the {{ product_title }} cluster, check BGP routes on the cluster node’s `frr-k8s` pod in the FRR container by running the following command:
+1.  From the {{ product_title }} cluster, check BGP routes on the cluster node's `frr-k8s` pod in the FRR container by running the following command:
     ```terminal
     $ oc -n openshift-frr-k8s -c frr rsh frr-k8s-86wmq
     ```

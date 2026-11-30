@@ -10,7 +10,7 @@ You can deploy the {{ VirtProductName }} Operator by using the {{ product_title 
 
 **Procedure**
 
-1.  From the **Administrator** perspective, click **Ecosystem** → **Software Catalog**.
+1.  From the **Administrator** perspective, click **Ecosystem** -> **Software Catalog**.
 1.  In the **Filter by keyword** field, type **Virtualization**.
 1.  Select the **{{ CNVOperatorDisplayName }}** tile with the **Red Hat** source label.
 1.  Read the information about the Operator and click **Install**.
@@ -41,4 +41,4 @@ You can deploy the {{ VirtProductName }} Operator by using the {{ product_title 
 
 **Verification**
 
-*   Navigate to the **Workloads** → **Pods** page and monitor the {{ VirtProductName }} pods until they are all **Running**. After all the pods display the **Running** state, you can use {{ VirtProductName }}.
+*   Navigate to the **Workloads** -> **Pods** page and monitor the {{ VirtProductName }} pods until they are all **Running**. After all the pods display the **Running** state, you can use {{ VirtProductName }}.

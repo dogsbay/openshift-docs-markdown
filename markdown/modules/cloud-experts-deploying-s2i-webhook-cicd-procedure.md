@@ -21,7 +21,7 @@ This procedure guides you through setting up a GitHub webhook to automatically t
     
     :::
 
-1.  To get the GitHub webhook trigger URL from the OSToy’s buildconfig, run the following command:
+1.  To get the GitHub webhook trigger URL from the OSToy's buildconfig, run the following command:
     ```terminal
     $ oc describe bc/ostoy-microservice
     ```
@@ -63,7 +63,7 @@ This procedure guides you through setting up a GitHub webhook to automatically t
         ```
     1.  Enter a message for the update, such as "changed box to grayscale colors".
     1.  Click **Commit** at the bottom to commit the changes to the main branch.
-1.  In your cluster’s web UI, click **Builds > Builds** to determine the status of the build. After this build is completed, the deployment begins. You can also check the status by running `oc status` in your terminal. 
+1.  In your cluster's web UI, click **Builds > Builds** to determine the status of the build. After this build is completed, the deployment begins. You can also check the status by running `oc status` in your terminal. 
     ![Build Run](/images/ostoy-builddone.png)
 1.  After the deployment has finished, return to the OSToy application in your browser. Access the **Networking** menu item on the left. The box color is now limited to grayscale colors only.
     ![Gray](/images/ostoy-gray.png)

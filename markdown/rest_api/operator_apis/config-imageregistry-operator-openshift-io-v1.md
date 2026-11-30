@@ -30,7 +30,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | ImageRegistrySpec defines the specs for the running registry. |
 | `status` | `object` | ImageRegistryStatus reports image registry operational status. |
 
@@ -74,7 +74,7 @@ Required
 | `topologySpreadConstraints[]` | `object` | TopologySpreadConstraint specifies how to spread matching pods among the given topology. |
 | `unsupportedConfigOverrides` | `` | unsupportedConfigOverrides overrides the final configuration that was computed by the operator. Red Hat does not support the use of this field. Misuse of this field could lead to unexpected behavior or conflict with other configuration options. Seek guidance from the Red Hat support before using this field. Use of this property blocks cluster upgrades, it must be removed before upgrading your cluster. |
 
-### .spec.affinity {id="_specaffinity"}
+### .spec.affinity {id="_spec_affinity"}
 
 Description
 :   affinity is a group of node affinity scheduling rules for the image registry pod(s).
@@ -89,7 +89,7 @@ Type
 | `podAffinity` | `object` | Describes pod affinity scheduling rules (e.g. co-locate this pod in the same node, zone, etc. as some other pod(s)). |
 | `podAntiAffinity` | `object` | Describes pod anti-affinity scheduling rules (e.g. avoid putting this pod in the same node, zone, etc. as some other pod(s)). |
 
-### .spec.affinity.nodeAffinity {id="_specaffinitynodeaffinity"}
+### .spec.affinity.nodeAffinity {id="_spec_affinity_nodeaffinity"}
 
 Description
 :   Describes node affinity scheduling rules for the pod.
@@ -101,10 +101,10 @@ Type
 | Property | Type | Description |
 | --- | --- | --- |
 | `preferredDuringSchedulingIgnoredDuringExecution` | `array` | The scheduler will prefer to schedule pods to nodes that satisfy the affinity expressions specified by this field, but it may choose a node that violates one or more of the expressions. The node that is most preferred is the one with the greatest sum of weights, i.e. for each node that meets all of the scheduling requirements (resource request, requiredDuringScheduling affinity expressions, etc.), compute a sum by iterating through the elements of this field and adding "weight" to the sum if the node matches the corresponding matchExpressions; the node(s) with the highest sum are the most preferred. |
-| `preferredDuringSchedulingIgnoredDuringExecution[]` | `object` | An empty preferred scheduling term matches all objects with implicit weight 0 (i.e. it’s a no-op). A null preferred scheduling term matches no objects (i.e. is also a no-op). |
+| `preferredDuringSchedulingIgnoredDuringExecution[]` | `object` | An empty preferred scheduling term matches all objects with implicit weight 0 (i.e. it's a no-op). A null preferred scheduling term matches no objects (i.e. is also a no-op). |
 | `requiredDuringSchedulingIgnoredDuringExecution` | `object` | If the affinity requirements specified by this field are not met at scheduling time, the pod will not be scheduled onto the node. If the affinity requirements specified by this field cease to be met at some point during pod execution (e.g. due to an update), the system may or may not try to eventually evict the pod from its node. |
 
-### .spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution {id="_specaffinitynodeaffinitypreferredduringschedulingignoredduringexecution"}
+### .spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution {id="_spec_affinity_nodeaffinity_preferredduringschedulingignoredduringexecution"}
 
 Description
 :   The scheduler will prefer to schedule pods to nodes that satisfy
@@ -121,11 +121,11 @@ Description
 Type
 :     `array`
 
-### .spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution[] {id="_specaffinitynodeaffinitypreferredduringschedulingignoredduringexecution"}
+### .spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution[] {id="_spec_affinity_nodeaffinity_preferredduringschedulingignoredduringexecution_2"}
 
 Description
 :   An empty preferred scheduling term matches all objects with implicit weight 0
-    (i.e. it’s a no-op). A null preferred scheduling term matches no objects (i.e. is also a no-op).
+    (i.e. it's a no-op). A null preferred scheduling term matches no objects (i.e. is also a no-op).
 
 
 Type
@@ -141,7 +141,7 @@ Required
 | `preference` | `object` | A node selector term, associated with the corresponding weight. |
 | `weight` | `integer` | Weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100. |
 
-### .spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution[].preference {id="_specaffinitynodeaffinitypreferredduringschedulingignoredduringexecutionpreference"}
+### .spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution[].preference {id="_spec_affinity_nodeaffinity_preferredduringschedulingignoredduringexecution_preference"}
 
 Description
 :   A node selector term, associated with the corresponding weight.
@@ -152,21 +152,21 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `matchExpressions` | `array` | A list of node selector requirements by node’s labels. |
+| `matchExpressions` | `array` | A list of node selector requirements by node's labels. |
 | `matchExpressions[]` | `object` | A node selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
-| `matchFields` | `array` | A list of node selector requirements by node’s fields. |
+| `matchFields` | `array` | A list of node selector requirements by node's fields. |
 | `matchFields[]` | `object` | A node selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 
-### .spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution[].preference.matchExpressions {id="_specaffinitynodeaffinitypreferredduringschedulingignoredduringexecutionpreferencematchexpressions"}
+### .spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution[].preference.matchExpressions {id="_spec_affinity_nodeaffinity_preferredduringschedulingignoredduringexecution_preference_matchexpressions"}
 
 Description
-:   A list of node selector requirements by node’s labels.
+:   A list of node selector requirements by node's labels.
 
 
 Type
 :     `array`
 
-### .spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution[].preference.matchExpressions[] {id="_specaffinitynodeaffinitypreferredduringschedulingignoredduringexecutionpreferencematchexpressions"}
+### .spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution[].preference.matchExpressions[] {id="_spec_affinity_nodeaffinity_preferredduringschedulingignoredduringexecution_preference_matchexpressions_2"}
 
 Description
 :   A node selector requirement is a selector that contains values, a key, and an operator
@@ -184,19 +184,19 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | The label key that the selector applies to. |
-| `operator` | `string` | Represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt. |
+| `operator` | `string` | Represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt. |
 | `values` | `array (string)` | An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch. |
 
-### .spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution[].preference.matchFields {id="_specaffinitynodeaffinitypreferredduringschedulingignoredduringexecutionpreferencematchfields"}
+### .spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution[].preference.matchFields {id="_spec_affinity_nodeaffinity_preferredduringschedulingignoredduringexecution_preference_matchfields"}
 
 Description
-:   A list of node selector requirements by node’s fields.
+:   A list of node selector requirements by node's fields.
 
 
 Type
 :     `array`
 
-### .spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution[].preference.matchFields[] {id="_specaffinitynodeaffinitypreferredduringschedulingignoredduringexecutionpreferencematchfields"}
+### .spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution[].preference.matchFields[] {id="_spec_affinity_nodeaffinity_preferredduringschedulingignoredduringexecution_preference_matchfields_2"}
 
 Description
 :   A node selector requirement is a selector that contains values, a key, and an operator
@@ -214,10 +214,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | The label key that the selector applies to. |
-| `operator` | `string` | Represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt. |
+| `operator` | `string` | Represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt. |
 | `values` | `array (string)` | An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch. |
 
-### .spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution {id="_specaffinitynodeaffinityrequiredduringschedulingignoredduringexecution"}
+### .spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution {id="_spec_affinity_nodeaffinity_requiredduringschedulingignoredduringexecution"}
 
 Description
 :   If the affinity requirements specified by this field are not met at
@@ -239,7 +239,7 @@ Required
 | `nodeSelectorTerms` | `array` | Required. A list of node selector terms. The terms are ORed. |
 | `nodeSelectorTerms[]` | `object` | A null or empty node selector term matches no objects. The requirements of them are ANDed. The TopologySelectorTerm type implements a subset of the NodeSelectorTerm. |
 
-### .spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms {id="_specaffinitynodeaffinityrequiredduringschedulingignoredduringexecutionnodeselectorterms"}
+### .spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms {id="_spec_affinity_nodeaffinity_requiredduringschedulingignoredduringexecution_nodeselectorterms"}
 
 Description
 :   Required. A list of node selector terms. The terms are ORed.
@@ -248,7 +248,7 @@ Description
 Type
 :     `array`
 
-### .spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[] {id="_specaffinitynodeaffinityrequiredduringschedulingignoredduringexecutionnodeselectorterms"}
+### .spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[] {id="_spec_affinity_nodeaffinity_requiredduringschedulingignoredduringexecution_nodeselectorterms_2"}
 
 Description
 :   A null or empty node selector term matches no objects. The requirements of
@@ -261,21 +261,21 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `matchExpressions` | `array` | A list of node selector requirements by node’s labels. |
+| `matchExpressions` | `array` | A list of node selector requirements by node's labels. |
 | `matchExpressions[]` | `object` | A node selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
-| `matchFields` | `array` | A list of node selector requirements by node’s fields. |
+| `matchFields` | `array` | A list of node selector requirements by node's fields. |
 | `matchFields[]` | `object` | A node selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 
-### .spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[].matchExpressions {id="_specaffinitynodeaffinityrequiredduringschedulingignoredduringexecutionnodeselectortermsmatchexpressions"}
+### .spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[].matchExpressions {id="_spec_affinity_nodeaffinity_requiredduringschedulingignoredduringexecution_nodeselectorterms_matchexpressions"}
 
 Description
-:   A list of node selector requirements by node’s labels.
+:   A list of node selector requirements by node's labels.
 
 
 Type
 :     `array`
 
-### .spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[].matchExpressions[] {id="_specaffinitynodeaffinityrequiredduringschedulingignoredduringexecutionnodeselectortermsmatchexpressions"}
+### .spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[].matchExpressions[] {id="_spec_affinity_nodeaffinity_requiredduringschedulingignoredduringexecution_nodeselectorterms_matchexpressions_2"}
 
 Description
 :   A node selector requirement is a selector that contains values, a key, and an operator
@@ -293,19 +293,19 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | The label key that the selector applies to. |
-| `operator` | `string` | Represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt. |
+| `operator` | `string` | Represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt. |
 | `values` | `array (string)` | An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch. |
 
-### .spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[].matchFields {id="_specaffinitynodeaffinityrequiredduringschedulingignoredduringexecutionnodeselectortermsmatchfields"}
+### .spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[].matchFields {id="_spec_affinity_nodeaffinity_requiredduringschedulingignoredduringexecution_nodeselectorterms_matchfields"}
 
 Description
-:   A list of node selector requirements by node’s fields.
+:   A list of node selector requirements by node's fields.
 
 
 Type
 :     `array`
 
-### .spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[].matchFields[] {id="_specaffinitynodeaffinityrequiredduringschedulingignoredduringexecutionnodeselectortermsmatchfields"}
+### .spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[].matchFields[] {id="_spec_affinity_nodeaffinity_requiredduringschedulingignoredduringexecution_nodeselectorterms_matchfields_2"}
 
 Description
 :   A node selector requirement is a selector that contains values, a key, and an operator
@@ -323,10 +323,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | The label key that the selector applies to. |
-| `operator` | `string` | Represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt. |
+| `operator` | `string` | Represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt. |
 | `values` | `array (string)` | An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch. |
 
-### .spec.affinity.podAffinity {id="_specaffinitypodaffinity"}
+### .spec.affinity.podAffinity {id="_spec_affinity_podaffinity"}
 
 Description
 :   Describes pod affinity scheduling rules (e.g. co-locate this pod in the same node, zone, etc. as some other pod(s)).
@@ -342,7 +342,7 @@ Type
 | `requiredDuringSchedulingIgnoredDuringExecution` | `array` | If the affinity requirements specified by this field are not met at scheduling time, the pod will not be scheduled onto the node. If the affinity requirements specified by this field cease to be met at some point during pod execution (e.g. due to a pod label update), the system may or may not try to eventually evict the pod from its node. When there are multiple elements, the lists of nodes corresponding to each podAffinityTerm are intersected, i.e. all terms must be satisfied. |
 | `requiredDuringSchedulingIgnoredDuringExecution[]` | `object` | Defines a set of pods (namely those matching the labelSelector relative to the given namespace(s)) that this pod should be co-located (affinity) or not co-located (anti-affinity) with, where co-located is defined as running on a node whose value of the label with key &lt;topologyKey> matches that of any node on which a pod of the set of pods is running |
 
-### .spec.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution {id="_specaffinitypodaffinitypreferredduringschedulingignoredduringexecution"}
+### .spec.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution {id="_spec_affinity_podaffinity_preferredduringschedulingignoredduringexecution"}
 
 Description
 :   The scheduler will prefer to schedule pods to nodes that satisfy
@@ -359,7 +359,7 @@ Description
 Type
 :     `array`
 
-### .spec.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[] {id="_specaffinitypodaffinitypreferredduringschedulingignoredduringexecution"}
+### .spec.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[] {id="_spec_affinity_podaffinity_preferredduringschedulingignoredduringexecution_2"}
 
 Description
 :   The weights of all of the matched WeightedPodAffinityTerm fields are added per-node to find the most preferred node(s)
@@ -378,7 +378,7 @@ Required
 | `podAffinityTerm` | `object` | Required. A pod affinity term, associated with the corresponding weight. |
 | `weight` | `integer` | weight associated with matching the corresponding podAffinityTerm, in the range 1-100. |
 
-### .spec.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm {id="_specaffinitypodaffinitypreferredduringschedulingignoredduringexecutionpodaffinityterm"}
+### .spec.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm {id="_spec_affinity_podaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm"}
 
 Description
 :   Required. A pod affinity term, associated with the corresponding weight.
@@ -393,18 +393,18 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `labelSelector` | `object` | A label query over a set of resources, in this case pods. If it’s null, this PodAffinityTerm matches with no Pods. |
-| `matchLabelKeys` | `array (string)` | MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod’s pod (anti) affinity. Keys that don’t exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn’t set. |
-| `mismatchLabelKeys` | `array (string)` | MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod’s pod (anti) affinity. Keys that don’t exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn’t set. |
-| `namespaceSelector` | `object` | A label query over the set of namespaces that the term applies to. The term is applied to the union of the namespaces selected by this field and the ones listed in the namespaces field. null selector and null or empty namespaces list means "this pod’s namespace". An empty selector ({}) matches all namespaces. |
-| `namespaces` | `array (string)` | namespaces specifies a static list of namespace names that the term applies to. The term is applied to the union of the namespaces listed in this field and the ones selected by namespaceSelector. null or empty namespaces list and null namespaceSelector means "this pod’s namespace". |
+| `labelSelector` | `object` | A label query over a set of resources, in this case pods. If it's null, this PodAffinityTerm matches with no Pods. |
+| `matchLabelKeys` | `array (string)` | MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set. |
+| `mismatchLabelKeys` | `array (string)` | MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set. |
+| `namespaceSelector` | `object` | A label query over the set of namespaces that the term applies to. The term is applied to the union of the namespaces selected by this field and the ones listed in the namespaces field. null selector and null or empty namespaces list means "this pod's namespace". An empty selector ({}) matches all namespaces. |
+| `namespaces` | `array (string)` | namespaces specifies a static list of namespace names that the term applies to. The term is applied to the union of the namespaces listed in this field and the ones selected by namespaceSelector. null or empty namespaces list and null namespaceSelector means "this pod's namespace". |
 | `topologyKey` | `string` | This pod should be co-located (affinity) or not co-located (anti-affinity) with the pods matching the labelSelector in the specified namespaces, where co-located is defined as running on a node whose value of the label with key topologyKey matches that of any node on which any of the selected pods is running. Empty topologyKey is not allowed. |
 
-### .spec.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.labelSelector {id="_specaffinitypodaffinitypreferredduringschedulingignoredduringexecutionpodaffinitytermlabelselector"}
+### .spec.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.labelSelector {id="_spec_affinity_podaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm_labelselector"}
 
 Description
 :   A label query over a set of resources, in this case pods.
-    If it’s null, this PodAffinityTerm matches with no Pods.
+    If it's null, this PodAffinityTerm matches with no Pods.
 
 
 Type
@@ -416,7 +416,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.labelSelector.matchExpressions {id="_specaffinitypodaffinitypreferredduringschedulingignoredduringexecutionpodaffinitytermlabelselectormatchexpressions"}
+### .spec.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.labelSelector.matchExpressions {id="_spec_affinity_podaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm_labelselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -425,7 +425,7 @@ Description
 Type
 :     `array`
 
-### .spec.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.labelSelector.matchExpressions[] {id="_specaffinitypodaffinitypreferredduringschedulingignoredduringexecutionpodaffinitytermlabelselectormatchexpressions"}
+### .spec.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.labelSelector.matchExpressions[] {id="_spec_affinity_podaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm_labelselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -443,16 +443,16 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.namespaceSelector {id="_specaffinitypodaffinitypreferredduringschedulingignoredduringexecutionpodaffinitytermnamespaceselector"}
+### .spec.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.namespaceSelector {id="_spec_affinity_podaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm_namespaceselector"}
 
 Description
 :   A label query over the set of namespaces that the term applies to.
     The term is applied to the union of the namespaces selected by this field
     and the ones listed in the namespaces field.
-    null selector and null or empty namespaces list means "this pod’s namespace".
+    null selector and null or empty namespaces list means "this pod's namespace".
     An empty selector ({}) matches all namespaces.
 
 
@@ -465,7 +465,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.namespaceSelector.matchExpressions {id="_specaffinitypodaffinitypreferredduringschedulingignoredduringexecutionpodaffinitytermnamespaceselectormatchexpressions"}
+### .spec.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.namespaceSelector.matchExpressions {id="_spec_affinity_podaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm_namespaceselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -474,7 +474,7 @@ Description
 Type
 :     `array`
 
-### .spec.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.namespaceSelector.matchExpressions[] {id="_specaffinitypodaffinitypreferredduringschedulingignoredduringexecutionpodaffinitytermnamespaceselectormatchexpressions"}
+### .spec.affinity.podAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.namespaceSelector.matchExpressions[] {id="_spec_affinity_podaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm_namespaceselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -492,10 +492,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution {id="_specaffinitypodaffinityrequiredduringschedulingignoredduringexecution"}
+### .spec.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution {id="_spec_affinity_podaffinity_requiredduringschedulingignoredduringexecution"}
 
 Description
 :   If the affinity requirements specified by this field are not met at
@@ -510,7 +510,7 @@ Description
 Type
 :     `array`
 
-### .spec.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[] {id="_specaffinitypodaffinityrequiredduringschedulingignoredduringexecution"}
+### .spec.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[] {id="_spec_affinity_podaffinity_requiredduringschedulingignoredduringexecution_2"}
 
 Description
 :   Defines a set of pods (namely those matching the labelSelector
@@ -530,18 +530,18 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `labelSelector` | `object` | A label query over a set of resources, in this case pods. If it’s null, this PodAffinityTerm matches with no Pods. |
-| `matchLabelKeys` | `array (string)` | MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod’s pod (anti) affinity. Keys that don’t exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn’t set. |
-| `mismatchLabelKeys` | `array (string)` | MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod’s pod (anti) affinity. Keys that don’t exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn’t set. |
-| `namespaceSelector` | `object` | A label query over the set of namespaces that the term applies to. The term is applied to the union of the namespaces selected by this field and the ones listed in the namespaces field. null selector and null or empty namespaces list means "this pod’s namespace". An empty selector ({}) matches all namespaces. |
-| `namespaces` | `array (string)` | namespaces specifies a static list of namespace names that the term applies to. The term is applied to the union of the namespaces listed in this field and the ones selected by namespaceSelector. null or empty namespaces list and null namespaceSelector means "this pod’s namespace". |
+| `labelSelector` | `object` | A label query over a set of resources, in this case pods. If it's null, this PodAffinityTerm matches with no Pods. |
+| `matchLabelKeys` | `array (string)` | MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set. |
+| `mismatchLabelKeys` | `array (string)` | MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set. |
+| `namespaceSelector` | `object` | A label query over the set of namespaces that the term applies to. The term is applied to the union of the namespaces selected by this field and the ones listed in the namespaces field. null selector and null or empty namespaces list means "this pod's namespace". An empty selector ({}) matches all namespaces. |
+| `namespaces` | `array (string)` | namespaces specifies a static list of namespace names that the term applies to. The term is applied to the union of the namespaces listed in this field and the ones selected by namespaceSelector. null or empty namespaces list and null namespaceSelector means "this pod's namespace". |
 | `topologyKey` | `string` | This pod should be co-located (affinity) or not co-located (anti-affinity) with the pods matching the labelSelector in the specified namespaces, where co-located is defined as running on a node whose value of the label with key topologyKey matches that of any node on which any of the selected pods is running. Empty topologyKey is not allowed. |
 
-### .spec.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[].labelSelector {id="_specaffinitypodaffinityrequiredduringschedulingignoredduringexecutionlabelselector"}
+### .spec.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[].labelSelector {id="_spec_affinity_podaffinity_requiredduringschedulingignoredduringexecution_labelselector"}
 
 Description
 :   A label query over a set of resources, in this case pods.
-    If it’s null, this PodAffinityTerm matches with no Pods.
+    If it's null, this PodAffinityTerm matches with no Pods.
 
 
 Type
@@ -553,7 +553,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[].labelSelector.matchExpressions {id="_specaffinitypodaffinityrequiredduringschedulingignoredduringexecutionlabelselectormatchexpressions"}
+### .spec.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[].labelSelector.matchExpressions {id="_spec_affinity_podaffinity_requiredduringschedulingignoredduringexecution_labelselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -562,7 +562,7 @@ Description
 Type
 :     `array`
 
-### .spec.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[].labelSelector.matchExpressions[] {id="_specaffinitypodaffinityrequiredduringschedulingignoredduringexecutionlabelselectormatchexpressions"}
+### .spec.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[].labelSelector.matchExpressions[] {id="_spec_affinity_podaffinity_requiredduringschedulingignoredduringexecution_labelselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -580,16 +580,16 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[].namespaceSelector {id="_specaffinitypodaffinityrequiredduringschedulingignoredduringexecutionnamespaceselector"}
+### .spec.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[].namespaceSelector {id="_spec_affinity_podaffinity_requiredduringschedulingignoredduringexecution_namespaceselector"}
 
 Description
 :   A label query over the set of namespaces that the term applies to.
     The term is applied to the union of the namespaces selected by this field
     and the ones listed in the namespaces field.
-    null selector and null or empty namespaces list means "this pod’s namespace".
+    null selector and null or empty namespaces list means "this pod's namespace".
     An empty selector ({}) matches all namespaces.
 
 
@@ -602,7 +602,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[].namespaceSelector.matchExpressions {id="_specaffinitypodaffinityrequiredduringschedulingignoredduringexecutionnamespaceselectormatchexpressions"}
+### .spec.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[].namespaceSelector.matchExpressions {id="_spec_affinity_podaffinity_requiredduringschedulingignoredduringexecution_namespaceselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -611,7 +611,7 @@ Description
 Type
 :     `array`
 
-### .spec.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[].namespaceSelector.matchExpressions[] {id="_specaffinitypodaffinityrequiredduringschedulingignoredduringexecutionnamespaceselectormatchexpressions"}
+### .spec.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution[].namespaceSelector.matchExpressions[] {id="_spec_affinity_podaffinity_requiredduringschedulingignoredduringexecution_namespaceselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -629,10 +629,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.affinity.podAntiAffinity {id="_specaffinitypodantiaffinity"}
+### .spec.affinity.podAntiAffinity {id="_spec_affinity_podantiaffinity"}
 
 Description
 :   Describes pod anti-affinity scheduling rules (e.g. avoid putting this pod in the same node, zone, etc. as some other pod(s)).
@@ -648,7 +648,7 @@ Type
 | `requiredDuringSchedulingIgnoredDuringExecution` | `array` | If the anti-affinity requirements specified by this field are not met at scheduling time, the pod will not be scheduled onto the node. If the anti-affinity requirements specified by this field cease to be met at some point during pod execution (e.g. due to a pod label update), the system may or may not try to eventually evict the pod from its node. When there are multiple elements, the lists of nodes corresponding to each podAffinityTerm are intersected, i.e. all terms must be satisfied. |
 | `requiredDuringSchedulingIgnoredDuringExecution[]` | `object` | Defines a set of pods (namely those matching the labelSelector relative to the given namespace(s)) that this pod should be co-located (affinity) or not co-located (anti-affinity) with, where co-located is defined as running on a node whose value of the label with key &lt;topologyKey> matches that of any node on which a pod of the set of pods is running |
 
-### .spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution {id="_specaffinitypodantiaffinitypreferredduringschedulingignoredduringexecution"}
+### .spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution {id="_spec_affinity_podantiaffinity_preferredduringschedulingignoredduringexecution"}
 
 Description
 :   The scheduler will prefer to schedule pods to nodes that satisfy
@@ -665,7 +665,7 @@ Description
 Type
 :     `array`
 
-### .spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[] {id="_specaffinitypodantiaffinitypreferredduringschedulingignoredduringexecution"}
+### .spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[] {id="_spec_affinity_podantiaffinity_preferredduringschedulingignoredduringexecution_2"}
 
 Description
 :   The weights of all of the matched WeightedPodAffinityTerm fields are added per-node to find the most preferred node(s)
@@ -684,7 +684,7 @@ Required
 | `podAffinityTerm` | `object` | Required. A pod affinity term, associated with the corresponding weight. |
 | `weight` | `integer` | weight associated with matching the corresponding podAffinityTerm, in the range 1-100. |
 
-### .spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm {id="_specaffinitypodantiaffinitypreferredduringschedulingignoredduringexecutionpodaffinityterm"}
+### .spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm {id="_spec_affinity_podantiaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm"}
 
 Description
 :   Required. A pod affinity term, associated with the corresponding weight.
@@ -699,18 +699,18 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `labelSelector` | `object` | A label query over a set of resources, in this case pods. If it’s null, this PodAffinityTerm matches with no Pods. |
-| `matchLabelKeys` | `array (string)` | MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod’s pod (anti) affinity. Keys that don’t exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn’t set. |
-| `mismatchLabelKeys` | `array (string)` | MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod’s pod (anti) affinity. Keys that don’t exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn’t set. |
-| `namespaceSelector` | `object` | A label query over the set of namespaces that the term applies to. The term is applied to the union of the namespaces selected by this field and the ones listed in the namespaces field. null selector and null or empty namespaces list means "this pod’s namespace". An empty selector ({}) matches all namespaces. |
-| `namespaces` | `array (string)` | namespaces specifies a static list of namespace names that the term applies to. The term is applied to the union of the namespaces listed in this field and the ones selected by namespaceSelector. null or empty namespaces list and null namespaceSelector means "this pod’s namespace". |
+| `labelSelector` | `object` | A label query over a set of resources, in this case pods. If it's null, this PodAffinityTerm matches with no Pods. |
+| `matchLabelKeys` | `array (string)` | MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set. |
+| `mismatchLabelKeys` | `array (string)` | MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set. |
+| `namespaceSelector` | `object` | A label query over the set of namespaces that the term applies to. The term is applied to the union of the namespaces selected by this field and the ones listed in the namespaces field. null selector and null or empty namespaces list means "this pod's namespace". An empty selector ({}) matches all namespaces. |
+| `namespaces` | `array (string)` | namespaces specifies a static list of namespace names that the term applies to. The term is applied to the union of the namespaces listed in this field and the ones selected by namespaceSelector. null or empty namespaces list and null namespaceSelector means "this pod's namespace". |
 | `topologyKey` | `string` | This pod should be co-located (affinity) or not co-located (anti-affinity) with the pods matching the labelSelector in the specified namespaces, where co-located is defined as running on a node whose value of the label with key topologyKey matches that of any node on which any of the selected pods is running. Empty topologyKey is not allowed. |
 
-### .spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.labelSelector {id="_specaffinitypodantiaffinitypreferredduringschedulingignoredduringexecutionpodaffinitytermlabelselector"}
+### .spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.labelSelector {id="_spec_affinity_podantiaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm_labelselector"}
 
 Description
 :   A label query over a set of resources, in this case pods.
-    If it’s null, this PodAffinityTerm matches with no Pods.
+    If it's null, this PodAffinityTerm matches with no Pods.
 
 
 Type
@@ -722,7 +722,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.labelSelector.matchExpressions {id="_specaffinitypodantiaffinitypreferredduringschedulingignoredduringexecutionpodaffinitytermlabelselectormatchexpressions"}
+### .spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.labelSelector.matchExpressions {id="_spec_affinity_podantiaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm_labelselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -731,7 +731,7 @@ Description
 Type
 :     `array`
 
-### .spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.labelSelector.matchExpressions[] {id="_specaffinitypodantiaffinitypreferredduringschedulingignoredduringexecutionpodaffinitytermlabelselectormatchexpressions"}
+### .spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.labelSelector.matchExpressions[] {id="_spec_affinity_podantiaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm_labelselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -749,16 +749,16 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.namespaceSelector {id="_specaffinitypodantiaffinitypreferredduringschedulingignoredduringexecutionpodaffinitytermnamespaceselector"}
+### .spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.namespaceSelector {id="_spec_affinity_podantiaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm_namespaceselector"}
 
 Description
 :   A label query over the set of namespaces that the term applies to.
     The term is applied to the union of the namespaces selected by this field
     and the ones listed in the namespaces field.
-    null selector and null or empty namespaces list means "this pod’s namespace".
+    null selector and null or empty namespaces list means "this pod's namespace".
     An empty selector ({}) matches all namespaces.
 
 
@@ -771,7 +771,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.namespaceSelector.matchExpressions {id="_specaffinitypodantiaffinitypreferredduringschedulingignoredduringexecutionpodaffinitytermnamespaceselectormatchexpressions"}
+### .spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.namespaceSelector.matchExpressions {id="_spec_affinity_podantiaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm_namespaceselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -780,7 +780,7 @@ Description
 Type
 :     `array`
 
-### .spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.namespaceSelector.matchExpressions[] {id="_specaffinitypodantiaffinitypreferredduringschedulingignoredduringexecutionpodaffinitytermnamespaceselectormatchexpressions"}
+### .spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[].podAffinityTerm.namespaceSelector.matchExpressions[] {id="_spec_affinity_podantiaffinity_preferredduringschedulingignoredduringexecution_podaffinityterm_namespaceselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -798,10 +798,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution {id="_specaffinitypodantiaffinityrequiredduringschedulingignoredduringexecution"}
+### .spec.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution {id="_spec_affinity_podantiaffinity_requiredduringschedulingignoredduringexecution"}
 
 Description
 :   If the anti-affinity requirements specified by this field are not met at
@@ -816,7 +816,7 @@ Description
 Type
 :     `array`
 
-### .spec.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[] {id="_specaffinitypodantiaffinityrequiredduringschedulingignoredduringexecution"}
+### .spec.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[] {id="_spec_affinity_podantiaffinity_requiredduringschedulingignoredduringexecution_2"}
 
 Description
 :   Defines a set of pods (namely those matching the labelSelector
@@ -836,18 +836,18 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `labelSelector` | `object` | A label query over a set of resources, in this case pods. If it’s null, this PodAffinityTerm matches with no Pods. |
-| `matchLabelKeys` | `array (string)` | MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod’s pod (anti) affinity. Keys that don’t exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn’t set. |
-| `mismatchLabelKeys` | `array (string)` | MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod’s pod (anti) affinity. Keys that don’t exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn’t set. |
-| `namespaceSelector` | `object` | A label query over the set of namespaces that the term applies to. The term is applied to the union of the namespaces selected by this field and the ones listed in the namespaces field. null selector and null or empty namespaces list means "this pod’s namespace". An empty selector ({}) matches all namespaces. |
-| `namespaces` | `array (string)` | namespaces specifies a static list of namespace names that the term applies to. The term is applied to the union of the namespaces listed in this field and the ones selected by namespaceSelector. null or empty namespaces list and null namespaceSelector means "this pod’s namespace". |
+| `labelSelector` | `object` | A label query over a set of resources, in this case pods. If it's null, this PodAffinityTerm matches with no Pods. |
+| `matchLabelKeys` | `array (string)` | MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set. |
+| `mismatchLabelKeys` | `array (string)` | MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set. |
+| `namespaceSelector` | `object` | A label query over the set of namespaces that the term applies to. The term is applied to the union of the namespaces selected by this field and the ones listed in the namespaces field. null selector and null or empty namespaces list means "this pod's namespace". An empty selector ({}) matches all namespaces. |
+| `namespaces` | `array (string)` | namespaces specifies a static list of namespace names that the term applies to. The term is applied to the union of the namespaces listed in this field and the ones selected by namespaceSelector. null or empty namespaces list and null namespaceSelector means "this pod's namespace". |
 | `topologyKey` | `string` | This pod should be co-located (affinity) or not co-located (anti-affinity) with the pods matching the labelSelector in the specified namespaces, where co-located is defined as running on a node whose value of the label with key topologyKey matches that of any node on which any of the selected pods is running. Empty topologyKey is not allowed. |
 
-### .spec.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[].labelSelector {id="_specaffinitypodantiaffinityrequiredduringschedulingignoredduringexecutionlabelselector"}
+### .spec.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[].labelSelector {id="_spec_affinity_podantiaffinity_requiredduringschedulingignoredduringexecution_labelselector"}
 
 Description
 :   A label query over a set of resources, in this case pods.
-    If it’s null, this PodAffinityTerm matches with no Pods.
+    If it's null, this PodAffinityTerm matches with no Pods.
 
 
 Type
@@ -859,7 +859,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[].labelSelector.matchExpressions {id="_specaffinitypodantiaffinityrequiredduringschedulingignoredduringexecutionlabelselectormatchexpressions"}
+### .spec.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[].labelSelector.matchExpressions {id="_spec_affinity_podantiaffinity_requiredduringschedulingignoredduringexecution_labelselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -868,7 +868,7 @@ Description
 Type
 :     `array`
 
-### .spec.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[].labelSelector.matchExpressions[] {id="_specaffinitypodantiaffinityrequiredduringschedulingignoredduringexecutionlabelselectormatchexpressions"}
+### .spec.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[].labelSelector.matchExpressions[] {id="_spec_affinity_podantiaffinity_requiredduringschedulingignoredduringexecution_labelselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -886,16 +886,16 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[].namespaceSelector {id="_specaffinitypodantiaffinityrequiredduringschedulingignoredduringexecutionnamespaceselector"}
+### .spec.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[].namespaceSelector {id="_spec_affinity_podantiaffinity_requiredduringschedulingignoredduringexecution_namespaceselector"}
 
 Description
 :   A label query over the set of namespaces that the term applies to.
     The term is applied to the union of the namespaces selected by this field
     and the ones listed in the namespaces field.
-    null selector and null or empty namespaces list means "this pod’s namespace".
+    null selector and null or empty namespaces list means "this pod's namespace".
     An empty selector ({}) matches all namespaces.
 
 
@@ -908,7 +908,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[].namespaceSelector.matchExpressions {id="_specaffinitypodantiaffinityrequiredduringschedulingignoredduringexecutionnamespaceselectormatchexpressions"}
+### .spec.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[].namespaceSelector.matchExpressions {id="_spec_affinity_podantiaffinity_requiredduringschedulingignoredduringexecution_namespaceselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -917,7 +917,7 @@ Description
 Type
 :     `array`
 
-### .spec.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[].namespaceSelector.matchExpressions[] {id="_specaffinitypodantiaffinityrequiredduringschedulingignoredduringexecutionnamespaceselectormatchexpressions"}
+### .spec.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution[].namespaceSelector.matchExpressions[] {id="_spec_affinity_podantiaffinity_requiredduringschedulingignoredduringexecution_namespaceselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -935,10 +935,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.proxy {id="_specproxy"}
+### .spec.proxy {id="_spec_proxy"}
 
 Description
 :   proxy defines the proxy to be used when calling master api, upstream
@@ -952,9 +952,9 @@ Type
 | --- | --- | --- |
 | `http` | `string` | http defines the proxy to be used by the image registry when accessing HTTP endpoints. |
 | `https` | `string` | https defines the proxy to be used by the image registry when accessing HTTPS endpoints. |
-| `noProxy` | `string` | noProxy defines a comma-separated list of host names that shouldn’t go through any proxy. |
+| `noProxy` | `string` | noProxy defines a comma-separated list of host names that shouldn't go through any proxy. |
 
-### .spec.requests {id="_specrequests"}
+### .spec.requests {id="_spec_requests"}
 
 Description
 :   requests controls how many parallel requests a given registry instance
@@ -966,13 +966,13 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `read` | `object` | read defines limits for image registry’s reads. |
-| `write` | `object` | write defines limits for image registry’s writes. |
+| `read` | `object` | read defines limits for image registry's reads. |
+| `write` | `object` | write defines limits for image registry's writes. |
 
-### .spec.requests.read {id="_specrequestsread"}
+### .spec.requests.read {id="_spec_requests_read"}
 
 Description
-:   read defines limits for image registry’s reads.
+:   read defines limits for image registry's reads.
 
 
 Type
@@ -984,10 +984,10 @@ Type
 | `maxRunning` | `integer` | maxRunning sets the maximum in flight api requests to the registry. |
 | `maxWaitInQueue` | `string` | maxWaitInQueue sets the maximum time a request can wait in the queue before being rejected. |
 
-### .spec.requests.write {id="_specrequestswrite"}
+### .spec.requests.write {id="_spec_requests_write"}
 
 Description
-:   write defines limits for image registry’s writes.
+:   write defines limits for image registry's writes.
 
 
 Type
@@ -999,7 +999,7 @@ Type
 | `maxRunning` | `integer` | maxRunning sets the maximum in flight api requests to the registry. |
 | `maxWaitInQueue` | `string` | maxWaitInQueue sets the maximum time a request can wait in the queue before being rejected. |
 
-### .spec.resources {id="_specresources"}
+### .spec.resources {id="_spec_resources"}
 
 Description
 :   resources defines the resource requests+limits for the registry pod.
@@ -1015,7 +1015,7 @@ Type
 | `limits` | `integer-or-string` | Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/ |
 | `requests` | `integer-or-string` | Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/ |
 
-### .spec.resources.claims {id="_specresourcesclaims"}
+### .spec.resources.claims {id="_spec_resources_claims"}
 
 Description
 :   Claims lists the names of resources, defined in spec.resourceClaims,
@@ -1032,7 +1032,7 @@ Description
 Type
 :     `array`
 
-### .spec.resources.claims[] {id="_specresourcesclaims"}
+### .spec.resources.claims[] {id="_spec_resources_claims_2"}
 
 Description
 :   ResourceClaim references one entry in PodSpec.ResourceClaims.
@@ -1050,7 +1050,7 @@ Required
 | `name` | `string` | Name must match the name of one entry in pod.spec.resourceClaims of the Pod where this field is used. It makes that resource available inside a container. |
 | `request` | `string` | Request is the name chosen for a request in the referenced claim. If empty, everything from the claim is made available, otherwise only the result of this request. |
 
-### .spec.routes {id="_specroutes"}
+### .spec.routes {id="_spec_routes"}
 
 Description
 :   routes defines additional external facing routes which should be
@@ -1060,7 +1060,7 @@ Description
 Type
 :     `array`
 
-### .spec.routes[] {id="_specroutes"}
+### .spec.routes[] {id="_spec_routes_2"}
 
 Description
 :   ImageRegistryConfigRoute holds information on external route access to image
@@ -1080,7 +1080,7 @@ Required
 | `name` | `string` | name of the route to be created. |
 | `secretName` | `string` | secretName points to secret containing the certificates to be used by the route. |
 
-### .spec.storage {id="_specstorage"}
+### .spec.storage {id="_spec_storage"}
 
 Description
 :   storage details for configuring registry storage, e.g. S3 bucket
@@ -1093,7 +1093,7 @@ Type
 | Property | Type | Description |
 | --- | --- | --- |
 | `azure` | `object` | azure represents configuration that uses Azure Blob Storage. |
-| `emptyDir` | `object` | emptyDir represents ephemeral storage on the pod’s host node. WARNING: this storage cannot be used with more than 1 replica and is not suitable for production use. When the pod is removed from a node for any reason, the data in the emptyDir is deleted forever. |
+| `emptyDir` | `object` | emptyDir represents ephemeral storage on the pod's host node. WARNING: this storage cannot be used with more than 1 replica and is not suitable for production use. When the pod is removed from a node for any reason, the data in the emptyDir is deleted forever. |
 | `gcs` | `object` | gcs represents configuration that uses Google Cloud Storage. |
 | `ibmcos` | `object` | ibmcos represents configuration that uses IBM Cloud Object Storage. |
 | `managementState` | `string` | managementState indicates if the operator manages the underlying storage unit. If Managed the operator will remove the storage when this operator gets Removed. |
@@ -1102,7 +1102,7 @@ Type
 | `s3` | `object` | s3 represents configuration that uses Amazon Simple Storage Service. |
 | `swift` | `object` | swift represents configuration that uses OpenStack Object Storage. |
 
-### .spec.storage.azure {id="_specstorageazure"}
+### .spec.storage.azure {id="_spec_storage_azure"}
 
 Description
 :   azure represents configuration that uses Azure Blob Storage.
@@ -1115,10 +1115,10 @@ Type
 | --- | --- | --- |
 | `accountName` | `string` | accountName defines the account to be used by the registry. |
 | `cloudName` | `string` | cloudName is the name of the Azure cloud environment to be used by the registry. If empty, the operator will set it based on the infrastructure object. |
-| `container` | `string` | container defines Azure’s container to be used by registry. |
+| `container` | `string` | container defines Azure's container to be used by registry. |
 | `networkAccess` | `object` | networkAccess defines the network access properties for the storage account. Defaults to type: External. |
 
-### .spec.storage.azure.networkAccess {id="_specstorageazurenetworkaccess"}
+### .spec.storage.azure.networkAccess {id="_spec_storage_azure_networkaccess"}
 
 Description
 :   networkAccess defines the network access properties for the storage account.
@@ -1131,9 +1131,9 @@ Type
 | Property | Type | Description |
 | --- | --- | --- |
 | `internal` | `object` | internal defines the vnet and subnet names to configure a private endpoint and connect it to the storage account in order to make it private. when type: Internal and internal is unset, the image registry operator will discover vnet and subnet names, and generate a private endpoint name. |
-| `type` | `string` | type is the network access level to be used for the storage account. type: Internal means the storage account will be private, type: External means the storage account will be publicly accessible. Internal storage accounts are only exposed within the cluster’s vnet. External storage accounts are publicly exposed on the internet. When type: Internal is used, a vnetName, subNetName and privateEndpointName may optionally be specified. If unspecificed, the image registry operator will discover vnet and subnet names, and generate a privateEndpointName. Defaults to "External". |
+| `type` | `string` | type is the network access level to be used for the storage account. type: Internal means the storage account will be private, type: External means the storage account will be publicly accessible. Internal storage accounts are only exposed within the cluster's vnet. External storage accounts are publicly exposed on the internet. When type: Internal is used, a vnetName, subNetName and privateEndpointName may optionally be specified. If unspecificed, the image registry operator will discover vnet and subnet names, and generate a privateEndpointName. Defaults to "External". |
 
-### .spec.storage.azure.networkAccess.internal {id="_specstorageazurenetworkaccessinternal"}
+### .spec.storage.azure.networkAccess.internal {id="_spec_storage_azure_networkaccess_internal"}
 
 Description
 :   internal defines the vnet and subnet names to configure a private
@@ -1149,15 +1149,15 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `networkResourceGroupName` | `string` | networkResourceGroupName is the resource group name where the cluster’s vnet and subnet are. When omitted, the registry operator will use the cluster resource group (from in the infrastructure status). If you set a networkResourceGroupName on your install-config.yaml, that value will be used automatically (for clusters configured with publish:Internal). Note that both vnet and subnet must be in the same resource group. It must be between 1 and 90 characters in length and must consist only of alphanumeric characters, hyphens (-), periods (.) and underscores (_), and not end with a period. |
+| `networkResourceGroupName` | `string` | networkResourceGroupName is the resource group name where the cluster's vnet and subnet are. When omitted, the registry operator will use the cluster resource group (from in the infrastructure status). If you set a networkResourceGroupName on your install-config.yaml, that value will be used automatically (for clusters configured with publish:Internal). Note that both vnet and subnet must be in the same resource group. It must be between 1 and 90 characters in length and must consist only of alphanumeric characters, hyphens (-), periods (.) and underscores (_), and not end with a period. |
 | `privateEndpointName` | `string` | privateEndpointName is the name of the private endpoint for the registry. When provided, the registry will use it as the name of the private endpoint it will create for the storage account. When omitted, the registry will generate one. It must be between 2 and 64 characters in length and must consist only of alphanumeric characters, hyphens (-), periods (.) and underscores (_). It must start with an alphanumeric character and end with an alphanumeric character or an underscore. |
 | `subnetName` | `string` | subnetName is the name of the subnet the registry operates in. When omitted, the registry operator will discover and set this by using the `kubernetes.io_cluster.<cluster-id>` tag in the vnet resource, then using one of listed subnets. Advanced cluster network configurations that use network security groups to protect subnets should ensure the provided subnetName has access to Azure Storage service. It must be between 1 and 80 characters in length and must consist only of alphanumeric characters, hyphens (-), periods (.) and underscores (_). |
 | `vnetName` | `string` | vnetName is the name of the vnet the registry operates in. When omitted, the registry operator will discover and set this by using the `kubernetes.io_cluster.<cluster-id>` tag in the vnet resource. This tag is set automatically by the installer. Commonly, this will be the same vnet as the cluster. Advanced cluster network configurations should ensure the provided vnetName is the vnet of the nodes where the image registry pods are running from. It must be between 2 and 64 characters in length and must consist only of alphanumeric characters, hyphens (-), periods (.) and underscores (_). It must start with an alphanumeric character and end with an alphanumeric character or an underscore. |
 
-### .spec.storage.emptyDir {id="_specstorageemptydir"}
+### .spec.storage.emptyDir {id="_spec_storage_emptydir"}
 
 Description
-:   emptyDir represents ephemeral storage on the pod’s host node.
+:   emptyDir represents ephemeral storage on the pod's host node.
     WARNING: this storage cannot be used with more than 1 replica and
     is not suitable for production use. When the pod is removed from a
     node for any reason, the data in the emptyDir is deleted forever.
@@ -1166,7 +1166,7 @@ Description
 Type
 :     `object`
 
-### .spec.storage.gcs {id="_specstoragegcs"}
+### .spec.storage.gcs {id="_spec_storage_gcs"}
 
 Description
 :   gcs represents configuration that uses Google Cloud Storage.
@@ -1177,12 +1177,12 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `bucket` | `string` | bucket is the bucket name in which you want to store the registry’s data. Optional, will be generated if not provided. |
+| `bucket` | `string` | bucket is the bucket name in which you want to store the registry's data. Optional, will be generated if not provided. |
 | `keyID` | `string` | keyID is the KMS key ID to use for encryption. Optional, buckets are encrypted by default on GCP. This allows for the use of a custom encryption key. |
 | `projectID` | `string` | projectID is the Project ID of the GCP project that this bucket should be associated with. |
 | `region` | `string` | region is the GCS location in which your bucket exists. Optional, will be set based on the installed GCS Region. |
 
-### .spec.storage.ibmcos {id="_specstorageibmcos"}
+### .spec.storage.ibmcos {id="_spec_storage_ibmcos"}
 
 Description
 :   ibmcos represents configuration that uses IBM Cloud Object Storage.
@@ -1193,13 +1193,13 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `bucket` | `string` | bucket is the bucket name in which you want to store the registry’s data. Optional, will be generated if not provided. |
+| `bucket` | `string` | bucket is the bucket name in which you want to store the registry's data. Optional, will be generated if not provided. |
 | `location` | `string` | location is the IBM Cloud location in which your bucket exists. Optional, will be set based on the installed IBM Cloud location. |
 | `resourceGroupName` | `string` | resourceGroupName is the name of the IBM Cloud resource group that this bucket and its service instance is associated with. Optional, will be set based on the installed IBM Cloud resource group. |
 | `resourceKeyCRN` | `string` | resourceKeyCRN is the CRN of the IBM Cloud resource key that is created for the service instance. Commonly referred as a service credential and must contain HMAC type credentials. Optional, will be computed if not provided. |
 | `serviceInstanceCRN` | `string` | serviceInstanceCRN is the CRN of the IBM Cloud Object Storage service instance that this bucket is associated with. Optional, will be computed if not provided. |
 
-### .spec.storage.oss {id="_specstorageoss"}
+### .spec.storage.oss {id="_spec_storage_oss"}
 
 Description
 :   oss represents configuration that uses Alibaba Cloud Object Storage Service.
@@ -1210,12 +1210,12 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `bucket` | `string` | bucket is the bucket name in which you want to store the registry’s data. About Bucket naming, more details you can look at the [official documentation](https://www.alibabacloud.com/help/doc-detail/257087.htm) Empty value means no opinion and the platform chooses the a default, which is subject to change over time. Currently the default will be autogenerated in the form of &lt;clusterid>-image-registry-&lt;region>-&lt;random string 27 chars> |
+| `bucket` | `string` | bucket is the bucket name in which you want to store the registry's data. About Bucket naming, more details you can look at the [official documentation](https://www.alibabacloud.com/help/doc-detail/257087.htm) Empty value means no opinion and the platform chooses the a default, which is subject to change over time. Currently the default will be autogenerated in the form of &lt;clusterid>-image-registry-&lt;region>-&lt;random string 27 chars> |
 | `encryption` | `object` | encryption specifies whether you would like your data encrypted on the server side. More details, you can look cat the [official documentation](https://www.alibabacloud.com/help/doc-detail/117914.htm) |
 | `endpointAccessibility` | `string` | endpointAccessibility specifies whether the registry use the OSS VPC internal endpoint Empty value means no opinion and the platform chooses the a default, which is subject to change over time. Currently the default is `Internal`. |
 | `region` | `string` | region is the Alibaba Cloud Region in which your bucket exists. For a list of regions, you can look at the [official documentation](https://www.alibabacloud.com/help/doc-detail/31837.html). Empty value means no opinion and the platform chooses the a default, which is subject to change over time. Currently the default will be based on the installed Alibaba Cloud Region. |
 
-### .spec.storage.oss.encryption {id="_specstorageossencryption"}
+### .spec.storage.oss.encryption {id="_spec_storage_oss_encryption"}
 
 Description
 :   encryption specifies whether you would like your data encrypted on the server side.
@@ -1230,7 +1230,7 @@ Type
 | `kms` | `object` | kms (key management service) is an encryption type that holds the struct for KMS KeyID |
 | `method` | `string` | method defines the different encrytion modes available Empty value means no opinion and the platform chooses the a default, which is subject to change over time. Currently the default is `AES256`. |
 
-### .spec.storage.oss.encryption.kms {id="_specstorageossencryptionkms"}
+### .spec.storage.oss.encryption.kms {id="_spec_storage_oss_encryption_kms"}
 
 Description
 :   kms (key management service) is an encryption type that holds the struct for KMS KeyID
@@ -1247,7 +1247,7 @@ Required
 | --- | --- | --- |
 | `keyID` | `string` | keyID holds the KMS encryption key ID |
 
-### .spec.storage.pvc {id="_specstoragepvc"}
+### .spec.storage.pvc {id="_spec_storage_pvc"}
 
 Description
 :   pvc represents configuration that uses a PersistentVolumeClaim.
@@ -1258,9 +1258,9 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `claim` | `string` | claim defines the Persisent Volume Claim’s name to be used. |
+| `claim` | `string` | claim defines the Persisent Volume Claim's name to be used. |
 
-### .spec.storage.s3 {id="_specstorages3"}
+### .spec.storage.s3 {id="_spec_storage_s3"}
 
 Description
 :   s3 represents configuration that uses Amazon Simple Storage Service.
@@ -1271,7 +1271,7 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `bucket` | `string` | bucket is the bucket name in which you want to store the registry’s data. Optional, will be generated if not provided. |
+| `bucket` | `string` | bucket is the bucket name in which you want to store the registry's data. Optional, will be generated if not provided. |
 | `chunkSizeMiB` | `integer` | chunkSizeMiB defines the size of the multipart upload chunks of the S3 API. The S3 API requires multipart upload chunks to be at least 5MiB. When omitted, this means no opinion and the platform is left to choose a reasonable default, which is subject to change over time. The current default value is 10 MiB. The value is an integer number of MiB. The minimum value is 5 and the maximum value is 5120 (5 GiB). |
 | `cloudFront` | `object` | cloudFront configures Amazon Cloudfront as the storage middleware in a registry. |
 | `encrypt` | `boolean` | encrypt specifies whether the registry stores the image in encrypted format or not. Optional, defaults to false. |
@@ -1281,7 +1281,7 @@ Type
 | `trustedCA` | `object` | trustedCA is a reference to a config map containing a CA bundle. The image registry and its operator use certificates from this bundle to verify S3 server certificates.<br>The namespace for the config map referenced by trustedCA is "openshift-config". The key for the bundle in the config map is "ca-bundle.crt". |
 | `virtualHostedStyle` | `boolean` | virtualHostedStyle enables using S3 virtual hosted style bucket paths with a custom RegionEndpoint Optional, defaults to false. |
 
-### .spec.storage.s3.cloudFront {id="_specstorages3cloudfront"}
+### .spec.storage.s3.cloudFront {id="_spec_storage_s3_cloudfront"}
 
 Description
 :   cloudFront configures Amazon Cloudfront as the storage middleware in a
@@ -1304,7 +1304,7 @@ Required
 | `keypairID` | `string` | keypairID is key pair ID provided by AWS. |
 | `privateKey` | `object` | privateKey points to secret containing the private key, provided by AWS. |
 
-### .spec.storage.s3.cloudFront.privateKey {id="_specstorages3cloudfrontprivatekey"}
+### .spec.storage.s3.cloudFront.privateKey {id="_spec_storage_s3_cloudfront_privatekey"}
 
 Description
 :   privateKey points to secret containing the private key, provided by AWS.
@@ -1323,7 +1323,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.storage.s3.trustedCA {id="_specstorages3trustedca"}
+### .spec.storage.s3.trustedCA {id="_spec_storage_s3_trustedca"}
 
 Description
 :   trustedCA is a reference to a config map containing a CA bundle. The
@@ -1343,7 +1343,7 @@ Type
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced config map. This field must adhere to standard config map naming restrictions. The name must consist solely of alphanumeric characters, hyphens (-) and periods (.). It has a maximum length of 253 characters. If this field is not specified or is empty string, the default trust bundle will be used. |
 
-### .spec.storage.swift {id="_specstorageswift"}
+### .spec.storage.swift {id="_spec_storage_swift"}
 
 Description
 :   swift represents configuration that uses OpenStack Object Storage.
@@ -1355,15 +1355,15 @@ Type
 | Property | Type | Description |
 | --- | --- | --- |
 | `authURL` | `string` | authURL defines the URL for obtaining an authentication token. |
-| `authVersion` | `string` | authVersion specifies the OpenStack Auth’s version. |
-| `container` | `string` | container defines the name of Swift container where to store the registry’s data. |
-| `domain` | `string` | domain specifies Openstack’s domain name for Identity v3 API. |
-| `domainID` | `string` | domainID specifies Openstack’s domain id for Identity v3 API. |
-| `regionName` | `string` | regionName defines Openstack’s region in which container exists. |
+| `authVersion` | `string` | authVersion specifies the OpenStack Auth's version. |
+| `container` | `string` | container defines the name of Swift container where to store the registry's data. |
+| `domain` | `string` | domain specifies Openstack's domain name for Identity v3 API. |
+| `domainID` | `string` | domainID specifies Openstack's domain id for Identity v3 API. |
+| `regionName` | `string` | regionName defines Openstack's region in which container exists. |
 | `tenant` | `string` | tenant defines Openstack tenant name to be used by registry. |
 | `tenantID` | `string` | tenant defines Openstack tenant id to be used by registry. |
 
-### .spec.tolerations {id="_spectolerations"}
+### .spec.tolerations {id="_spec_tolerations"}
 
 Description
 :   tolerations defines the tolerations for the registry pod.
@@ -1372,7 +1372,7 @@ Description
 Type
 :     `array`
 
-### .spec.tolerations[] {id="_spectolerations"}
+### .spec.tolerations[] {id="_spec_tolerations_2"}
 
 Description
 :   The pod this Toleration is attached to tolerates any taint that matches
@@ -1386,11 +1386,11 @@ Type
 | --- | --- | --- |
 | `effect` | `string` | Effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule, PreferNoSchedule and NoExecute. |
 | `key` | `string` | Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. |
-| `operator` | `string` | Operator represents a key’s relationship to the value. Valid operators are Exists, Equal, Lt, and Gt. Defaults to Equal. Exists is equivalent to wildcard for value, so that a pod can tolerate all taints of a particular category. Lt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators). |
+| `operator` | `string` | Operator represents a key's relationship to the value. Valid operators are Exists, Equal, Lt, and Gt. Defaults to Equal. Exists is equivalent to wildcard for value, so that a pod can tolerate all taints of a particular category. Lt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators). |
 | `tolerationSeconds` | `integer` | TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. |
 | `value` | `string` | Value is the taint value the toleration matches to. If the operator is Exists, the value should be empty, otherwise just a regular string. |
 
-### .spec.topologySpreadConstraints {id="_spectopologyspreadconstraints"}
+### .spec.topologySpreadConstraints {id="_spec_topologyspreadconstraints"}
 
 Description
 :   topologySpreadConstraints specify how to spread matching pods among the given topology.
@@ -1399,7 +1399,7 @@ Description
 Type
 :     `array`
 
-### .spec.topologySpreadConstraints[] {id="_spectopologyspreadconstraints"}
+### .spec.topologySpreadConstraints[] {id="_spec_topologyspreadconstraints_2"}
 
 Description
 :   TopologySpreadConstraint specifies how to spread matching pods among the given topology.
@@ -1417,15 +1417,15 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `labelSelector` | `object` | LabelSelector is used to find matching pods. Pods that match this label selector are counted to determine the number of pods in their corresponding topology domain. |
-| `matchLabelKeys` | `array (string)` | MatchLabelKeys is a set of pod label keys to select the pods over which spreading will be calculated. The keys are used to lookup values from the incoming pod labels, those key-value labels are ANDed with labelSelector to select the group of existing pods over which spreading will be calculated for the incoming pod. The same key is forbidden to exist in both MatchLabelKeys and LabelSelector. MatchLabelKeys cannot be set when LabelSelector isn’t set. Keys that don’t exist in the incoming pod labels will be ignored. A null or empty list means only match against labelSelector.<br>This is a beta field and requires the MatchLabelKeysInPodTopologySpread feature gate to be enabled (enabled by default). |
-| `maxSkew` | `integer` | MaxSkew describes the degree to which pods may be unevenly distributed. When `whenUnsatisfiable=DoNotSchedule`, it is the maximum permitted difference between the number of matching pods in the target topology and the global minimum. The global minimum is the minimum number of matching pods in an eligible domain or zero if the number of eligible domains is less than MinDomains. For example, in a 3-zone cluster, MaxSkew is set to 1, and pods with the same labelSelector spread as 2/2/1: In this case, the global minimum is 1. \| zone1 \| zone2 \| zone3 \| \|  P P  \|  P P  \|   P   \| - if MaxSkew is 1, incoming pod can only be scheduled to zone3 to become 2/2/2; scheduling it onto zone1(zone2) would make the ActualSkew(3-1) on zone1(zone2) violate MaxSkew(1). - if MaxSkew is 2, incoming pod can be scheduled onto any zone. When `whenUnsatisfiable=ScheduleAnyway`, it is used to give higher precedence to topologies that satisfy it. It’s a required field. Default value is 1 and 0 is not allowed. |
-| `minDomains` | `integer` | MinDomains indicates a minimum number of eligible domains. When the number of eligible domains with matching topology keys is less than minDomains, Pod Topology Spread treats "global minimum" as 0, and then the calculation of Skew is performed. And when the number of eligible domains with matching topology keys equals or greater than minDomains, this value has no effect on scheduling. As a result, when the number of eligible domains is less than minDomains, scheduler won’t schedule more than maxSkew Pods to those domains. If value is nil, the constraint behaves as if MinDomains is equal to 1. Valid values are integers greater than 0. When value is not nil, WhenUnsatisfiable must be DoNotSchedule.<br>For example, in a 3-zone cluster, MaxSkew is set to 2, MinDomains is set to 5 and pods with the same labelSelector spread as 2/2/2: \| zone1 \| zone2 \| zone3 \| \|  P P  \|  P P  \|  P P  \| The number of domains is less than 5(MinDomains), so "global minimum" is treated as 0. In this situation, new pod with the same labelSelector cannot be scheduled, because computed skew will be 3(3 - 0) if new Pod is scheduled to any of the three zones, it will violate MaxSkew. |
-| `nodeAffinityPolicy` | `string` | NodeAffinityPolicy indicates how we will treat Pod’s nodeAffinity/nodeSelector when calculating pod topology spread skew. Options are: - Honor: only nodes matching nodeAffinity/nodeSelector are included in the calculations. - Ignore: nodeAffinity/nodeSelector are ignored. All nodes are included in the calculations.<br>If this value is nil, the behavior is equivalent to the Honor policy. |
+| `matchLabelKeys` | `array (string)` | MatchLabelKeys is a set of pod label keys to select the pods over which spreading will be calculated. The keys are used to lookup values from the incoming pod labels, those key-value labels are ANDed with labelSelector to select the group of existing pods over which spreading will be calculated for the incoming pod. The same key is forbidden to exist in both MatchLabelKeys and LabelSelector. MatchLabelKeys cannot be set when LabelSelector isn't set. Keys that don't exist in the incoming pod labels will be ignored. A null or empty list means only match against labelSelector.<br>This is a beta field and requires the MatchLabelKeysInPodTopologySpread feature gate to be enabled (enabled by default). |
+| `maxSkew` | `integer` | MaxSkew describes the degree to which pods may be unevenly distributed. When `whenUnsatisfiable=DoNotSchedule`, it is the maximum permitted difference between the number of matching pods in the target topology and the global minimum. The global minimum is the minimum number of matching pods in an eligible domain or zero if the number of eligible domains is less than MinDomains. For example, in a 3-zone cluster, MaxSkew is set to 1, and pods with the same labelSelector spread as 2/2/1: In this case, the global minimum is 1. \| zone1 \| zone2 \| zone3 \| \|  P P  \|  P P  \|   P   \| - if MaxSkew is 1, incoming pod can only be scheduled to zone3 to become 2/2/2; scheduling it onto zone1(zone2) would make the ActualSkew(3-1) on zone1(zone2) violate MaxSkew(1). - if MaxSkew is 2, incoming pod can be scheduled onto any zone. When `whenUnsatisfiable=ScheduleAnyway`, it is used to give higher precedence to topologies that satisfy it. It's a required field. Default value is 1 and 0 is not allowed. |
+| `minDomains` | `integer` | MinDomains indicates a minimum number of eligible domains. When the number of eligible domains with matching topology keys is less than minDomains, Pod Topology Spread treats "global minimum" as 0, and then the calculation of Skew is performed. And when the number of eligible domains with matching topology keys equals or greater than minDomains, this value has no effect on scheduling. As a result, when the number of eligible domains is less than minDomains, scheduler won't schedule more than maxSkew Pods to those domains. If value is nil, the constraint behaves as if MinDomains is equal to 1. Valid values are integers greater than 0. When value is not nil, WhenUnsatisfiable must be DoNotSchedule.<br>For example, in a 3-zone cluster, MaxSkew is set to 2, MinDomains is set to 5 and pods with the same labelSelector spread as 2/2/2: \| zone1 \| zone2 \| zone3 \| \|  P P  \|  P P  \|  P P  \| The number of domains is less than 5(MinDomains), so "global minimum" is treated as 0. In this situation, new pod with the same labelSelector cannot be scheduled, because computed skew will be 3(3 - 0) if new Pod is scheduled to any of the three zones, it will violate MaxSkew. |
+| `nodeAffinityPolicy` | `string` | NodeAffinityPolicy indicates how we will treat Pod's nodeAffinity/nodeSelector when calculating pod topology spread skew. Options are: - Honor: only nodes matching nodeAffinity/nodeSelector are included in the calculations. - Ignore: nodeAffinity/nodeSelector are ignored. All nodes are included in the calculations.<br>If this value is nil, the behavior is equivalent to the Honor policy. |
 | `nodeTaintsPolicy` | `string` | NodeTaintsPolicy indicates how we will treat node taints when calculating pod topology spread skew. Options are: - Honor: nodes without taints, along with tainted nodes for which the incoming pod has a toleration, are included. - Ignore: node taints are ignored. All nodes are included.<br>If this value is nil, the behavior is equivalent to the Ignore policy. |
-| `topologyKey` | `string` | TopologyKey is the key of node labels. Nodes that have a label with this key and identical values are considered to be in the same topology. We consider each &lt;key, value> as a "bucket", and try to put balanced number of pods into each bucket. We define a domain as a particular instance of a topology. Also, we define an eligible domain as a domain whose nodes meet the requirements of nodeAffinityPolicy and nodeTaintsPolicy. e.g. If TopologyKey is "kubernetes.io/hostname", each Node is a domain of that topology. And, if TopologyKey is "topology.kubernetes.io/zone", each zone is a domain of that topology. It’s a required field. |
-| `whenUnsatisfiable` | `string` | WhenUnsatisfiable indicates how to deal with a pod if it doesn’t satisfy the spread constraint. - DoNotSchedule (default) tells the scheduler not to schedule it. - ScheduleAnyway tells the scheduler to schedule the pod in any location,   but giving higher precedence to topologies that would help reduce the   skew. A constraint is considered "Unsatisfiable" for an incoming pod if and only if every possible node assignment for that pod would violate "MaxSkew" on some topology. For example, in a 3-zone cluster, MaxSkew is set to 1, and pods with the same labelSelector spread as 3/1/1: \| zone1 \| zone2 \| zone3 \| \| P P P \|   P   \|   P   \| If WhenUnsatisfiable is set to DoNotSchedule, incoming pod can only be scheduled to zone2(zone3) to become 3/2/1(3/1/2) as ActualSkew(2-1) on zone2(zone3) satisfies MaxSkew(1). In other words, the cluster can still be imbalanced, but scheduler won’t make it **more** imbalanced. It’s a required field. |
+| `topologyKey` | `string` | TopologyKey is the key of node labels. Nodes that have a label with this key and identical values are considered to be in the same topology. We consider each &lt;key, value> as a "bucket", and try to put balanced number of pods into each bucket. We define a domain as a particular instance of a topology. Also, we define an eligible domain as a domain whose nodes meet the requirements of nodeAffinityPolicy and nodeTaintsPolicy. e.g. If TopologyKey is "kubernetes.io/hostname", each Node is a domain of that topology. And, if TopologyKey is "topology.kubernetes.io/zone", each zone is a domain of that topology. It's a required field. |
+| `whenUnsatisfiable` | `string` | WhenUnsatisfiable indicates how to deal with a pod if it doesn't satisfy the spread constraint. - DoNotSchedule (default) tells the scheduler not to schedule it. - ScheduleAnyway tells the scheduler to schedule the pod in any location,   but giving higher precedence to topologies that would help reduce the   skew. A constraint is considered "Unsatisfiable" for an incoming pod if and only if every possible node assignment for that pod would violate "MaxSkew" on some topology. For example, in a 3-zone cluster, MaxSkew is set to 1, and pods with the same labelSelector spread as 3/1/1: \| zone1 \| zone2 \| zone3 \| \| P P P \|   P   \|   P   \| If WhenUnsatisfiable is set to DoNotSchedule, incoming pod can only be scheduled to zone2(zone3) to become 3/2/1(3/1/2) as ActualSkew(2-1) on zone2(zone3) satisfies MaxSkew(1). In other words, the cluster can still be imbalanced, but scheduler won't make it **more** imbalanced. It's a required field. |
 
-### .spec.topologySpreadConstraints[].labelSelector {id="_spectopologyspreadconstraintslabelselector"}
+### .spec.topologySpreadConstraints[].labelSelector {id="_spec_topologyspreadconstraints_labelselector"}
 
 Description
 :   LabelSelector is used to find matching pods.
@@ -1442,7 +1442,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.topologySpreadConstraints[].labelSelector.matchExpressions {id="_spectopologyspreadconstraintslabelselectormatchexpressions"}
+### .spec.topologySpreadConstraints[].labelSelector.matchExpressions {id="_spec_topologyspreadconstraints_labelselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -1451,7 +1451,7 @@ Description
 Type
 :     `array`
 
-### .spec.topologySpreadConstraints[].labelSelector.matchExpressions[] {id="_spectopologyspreadconstraintslabelselectormatchexpressions"}
+### .spec.topologySpreadConstraints[].labelSelector.matchExpressions[] {id="_spec_topologyspreadconstraints_labelselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -1469,7 +1469,7 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
 ### .status {id="_status"}
@@ -1493,13 +1493,13 @@ Required
 | `generations` | `array` | generations are used to determine when an item needs to be reconciled or has changed in a way that needs a reaction. |
 | `generations[]` | `object` | GenerationStatus keeps track of the generation for a given resource so that decisions about forced updates can be made. |
 | `latestAvailableRevision` | `integer` | latestAvailableRevision is the deploymentID of the most recent deployment |
-| `observedGeneration` | `integer` | observedGeneration is the last generation change you’ve dealt with |
+| `observedGeneration` | `integer` | observedGeneration is the last generation change you've dealt with |
 | `readyReplicas` | `integer` | readyReplicas indicates how many replicas are ready and at the desired state |
 | `storage` | `object` | storage indicates the current applied storage configuration of the registry. |
 | `storageManaged` | `boolean` | storageManaged is deprecated, please refer to Storage.managementState |
 | `version` | `string` | version is the level this availability applies to |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   conditions is a list of conditions and their status
@@ -1508,7 +1508,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   OperatorCondition is just the standard condition fields.
@@ -1531,7 +1531,7 @@ Required
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.generations {id="_statusgenerations"}
+### .status.generations {id="_status_generations"}
 
 Description
 :   generations are used to determine when an item needs to be reconciled or has changed in a way that needs a reaction.
@@ -1540,7 +1540,7 @@ Description
 Type
 :     `array`
 
-### .status.generations[] {id="_statusgenerations"}
+### .status.generations[] {id="_status_generations_2"}
 
 Description
 :   GenerationStatus keeps track of the generation for a given resource so that decisions about forced updates can be made.
@@ -1558,14 +1558,14 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `group` | `string` | group is the group of the thing you’re tracking |
+| `group` | `string` | group is the group of the thing you're tracking |
 | `hash` | `string` | hash is an optional field set for resources without generation that are content sensitive like secrets and configmaps |
 | `lastGeneration` | `integer` | lastGeneration is the last generation of the workload controller involved |
-| `name` | `string` | name is the name of the thing you’re tracking |
-| `namespace` | `string` | namespace is where the thing you’re tracking is |
-| `resource` | `string` | resource is the resource type of the thing you’re tracking |
+| `name` | `string` | name is the name of the thing you're tracking |
+| `namespace` | `string` | namespace is where the thing you're tracking is |
+| `resource` | `string` | resource is the resource type of the thing you're tracking |
 
-### .status.storage {id="_statusstorage"}
+### .status.storage {id="_status_storage"}
 
 Description
 :   storage indicates the current applied storage configuration of the
@@ -1578,7 +1578,7 @@ Type
 | Property | Type | Description |
 | --- | --- | --- |
 | `azure` | `object` | azure represents configuration that uses Azure Blob Storage. |
-| `emptyDir` | `object` | emptyDir represents ephemeral storage on the pod’s host node. WARNING: this storage cannot be used with more than 1 replica and is not suitable for production use. When the pod is removed from a node for any reason, the data in the emptyDir is deleted forever. |
+| `emptyDir` | `object` | emptyDir represents ephemeral storage on the pod's host node. WARNING: this storage cannot be used with more than 1 replica and is not suitable for production use. When the pod is removed from a node for any reason, the data in the emptyDir is deleted forever. |
 | `gcs` | `object` | gcs represents configuration that uses Google Cloud Storage. |
 | `ibmcos` | `object` | ibmcos represents configuration that uses IBM Cloud Object Storage. |
 | `managementState` | `string` | managementState indicates if the operator manages the underlying storage unit. If Managed the operator will remove the storage when this operator gets Removed. |
@@ -1587,7 +1587,7 @@ Type
 | `s3` | `object` | s3 represents configuration that uses Amazon Simple Storage Service. |
 | `swift` | `object` | swift represents configuration that uses OpenStack Object Storage. |
 
-### .status.storage.azure {id="_statusstorageazure"}
+### .status.storage.azure {id="_status_storage_azure"}
 
 Description
 :   azure represents configuration that uses Azure Blob Storage.
@@ -1600,10 +1600,10 @@ Type
 | --- | --- | --- |
 | `accountName` | `string` | accountName defines the account to be used by the registry. |
 | `cloudName` | `string` | cloudName is the name of the Azure cloud environment to be used by the registry. If empty, the operator will set it based on the infrastructure object. |
-| `container` | `string` | container defines Azure’s container to be used by registry. |
+| `container` | `string` | container defines Azure's container to be used by registry. |
 | `networkAccess` | `object` | networkAccess defines the network access properties for the storage account. Defaults to type: External. |
 
-### .status.storage.azure.networkAccess {id="_statusstorageazurenetworkaccess"}
+### .status.storage.azure.networkAccess {id="_status_storage_azure_networkaccess"}
 
 Description
 :   networkAccess defines the network access properties for the storage account.
@@ -1616,9 +1616,9 @@ Type
 | Property | Type | Description |
 | --- | --- | --- |
 | `internal` | `object` | internal defines the vnet and subnet names to configure a private endpoint and connect it to the storage account in order to make it private. when type: Internal and internal is unset, the image registry operator will discover vnet and subnet names, and generate a private endpoint name. |
-| `type` | `string` | type is the network access level to be used for the storage account. type: Internal means the storage account will be private, type: External means the storage account will be publicly accessible. Internal storage accounts are only exposed within the cluster’s vnet. External storage accounts are publicly exposed on the internet. When type: Internal is used, a vnetName, subNetName and privateEndpointName may optionally be specified. If unspecificed, the image registry operator will discover vnet and subnet names, and generate a privateEndpointName. Defaults to "External". |
+| `type` | `string` | type is the network access level to be used for the storage account. type: Internal means the storage account will be private, type: External means the storage account will be publicly accessible. Internal storage accounts are only exposed within the cluster's vnet. External storage accounts are publicly exposed on the internet. When type: Internal is used, a vnetName, subNetName and privateEndpointName may optionally be specified. If unspecificed, the image registry operator will discover vnet and subnet names, and generate a privateEndpointName. Defaults to "External". |
 
-### .status.storage.azure.networkAccess.internal {id="_statusstorageazurenetworkaccessinternal"}
+### .status.storage.azure.networkAccess.internal {id="_status_storage_azure_networkaccess_internal"}
 
 Description
 :   internal defines the vnet and subnet names to configure a private
@@ -1634,15 +1634,15 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `networkResourceGroupName` | `string` | networkResourceGroupName is the resource group name where the cluster’s vnet and subnet are. When omitted, the registry operator will use the cluster resource group (from in the infrastructure status). If you set a networkResourceGroupName on your install-config.yaml, that value will be used automatically (for clusters configured with publish:Internal). Note that both vnet and subnet must be in the same resource group. It must be between 1 and 90 characters in length and must consist only of alphanumeric characters, hyphens (-), periods (.) and underscores (_), and not end with a period. |
+| `networkResourceGroupName` | `string` | networkResourceGroupName is the resource group name where the cluster's vnet and subnet are. When omitted, the registry operator will use the cluster resource group (from in the infrastructure status). If you set a networkResourceGroupName on your install-config.yaml, that value will be used automatically (for clusters configured with publish:Internal). Note that both vnet and subnet must be in the same resource group. It must be between 1 and 90 characters in length and must consist only of alphanumeric characters, hyphens (-), periods (.) and underscores (_), and not end with a period. |
 | `privateEndpointName` | `string` | privateEndpointName is the name of the private endpoint for the registry. When provided, the registry will use it as the name of the private endpoint it will create for the storage account. When omitted, the registry will generate one. It must be between 2 and 64 characters in length and must consist only of alphanumeric characters, hyphens (-), periods (.) and underscores (_). It must start with an alphanumeric character and end with an alphanumeric character or an underscore. |
 | `subnetName` | `string` | subnetName is the name of the subnet the registry operates in. When omitted, the registry operator will discover and set this by using the `kubernetes.io_cluster.<cluster-id>` tag in the vnet resource, then using one of listed subnets. Advanced cluster network configurations that use network security groups to protect subnets should ensure the provided subnetName has access to Azure Storage service. It must be between 1 and 80 characters in length and must consist only of alphanumeric characters, hyphens (-), periods (.) and underscores (_). |
 | `vnetName` | `string` | vnetName is the name of the vnet the registry operates in. When omitted, the registry operator will discover and set this by using the `kubernetes.io_cluster.<cluster-id>` tag in the vnet resource. This tag is set automatically by the installer. Commonly, this will be the same vnet as the cluster. Advanced cluster network configurations should ensure the provided vnetName is the vnet of the nodes where the image registry pods are running from. It must be between 2 and 64 characters in length and must consist only of alphanumeric characters, hyphens (-), periods (.) and underscores (_). It must start with an alphanumeric character and end with an alphanumeric character or an underscore. |
 
-### .status.storage.emptyDir {id="_statusstorageemptydir"}
+### .status.storage.emptyDir {id="_status_storage_emptydir"}
 
 Description
-:   emptyDir represents ephemeral storage on the pod’s host node.
+:   emptyDir represents ephemeral storage on the pod's host node.
     WARNING: this storage cannot be used with more than 1 replica and
     is not suitable for production use. When the pod is removed from a
     node for any reason, the data in the emptyDir is deleted forever.
@@ -1651,7 +1651,7 @@ Description
 Type
 :     `object`
 
-### .status.storage.gcs {id="_statusstoragegcs"}
+### .status.storage.gcs {id="_status_storage_gcs"}
 
 Description
 :   gcs represents configuration that uses Google Cloud Storage.
@@ -1662,12 +1662,12 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `bucket` | `string` | bucket is the bucket name in which you want to store the registry’s data. Optional, will be generated if not provided. |
+| `bucket` | `string` | bucket is the bucket name in which you want to store the registry's data. Optional, will be generated if not provided. |
 | `keyID` | `string` | keyID is the KMS key ID to use for encryption. Optional, buckets are encrypted by default on GCP. This allows for the use of a custom encryption key. |
 | `projectID` | `string` | projectID is the Project ID of the GCP project that this bucket should be associated with. |
 | `region` | `string` | region is the GCS location in which your bucket exists. Optional, will be set based on the installed GCS Region. |
 
-### .status.storage.ibmcos {id="_statusstorageibmcos"}
+### .status.storage.ibmcos {id="_status_storage_ibmcos"}
 
 Description
 :   ibmcos represents configuration that uses IBM Cloud Object Storage.
@@ -1678,13 +1678,13 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `bucket` | `string` | bucket is the bucket name in which you want to store the registry’s data. Optional, will be generated if not provided. |
+| `bucket` | `string` | bucket is the bucket name in which you want to store the registry's data. Optional, will be generated if not provided. |
 | `location` | `string` | location is the IBM Cloud location in which your bucket exists. Optional, will be set based on the installed IBM Cloud location. |
 | `resourceGroupName` | `string` | resourceGroupName is the name of the IBM Cloud resource group that this bucket and its service instance is associated with. Optional, will be set based on the installed IBM Cloud resource group. |
 | `resourceKeyCRN` | `string` | resourceKeyCRN is the CRN of the IBM Cloud resource key that is created for the service instance. Commonly referred as a service credential and must contain HMAC type credentials. Optional, will be computed if not provided. |
 | `serviceInstanceCRN` | `string` | serviceInstanceCRN is the CRN of the IBM Cloud Object Storage service instance that this bucket is associated with. Optional, will be computed if not provided. |
 
-### .status.storage.oss {id="_statusstorageoss"}
+### .status.storage.oss {id="_status_storage_oss"}
 
 Description
 :   oss represents configuration that uses Alibaba Cloud Object Storage Service.
@@ -1695,12 +1695,12 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `bucket` | `string` | bucket is the bucket name in which you want to store the registry’s data. About Bucket naming, more details you can look at the [official documentation](https://www.alibabacloud.com/help/doc-detail/257087.htm) Empty value means no opinion and the platform chooses the a default, which is subject to change over time. Currently the default will be autogenerated in the form of &lt;clusterid>-image-registry-&lt;region>-&lt;random string 27 chars> |
+| `bucket` | `string` | bucket is the bucket name in which you want to store the registry's data. About Bucket naming, more details you can look at the [official documentation](https://www.alibabacloud.com/help/doc-detail/257087.htm) Empty value means no opinion and the platform chooses the a default, which is subject to change over time. Currently the default will be autogenerated in the form of &lt;clusterid>-image-registry-&lt;region>-&lt;random string 27 chars> |
 | `encryption` | `object` | encryption specifies whether you would like your data encrypted on the server side. More details, you can look cat the [official documentation](https://www.alibabacloud.com/help/doc-detail/117914.htm) |
 | `endpointAccessibility` | `string` | endpointAccessibility specifies whether the registry use the OSS VPC internal endpoint Empty value means no opinion and the platform chooses the a default, which is subject to change over time. Currently the default is `Internal`. |
 | `region` | `string` | region is the Alibaba Cloud Region in which your bucket exists. For a list of regions, you can look at the [official documentation](https://www.alibabacloud.com/help/doc-detail/31837.html). Empty value means no opinion and the platform chooses the a default, which is subject to change over time. Currently the default will be based on the installed Alibaba Cloud Region. |
 
-### .status.storage.oss.encryption {id="_statusstorageossencryption"}
+### .status.storage.oss.encryption {id="_status_storage_oss_encryption"}
 
 Description
 :   encryption specifies whether you would like your data encrypted on the server side.
@@ -1715,7 +1715,7 @@ Type
 | `kms` | `object` | kms (key management service) is an encryption type that holds the struct for KMS KeyID |
 | `method` | `string` | method defines the different encrytion modes available Empty value means no opinion and the platform chooses the a default, which is subject to change over time. Currently the default is `AES256`. |
 
-### .status.storage.oss.encryption.kms {id="_statusstorageossencryptionkms"}
+### .status.storage.oss.encryption.kms {id="_status_storage_oss_encryption_kms"}
 
 Description
 :   kms (key management service) is an encryption type that holds the struct for KMS KeyID
@@ -1732,7 +1732,7 @@ Required
 | --- | --- | --- |
 | `keyID` | `string` | keyID holds the KMS encryption key ID |
 
-### .status.storage.pvc {id="_statusstoragepvc"}
+### .status.storage.pvc {id="_status_storage_pvc"}
 
 Description
 :   pvc represents configuration that uses a PersistentVolumeClaim.
@@ -1743,9 +1743,9 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `claim` | `string` | claim defines the Persisent Volume Claim’s name to be used. |
+| `claim` | `string` | claim defines the Persisent Volume Claim's name to be used. |
 
-### .status.storage.s3 {id="_statusstorages3"}
+### .status.storage.s3 {id="_status_storage_s3"}
 
 Description
 :   s3 represents configuration that uses Amazon Simple Storage Service.
@@ -1756,7 +1756,7 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `bucket` | `string` | bucket is the bucket name in which you want to store the registry’s data. Optional, will be generated if not provided. |
+| `bucket` | `string` | bucket is the bucket name in which you want to store the registry's data. Optional, will be generated if not provided. |
 | `chunkSizeMiB` | `integer` | chunkSizeMiB defines the size of the multipart upload chunks of the S3 API. The S3 API requires multipart upload chunks to be at least 5MiB. When omitted, this means no opinion and the platform is left to choose a reasonable default, which is subject to change over time. The current default value is 10 MiB. The value is an integer number of MiB. The minimum value is 5 and the maximum value is 5120 (5 GiB). |
 | `cloudFront` | `object` | cloudFront configures Amazon Cloudfront as the storage middleware in a registry. |
 | `encrypt` | `boolean` | encrypt specifies whether the registry stores the image in encrypted format or not. Optional, defaults to false. |
@@ -1766,7 +1766,7 @@ Type
 | `trustedCA` | `object` | trustedCA is a reference to a config map containing a CA bundle. The image registry and its operator use certificates from this bundle to verify S3 server certificates.<br>The namespace for the config map referenced by trustedCA is "openshift-config". The key for the bundle in the config map is "ca-bundle.crt". |
 | `virtualHostedStyle` | `boolean` | virtualHostedStyle enables using S3 virtual hosted style bucket paths with a custom RegionEndpoint Optional, defaults to false. |
 
-### .status.storage.s3.cloudFront {id="_statusstorages3cloudfront"}
+### .status.storage.s3.cloudFront {id="_status_storage_s3_cloudfront"}
 
 Description
 :   cloudFront configures Amazon Cloudfront as the storage middleware in a
@@ -1789,7 +1789,7 @@ Required
 | `keypairID` | `string` | keypairID is key pair ID provided by AWS. |
 | `privateKey` | `object` | privateKey points to secret containing the private key, provided by AWS. |
 
-### .status.storage.s3.cloudFront.privateKey {id="_statusstorages3cloudfrontprivatekey"}
+### .status.storage.s3.cloudFront.privateKey {id="_status_storage_s3_cloudfront_privatekey"}
 
 Description
 :   privateKey points to secret containing the private key, provided by AWS.
@@ -1808,7 +1808,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .status.storage.s3.trustedCA {id="_statusstorages3trustedca"}
+### .status.storage.s3.trustedCA {id="_status_storage_s3_trustedca"}
 
 Description
 :   trustedCA is a reference to a config map containing a CA bundle. The
@@ -1828,7 +1828,7 @@ Type
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced config map. This field must adhere to standard config map naming restrictions. The name must consist solely of alphanumeric characters, hyphens (-) and periods (.). It has a maximum length of 253 characters. If this field is not specified or is empty string, the default trust bundle will be used. |
 
-### .status.storage.swift {id="_statusstorageswift"}
+### .status.storage.swift {id="_status_storage_swift"}
 
 Description
 :   swift represents configuration that uses OpenStack Object Storage.
@@ -1840,11 +1840,11 @@ Type
 | Property | Type | Description |
 | --- | --- | --- |
 | `authURL` | `string` | authURL defines the URL for obtaining an authentication token. |
-| `authVersion` | `string` | authVersion specifies the OpenStack Auth’s version. |
-| `container` | `string` | container defines the name of Swift container where to store the registry’s data. |
-| `domain` | `string` | domain specifies Openstack’s domain name for Identity v3 API. |
-| `domainID` | `string` | domainID specifies Openstack’s domain id for Identity v3 API. |
-| `regionName` | `string` | regionName defines Openstack’s region in which container exists. |
+| `authVersion` | `string` | authVersion specifies the OpenStack Auth's version. |
+| `container` | `string` | container defines the name of Swift container where to store the registry's data. |
+| `domain` | `string` | domain specifies Openstack's domain name for Identity v3 API. |
+| `domainID` | `string` | domainID specifies Openstack's domain id for Identity v3 API. |
+| `regionName` | `string` | regionName defines Openstack's region in which container exists. |
 | `tenant` | `string` | tenant defines Openstack tenant name to be used by registry. |
 | `tenantID` | `string` | tenant defines Openstack tenant id to be used by registry. |
 
@@ -1866,7 +1866,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified Config
     *   `PUT`: replace status of the specified Config
 
-### /apis/imageregistry.operator.openshift.io/v1/configs {id="_apisimageregistryoperatoropenshiftiov1configs"}
+### /apis/imageregistry.operator.openshift.io/v1/configs {id="_apisimageregistry_operator_openshift_iov1configs"}
 
 
 HTTP method
@@ -1928,7 +1928,7 @@ Description
 | 202 - Accepted | [`Config`](/rest_api/operator_apis/config-imageregistry-operator-openshift-io-v1#config-imageregistry-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/imageregistry.operator.openshift.io/v1/configs/{{ name }} {id="_apisimageregistryoperatoropenshiftiov1configs_name"}
+### /apis/imageregistry.operator.openshift.io/v1/configs/{{ name }} {asciidoc-title="/apis/imageregistry.operator.openshift.io/v1/configs/{{ name }}"}
 
 **Global path parameters**
 
@@ -2024,7 +2024,7 @@ Description
 | 201 - Created | [`Config`](/rest_api/operator_apis/config-imageregistry-operator-openshift-io-v1#config-imageregistry-operator-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/imageregistry.operator.openshift.io/v1/configs/{{ name }}/status {id="_apisimageregistryoperatoropenshiftiov1configs_name_status"}
+### /apis/imageregistry.operator.openshift.io/v1/configs/{{ name }}/status {asciidoc-title="/apis/imageregistry.operator.openshift.io/v1/configs/{{ name }}/status"}
 
 **Global path parameters**
 

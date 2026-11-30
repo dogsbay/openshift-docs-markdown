@@ -58,10 +58,10 @@ Existing control plane `BareMetalHost` objects might have the `externallyProvisi
     :   Specifies the base64-encoded password. Replace `<base64_of_pwd>` with the `base64` string of the password.
 
     `spec.bmc.address: <protocol>://<bmc_ip>`
-    :   Specifies the BMC address. Replace `<protocol>` with the BMC protocol, such as `redfish`, `redfish-virtualmedia`, `idrac-virtualmedia`, or others. Replace `<bmc_ip>` with the IP address of the bare-metal node’s baseboard management controller. For additional BMC configuration options, see "BMC addressing" in the _Additional resources_ section.
+    :   Specifies the BMC address. Replace `<protocol>` with the BMC protocol, such as `redfish`, `redfish-virtualmedia`, `idrac-virtualmedia`, or others. Replace `<bmc_ip>` with the IP address of the bare-metal node's baseboard management controller. For additional BMC configuration options, see "BMC addressing" in the _Additional resources_ section.
 
     `spec.bootMACAddress: <NIC1_mac_address>`
-    :   Specifies the MAC address of the bare-metal node’s first NIC. Replace `<NIC1_mac_address>` with the MAC address.
+    :   Specifies the MAC address of the bare-metal node's first NIC. Replace `<NIC1_mac_address>` with the MAC address.
 1.  Run the following command:
     ```terminal
     $ cat <<EOF | oc apply -f -

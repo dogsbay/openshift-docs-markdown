@@ -3,7 +3,7 @@
 # {{ VirtProductName }} release notes {id="virt-4-9-release-notes"}
 {%- set context = "virt-4-9-release-notes" %}
 
-## About Red Hat {{ VirtProductName }} {id="_about_red_hat_virtproductname"}
+## About Red Hat {{ VirtProductName }} {asciidoc-title="About Red Hat {{ VirtProductName }}"}
 
 Red Hat {{ VirtProductName }} enables you to bring traditional virtual machines (VMs) into {{ product_title }} where they run alongside containers, and are managed as native Kubernetes objects.
 
@@ -33,7 +33,7 @@ Other operating system templates shipped with {{ VirtProductName }} are not supp
     *   Red Hat Enterprise Linux CoreOS workers. In the Microsoft SVVP Catalog, they are named __Red Hat OpenShift Container Platform 4 on RHEL CoreOS__.
     *   Intel and AMD CPUs.
 
-*   High-performance virtual machine templates are now available for [supported Windows operating systems](#supported-guest-operating-systems).
+*   High-performance virtual machine templates are now available for [supported Windows operating systems](#virt-guest-os).
 
 *   If your {{ VirtProductName }} Operator subscription used any update channel other than **stable**, it is now automatically subscribed to the **stable** channel. This single update channel delivers z-stream and minor version updates and ensures that your {{ VirtProductName }} and {{ product_title }} versions are compatible.
 
@@ -61,7 +61,7 @@ Other operating system templates shipped with {{ VirtProductName }} are not supp
 
 ### Web console {id="virt-4-9-web-new"}
 
-*   You can now [automate your Windows virtual machine setup](/virt/virtual_machines/virt-create-vms#virt-creating-vm-wizard-web_virt-create-vms) by uploading answer files in XML format in the **Advanced** → **SysPrep** section of the **Create virtual machine from template** wizard.
+*   You can now [automate your Windows virtual machine setup](/virt/virtual_machines/virt-create-vms#virt-creating-vm-wizard-web_virt-create-vms) by uploading answer files in XML format in the **Advanced** -> **SysPrep** section of the **Create virtual machine from template** wizard.
 
 *   You can use the [{{ VirtProductName }} dashboard](/virt/logging_events_monitoring/virt-reviewing-vm-dashboard#virt-reviewing-vm-dashboard) in the web console to get data on resource consumption for virtual machines and associated pods. The dashboard provides visual representations of cluster metrics so you can quickly understand the state of your cluster.
 
@@ -83,7 +83,7 @@ Some features in this release are currently in Technology Preview. These experim
 
 ## Known issues {id="virt-4-9-known-issues"}
 
-*   If you hot-plug a virtual disk and then force delete the `virt-launcher` pod, you might lose data. This is due to a race condition that can cause the VM disk’s contents to be wiped from the persistent volume. ([**BZ#2007397**](https://bugzilla.redhat.com/show_bug.cgi?id=2007397))
+*   If you hot-plug a virtual disk and then force delete the `virt-launcher` pod, you might lose data. This is due to a race condition that can cause the VM disk's contents to be wiped from the persistent volume. ([**BZ#2007397**](https://bugzilla.redhat.com/show_bug.cgi?id=2007397))
 
 *   If a cloning operation is initiated before the source is available to be cloned, the operation stalls indefinitely. This is because the clone authorization expires before the cloning operation starts. ([**BZ#1855182**](https://bugzilla.redhat.com/show_bug.cgi?id=1855182))
     *   As a workaround, delete the `DataVolume` object that is requesting the clone. When the source is available, recreate the `DataVolume` object that you deleted so that the cloning operation can complete successfully.
@@ -120,7 +120,7 @@ Some features in this release are currently in Technology Preview. These experim
 
 *   RHV VM import fails if the VM affinity policy is `Migratable` even when live migration is enabled in {{ VirtProductName }}. VM import succeeds if the affinity policy is `Pinned`. ([**BZ#1977277**](https://bugzilla.redhat.com/show_bug.cgi?id=1977277))
 
-*   Selecting **Create** → **With Import wizard** on the **Virtualization** page of the {{ VirtProductName }} console displays the following warning message:
+*   Selecting **Create** -> **With Import wizard** on the **Virtualization** page of the {{ VirtProductName }} console displays the following warning message:
     ```
     Could not load VirtualMachines
     No model registered for VirtualMachines

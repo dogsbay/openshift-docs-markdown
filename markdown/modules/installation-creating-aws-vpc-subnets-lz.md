@@ -57,13 +57,13 @@ If you do not use the provided CloudFormation template to create your {{ aws_fir
     :   Specifies the value of the {{ zone_type }} name to create the subnets.
 
     `${{ ROUTE_TABLE_PUB }}`{minja}
-    :   Specifies the `PublicRouteTableId` extracted from the output of the VPC’s CloudFormation stack.
+    :   Specifies the `PublicRouteTableId` extracted from the output of the VPC's CloudFormation stack.
 
     `${{ SUBNET_CIDR_PUB }}`{minja}
     :   Specifies a valid CIDR block that is used to create the public subnet. This block must be part of the VPC CIDR block `VpcCidr`.
 
     `${{ ROUTE_TABLE_PVT }}`{minja}
-    :   Specifies the `PrivateRouteTableId` extracted from the output of the VPC’s CloudFormation stack.
+    :   Specifies the `PrivateRouteTableId` extracted from the output of the VPC's CloudFormation stack.
 
     `${{ SUBNET_CIDR_PVT }}`{minja}
     :   Specifies a valid CIDR block that is used to create the private subnet. This block must be part of the VPC CIDR block `VpcCidr`.

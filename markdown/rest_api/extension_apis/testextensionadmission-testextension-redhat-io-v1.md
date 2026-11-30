@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | Specification of permitted ImageStreams |
 | `status` | `` | Status of the TestExtensionAdmission |
 
@@ -60,7 +60,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified TestExtensionAdmission
     *   `PUT`: replace status of the specified TestExtensionAdmission
 
-### /apis/testextension.redhat.io/v1/testextensionadmissions {id="_apistestextensionredhatiov1testextensionadmissions"}
+### /apis/testextension.redhat.io/v1/testextensionadmissions {id="_apistestextension_redhat_iov1testextensionadmissions"}
 
 
 HTTP method
@@ -122,7 +122,7 @@ Description
 | 202 - Accepted | [`TestExtensionAdmission`](/rest_api/extension_apis/testextensionadmission-testextension-redhat-io-v1#testextensionadmission-testextension-redhat-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/testextension.redhat.io/v1/testextensionadmissions/{{ name }} {id="_apistestextensionredhatiov1testextensionadmissions_name"}
+### /apis/testextension.redhat.io/v1/testextensionadmissions/{{ name }} {asciidoc-title="/apis/testextension.redhat.io/v1/testextensionadmissions/{{ name }}"}
 
 **Global path parameters**
 
@@ -218,7 +218,7 @@ Description
 | 201 - Created | [`TestExtensionAdmission`](/rest_api/extension_apis/testextensionadmission-testextension-redhat-io-v1#testextensionadmission-testextension-redhat-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/testextension.redhat.io/v1/testextensionadmissions/{{ name }}/status {id="_apistestextensionredhatiov1testextensionadmissions_name_status"}
+### /apis/testextension.redhat.io/v1/testextensionadmissions/{{ name }}/status {asciidoc-title="/apis/testextension.redhat.io/v1/testextensionadmissions/{{ name }}/status"}
 
 **Global path parameters**
 

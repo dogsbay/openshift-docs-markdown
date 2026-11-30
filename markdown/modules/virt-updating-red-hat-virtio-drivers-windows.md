@@ -18,5 +18,5 @@ If the Windows Update service (WUS) is restricted to allow only drivers explicit
 1.  In the Group Policy Management Console (GPMC):
     1.  Set the `Allow signed updates from an intranet Microsoft update service location` policy to `Enabled`.
 
-        If a driver is signed by a certificate in the Trusted Publishers store, it is now accepted, even if it didn’t come from Microsoft directly.
+        If a driver is signed by a certificate in the Trusted Publishers store, it is now accepted, even if it didn't come from Microsoft directly.
     1.  Set the `Do not include drivers with Windows Updates` policy to `Disabled`.

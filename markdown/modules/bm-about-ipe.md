@@ -4,7 +4,7 @@
 Hardware metrics can be exported to the cluster by enabling the Ironic Prometheus Exporter (IPE). {._abstract}
 
 IPE is a tool that exposes the hardware sensor data of cluster nodes in the Prometheus format.
-When you enable IPE in your cluster, the tool collects data from the baseboard management controller (BMC) of each node and exports the data to the cluster’s monitoring stack.
+When you enable IPE in your cluster, the tool collects data from the baseboard management controller (BMC) of each node and exports the data to the cluster's monitoring stack.
 
 
 :::note

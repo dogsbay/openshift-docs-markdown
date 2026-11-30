@@ -47,4 +47,4 @@ Configure a dedicated network for live migration
 
 
 View network details in the web console
-:   On the **VirtualMachine details** page, the **Configuration** → **Network** tab lists the VM’s network interfaces. Each network name is a link that opens the details page for the associated network resource, such as a network attachment definition (NAD), user-defined network (UDN), or cluster user-defined network (CUDN). Networks that use the default pod network display "Pod networking" as plain text because there is no corresponding network resource to go to.
+:   On the **VirtualMachine details** page, the **Configuration** -> **Network** tab lists the VM's network interfaces. Each network name is a link that opens the details page for the associated network resource, such as a network attachment definition (NAD), user-defined network (UDN), or cluster user-defined network (CUDN). Networks that use the default pod network display "Pod networking" as plain text because there is no corresponding network resource to go to.

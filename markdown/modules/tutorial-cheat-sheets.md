@@ -9,7 +9,7 @@ The following table lists several recommended cheat sheets for {{ product_title 
 
 | Cheat sheet | Description |
 | --- | --- |
-| [Red&#160;Hat OpenShift Cheat Sheet](https://developers.redhat.com/cheat-sheets/red-hat-openshift-container-platform) | This cheat sheet provides many {{ oc_first }} commands for managing an application’s lifecycle. |
+| [Red&#160;Hat OpenShift Cheat Sheet](https://developers.redhat.com/cheat-sheets/red-hat-openshift-container-platform) | This cheat sheet provides many {{ oc_first }} commands for managing an application's lifecycle. |
 | [OpenShift command line essentials cheat sheet](https://developers.redhat.com/cheat-sheets/openshift-command-line-essentials-cheat-sheet) | This cheat sheet provides a quick look at several essential {{ oc_first }} commands, such as creating applications, debugging, and editing deployments. |
 
 For the full list of available cheat sheets, see [Red&#160;Hat Developer cheat sheets](https://developers.redhat.com/cheat-sheets).

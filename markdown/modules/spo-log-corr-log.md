@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Correlating with API Server Audit Log {id="spo-log-corr-log_{{ context }}"}
 
-By default, when you use the `kubectl exec` command to access a pod or container, Kubernetes does not pass the user’s authentication details into that session’s environment.  {._abstract}
+By default, when you use the `kubectl exec` command to access a pod or container, Kubernetes does not pass the user's authentication details into that session's environment.  {._abstract}
 
 This means the Audit JSON log enricher cannot provide audit information for `exec` commands. The `UID` or `GID` shown, maps to the system user. In most cases this would be the root user.
 

@@ -10,7 +10,7 @@ Expanding a physical network creates a new configuration under the same logical 
 
 **Procedure**
 
-1.  In the {{ product_title }} web console, go to **Networking** → **Physical networks**.
+1.  In the {{ product_title }} web console, go to **Networking** -> **Physical networks**.
 1.  Click the Options menu {{ kebab }} next to the network that you want to edit.
 1.  Click **Configure nodes**. The **Network configuration wizard** is displayed.
 

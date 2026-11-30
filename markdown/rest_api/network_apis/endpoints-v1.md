@@ -40,7 +40,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `subsets` | `array` | The set of all endpoints is the union of all subsets. Addresses are placed into subsets according to the IPs they share. A single address with multiple ports, some of which are ready and some of which are not (because they come from different containers) will result in the address being displayed in different subsets for the different ports. No address will appear in both Addresses and NotReadyAddresses in the same subset. Sets of addresses and ports that comprise a service. |
 | `subsets[]` | `object` | EndpointSubset is a group of addresses with a common set of ports. The expanded set of endpoints is the Cartesian product of Addresses x Ports. For example, given:<br>	{ 	  Addresses: [{"ip": "10.10.1.1"}, {"ip": "10.10.2.2"}], 	  Ports:     [{"name": "a", "port": 8675}, {"name": "b", "port": 309}] 	}<br>The resulting set of endpoints can be viewed as:<br>	a: [ 10.10.1.1:8675, 10.10.2.2:8675 ], 	b: [ 10.10.1.1:309, 10.10.2.2:309 ]<br>Deprecated: This API is deprecated in v1.33+. |
 
@@ -53,7 +53,7 @@ Description
 Type
 :     `array`
 
-### .subsets[] {id="_subsets"}
+### .subsets[] {id="_subsets_2"}
 
 Description
 :   EndpointSubset is a group of addresses with a common set of ports. The expanded set of endpoints is the Cartesian product of Addresses x Ports. For example, given:
@@ -87,7 +87,7 @@ Type
 | `ports` | `array` | Port numbers available on the related IP addresses. |
 | `ports[]` | `object` | EndpointPort is a tuple that describes a single port. Deprecated: This API is deprecated in v1.33+. |
 
-### .subsets[].addresses {id="_subsetsaddresses"}
+### .subsets[].addresses {id="_subsets_addresses"}
 
 Description
 :   IP addresses which offer the related ports that are marked as ready. These endpoints should be considered safe for load balancers and clients to utilize.
@@ -96,7 +96,7 @@ Description
 Type
 :     `array`
 
-### .subsets[].addresses[] {id="_subsetsaddresses"}
+### .subsets[].addresses[] {id="_subsets_addresses_2"}
 
 Description
 :   EndpointAddress is a tuple that describes single IP address. Deprecated: This API is deprecated in v1.33+.
@@ -116,7 +116,7 @@ Required
 | `nodeName` | `string` | Optional: Node hosting this endpoint. This can be used to determine endpoints local to a node. |
 | `targetRef` | `object` | ObjectReference contains enough information to let you inspect or modify the referred object. |
 
-### .subsets[].addresses[].targetRef {id="_subsetsaddressestargetref"}
+### .subsets[].addresses[].targetRef {id="_subsets_addresses_targetref"}
 
 Description
 :   ObjectReference contains enough information to let you inspect or modify the referred object.
@@ -135,7 +135,7 @@ Type
 | `resourceVersion` | `string` | Specific resourceVersion to which this reference is made, if any. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency |
 | `uid` | `string` | UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids |
 
-### .subsets[].notReadyAddresses {id="_subsetsnotreadyaddresses"}
+### .subsets[].notReadyAddresses {id="_subsets_notreadyaddresses"}
 
 Description
 :   IP addresses which offer the related ports but are not currently marked as ready because they have not yet finished starting, have recently failed a readiness check, or have recently failed a liveness check.
@@ -144,7 +144,7 @@ Description
 Type
 :     `array`
 
-### .subsets[].notReadyAddresses[] {id="_subsetsnotreadyaddresses"}
+### .subsets[].notReadyAddresses[] {id="_subsets_notreadyaddresses_2"}
 
 Description
 :   EndpointAddress is a tuple that describes single IP address. Deprecated: This API is deprecated in v1.33+.
@@ -164,7 +164,7 @@ Required
 | `nodeName` | `string` | Optional: Node hosting this endpoint. This can be used to determine endpoints local to a node. |
 | `targetRef` | `object` | ObjectReference contains enough information to let you inspect or modify the referred object. |
 
-### .subsets[].notReadyAddresses[].targetRef {id="_subsetsnotreadyaddressestargetref"}
+### .subsets[].notReadyAddresses[].targetRef {id="_subsets_notreadyaddresses_targetref"}
 
 Description
 :   ObjectReference contains enough information to let you inspect or modify the referred object.
@@ -183,7 +183,7 @@ Type
 | `resourceVersion` | `string` | Specific resourceVersion to which this reference is made, if any. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency |
 | `uid` | `string` | UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids |
 
-### .subsets[].ports {id="_subsetsports"}
+### .subsets[].ports {id="_subsets_ports"}
 
 Description
 :   Port numbers available on the related IP addresses.
@@ -192,7 +192,7 @@ Description
 Type
 :     `array`
 
-### .subsets[].ports[] {id="_subsetsports"}
+### .subsets[].ports[] {id="_subsets_ports_2"}
 
 Description
 :   EndpointPort is a tuple that describes a single port. Deprecated: This API is deprecated in v1.33+.
@@ -268,7 +268,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/{{ namespace }}/endpoints {id="_apiv1namespaces_namespace_endpoints"}
+### /api/v1/namespaces/{{ namespace }}/endpoints {asciidoc-title="/api/v1/namespaces/{{ namespace }}/endpoints"}
 
 
 HTTP method
@@ -336,7 +336,7 @@ Description
 | 202 - Accepted | [`Endpoints`](/rest_api/network_apis/endpoints-v1#endpoints-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/namespaces/{{ namespace }}/endpoints {id="_apiv1watchnamespaces_namespace_endpoints"}
+### /api/v1/watch/namespaces/{{ namespace }}/endpoints {asciidoc-title="/api/v1/watch/namespaces/{{ namespace }}/endpoints"}
 
 
 HTTP method
@@ -353,7 +353,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/{{ namespace }}/endpoints/{{ name }} {id="_apiv1namespaces_namespace_endpoints_name"}
+### /api/v1/namespaces/{{ namespace }}/endpoints/{{ name }} {asciidoc-title="/api/v1/namespaces/{{ namespace }}/endpoints/{{ name }}"}
 
 **Global path parameters**
 
@@ -450,7 +450,7 @@ Description
 | 201 - Created | [`Endpoints`](/rest_api/network_apis/endpoints-v1#endpoints-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/namespaces/{{ namespace }}/endpoints/{{ name }} {id="_apiv1watchnamespaces_namespace_endpoints_name"}
+### /api/v1/watch/namespaces/{{ namespace }}/endpoints/{{ name }} {asciidoc-title="/api/v1/watch/namespaces/{{ namespace }}/endpoints/{{ name }}"}
 
 **Global path parameters**
 

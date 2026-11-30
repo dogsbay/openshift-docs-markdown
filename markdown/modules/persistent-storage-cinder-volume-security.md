@@ -16,7 +16,7 @@ If you use Cinder PVs in your application, configure security for their deployme
     ```terminal
     $ oc adm policy add-scc-to-user <new_scc> -z <service_account> -n <project>
     ```
-1.  In your application’s deployment resource, provide the service account name and `securityContext`:
+1.  In your application's deployment resource, provide the service account name and `securityContext`:
     ```yaml
     apiVersion: v1
     kind: ReplicationController

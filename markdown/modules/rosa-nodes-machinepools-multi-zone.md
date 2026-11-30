@@ -13,4 +13,4 @@ You can override this default setting and create a machine pool in a Single-AZ o
 :::
 
 
-Similarly, deleting a machine pool deletes it from all zones. Due to this multiplicative effect, using machine pools in a Multi-AZ cluster can consume more of your project’s quota for a specific region when creating machine pools.
+Similarly, deleting a machine pool deletes it from all zones. Due to this multiplicative effect, using machine pools in a Multi-AZ cluster can consume more of your project's quota for a specific region when creating machine pools.

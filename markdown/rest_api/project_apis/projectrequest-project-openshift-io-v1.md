@@ -26,7 +26,7 @@ Type
 | `description` | `string` | description is the description to apply to a project |
 | `displayName` | `string` | displayName is the display name to apply to a project |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 
 ## API endpoints {id="_api_endpoints"}
 
@@ -36,7 +36,7 @@ The following API endpoints are available:
     *   `GET`: list objects of kind ProjectRequest
     *   `POST`: create a ProjectRequest
 
-### /apis/project.openshift.io/v1/projectrequests {id="_apisprojectopenshiftiov1projectrequests"}
+### /apis/project.openshift.io/v1/projectrequests {id="_apisproject_openshift_iov1projectrequests"}
 
 
 HTTP method

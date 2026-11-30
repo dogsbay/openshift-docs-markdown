@@ -15,7 +15,7 @@
     :::
 
 *   Your AWS account must not be transferable to Red&#160;Hat.
-*   Do not impose AWS usage restrictions on Red&#160;Hat activities. Imposing restrictions severely hinders Red&#160;Hat’s ability to respond to incidents.
+*   Do not impose AWS usage restrictions on Red&#160;Hat activities. Imposing restrictions severely hinders Red&#160;Hat's ability to respond to incidents.
 *   Red&#160;Hat deploys monitoring into AWS to alert Red&#160;Hat when a highly privileged account, such as a root account, logs into your AWS account.
 *   You can deploy native AWS services within the same AWS account.
 

@@ -32,7 +32,7 @@ Review the information in this section to learn about {{ product_title }} events
 | Name | Description |
 | --- | --- |
 | `BackOff` | Back off Ctr Start, image pull. |
-| `ErrImageNeverPull` | The image’s **NeverPull Policy** is violated. |
+| `ErrImageNeverPull` | The image's **NeverPull Policy** is violated. |
 | `Failed` | Failed to pull the image. |
 | `InspectFailed` | Failed to inspect the image. |
 | `Pulled` | Successfully pulled the image or the container image is already present on the machine. |
@@ -119,8 +119,8 @@ Review the information in this section to learn about {{ product_title }} events
 | `InvalidMetricSourceType` | Unknown metric source type. |
 | `ValidMetricFound` | HPA was able to successfully calculate a replica count. |
 | `FailedConvertHPA` | Failed to convert the given HPA. |
-| `FailedGetScale` | HPA controller was unable to get the target’s current scale. |
-| `SucceededGetScale` | HPA controller was able to get the target’s current scale. |
+| `FailedGetScale` | HPA controller was unable to get the target's current scale. |
+| `SucceededGetScale` | HPA controller was able to get the target's current scale. |
 | `FailedComputeMetricsReplicas` | Failed to compute desired number of replicas based on listed metrics. |
 | `FailedRescale` | New size: `<size>`; reason: `<msg>`; error: `<error-msg>`. |
 | `SuccessfulRescale` | New size: `<size>`; reason: `<msg>`. |

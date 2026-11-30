@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Configure an ACME issuer to solve HTTP-01 challenges {id="cert-manager-acme-http01_{{ context }}"}
 
-You can use {{ cert_manager_operator }} to set up an ACME issuer to solve HTTP-01 challenges. This procedure uses _Let’s Encrypt_ as the ACME CA server. {._abstract}
+You can use {{ cert_manager_operator }} to set up an ACME issuer to solve HTTP-01 challenges. This procedure uses _Let's Encrypt_ as the ACME CA server. {._abstract}
 
 **Prerequisites**
 
@@ -38,7 +38,7 @@ You can use {{ cert_manager_operator }} to set up an ACME issuer to solve HTTP-0
         :   Specifies the name of secret to store the ACME account private key in.
 
         `<url>`
-        :   Specifies the URL to access the ACME server’s `directory` endpoint. This example uses the _Let’s Encrypt_ staging environment.
+        :   Specifies the URL to access the ACME server's `directory` endpoint. This example uses the _Let's Encrypt_ staging environment.
 
         `<ingress_class_name>`
         :   Specifies the Ingress class, for example, `openshift-default`.

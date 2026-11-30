@@ -28,7 +28,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec defines the matcher. |
 
 ### .spec {id="_spec"}
@@ -62,7 +62,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update the specified RoleBindingRestriction
     *   `PUT`: replace the specified RoleBindingRestriction
 
-### /apis/authorization.openshift.io/v1/rolebindingrestrictions {id="_apisauthorizationopenshiftiov1rolebindingrestrictions"}
+### /apis/authorization.openshift.io/v1/rolebindingrestrictions {id="_apisauthorization_openshift_iov1rolebindingrestrictions"}
 
 
 HTTP method
@@ -79,7 +79,7 @@ Description
 | 200 - OK | [`RoleBindingRestrictionList`](/rest_api/objects/index#io-openshift-authorization-v1-RoleBindingRestrictionList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/authorization.openshift.io/v1/namespaces/{{ namespace }}/rolebindingrestrictions {id="_apisauthorizationopenshiftiov1namespaces_namespace_rolebindingrestrictions"}
+### /apis/authorization.openshift.io/v1/namespaces/{{ namespace }}/rolebindingrestrictions {asciidoc-title="/apis/authorization.openshift.io/v1/namespaces/{{ namespace }}/rolebindingrestrictions"}
 
 
 HTTP method
@@ -141,7 +141,7 @@ Description
 | 202 - Accepted | [`RoleBindingRestriction`](/rest_api/role_apis/rolebindingrestriction-authorization-openshift-io-v1#rolebindingrestriction-authorization-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/authorization.openshift.io/v1/namespaces/{{ namespace }}/rolebindingrestrictions/{{ name }} {id="_apisauthorizationopenshiftiov1namespaces_namespace_rolebindingrestrictions_name"}
+### /apis/authorization.openshift.io/v1/namespaces/{{ namespace }}/rolebindingrestrictions/{{ name }} {asciidoc-title="/apis/authorization.openshift.io/v1/namespaces/{{ namespace }}/rolebindingrestrictions/{{ name }}"}
 
 **Global path parameters**
 

@@ -13,6 +13,6 @@ The `status` parameter describes the current state of your service mesh. This in
 | `operatorVersion` | The version of the Operator that last processed this resource. | string |
 | `components` | Shows the status of each deployed {{ SMProductShortName }} control plane component. | string |
 | `appliedSpec` | The resulting specification of the configuration options after all profiles have been applied. | `ControlPlaneSpec` |
-| `conditions` | Represents the latest available observations of the object’s current state. `Reconciled` indicates that the Operator has finished reconciling the actual state of deployed components with the configuration in the `ServiceMeshControlPlane` resource. `Installed` indicates that the {{ SMProductShortName }} control plane has been installed. `Ready` indicates that all {{ SMProductShortName }} control plane components are ready. | string |
+| `conditions` | Represents the latest available observations of the object's current state. `Reconciled` indicates that the Operator has finished reconciling the actual state of deployed components with the configuration in the `ServiceMeshControlPlane` resource. `Installed` indicates that the {{ SMProductShortName }} control plane has been installed. `Ready` indicates that all {{ SMProductShortName }} control plane components are ready. | string |
 | `chartVersion` | The version of the charts that were last processed for this resource. | string |
 | `appliedValues` | The resulting `values.yaml` file that was used to generate the charts. | `ControlPlaneSpec` |

@@ -21,7 +21,7 @@ Type
 | `data` | `object (string)` | Data contains the secret data. Each key must consist of alphanumeric characters, '-', '_' or '.'. The serialized form of the secret data is a base64 encoded string, representing the arbitrary (possibly non-string) data value here. Described in https://tools.ietf.org/html/rfc4648#section-4 |
 | `immutable` | `boolean` | Immutable, if set to true, ensures that data stored in the Secret cannot be updated (only object metadata can be modified). If not set to true, the field can be modified at any time. Defaulted to nil. |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta meta/v1`](/rest_api/objects/index#objectmeta-meta-v1) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta meta/v1`](/rest_api/objects/index#objectmeta-meta-v1) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `stringData` | `object (string)` | stringData allows specifying non-binary secret data in string form. It is provided as a write-only input field for convenience. All keys and values are merged into the data field on write, overwriting any existing values. The stringData field is never output when reading from the API. |
 | `type` | `string` | Used to facilitate programmatic handling of secret data. |
 
@@ -72,7 +72,7 @@ Description
 | --- | --- |
 | 200 - OK | [`SecretList core/v1`](/rest_api/objects/index#secretlist-core-v1) |
 
-### /api/v1/namespaces/{{ namespace }}/secrets {id="_apiv1namespaces_namespace_secrets"}
+### /api/v1/namespaces/{{ namespace }}/secrets {asciidoc-title="/api/v1/namespaces/{{ namespace }}/secrets"}
 
 **Global path parameters**
 
@@ -177,7 +177,7 @@ Description
 | --- | --- |
 | 200 - OK | [`Secret core/v1`](/rest_api/security_apis/secret-core-v1#secret-core-v1) |
 
-### /api/v1/namespaces/{{ namespace }}/secrets/{{ name }} {id="_apiv1namespaces_namespace_secrets_name"}
+### /api/v1/namespaces/{{ namespace }}/secrets/{{ name }} {asciidoc-title="/api/v1/namespaces/{{ namespace }}/secrets/{{ name }}"}
 
 **Global path parameters**
 

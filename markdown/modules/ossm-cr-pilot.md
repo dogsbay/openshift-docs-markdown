@@ -39,7 +39,7 @@ spec:
 
 | Parameter | Description | Values | Default value |
 | --- | --- | --- | --- |
-| `cpu` | The percentage of CPU resources requested for Pilot. | CPU resources in millicores based on your environment’s configuration. | `10m` |
-| `memory` | The amount of memory requested for Pilot. | Available memory in bytes (for example, 200Ki, 50Mi, 5Gi) based on your environment’s configuration. | `128Mi` |
+| `cpu` | The percentage of CPU resources requested for Pilot. | CPU resources in millicores based on your environment's configuration. | `10m` |
+| `memory` | The amount of memory requested for Pilot. | Available memory in bytes (for example, 200Ki, 50Mi, 5Gi) based on your environment's configuration. | `128Mi` |
 | `autoscaleEnabled` | This parameter enables/disables autoscaling. Disable this for small environments. | `true`/`false` | `true` |
 | `traceSampling` | This value controls how often random sampling occurs. **Note:** Increase for development or testing. | A valid percentage. | `1.0` |

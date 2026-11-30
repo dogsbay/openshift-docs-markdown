@@ -13,7 +13,7 @@ Surfaced missing RBAC permissions for customized namespaces in FlowCollector sta
 
 
 Resolved incorrect flow attribution to terminated pods after pod IP reuse
-:   Previously, the flow enrichment process indexed pod IP addresses without filtering by lifecycle phase. If a pod reached a `Succeeded` or `Failed` phase and its IP was reassigned to a new pod, Prometheus metrics continued associating new network flows with the terminated pod’s name and namespace.
+:   Previously, the flow enrichment process indexed pod IP addresses without filtering by lifecycle phase. If a pod reached a `Succeeded` or `Failed` phase and its IP was reassigned to a new pod, Prometheus metrics continued associating new network flows with the terminated pod's name and namespace.
 
     With this release, the flow enrichment process excludes `Succeeded` and `Failed` pods from IP-to-pod mapping, ensuring metrics accurately reflect active workloads.
 

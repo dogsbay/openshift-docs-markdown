@@ -1384,7 +1384,7 @@ Update fields of a resource
 ```
 
 ## oc plugin list {id="microshift-oc-plugin-list_{{ context }}"}
-List all visible plugin executables on a user’s PATH
+List all visible plugin executables on a user's PATH
 
 ```bash title="Example usage"
   # List all available plugins

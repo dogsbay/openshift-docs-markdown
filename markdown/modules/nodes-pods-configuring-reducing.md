@@ -5,7 +5,7 @@ You can prevent pod startup timeouts in clusters with high file counts by config
 
 If a storage volume contains many files (~1,000,000 or greater), you might experience pod timeouts.
 
-This can occur because, when volumes are mounted, {{ product_title }} recursively changes the ownership and permissions of the contents of each volume in order to match the `fsGroup` specified in a pod’s `securityContext`. For large volumes, checking and changing the ownership and permissions can be time consuming, resulting in a very slow pod startup.
+This can occur because, when volumes are mounted, {{ product_title }} recursively changes the ownership and permissions of the contents of each volume in order to match the `fsGroup` specified in a pod's `securityContext`. For large volumes, checking and changing the ownership and permissions can be time consuming, resulting in a very slow pod startup.
 
 You can reduce this delay by applying one of the following workarounds:
 

@@ -32,4 +32,4 @@ You can verify the status and view the logs to diagnose ingress firewall deploym
     $ oc adm must-gather – gather_ingress_node_firewall
     ```
 
-    The logs are available in the sos node’s report containing eBPF `bpftool` outputs at `/sos_commands/ebpf`. These reports include lookup tables used or updated as the ingress firewall XDP handles packet processing, updates statistics, and emits events.
+    The logs are available in the sos node's report containing eBPF `bpftool` outputs at `/sos_commands/ebpf`. These reports include lookup tables used or updated as the ingress firewall XDP handles packet processing, updates statistics, and emits events.

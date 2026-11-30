@@ -3,7 +3,7 @@
 
 The default Jaeger deployment strategy uses the `all-in-one` template so that the installation can be completed using minimal resources.  However, because the `all-in-one` template uses in-memory storage, it is only recommended for development, demo, or testing purposes and should NOT be used for production environments.
 
-If you are deploying {{ SMProductShortName }} and Jaeger in a production environment you must change the template to the `production-elasticsearch` template, which uses Elasticsearch for Jaeger’s storage needs.
+If you are deploying {{ SMProductShortName }} and Jaeger in a production environment you must change the template to the `production-elasticsearch` template, which uses Elasticsearch for Jaeger's storage needs.
 
 Elasticsearch is a memory intensive application. The initial set of nodes specified in the default {{ product_title }} installation may not be large enough to support the Elasticsearch cluster.  You should modify the default Elasticsearch configuration to match your use case and the resources you have requested for your {{ product_title }} installation. You can adjust both the CPU and memory limits for each component by modifying the resources block with valid CPU and memory values. Additional nodes must be added to the  cluster if you want to run with the recommended amount (or more) of memory. Ensure that you do not exceed the resources requested for your {{ product_title }} installation.
 
@@ -107,7 +107,7 @@ spec:
 **Procedure**
 
 1.  Log in to the {{ product_title }} web console as a user with the `cluster-admin` role.
-1.  Navigate to **Ecosystem** → **Installed Operators**.
+1.  Navigate to **Ecosystem** -> **Installed Operators**.
 1.  Click the {{ SMProductName }} Operator.
 1.  Click the **Istio Service Mesh Control Plane** tab.
 1.  Click the name of your control plane file, for example, `basic-install`.

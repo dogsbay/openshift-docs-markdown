@@ -17,7 +17,7 @@ On your {{ ibm_power_name }} instance, set up:
 *   Two LPARs for {{ product_title }} compute machines
 *   One LPAR for the temporary {{ product_title }} bootstrap machine
 
-## Disk storage for the {{ ibm_power_title }} guest virtual machines {id="_disk_storage_for_the_ibm_power_title_guest_virtual_machines"}
+## Disk storage for the {{ ibm_power_title }} guest virtual machines {asciidoc-title="Disk storage for the {{ ibm_power_title }} guest virtual machines"}
 
 *   Local storage, or storage provisioned by the Virtual I/O Server using vSCSI, NPIV (N-Port ID Virtualization) or SSP (shared storage pools)
 

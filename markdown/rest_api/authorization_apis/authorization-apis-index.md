@@ -7,7 +7,7 @@ title: Authorization APIs
 {%- set toc = "macro" -%}
 {%- set toc_title = true %}
 
-## LocalResourceAccessReview [authorization.openshift.io/v1] {id="_localresourceaccessreview_authorizationopenshiftiov1"}
+## LocalResourceAccessReview [authorization.openshift.io/v1] {id="_localresourceaccessreview_authorization_openshift_iov1"}
 
 
 Description
@@ -20,7 +20,7 @@ Description
 Type
 :     `object`
 
-## LocalSubjectAccessReview [authorization.openshift.io/v1] {id="_localsubjectaccessreview_authorizationopenshiftiov1"}
+## LocalSubjectAccessReview [authorization.openshift.io/v1] {id="_localsubjectaccessreview_authorization_openshift_iov1"}
 
 
 Description
@@ -33,7 +33,7 @@ Description
 Type
 :     `object`
 
-## ResourceAccessReview [authorization.openshift.io/v1] {id="_resourceaccessreview_authorizationopenshiftiov1"}
+## ResourceAccessReview [authorization.openshift.io/v1] {id="_resourceaccessreview_authorization_openshift_iov1"}
 
 
 Description
@@ -46,7 +46,7 @@ Description
 Type
 :     `object`
 
-## SelfSubjectRulesReview [authorization.openshift.io/v1] {id="_selfsubjectrulesreview_authorizationopenshiftiov1"}
+## SelfSubjectRulesReview [authorization.openshift.io/v1] {id="_selfsubjectrulesreview_authorization_openshift_iov1"}
 
 
 Description
@@ -59,7 +59,7 @@ Description
 Type
 :     `object`
 
-## SubjectAccessReview [authorization.openshift.io/v1] {id="_subjectaccessreview_authorizationopenshiftiov1"}
+## SubjectAccessReview [authorization.openshift.io/v1] {id="_subjectaccessreview_authorization_openshift_iov1"}
 
 
 Description
@@ -72,7 +72,7 @@ Description
 Type
 :     `object`
 
-## SubjectRulesReview [authorization.openshift.io/v1] {id="_subjectrulesreview_authorizationopenshiftiov1"}
+## SubjectRulesReview [authorization.openshift.io/v1] {id="_subjectrulesreview_authorization_openshift_iov1"}
 
 
 Description
@@ -85,7 +85,7 @@ Description
 Type
 :     `object`
 
-## SelfSubjectReview [authentication.k8s.io/v1] {id="_selfsubjectreview_authenticationk8siov1"}
+## SelfSubjectReview [authentication.k8s.io/v1] {id="_selfsubjectreview_authentication_k8s_iov1"}
 
 
 Description
@@ -95,7 +95,7 @@ Description
 Type
 :     `object`
 
-## TokenRequest [authentication.k8s.io/v1] {id="_tokenrequest_authenticationk8siov1"}
+## TokenRequest [authentication.k8s.io/v1] {id="_tokenrequest_authentication_k8s_iov1"}
 
 
 Description
@@ -105,7 +105,7 @@ Description
 Type
 :     `object`
 
-## TokenReview [authentication.k8s.io/v1] {id="_tokenreview_authenticationk8siov1"}
+## TokenReview [authentication.k8s.io/v1] {id="_tokenreview_authentication_k8s_iov1"}
 
 
 Description
@@ -115,7 +115,7 @@ Description
 Type
 :     `object`
 
-## LocalSubjectAccessReview [authorization.k8s.io/v1] {id="_localsubjectaccessreview_authorizationk8siov1"}
+## LocalSubjectAccessReview [authorization.k8s.io/v1] {id="_localsubjectaccessreview_authorization_k8s_iov1"}
 
 
 Description
@@ -125,7 +125,7 @@ Description
 Type
 :     `object`
 
-## SelfSubjectAccessReview [authorization.k8s.io/v1] {id="_selfsubjectaccessreview_authorizationk8siov1"}
+## SelfSubjectAccessReview [authorization.k8s.io/v1] {id="_selfsubjectaccessreview_authorization_k8s_iov1"}
 
 
 Description
@@ -135,17 +135,17 @@ Description
 Type
 :     `object`
 
-## SelfSubjectRulesReview [authorization.k8s.io/v1] {id="_selfsubjectrulesreview_authorizationk8siov1"}
+## SelfSubjectRulesReview [authorization.k8s.io/v1] {id="_selfsubjectrulesreview_authorization_k8s_iov1"}
 
 
 Description
-:   SelfSubjectRulesReview enumerates the set of actions the current user can perform within a namespace. The returned list of actions may be incomplete depending on the server’s authorization mode, and any errors experienced during the evaluation. SelfSubjectRulesReview should be used by UIs to show/hide actions, or to quickly let an end user reason about their permissions. It should NOT Be used by external systems to drive authorization decisions as this raises confused deputy, cache lifetime/revocation, and correctness concerns. SubjectAccessReview, and LocalAccessReview are the correct way to defer authorization decisions to the API server.
+:   SelfSubjectRulesReview enumerates the set of actions the current user can perform within a namespace. The returned list of actions may be incomplete depending on the server's authorization mode, and any errors experienced during the evaluation. SelfSubjectRulesReview should be used by UIs to show/hide actions, or to quickly let an end user reason about their permissions. It should NOT Be used by external systems to drive authorization decisions as this raises confused deputy, cache lifetime/revocation, and correctness concerns. SubjectAccessReview, and LocalAccessReview are the correct way to defer authorization decisions to the API server.
 
 
 Type
 :     `object`
 
-## SubjectAccessReview [authorization.k8s.io/v1] {id="_subjectaccessreview_authorizationk8siov1"}
+## SubjectAccessReview [authorization.k8s.io/v1] {id="_subjectaccessreview_authorization_k8s_iov1"}
 
 
 Description

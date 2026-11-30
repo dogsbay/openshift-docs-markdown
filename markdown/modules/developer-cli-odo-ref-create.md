@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "REFERENCE" %}
 # odo create {id="odo-create_{{ context }}"}
 
-`odo` uses a [_devfile_](https://devfile.io) to store the configuration of a component and to describe the component’s resources such as storage and services. The _odo create_ command generates this file.
+`odo` uses a [_devfile_](https://devfile.io) to store the configuration of a component and to describe the component's resources such as storage and services. The _odo create_ command generates this file.
 
 ## Creating a component {id="_creating_a_component"}
 

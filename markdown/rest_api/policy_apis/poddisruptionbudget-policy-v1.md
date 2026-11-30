@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | PodDisruptionBudgetSpec is a description of a PodDisruptionBudget. |
 | `status` | `object` | PodDisruptionBudgetStatus represents information about the status of a PodDisruptionBudget. Status may trail the actual state of a system. |
 
@@ -59,13 +59,13 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `conditions` | [`array (Condition)`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Condition) | Conditions contain conditions for PDB. The disruption controller sets the DisruptionAllowed condition. The following are known values for the reason field (additional reasons could be added in the future): - SyncFailed: The controller encountered an error and wasn’t able to compute               the number of allowed disruptions. Therefore no disruptions are               allowed and the status of the condition will be False. - InsufficientPods: The number of pods are either at or below the number                     required by the PodDisruptionBudget. No disruptions are                     allowed and the status of the condition will be False. - SufficientPods: There are more pods than required by the PodDisruptionBudget.                   The condition will be True, and the number of allowed                   disruptions are provided by the disruptionsAllowed property. |
+| `conditions` | [`array (Condition)`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Condition) | Conditions contain conditions for PDB. The disruption controller sets the DisruptionAllowed condition. The following are known values for the reason field (additional reasons could be added in the future): - SyncFailed: The controller encountered an error and wasn't able to compute               the number of allowed disruptions. Therefore no disruptions are               allowed and the status of the condition will be False. - InsufficientPods: The number of pods are either at or below the number                     required by the PodDisruptionBudget. No disruptions are                     allowed and the status of the condition will be False. - SufficientPods: There are more pods than required by the PodDisruptionBudget.                   The condition will be True, and the number of allowed                   disruptions are provided by the disruptionsAllowed property. |
 | `currentHealthy` | `integer` | current number of healthy pods |
 | `desiredHealthy` | `integer` | minimum desired number of healthy pods |
-| `disruptedPods` | [`object (Time)`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | DisruptedPods contains information about pods whose eviction was processed by the API server eviction subresource handler but has not yet been observed by the PodDisruptionBudget controller. A pod will be in this map from the time when the API server processed the eviction request to the time when the pod is seen by PDB controller as having been marked for deletion (or after a timeout). The key in the map is the name of the pod and the value is the time when the API server processed the eviction request. If the deletion didn’t occur and a pod is still there it will be removed from the list automatically by PodDisruptionBudget controller after some time. If everything goes smooth this map should be empty for the most of the time. Large number of entries in the map may indicate problems with pod deletions. |
+| `disruptedPods` | [`object (Time)`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | DisruptedPods contains information about pods whose eviction was processed by the API server eviction subresource handler but has not yet been observed by the PodDisruptionBudget controller. A pod will be in this map from the time when the API server processed the eviction request to the time when the pod is seen by PDB controller as having been marked for deletion (or after a timeout). The key in the map is the name of the pod and the value is the time when the API server processed the eviction request. If the deletion didn't occur and a pod is still there it will be removed from the list automatically by PodDisruptionBudget controller after some time. If everything goes smooth this map should be empty for the most of the time. Large number of entries in the map may indicate problems with pod deletions. |
 | `disruptionsAllowed` | `integer` | Number of pod disruptions that are currently allowed. |
 | `expectedPods` | `integer` | total number of pods counted by this disruption budget |
-| `observedGeneration` | `integer` | Most recent generation observed when updating this PDB status. DisruptionsAllowed and other status information is valid only if observedGeneration equals to PDB’s object generation. |
+| `observedGeneration` | `integer` | Most recent generation observed when updating this PDB status. DisruptionsAllowed and other status information is valid only if observedGeneration equals to PDB's object generation. |
 
 ## API endpoints {id="_api_endpoints"}
 
@@ -127,7 +127,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/policy/v1/namespaces/{{ namespace }}/poddisruptionbudgets {id="_apispolicyv1namespaces_namespace_poddisruptionbudgets"}
+### /apis/policy/v1/namespaces/{{ namespace }}/poddisruptionbudgets {asciidoc-title="/apis/policy/v1/namespaces/{{ namespace }}/poddisruptionbudgets"}
 
 
 HTTP method
@@ -195,7 +195,7 @@ Description
 | 202 - Accepted | [`PodDisruptionBudget`](/rest_api/policy_apis/poddisruptionbudget-policy-v1#poddisruptionbudget-policy-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/policy/v1/watch/namespaces/{{ namespace }}/poddisruptionbudgets {id="_apispolicyv1watchnamespaces_namespace_poddisruptionbudgets"}
+### /apis/policy/v1/watch/namespaces/{{ namespace }}/poddisruptionbudgets {asciidoc-title="/apis/policy/v1/watch/namespaces/{{ namespace }}/poddisruptionbudgets"}
 
 
 HTTP method
@@ -212,7 +212,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/policy/v1/namespaces/{{ namespace }}/poddisruptionbudgets/{{ name }} {id="_apispolicyv1namespaces_namespace_poddisruptionbudgets_name"}
+### /apis/policy/v1/namespaces/{{ namespace }}/poddisruptionbudgets/{{ name }} {asciidoc-title="/apis/policy/v1/namespaces/{{ namespace }}/poddisruptionbudgets/{{ name }}"}
 
 **Global path parameters**
 
@@ -309,7 +309,7 @@ Description
 | 201 - Created | [`PodDisruptionBudget`](/rest_api/policy_apis/poddisruptionbudget-policy-v1#poddisruptionbudget-policy-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/policy/v1/watch/namespaces/{{ namespace }}/poddisruptionbudgets/{{ name }} {id="_apispolicyv1watchnamespaces_namespace_poddisruptionbudgets_name"}
+### /apis/policy/v1/watch/namespaces/{{ namespace }}/poddisruptionbudgets/{{ name }} {asciidoc-title="/apis/policy/v1/watch/namespaces/{{ namespace }}/poddisruptionbudgets/{{ name }}"}
 
 **Global path parameters**
 
@@ -332,7 +332,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/policy/v1/namespaces/{{ namespace }}/poddisruptionbudgets/{{ name }}/status {id="_apispolicyv1namespaces_namespace_poddisruptionbudgets_name_status"}
+### /apis/policy/v1/namespaces/{{ namespace }}/poddisruptionbudgets/{{ name }}/status {asciidoc-title="/apis/policy/v1/namespaces/{{ namespace }}/poddisruptionbudgets/{{ name }}/status"}
 
 **Global path parameters**
 

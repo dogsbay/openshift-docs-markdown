@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Accessing the Grafana dashboard {id="ossm-tutorial-grafana-accessing_{{ context }}"}
 
-The Grafana dashboard’s web-based interface lets you visualize your metrics data.
+The Grafana dashboard's web-based interface lets you visualize your metrics data.
 
 **Prerequisites**
 
@@ -15,7 +15,7 @@ The Grafana dashboard’s web-based interface lets you visualize your metrics da
     ```
       $ export GRAFANA_URL=$(oc get route -n istio-system grafana -o jsonpath='{.spec.host}')
     ```
-1.  Launch a browser and navigate to navigate to `http://<GRAFANA_URL>`.  You see Grafana’s home screen, as shown in the following figure:
+1.  Launch a browser and navigate to navigate to `http://<GRAFANA_URL>`.  You see Grafana's home screen, as shown in the following figure:
     ![ossm-grafana-home-screen](/images/ossm-grafana-home-screen.png)
 1.  From the menu in the upper-left corner, select **Istio Mesh Dashboard** to see Istio mesh metrics.
     ![ossm-grafana-mesh-no-traffic](/images/ossm-grafana-mesh-no-traffic.png)

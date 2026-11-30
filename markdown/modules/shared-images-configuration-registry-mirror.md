@@ -20,7 +20,7 @@ You can set up repository mirroring in the following ways:
 
 *   At {{ product_title }} installation:
 
-    By pulling container images needed by {{ product_title }} and then bringing those images behind your company’s firewall, you can install {{ product_title }} into a data center that is in a disconnected environment.
+    By pulling container images needed by {{ product_title }} and then bringing those images behind your company's firewall, you can install {{ product_title }} into a data center that is in a disconnected environment.
 *   After {{ product_title }} installation:
 
     If you did not configure mirroring during {{ product_title }} installation, you can do so postinstallation by using any of the following custom resource (CR) objects:

@@ -13,7 +13,7 @@ IAM policies are subject to modification as the capabilities of {{ product_title
 :::
 
 
-*   The `AdministratorAccess` policy is used by the administration role. This policy provides Red&#160;Hat the access necessary to administer the {{ product_title }} (ROSA) cluster in the customer’s AWS account.
+*   The `AdministratorAccess` policy is used by the administration role. This policy provides Red&#160;Hat the access necessary to administer the {{ product_title }} (ROSA) cluster in the customer's AWS account.
     ```
     {
         "Version": "2012-10-17",
@@ -29,4 +29,4 @@ IAM policies are subject to modification as the capabilities of {{ product_title
 
 ## IAM users {id="rosa-iam-users_{{ context }}"}
 
-The `osdManagedAdmin` user is created immediately after installing ROSA into the customer’s AWS account.
+The `osdManagedAdmin` user is created immediately after installing ROSA into the customer's AWS account.

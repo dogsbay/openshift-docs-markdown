@@ -24,7 +24,7 @@ Only public and AWS PrivateLink clusters are supported with STS. Regular private
 
 1.  Navigate to {{ cluster_manager_url }} and select **Create cluster**.
 1.  On the **Create an OpenShift cluster** page, select **Create cluster** in the **{{ product_title }} (ROSA)** row.
-1.  If an AWS account is automatically detected, the account ID is listed in the **Associated AWS accounts** drop-down menu. If no AWS accounts are automatically detected, click **Select an account** → **Associate AWS account** and follow these steps:
+1.  If an AWS account is automatically detected, the account ID is listed in the **Associated AWS accounts** drop-down menu. If no AWS accounts are automatically detected, click **Select an account** -> **Associate AWS account** and follow these steps:
     1.  On the **Authenticate** page, click the copy button next to the `rosa login` command. The command includes your {{ cluster_manager }} API login token.
 
         :::note

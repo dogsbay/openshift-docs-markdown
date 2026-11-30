@@ -14,7 +14,7 @@ The web access method uses a `FileBrowser` container to serve an HTTPS interface
 *   `ClusterIP` service exposure for internal cluster access
 *   Optional external route exposure for access outside the cluster by setting `exposeExternally: true` in the VMFR CR
 
-## SSH-based access {id="_ssh-based_access"}
+## SSH-based access {id="_ssh_based_access"}
 
 The SSH access method provides command-line file transfer capabilities through key-based authentication. When you configure `fileAccess.ssh: {}` in the VMFR CR, the controller autogenerates an SSH key pair and stores it in a Kubernetes secret. SSH-based access supports the following tools:
 

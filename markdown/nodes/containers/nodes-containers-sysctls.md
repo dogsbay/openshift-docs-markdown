@@ -7,7 +7,7 @@ title: Using sysctls in containers
 {% include "./_attributes/common-attributes.md" %}
 # Using sysctls in containers {id="nodes-containers-sysctls"}
 
-You can configure namespaced sysctls to manage kernel parameters for specific pods or network interfaces. By enabling safe or unsafe namespaced sysctls, you can fine-tune your environment’s performance and networking behavior at the pod level. {._abstract}
+You can configure namespaced sysctls to manage kernel parameters for specific pods or network interfaces. By enabling safe or unsafe namespaced sysctls, you can fine-tune your environment's performance and networking behavior at the pod level. {._abstract}
 
 Only sysctls that are namespaced can be set independently on pods. If a sysctl is not namespaced, it is known as a _node-level_ sysctl. You must use another method of setting the sysctl, such as by using the Node Tuning Operator. To set node-level sysctls, see "Using the Node Tuning Operator".
 

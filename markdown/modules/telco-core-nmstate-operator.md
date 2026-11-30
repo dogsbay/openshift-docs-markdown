@@ -10,7 +10,7 @@ New in this release
 Description
 :   The Kubernetes NMState Operator provides a Kubernetes API for performing state-driven network configuration across cluster nodes.
     It enables network interface configurations, static IPs and DNS, VLANs, trunks, bonding, static routes, MTU, and enabling promiscuous mode on the secondary interfaces.
-    The cluster nodes periodically report on the state of each node’s network interfaces to the API server.
+    The cluster nodes periodically report on the state of each node's network interfaces to the API server.
 
 
 Limits and requirements

@@ -242,7 +242,7 @@ Developer experience
 :   With {{ oke }}, the following capabilities are not supported:
     *   The {{ product_title }} developer experience utilities and tools, such as {{ openshift_dev_spaces_productname }}.
     *   The {{ product_title }} pipeline feature that integrates a streamlined,
-    Kubernetes-enabled Jenkins and Tekton experience in the user’s project space.
+    Kubernetes-enabled Jenkins and Tekton experience in the user's project space.
     *   The {{ product_title }} source-to-image feature, which allows you to easily
     deploy source code, dockerfiles, or container images across the cluster.
     *   Build strategies, builder pods, or Tekton container

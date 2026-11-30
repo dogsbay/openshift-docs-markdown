@@ -6,7 +6,7 @@ The namespace for Kubernetes-specific metadata
 Data type
 :   group
 
-### kubernetes.pod_name {id="_kubernetespod_name"}
+### kubernetes.pod_name {id="_kubernetes_pod_name"}
 
 The name of the pod
 
@@ -14,7 +14,7 @@ The name of the pod
 Data type
 :   keyword
 
-### kubernetes.pod_id {id="_kubernetespod_id"}
+### kubernetes.pod_id {id="_kubernetes_pod_id"}
 
 The Kubernetes ID of the pod
 
@@ -22,7 +22,7 @@ The Kubernetes ID of the pod
 Data type
 :   keyword
 
-### kubernetes.namespace_name {id="_kubernetesnamespace_name"}
+### kubernetes.namespace_name {id="_kubernetes_namespace_name"}
 
 The name of the namespace in Kubernetes
 
@@ -30,7 +30,7 @@ The name of the namespace in Kubernetes
 Data type
 :   keyword
 
-### kubernetes.namespace_id {id="_kubernetesnamespace_id"}
+### kubernetes.namespace_id {id="_kubernetes_namespace_id"}
 
 The ID of the namespace in Kubernetes
 
@@ -38,7 +38,7 @@ The ID of the namespace in Kubernetes
 Data type
 :   keyword
 
-### kubernetes.host {id="_kuberneteshost"}
+### kubernetes.host {id="_kubernetes_host"}
 
 The Kubernetes node name
 
@@ -46,7 +46,7 @@ The Kubernetes node name
 Data type
 :   keyword
 
-### kubernetes.container_name {id="_kubernetescontainer_name"}
+### kubernetes.container_name {id="_kubernetes_container_name"}
 
 The name of the container in Kubernetes
 
@@ -54,7 +54,7 @@ The name of the container in Kubernetes
 Data type
 :   keyword
 
-### kubernetes.annotations {id="_kubernetesannotations"}
+### kubernetes.annotations {id="_kubernetes_annotations"}
 
 Annotations associated with the Kubernetes object
 
@@ -62,7 +62,7 @@ Annotations associated with the Kubernetes object
 Data type
 :   group
 
-### kubernetes.labels {id="_kuberneteslabels"}
+### kubernetes.labels {id="_kubernetes_labels"}
 
 Labels present on the original Kubernetes Pod
 
@@ -70,7 +70,7 @@ Labels present on the original Kubernetes Pod
 Data type
 :   group
 
-### kubernetes.event {id="_kubernetesevent"}
+### kubernetes.event {id="_kubernetes_event"}
 
 The Kubernetes event obtained from the Kubernetes master API. This event description loosely follows `type Event` in [Event v1 core](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#event-v1-core).
 
@@ -78,7 +78,7 @@ The Kubernetes event obtained from the Kubernetes master API. This event descrip
 Data type
 :   group
 
-#### kubernetes.event.verb {id="_kuberneteseventverb"}
+#### kubernetes.event.verb {id="_kubernetes_event_verb"}
 
 The type of event, `ADDED`, `MODIFIED`, or `DELETED`
 
@@ -89,7 +89,7 @@ Data type
 Example value
 :   `ADDED`
 
-#### kubernetes.event.metadata {id="_kuberneteseventmetadata"}
+#### kubernetes.event.metadata {id="_kubernetes_event_metadata"}
 
 Information related to the location and time of the event creation
 
@@ -97,7 +97,7 @@ Information related to the location and time of the event creation
 Data type
 :   group
 
-##### kubernetes.event.metadata.name {id="_kuberneteseventmetadataname"}
+##### kubernetes.event.metadata.name {id="_kubernetes_event_metadata_name"}
 
 The name of the object that triggered the event creation
 
@@ -108,7 +108,7 @@ Data type
 Example value
 :   `java-mainclass-1.14d888a4cfc24890`
 
-##### kubernetes.event.metadata.namespace {id="_kuberneteseventmetadatanamespace"}
+##### kubernetes.event.metadata.namespace {id="_kubernetes_event_metadata_namespace"}
 
 The name of the namespace where the event originally occurred. Note that it differs from `kubernetes.namespace_name`, which is the namespace where the `eventrouter` application is deployed.
 
@@ -119,7 +119,7 @@ Data type
 Example value
 :   `default`
 
-##### kubernetes.event.metadata.selfLink {id="_kuberneteseventmetadataselflink"}
+##### kubernetes.event.metadata.selfLink {id="_kubernetes_event_metadata_selflink"}
 
 A link to the event
 
@@ -130,7 +130,7 @@ Data type
 Example value
 :   `/api/v1/namespaces/javaj/events/java-mainclass-1.14d888a4cfc24890`
 
-##### kubernetes.event.metadata.uid {id="_kuberneteseventmetadatauid"}
+##### kubernetes.event.metadata.uid {id="_kubernetes_event_metadata_uid"}
 
 The unique ID of the event
 
@@ -141,9 +141,9 @@ Data type
 Example value
 :   `d828ac69-7b58-11e7-9cf5-5254002f560c`
 
-##### kubernetes.event.metadata.resourceVersion {id="_kuberneteseventmetadataresourceversion"}
+##### kubernetes.event.metadata.resourceVersion {id="_kubernetes_event_metadata_resourceversion"}
 
-A string that identifies the server’s internal version of the event. Clients can use this string to determine when objects have changed.
+A string that identifies the server's internal version of the event. Clients can use this string to determine when objects have changed.
 
 
 Data type
@@ -152,7 +152,7 @@ Data type
 Example value
 :   `311987`
 
-#### kubernetes.event.involvedObject {id="_kuberneteseventinvolvedobject"}
+#### kubernetes.event.involvedObject {id="_kubernetes_event_involvedobject"}
 
 The object that the event is about.
 
@@ -160,7 +160,7 @@ The object that the event is about.
 Data type
 :   group
 
-##### kubernetes.event.involvedObject.kind {id="_kuberneteseventinvolvedobjectkind"}
+##### kubernetes.event.involvedObject.kind {id="_kubernetes_event_involvedobject_kind"}
 
 The type of object
 
@@ -171,7 +171,7 @@ Data type
 Example value
 :   `ReplicationController`
 
-##### kubernetes.event.involvedObject.namespace {id="_kuberneteseventinvolvedobjectnamespace"}
+##### kubernetes.event.involvedObject.namespace {id="_kubernetes_event_involvedobject_namespace"}
 
 The namespace name of the involved object. Note that it may differ from `kubernetes.namespace_name`, which is the namespace where the `eventrouter` application is deployed.
 
@@ -182,7 +182,7 @@ Data type
 Example value
 :   `default`
 
-##### kubernetes.event.involvedObject.name {id="_kuberneteseventinvolvedobjectname"}
+##### kubernetes.event.involvedObject.name {id="_kubernetes_event_involvedobject_name"}
 
 The name of the object that triggered the event
 
@@ -193,7 +193,7 @@ Data type
 Example value
 :   `java-mainclass-1`
 
-##### kubernetes.event.involvedObject.uid {id="_kuberneteseventinvolvedobjectuid"}
+##### kubernetes.event.involvedObject.uid {id="_kubernetes_event_involvedobject_uid"}
 
 The unique ID of the object
 
@@ -204,7 +204,7 @@ Data type
 Example value
 :   `e6bff941-76a8-11e7-8193-5254002f560c`
 
-##### kubernetes.event.involvedObject.apiVersion {id="_kuberneteseventinvolvedobjectapiversion"}
+##### kubernetes.event.involvedObject.apiVersion {id="_kubernetes_event_involvedobject_apiversion"}
 
 The version of kubernetes master API
 
@@ -215,9 +215,9 @@ Data type
 Example value
 :   `v1`
 
-##### kubernetes.event.involvedObject.resourceVersion {id="_kuberneteseventinvolvedobjectresourceversion"}
+##### kubernetes.event.involvedObject.resourceVersion {id="_kubernetes_event_involvedobject_resourceversion"}
 
-A string that identifies the server’s internal version of the pod that triggered the event. Clients can use this string to determine when objects have changed.
+A string that identifies the server's internal version of the pod that triggered the event. Clients can use this string to determine when objects have changed.
 
 
 Data type
@@ -226,7 +226,7 @@ Data type
 Example value
 :   `308882`
 
-#### kubernetes.event.reason {id="_kuberneteseventreason"}
+#### kubernetes.event.reason {id="_kubernetes_event_reason"}
 
 A short machine-understandable string that gives the reason for generating this event
 
@@ -237,7 +237,7 @@ Data type
 Example value
 :   `SuccessfulCreate`
 
-#### kubernetes.event.source_component {id="_kuberneteseventsource_component"}
+#### kubernetes.event.source_component {id="_kubernetes_event_source_component"}
 
 The component that reported this event
 
@@ -248,7 +248,7 @@ Data type
 Example value
 :   `replication-controller`
 
-#### kubernetes.event.firstTimestamp {id="_kuberneteseventfirsttimestamp"}
+#### kubernetes.event.firstTimestamp {id="_kubernetes_event_firsttimestamp"}
 
 The time at which the event was first recorded
 
@@ -259,7 +259,7 @@ Data type
 Example value
 :   `2017-08-07 10:11:57.000000000 Z`
 
-#### kubernetes.event.count {id="_kuberneteseventcount"}
+#### kubernetes.event.count {id="_kubernetes_event_count"}
 
 The number of times this event has occurred
 
@@ -270,7 +270,7 @@ Data type
 Example value
 :   `1`
 
-#### kubernetes.event.type {id="_kuberneteseventtype"}
+#### kubernetes.event.type {id="_kubernetes_event_type"}
 
 The type of event, `Normal` or `Warning`. New types could be added in the future.
 
@@ -289,7 +289,7 @@ The namespace for openshift-logging specific metadata
 Data type
 :   group
 
-### openshift.labels {id="_openshiftlabels"}
+### openshift.labels {id="_openshift_labels"}
 
 Labels added by the Cluster Log Forwarder configuration
 

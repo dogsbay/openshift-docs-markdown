@@ -16,7 +16,7 @@ Collect `kubelet.service`, `crio.service` journald unit logs, and control plane 
 *   You have installed the OpenShift CLI (`oc`).
 *   You have SSH access to your hosts.
 *   You have the fully qualified domain names of the bootstrap and control plane nodes.
-*   If you are hosting Ignition configuration files by using an HTTP server, you must have the HTTP server’s fully qualified domain name and the port number. You must also have SSH access to the HTTP host.
+*   If you are hosting Ignition configuration files by using an HTTP server, you must have the HTTP server's fully qualified domain name and the port number. You must also have SSH access to the HTTP host.
 
     :::note
 
@@ -30,7 +30,7 @@ Collect `kubelet.service`, `crio.service` journald unit logs, and control plane 
 1.  If you have access to the console for the control plane node, monitor the console until the node reaches the login prompt. During the installation, Ignition log messages are output to the console.
 1.  Verify Ignition file configuration.
     *   If you are hosting Ignition configuration files by using an HTTP server.
-        1.  Verify the control plane node Ignition file URL. Replace `<http_server_fqdn>` with HTTP server’s fully qualified domain name:
+        1.  Verify the control plane node Ignition file URL. Replace `<http_server_fqdn>` with HTTP server's fully qualified domain name:
             ```terminal
             $ curl -I http://<http_server_fqdn>:<port>/master.ign
             ```
@@ -77,7 +77,7 @@ Collect `kubelet.service`, `crio.service` journald unit logs, and control plane 
         $ oc logs <ovn-k_pod> -n openshift-ovn-kubernetes
         ```
 1.  Determine cluster network configuration status.
-    1.  Review whether the cluster’s network configuration exists:
+    1.  Review whether the cluster's network configuration exists:
         ```terminal
         $ oc get network.config.openshift.io cluster -o yaml
         ```
@@ -136,7 +136,7 @@ Collect `kubelet.service`, `crio.service` journald unit logs, and control plane 
         ```terminal
         $ ssh core@<master-node>.<cluster_name>.<base_domain> sudo crictl ps -a
         ```
-    1.  Retrieve a container’s logs using `crictl`:
+    1.  Retrieve a container's logs using `crictl`:
         ```terminal
         $ ssh core@<master-node>.<cluster_name>.<base_domain> sudo crictl logs -f <container_id>
         ```
@@ -146,7 +146,7 @@ Collect `kubelet.service`, `crio.service` journald unit logs, and control plane 
         $ curl https://api-int.<cluster_name>:22623/config/master
         ```
     1.  If the endpoint is unresponsive, verify load balancer configuration. Ensure that the endpoint is configured to run on port 22623.
-    1.  Verify that the MCO endpoint’s DNS record is configured and resolves to the load balancer.
+    1.  Verify that the MCO endpoint's DNS record is configured and resolves to the load balancer.
         1.  Run a DNS lookup for the defined MCO endpoint name:
             ```terminal
             $ dig api-int.<cluster_name> @<dns_server>
@@ -155,11 +155,11 @@ Collect `kubelet.service`, `crio.service` journald unit logs, and control plane 
             ```terminal
             $ dig -x <load_balancer_mco_ip_address> @<dns_server>
             ```
-    1.  Verify that the MCO is functioning from the bootstrap node directly. Replace `<bootstrap_fqdn>` with the bootstrap node’s fully qualified domain name:
+    1.  Verify that the MCO is functioning from the bootstrap node directly. Replace `<bootstrap_fqdn>` with the bootstrap node's fully qualified domain name:
         ```terminal
         $ ssh core@<bootstrap_fqdn> curl https://api-int.<cluster_name>:22623/config/master
         ```
-    1.  System clock time must be synchronized between bootstrap, master, and worker nodes. Check each node’s system clock reference time and time synchronization statistics:
+    1.  System clock time must be synchronized between bootstrap, master, and worker nodes. Check each node's system clock reference time and time synchronization statistics:
         ```terminal
         $ ssh core@<node>.<cluster_name>.<base_domain> chronyc tracking
         ```

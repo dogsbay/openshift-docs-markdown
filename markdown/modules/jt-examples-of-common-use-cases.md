@@ -8,7 +8,7 @@ Both Jenkins and {{ pipelines_shortname }} offer capabilities for common CI/CD u
 *   Extending the core capabilities by using plugins
 *   Reusing shareable libraries and custom scripts
 
-## Running a Maven pipeline in Jenkins and {{ pipelines_shortname }} {id="_running_a_maven_pipeline_in_jenkins_and_pipelines_shortname"}
+## Running a Maven pipeline in Jenkins and {{ pipelines_shortname }} {asciidoc-title="Running a Maven pipeline in Jenkins and {{ pipelines_shortname }}"}
 
 You can use Maven in both Jenkins and {{ pipelines_shortname }} workflows for compiling, building, and deploying images. To map your existing Jenkins workflow to {{ pipelines_shortname }}, consider the following examples:
 
@@ -143,14 +143,14 @@ spec:
 
 ```
 
-## Extending the core capabilities of Jenkins and {{ pipelines_shortname }} by using plugins {id="_extending_the_core_capabilities_of_jenkins_and_pipelines_shortname_by_using_plugins"}
+## Extending the core capabilities of Jenkins and {{ pipelines_shortname }} by using plugins {asciidoc-title="Extending the core capabilities of Jenkins and {{ pipelines_shortname }} by using plugins"}
 Jenkins has the advantage of a large ecosystem of numerous plugins developed over the years by its extensive user base. You can search and browse the plugins in the [Jenkins Plugin Index](https://plugins.jenkins.io/).
 
 {{ pipelines_shortname }} also has many tasks developed and contributed by the community and enterprise users. A publicly available catalog of reusable {{ pipelines_shortname }} tasks are available in the [Tekton Hub](https://hub.tekton.dev/).
 
-In addition, {{ pipelines_shortname }} incorporates many of the plugins of the Jenkins ecosystem within its core capabilities. For example, authorization is a critical function in both Jenkins and {{ pipelines_shortname }}. While Jenkins ensures authorization using the [Role-based Authorization Strategy](https://plugins.jenkins.io/role-strategy/) plugin, {{ pipelines_shortname }} uses OpenShift’s built-in Role-based Access Control system.
+In addition, {{ pipelines_shortname }} incorporates many of the plugins of the Jenkins ecosystem within its core capabilities. For example, authorization is a critical function in both Jenkins and {{ pipelines_shortname }}. While Jenkins ensures authorization using the [Role-based Authorization Strategy](https://plugins.jenkins.io/role-strategy/) plugin, {{ pipelines_shortname }} uses OpenShift's built-in Role-based Access Control system.
 
-## Sharing reusable code in Jenkins and {{ pipelines_shortname }} {id="_sharing_reusable_code_in_jenkins_and_pipelines_shortname"}
+## Sharing reusable code in Jenkins and {{ pipelines_shortname }} {asciidoc-title="Sharing reusable code in Jenkins and {{ pipelines_shortname }}"}
 Jenkins [shared libraries](https://www.jenkins.io/doc/book/pipeline/shared-libraries/) provide reusable code for parts of Jenkins pipelines. The libraries are shared between [Jenkinsfiles](https://www.jenkins.io/doc/book/pipeline/jenkinsfile/) to create highly modular pipelines without code repetition.
 
 Although there is no direct equivalent of Jenkins shared libraries in {{ pipelines_shortname }}, you can achieve similar workflows by using tasks from the [Tekton Hub](https://hub.tekton.dev/) in combination with custom tasks and scripts.

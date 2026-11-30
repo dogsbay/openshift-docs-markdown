@@ -19,7 +19,7 @@ While you can install an {{ product_title }} cluster by using mirrored installat
 
 
 One way to create this infrastructure is to use the provided CloudFormation templates. You can change the templates to customize your
-infrastructure or use the information that they contain to create {{ aws_short }} objects according to your company’s policies.
+infrastructure or use the information that they contain to create {{ aws_short }} objects according to your company's policies.
 
 
 :::important

@@ -9,7 +9,7 @@ If you choose to deploy a PrivateLink cluster, then be sure to deploy the cluste
 
 1.  Create a public and private subnet for each AZ that your cluster uses.
     *   Alternatively, implement transit gateway for internet and egress with appropriate routes.
-1.  The VPC’s CIDR block must contain the `Networking.MachineCIDR` range, which is the IP address for cluster machines.
+1.  The VPC's CIDR block must contain the `Networking.MachineCIDR` range, which is the IP address for cluster machines.
     *   The subnet CIDR blocks must belong to the machine CIDR that you specify.
 1.  Set both `enableDnsHostnames` and `enableDnsSupport` to `true`.
     *   That way, the cluster can use the Route 53 zones that are attached to the VPC to resolve cluster internal DNS records.

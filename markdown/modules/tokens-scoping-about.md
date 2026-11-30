@@ -24,7 +24,7 @@ attributes must match at least one of the scope rules to be passed to the
 User scopes are focused on getting information about a given user. They are
 intent-based, so the rules are automatically created for you:
 
-*   `user:full` - Allows full read/write access to the API with all of the user’s permissions.
+*   `user:full` - Allows full read/write access to the API with all of the user's permissions.
 *   `user:info` - Allows read-only access to information about the user, such as name and groups.
 *   `user:check-access` - Allows access to `self-localsubjectaccessreviews` and `self-subjectaccessreviews`.
     These are the variables where you pass an empty user and groups in your request object.

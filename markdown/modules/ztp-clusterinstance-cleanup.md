@@ -6,7 +6,7 @@ After you migrate all {{ sno }} clusters from using `SiteConfig` CRs to `Cluster
 
 :::note
 
-Only delete the Argo CD application and related resources after you have confirmed that all clusters are successfully managed by the new Argo CD application that uses `ClusterInstance` CRs. Additionally, if the Argo CD project was only used for the migrated cluster’s Argo application, you can also delete this project.
+Only delete the Argo CD application and related resources after you have confirmed that all clusters are successfully managed by the new Argo CD application that uses `ClusterInstance` CRs. Additionally, if the Argo CD project was only used for the migrated cluster's Argo application, you can also delete this project.
 
 :::
 

@@ -3,7 +3,7 @@
 # OpenTelemetry data model {id="log6x-opentelemetry-data-model-6-1"}
 {%- set context = "log6x-opentelemetry-data-model-6-1" %}
 
-This document outlines the protocol and semantic conventions {{ for }} Logging’s OpenTelemetry support with {{ logging_uc }} 6.1.
+This document outlines the protocol and semantic conventions {{ for }} Logging's OpenTelemetry support with {{ logging_uc }} 6.1.
 
 {%- set FeatureName = "The OpenTelemetry Protocol (OTLP) output log forwarder" %}
 {% include "./snippets/technology-preview.md" %}

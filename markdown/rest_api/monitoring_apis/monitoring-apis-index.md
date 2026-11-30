@@ -7,7 +7,7 @@ title: Monitoring APIs
 {%- set toc = "macro" -%}
 {%- set toc_title = true %}
 
-## Alertmanager [monitoring.coreos.com/v1] {id="_alertmanager_monitoringcoreoscomv1"}
+## Alertmanager [monitoring.coreos.com/v1] {id="_alertmanager_monitoring_coreos_comv1"}
 
 
 Description
@@ -23,7 +23,7 @@ Description
 Type
 :     `object`
 
-## AlertmanagerConfig [monitoring.coreos.com/v1beta1] {id="_alertmanagerconfig_monitoringcoreoscomv1beta1"}
+## AlertmanagerConfig [monitoring.coreos.com/v1beta1] {id="_alertmanagerconfig_monitoring_coreos_comv1beta1"}
 
 
 Description
@@ -36,7 +36,7 @@ Description
 Type
 :     `object`
 
-## AlertRelabelConfig [monitoring.openshift.io/v1] {id="_alertrelabelconfig_monitoringopenshiftiov1"}
+## AlertRelabelConfig [monitoring.openshift.io/v1] {id="_alertrelabelconfig_monitoring_openshift_iov1"}
 
 
 Description
@@ -49,7 +49,7 @@ Description
 Type
 :     `object`
 
-## AlertingRule [monitoring.openshift.io/v1] {id="_alertingrule_monitoringopenshiftiov1"}
+## AlertingRule [monitoring.openshift.io/v1] {id="_alertingrule_monitoring_openshift_iov1"}
 
 
 Description
@@ -84,7 +84,7 @@ Description
 Type
 :     `object`
 
-## DataGather [insights.openshift.io/v1] {id="_datagather_insightsopenshiftiov1"}
+## DataGather [insights.openshift.io/v1] {id="_datagather_insights_openshift_iov1"}
 
 
 Description
@@ -97,7 +97,7 @@ Description
 Type
 :     `object`
 
-## PodMonitor [monitoring.coreos.com/v1] {id="_podmonitor_monitoringcoreoscomv1"}
+## PodMonitor [monitoring.coreos.com/v1] {id="_podmonitor_monitoring_coreos_comv1"}
 
 
 Description
@@ -115,7 +115,7 @@ Description
 Type
 :     `object`
 
-## Probe [monitoring.coreos.com/v1] {id="_probe_monitoringcoreoscomv1"}
+## Probe [monitoring.coreos.com/v1] {id="_probe_monitoring_coreos_comv1"}
 
 
 Description
@@ -133,7 +133,7 @@ Description
 Type
 :     `object`
 
-## Prometheus [monitoring.coreos.com/v1] {id="_prometheus_monitoringcoreoscomv1"}
+## Prometheus [monitoring.coreos.com/v1] {id="_prometheus_monitoring_coreos_comv1"}
 
 
 Description
@@ -152,7 +152,7 @@ Description
 Type
 :     `object`
 
-## PrometheusRule [monitoring.coreos.com/v1] {id="_prometheusrule_monitoringcoreoscomv1"}
+## PrometheusRule [monitoring.coreos.com/v1] {id="_prometheusrule_monitoring_coreos_comv1"}
 
 
 Description
@@ -165,7 +165,7 @@ Description
 Type
 :     `object`
 
-## ServiceMonitor [monitoring.coreos.com/v1] {id="_servicemonitor_monitoringcoreoscomv1"}
+## ServiceMonitor [monitoring.coreos.com/v1] {id="_servicemonitor_monitoring_coreos_comv1"}
 
 
 Description
@@ -183,7 +183,7 @@ Description
 Type
 :     `object`
 
-## ThanosRuler [monitoring.coreos.com/v1] {id="_thanosruler_monitoringcoreoscomv1"}
+## ThanosRuler [monitoring.coreos.com/v1] {id="_thanosruler_monitoring_coreos_comv1"}
 
 
 Description
@@ -199,7 +199,7 @@ Description
 Type
 :     `object`
 
-## NodeMetrics [metrics.k8s.io/v1beta1] {id="_nodemetrics_metricsk8siov1beta1"}
+## NodeMetrics [metrics.k8s.io/v1beta1] {id="_nodemetrics_metrics_k8s_iov1beta1"}
 
 
 Description
@@ -209,7 +209,7 @@ Description
 Type
 :     `object`
 
-## PodMetrics [metrics.k8s.io/v1beta1] {id="_podmetrics_metricsk8siov1beta1"}
+## PodMetrics [metrics.k8s.io/v1beta1] {id="_podmetrics_metrics_k8s_iov1beta1"}
 
 
 Description

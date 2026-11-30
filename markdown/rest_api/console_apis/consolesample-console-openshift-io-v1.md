@@ -29,7 +29,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec contains configuration for a console sample. |
 
 ### .spec {id="_spec"}
@@ -59,7 +59,7 @@ Required
 | `title` | `string` | title is the display name of the sample.<br>It is required and must be no more than 50 characters in length. |
 | `type` | `string` | type is an optional label to group multiple samples.<br>It is optional and must be no more than 20 characters in length.<br>Recommendation is a singular term like "Builder Image", "Devfile" or "Serverless Function".<br>Currently, the type is shown a badge on the sample card tile in the top right corner. |
 
-### .spec.source {id="_specsource"}
+### .spec.source {id="_spec_source"}
 
 Description
 :   source defines where to deploy the sample service from.
@@ -79,7 +79,7 @@ Required
 | `gitImport` | `object` | gitImport allows the user to import code from a git repository. |
 | `type` | `string` | type of the sample, currently supported: "GitImport";"ContainerImport" |
 
-### .spec.source.containerImport {id="_specsourcecontainerimport"}
+### .spec.source.containerImport {id="_spec_source_containerimport"}
 
 Description
 :   containerImport allows the user import a container image.
@@ -97,7 +97,7 @@ Required
 | `image` | `string` | reference to a container image that provides a HTTP service. The service must be exposed on the default port (8080) unless otherwise configured with the port field.<br>Supported formats:   - &lt;repository-name>/&lt;image-name>   - docker.io/&lt;repository-name>/&lt;image-name>   - quay.io/&lt;repository-name>/&lt;image-name>   - quay.io/&lt;repository-name>/&lt;image-name>@sha256:&lt;image hash>   - quay.io/&lt;repository-name>/&lt;image-name>:&lt;tag> |
 | `service` | `object` | service contains configuration for the Service resource created for this sample. |
 
-### .spec.source.containerImport.service {id="_specsourcecontainerimportservice"}
+### .spec.source.containerImport.service {id="_spec_source_containerimport_service"}
 
 Description
 :   service contains configuration for the Service resource created for this sample.
@@ -110,7 +110,7 @@ Type
 | --- | --- | --- |
 | `targetPort` | `integer` | targetPort is the port that the service listens on for HTTP requests. This port will be used for Service and Route created for this sample. Port must be in the range 1 to 65535. Default port is 8080. |
 
-### .spec.source.gitImport {id="_specsourcegitimport"}
+### .spec.source.gitImport {id="_spec_source_gitimport"}
 
 Description
 :   gitImport allows the user to import code from a git repository.
@@ -128,7 +128,7 @@ Required
 | `repository` | `object` | repository contains the reference to the actual Git repository. |
 | `service` | `object` | service contains configuration for the Service resource created for this sample. |
 
-### .spec.source.gitImport.repository {id="_specsourcegitimportrepository"}
+### .spec.source.gitImport.repository {id="_spec_source_gitimport_repository"}
 
 Description
 :   repository contains the reference to the actual Git repository.
@@ -144,10 +144,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `contextDir` | `string` | contextDir is used to specify a directory within the repository to build the component. Must start with `/` and have a maximum length of 256 characters. When omitted, the default value is to build from the root of the repository. |
-| `revision` | `string` | revision is the git revision at which to clone the git repository Can be used to clone a specific branch, tag or commit SHA. Must be at most 256 characters in length. When omitted the repository’s default branch is used. |
+| `revision` | `string` | revision is the git revision at which to clone the git repository Can be used to clone a specific branch, tag or commit SHA. Must be at most 256 characters in length. When omitted the repository's default branch is used. |
 | `url` | `string` | url of the Git repository that contains a HTTP service. The HTTP service must be exposed on the default port (8080) unless otherwise configured with the port field.<br>Only public repositories on GitHub, GitLab and Bitbucket are currently supported:<br>  - https://github.com/&lt;org>/&lt;repository>   - https://gitlab.com/&lt;org>/&lt;repository>   - https://bitbucket.org/&lt;org>/&lt;repository><br>The url must have a maximum length of 256 characters. |
 
-### .spec.source.gitImport.service {id="_specsourcegitimportservice"}
+### .spec.source.gitImport.service {id="_spec_source_gitimport_service"}
 
 Description
 :   service contains configuration for the Service resource created for this sample.
@@ -174,7 +174,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update the specified ConsoleSample
     *   `PUT`: replace the specified ConsoleSample
 
-### /apis/console.openshift.io/v1/consolesamples {id="_apisconsoleopenshiftiov1consolesamples"}
+### /apis/console.openshift.io/v1/consolesamples {id="_apisconsole_openshift_iov1consolesamples"}
 
 
 HTTP method
@@ -236,7 +236,7 @@ Description
 | 202 - Accepted | [`ConsoleSample`](/rest_api/console_apis/consolesample-console-openshift-io-v1#consolesample-console-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/console.openshift.io/v1/consolesamples/{{ name }} {id="_apisconsoleopenshiftiov1consolesamples_name"}
+### /apis/console.openshift.io/v1/consolesamples/{{ name }} {asciidoc-title="/apis/console.openshift.io/v1/consolesamples/{{ name }}"}
 
 **Global path parameters**
 

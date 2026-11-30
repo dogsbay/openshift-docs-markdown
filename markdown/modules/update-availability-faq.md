@@ -34,7 +34,7 @@ The primary purpose of the `eus` channel is to serve as a convenience for cluste
 
 **What does it mean if an update has known issues?**
 
-*   Red&#160;Hat continuously evaluates data from multiple sources to determine whether updates from one version to another have any declared issues. Identified issues are typically documented in the version’s release notes.
+*   Red&#160;Hat continuously evaluates data from multiple sources to determine whether updates from one version to another have any declared issues. Identified issues are typically documented in the version's release notes.
 Even if the update path has known issues, customers are still supported if they perform the update.
 *   Red Hat does not block users from updating to a certain version.
 Red Hat may declare conditional update risks, which may or may not apply to a particular cluster.
@@ -60,4 +60,4 @@ There may be a delay while the defect is corrected, tested, and promoted to your
     
     :::
 
-*   Once a z-stream release is published, it also appears in the `fast` channel for that minor version. After a delay, the z-stream release may then appear in that minor version’s `stable` channel.
+*   Once a z-stream release is published, it also appears in the `fast` channel for that minor version. After a delay, the z-stream release may then appear in that minor version's `stable` channel.

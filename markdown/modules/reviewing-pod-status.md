@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Review pod status {id="reviewing-pod-status_{{ context }}"}
 
-You can query pod status and error states. You can also query a pod’s associated deployment configuration and review base image availability. {._abstract}
+You can query pod status and error states. You can also query a pod's associated deployment configuration and review base image availability. {._abstract}
 
 **Prerequisites**
 
@@ -30,7 +30,7 @@ You can query pod status and error states. You can also query a pod’s associat
     ```
 
     If the namespace is managed by a deployment configuration, the output includes the deployment configuration name and a base image reference.
-1.  Inspect the base image referenced in the preceding command’s output:
+1.  Inspect the base image referenced in the preceding command's output:
     ```terminal
     $ skopeo inspect docker://<image_reference>
     ```

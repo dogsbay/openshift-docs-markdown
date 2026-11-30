@@ -2,7 +2,7 @@
 
 # Querying Loki {id="logging-logcli-about_{{ context }}"}
 
-You can use Loki’s command-line interface `logcli` to query logs.
+You can use Loki's command-line interface `logcli` to query logs.
 
 ```terminal title="Example Application Log Query"
 $ oc extract cm/lokistack-sample-ca-bundle --to=lokistack --confirm

@@ -8,11 +8,11 @@
 *   **Policy Enforcement** - Apply organizational policy to the interaction between services, ensure access policies are enforced and resources are fairly distributed among consumers. Policy changes are made by configuring the mesh, not by changing application code.
 *   **Telemetry** - Gain understanding of the dependencies between services and the nature and flow of traffic between them, providing the ability to quickly identify issues.
 
-## New features {{ SMProductName }} 1.1.18.2 {id="_new_features_smproductname_11182"}
+## New features {{ SMProductName }} 1.1.18.2 {asciidoc-title="New features {{ SMProductName }} 1.1.18.2"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs).
 
-### Component versions included in {{ SMProductName }} version 1.1.18.2 {id="_component_versions_included_in_smproductname_version_11182"}
+### Component versions included in {{ SMProductName }} version 1.1.18.2 {asciidoc-title="Component versions included in {{ SMProductName }} version 1.1.18.2"}
 
 | Component | Version |
 | --- | --- |
@@ -21,11 +21,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Kiali | 1.12.21.1 |
 | 3scale Istio Adapter | 1.0.0 |
 
-## New features {{ SMProductName }} 1.1.18.1 {id="_new_features_smproductname_11181"}
+## New features {{ SMProductName }} 1.1.18.1 {asciidoc-title="New features {{ SMProductName }} 1.1.18.1"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs).
 
-### Component versions included in {{ SMProductName }} version 1.1.18.1 {id="_component_versions_included_in_smproductname_version_11181"}
+### Component versions included in {{ SMProductName }} version 1.1.18.1 {asciidoc-title="Component versions included in {{ SMProductName }} version 1.1.18.1"}
 
 | Component | Version |
 | --- | --- |
@@ -34,11 +34,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Kiali | 1.12.20.1 |
 | 3scale Istio Adapter | 1.0.0 |
 
-## New features {{ SMProductName }} 1.1.18 {id="_new_features_smproductname_1118"}
+## New features {{ SMProductName }} 1.1.18 {asciidoc-title="New features {{ SMProductName }} 1.1.18"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs).
 
-### Component versions included in {{ SMProductName }} version 1.1.18 {id="_component_versions_included_in_smproductname_version_1118"}
+### Component versions included in {{ SMProductName }} version 1.1.18 {asciidoc-title="Component versions included in {{ SMProductName }} version 1.1.18"}
 
 | Component | Version |
 | --- | --- |
@@ -47,11 +47,11 @@ This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposur
 | Kiali | 1.12.18 |
 | 3scale Istio Adapter | 1.0.0 |
 
-## New features {{ SMProductName }} 1.1.17.1 {id="_new_features_smproductname_11171"}
+## New features {{ SMProductName }} 1.1.17.1 {asciidoc-title="New features {{ SMProductName }} 1.1.17.1"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs).
 
-### Change in how {{ SMProductName }} handles URI fragments {id="_change_in_how_smproductname_handles_uri_fragments"}
+### Change in how {{ SMProductName }} handles URI fragments {asciidoc-title="Change in how {{ SMProductName }} handles URI fragments"}
 
 {{ SMProductName }} contains a remotely exploitable vulnerability, [CVE-2021-39156](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-39156), where an HTTP request with a fragment (a section in the end of a URI that begins with a # character) in the URI path could bypass the Istio URI path-based authorization policies. For instance, an Istio authorization policy denies requests sent to the URI path `/user/profile`. In the vulnerable versions, a request with URI path `/user/profile#section1` bypasses the deny policy and routes to the backend (with the normalized URI `path /user/profile%23section1`), possibly leading to a security incident.
 
@@ -98,19 +98,19 @@ spec:
         hosts: ["httpbin.example.com:*"]
 ```
 
-## New features {{ SMProductName }} 1.1.17 {id="_new_features_smproductname_1117"}
+## New features {{ SMProductName }} 1.1.17 {asciidoc-title="New features {{ SMProductName }} 1.1.17"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-## New features {{ SMProductName }} 1.1.16 {id="_new_features_smproductname_1116"}
+## New features {{ SMProductName }} 1.1.16 {asciidoc-title="New features {{ SMProductName }} 1.1.16"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-## New features {{ SMProductName }} 1.1.15 {id="_new_features_smproductname_1115"}
+## New features {{ SMProductName }} 1.1.15 {asciidoc-title="New features {{ SMProductName }} 1.1.15"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-## New features {{ SMProductName }} 1.1.14 {id="_new_features_smproductname_1114"}
+## New features {{ SMProductName }} 1.1.14 {asciidoc-title="New features {{ SMProductName }} 1.1.14"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
@@ -255,45 +255,45 @@ spec:
     pathNormalization: <option>
 ```
 
-## New features {{ SMProductName }} 1.1.13 {id="_new_features_smproductname_1113"}
+## New features {{ SMProductName }} 1.1.13 {asciidoc-title="New features {{ SMProductName }} 1.1.13"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-## New features {{ SMProductName }} 1.1.12 {id="_new_features_smproductname_1112"}
+## New features {{ SMProductName }} 1.1.12 {asciidoc-title="New features {{ SMProductName }} 1.1.12"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-## New features {{ SMProductName }} 1.1.11 {id="_new_features_smproductname_1111"}
+## New features {{ SMProductName }} 1.1.11 {asciidoc-title="New features {{ SMProductName }} 1.1.11"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-## New features {{ SMProductName }} 1.1.10 {id="_new_features_smproductname_1110"}
+## New features {{ SMProductName }} 1.1.10 {asciidoc-title="New features {{ SMProductName }} 1.1.10"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-## New features {{ SMProductName }} 1.1.9 {id="_new_features_smproductname_119"}
+## New features {{ SMProductName }} 1.1.9 {asciidoc-title="New features {{ SMProductName }} 1.1.9"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-## New features {{ SMProductName }} 1.1.8 {id="_new_features_smproductname_118"}
+## New features {{ SMProductName }} 1.1.8 {asciidoc-title="New features {{ SMProductName }} 1.1.8"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-## New features {{ SMProductName }} 1.1.7 {id="_new_features_smproductname_117"}
+## New features {{ SMProductName }} 1.1.7 {asciidoc-title="New features {{ SMProductName }} 1.1.7"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-## New features {{ SMProductName }} 1.1.6 {id="_new_features_smproductname_116"}
+## New features {{ SMProductName }} 1.1.6 {asciidoc-title="New features {{ SMProductName }} 1.1.6"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-## New features {{ SMProductName }} 1.1.5 {id="_new_features_smproductname_115"}
+## New features {{ SMProductName }} 1.1.5 {asciidoc-title="New features {{ SMProductName }} 1.1.5"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
 This release also added support for configuring cipher suites.
 
-## New features {{ SMProductName }} 1.1.4 {id="_new_features_smproductname_114"}
+## New features {{ SMProductName }} 1.1.4 {asciidoc-title="New features {{ SMProductName }} 1.1.4"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
@@ -432,19 +432,19 @@ Before you begin, create a copy of your Jaeger custom resource file.
     $ oc get pods -n jaeger-system -w
     ```
 
-## New features {{ SMProductName }} 1.1.3 {id="_new_features_smproductname_113"}
+## New features {{ SMProductName }} 1.1.3 {asciidoc-title="New features {{ SMProductName }} 1.1.3"}
 
 This release of {{ SMProductName }} addresses Common Vulnerabilities and Exposures (CVEs) and bug fixes.
 
-## New features {{ SMProductName }} 1.1.2 {id="_new_features_smproductname_112"}
+## New features {{ SMProductName }} 1.1.2 {asciidoc-title="New features {{ SMProductName }} 1.1.2"}
 
 This release of {{ SMProductName }} addresses a security vulnerability.
 
-## New features {{ SMProductName }} 1.1.1 {id="_new_features_smproductname_111"}
+## New features {{ SMProductName }} 1.1.1 {asciidoc-title="New features {{ SMProductName }} 1.1.1"}
 
 This release of {{ SMProductName }} adds support for a disconnected installation.
 
-## New features {{ SMProductName }} 1.1.0 {id="_new_features_smproductname_110"}
+## New features {{ SMProductName }} 1.1.0 {asciidoc-title="New features {{ SMProductName }} 1.1.0"}
 
 This release of {{ SMProductName }} adds support for Istio 1.4.6 and Jaeger 1.17.1.
 

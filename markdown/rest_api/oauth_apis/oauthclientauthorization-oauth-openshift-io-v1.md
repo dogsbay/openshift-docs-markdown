@@ -25,7 +25,7 @@ Type
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `clientName` | `string` | clientName references the client that created this authorization |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `scopes` | `array (string)` | scopes is an array of the granted scopes. |
 | `userName` | `string` | userName is the user name that authorized this client |
 | `userUID` | `string` | userUID is the unique UID associated with this authorization. UserUID and UserName must both match for this authorization to be valid. |
@@ -48,7 +48,7 @@ The following API endpoints are available:
 *   `/apis/oauth.openshift.io/v1/watch/oauthclientauthorizations/{{ name }}`{minja}
     *   `GET`: watch changes to an object of kind OAuthClientAuthorization. deprecated: use the &#x27;watch&#x27; parameter with a list operation instead, filtered to a single item with the &#x27;fieldSelector&#x27; parameter.
 
-### /apis/oauth.openshift.io/v1/oauthclientauthorizations {id="_apisoauthopenshiftiov1oauthclientauthorizations"}
+### /apis/oauth.openshift.io/v1/oauthclientauthorizations {id="_apisoauth_openshift_iov1oauthclientauthorizations"}
 
 
 HTTP method
@@ -116,7 +116,7 @@ Description
 | 202 - Accepted | [`OAuthClientAuthorization`](/rest_api/oauth_apis/oauthclientauthorization-oauth-openshift-io-v1#oauthclientauthorization-oauth-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/oauth.openshift.io/v1/watch/oauthclientauthorizations {id="_apisoauthopenshiftiov1watchoauthclientauthorizations"}
+### /apis/oauth.openshift.io/v1/watch/oauthclientauthorizations {id="_apisoauth_openshift_iov1watchoauthclientauthorizations"}
 
 
 HTTP method
@@ -133,7 +133,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/oauth.openshift.io/v1/oauthclientauthorizations/{{ name }} {id="_apisoauthopenshiftiov1oauthclientauthorizations_name"}
+### /apis/oauth.openshift.io/v1/oauthclientauthorizations/{{ name }} {asciidoc-title="/apis/oauth.openshift.io/v1/oauthclientauthorizations/{{ name }}"}
 
 **Global path parameters**
 
@@ -230,7 +230,7 @@ Description
 | 201 - Created | [`OAuthClientAuthorization`](/rest_api/oauth_apis/oauthclientauthorization-oauth-openshift-io-v1#oauthclientauthorization-oauth-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/oauth.openshift.io/v1/watch/oauthclientauthorizations/{{ name }} {id="_apisoauthopenshiftiov1watchoauthclientauthorizations_name"}
+### /apis/oauth.openshift.io/v1/watch/oauthclientauthorizations/{{ name }} {asciidoc-title="/apis/oauth.openshift.io/v1/watch/oauthclientauthorizations/{{ name }}"}
 
 **Global path parameters**
 

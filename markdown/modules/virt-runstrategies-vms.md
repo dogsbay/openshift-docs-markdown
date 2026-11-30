@@ -30,7 +30,7 @@ This key has four possible values: `Always`, `RerunOnFailure`, `Manual`, and `Ha
 
 Different combinations of the `virtctl start`, `stop` and `restart` commands affect the run strategy.
 
-The following table describes a VM’s transition between states. The first column shows the VM’s initial run strategy. The remaining columns show a virtctl command and the new run strategy after that command is run.
+The following table describes a VM's transition between states. The first column shows the VM's initial run strategy. The remaining columns show a virtctl command and the new run strategy after that command is run.
 
 **Run strategy before and after `virtctl` commands**
 

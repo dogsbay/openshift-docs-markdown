@@ -45,7 +45,7 @@ The Karpenter controller requires permission to create tags on AWS security grou
       --policy-document file:///tmp/create-tags-policy.json
     ```
 
-    Replace `<cluster_prefix>` with your cluster’s prefix from step 1.
+    Replace `<cluster_prefix>` with your cluster's prefix from step 1.
 1.  Verify that the policy is attached to the role:
     ```terminal
     $ aws iam get-role-policy \

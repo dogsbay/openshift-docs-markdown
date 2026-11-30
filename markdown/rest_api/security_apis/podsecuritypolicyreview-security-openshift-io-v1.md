@@ -28,7 +28,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | PodSecurityPolicyReviewSpec defines specification for PodSecurityPolicyReview |
 | `status` | `object` | PodSecurityPolicyReviewStatus represents the status of PodSecurityPolicyReview. |
 
@@ -47,7 +47,7 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `serviceAccountNames` | `array (string)` | serviceAccountNames is an optional set of ServiceAccounts to run the check with. If serviceAccountNames is empty, the template.spec.serviceAccountName is used, unless it’s empty, in which case "default" is used instead. If serviceAccountNames is specified, template.spec.serviceAccountName is ignored. |
+| `serviceAccountNames` | `array (string)` | serviceAccountNames is an optional set of ServiceAccounts to run the check with. If serviceAccountNames is empty, the template.spec.serviceAccountName is used, unless it's empty, in which case "default" is used instead. If serviceAccountNames is specified, template.spec.serviceAccountName is ignored. |
 | `template` | [`PodTemplateSpec`](/rest_api/objects/index#io-k8s-api-core-v1-PodTemplateSpec) | template is the PodTemplateSpec to check. The template.spec.serviceAccountName field is used if serviceAccountNames is empty, unless the template.spec.serviceAccountName is empty, in which case "default" is used. If serviceAccountNames is specified, template.spec.serviceAccountName is ignored. |
 
 ### .status {id="_status"}
@@ -64,7 +64,7 @@ Type
 | `allowedServiceAccounts` | `array` | allowedServiceAccounts returns the list of service accounts in **this** namespace that have the power to create the PodTemplateSpec. |
 | `allowedServiceAccounts[]` | `object` | ServiceAccountPodSecurityPolicyReviewStatus represents ServiceAccount name and related review status |
 
-### .status.allowedServiceAccounts {id="_statusallowedserviceaccounts"}
+### .status.allowedServiceAccounts {id="_status_allowedserviceaccounts"}
 
 Description
 :   allowedServiceAccounts returns the list of service accounts in **this** namespace that have the power to create the PodTemplateSpec.
@@ -73,7 +73,7 @@ Description
 Type
 :     `array`
 
-### .status.allowedServiceAccounts[] {id="_statusallowedserviceaccounts"}
+### .status.allowedServiceAccounts[] {id="_status_allowedserviceaccounts_2"}
 
 Description
 :   ServiceAccountPodSecurityPolicyReviewStatus represents ServiceAccount name and related review status
@@ -100,7 +100,7 @@ The following API endpoints are available:
 *   `/apis/security.openshift.io/v1/namespaces/{{ namespace }}/podsecuritypolicyreviews`{minja}
     *   `POST`: create a PodSecurityPolicyReview
 
-### /apis/security.openshift.io/v1/namespaces/{{ namespace }}/podsecuritypolicyreviews {id="_apissecurityopenshiftiov1namespaces_namespace_podsecuritypolicyreviews"}
+### /apis/security.openshift.io/v1/namespaces/{{ namespace }}/podsecuritypolicyreviews {asciidoc-title="/apis/security.openshift.io/v1/namespaces/{{ namespace }}/podsecuritypolicyreviews"}
 
 **Global query parameters**
 

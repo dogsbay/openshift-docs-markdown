@@ -22,7 +22,7 @@ The following tables describe the `oc mirror` subcommands and flags for deleting
 | `--log-level <string>` | Log level one of `info`, `debug`, `trace`, and `error`. The default value is `info`. |
 | `--parallel-images <unit>` | Indicates the number of images deleted in parallel. The value must be in the range of 1–10. The default value is `4`. |
 | `--parallel-layers <unit>` | Indicates the number of image layers deleted in parallel. The value must be in the range of 1–10. The default value is `5`. |
-| `-p <unit>`, `--port <unit>` | HTTP port used by oc-mirror’s local storage instance. The default value is `55000`. |
+| `-p <unit>`, `--port <unit>` | HTTP port used by oc-mirror's local storage instance. The default value is `55000`. |
 | `--retry-delay` | Duration delay between 2 retries. The default value is `1s`. |
 | `--retry-times <int>` | The number of times to retry. The default value is `2`. |
 | `--src-tls-verify` | Require HTTPS and verify certificates when talking to the container registry or daemon. The default value is `true`. |

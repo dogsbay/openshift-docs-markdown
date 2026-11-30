@@ -39,7 +39,7 @@ Required
 | `capacity` | [`Quantity`](/rest_api/objects/index#io-k8s-apimachinery-pkg-api-resource-Quantity) | capacity is the value reported by the CSI driver in its GetCapacityResponse for a GetCapacityRequest with topology and parameters that match the previous fields.<br>The semantic is currently (CSI spec 1.2) defined as: The available capacity, in bytes, of the storage that can be used to provision volumes. If not set, that information is currently unavailable. |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
 | `maximumVolumeSize` | [`Quantity`](/rest_api/objects/index#io-k8s-apimachinery-pkg-api-resource-Quantity) | maximumVolumeSize is the value reported by the CSI driver in its GetCapacityResponse for a GetCapacityRequest with topology and parameters that match the previous fields.<br>This is defined since CSI spec 1.4.0 as the largest size that may be used in a CreateVolumeRequest.capacity_range.required_bytes field to create a volume with the same parameters as those in GetCapacityRequest. The corresponding value in the Kubernetes API is ResourceRequirements.Requests in a volume claim. |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. The name has no particular meaning. It must be a DNS subdomain (dots allowed, 253 characters). To ensure that there are no conflicts with other CSI drivers on the cluster, the recommendation is to use csisc-&lt;uuid>, a generated name, or a reverse-domain name which ends with the unique CSI driver name.<br>Objects are namespaced.<br>More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. The name has no particular meaning. It must be a DNS subdomain (dots allowed, 253 characters). To ensure that there are no conflicts with other CSI drivers on the cluster, the recommendation is to use csisc-&lt;uuid>, a generated name, or a reverse-domain name which ends with the unique CSI driver name.<br>Objects are namespaced.<br>More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `nodeTopology` | [`LabelSelector`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-LabelSelector) | nodeTopology defines which nodes have access to the storage for which capacity was reported. If not set, the storage is not accessible from any node in the cluster. If empty, the storage is accessible from all nodes. This field is immutable. |
 | `storageClassName` | `string` | storageClassName represents the name of the StorageClass that the reported capacity applies to. It must meet the same requirements as the name of a StorageClass object (non-empty, DNS subdomain). If that object no longer exists, the CSIStorageCapacity object is obsolete and should be removed by its creator. This field is immutable. |
 
@@ -65,7 +65,7 @@ The following API endpoints are available:
 *   `/apis/storage.k8s.io/v1/watch/namespaces/{{ namespace }}/csistoragecapacities/{{ name }}`{minja}
     *   `GET`: watch changes to an object of kind CSIStorageCapacity. deprecated: use the &#x27;watch&#x27; parameter with a list operation instead, filtered to a single item with the &#x27;fieldSelector&#x27; parameter.
 
-### /apis/storage.k8s.io/v1/csistoragecapacities {id="_apisstoragek8siov1csistoragecapacities"}
+### /apis/storage.k8s.io/v1/csistoragecapacities {id="_apisstorage_k8s_iov1csistoragecapacities"}
 
 
 HTTP method
@@ -82,7 +82,7 @@ Description
 | 200 - OK | [`CSIStorageCapacityList`](/rest_api/objects/index#io-k8s-api-storage-v1-CSIStorageCapacityList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/watch/csistoragecapacities {id="_apisstoragek8siov1watchcsistoragecapacities"}
+### /apis/storage.k8s.io/v1/watch/csistoragecapacities {id="_apisstorage_k8s_iov1watchcsistoragecapacities"}
 
 
 HTTP method
@@ -99,7 +99,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/namespaces/{{ namespace }}/csistoragecapacities {id="_apisstoragek8siov1namespaces_namespace_csistoragecapacities"}
+### /apis/storage.k8s.io/v1/namespaces/{{ namespace }}/csistoragecapacities {asciidoc-title="/apis/storage.k8s.io/v1/namespaces/{{ namespace }}/csistoragecapacities"}
 
 
 HTTP method
@@ -167,7 +167,7 @@ Description
 | 202 - Accepted | [`CSIStorageCapacity`](/rest_api/storage_apis/csistoragecapacity-storage-k8s-io-v1#csistoragecapacity-storage-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/watch/namespaces/{{ namespace }}/csistoragecapacities {id="_apisstoragek8siov1watchnamespaces_namespace_csistoragecapacities"}
+### /apis/storage.k8s.io/v1/watch/namespaces/{{ namespace }}/csistoragecapacities {asciidoc-title="/apis/storage.k8s.io/v1/watch/namespaces/{{ namespace }}/csistoragecapacities"}
 
 
 HTTP method
@@ -184,7 +184,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/namespaces/{{ namespace }}/csistoragecapacities/{{ name }} {id="_apisstoragek8siov1namespaces_namespace_csistoragecapacities_name"}
+### /apis/storage.k8s.io/v1/namespaces/{{ namespace }}/csistoragecapacities/{{ name }} {asciidoc-title="/apis/storage.k8s.io/v1/namespaces/{{ namespace }}/csistoragecapacities/{{ name }}"}
 
 **Global path parameters**
 
@@ -281,7 +281,7 @@ Description
 | 201 - Created | [`CSIStorageCapacity`](/rest_api/storage_apis/csistoragecapacity-storage-k8s-io-v1#csistoragecapacity-storage-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/watch/namespaces/{{ namespace }}/csistoragecapacities/{{ name }} {id="_apisstoragek8siov1watchnamespaces_namespace_csistoragecapacities_name"}
+### /apis/storage.k8s.io/v1/watch/namespaces/{{ namespace }}/csistoragecapacities/{{ name }} {asciidoc-title="/apis/storage.k8s.io/v1/watch/namespaces/{{ namespace }}/csistoragecapacities/{{ name }}"}
 
 **Global path parameters**
 

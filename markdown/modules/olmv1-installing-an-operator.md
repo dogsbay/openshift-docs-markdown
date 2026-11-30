@@ -74,7 +74,7 @@ You can install an extension from a catalog by creating a custom resource (CR) a
 
 **Verification**
 
-1.  View the Operator or extension’s CR in the YAML format by running the following command:
+1.  View the Operator or extension's CR in the YAML format by running the following command:
     ```terminal
     $ oc get clusterextension pipelines-operator -o yaml
     ```

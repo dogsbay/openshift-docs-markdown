@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` |  |
 | `status` | `object` | IPAMClaimStatus contains the observed status of the IPAMClaim. |
 
@@ -63,7 +63,7 @@ Required
 | `ips` | `array (string)` | The list of IP addresses (v4, v6) that were allocated for the pod interface |
 | `ownerPod` | `object` | The name of the pod holding the IPAMClaim |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   Conditions contains details for one aspect of the current state of this API Resource
@@ -72,7 +72,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   Condition contains details for one aspect of the current state of this API Resource.
@@ -94,11 +94,11 @@ Required
 | `lastTransitionTime` | `string` | lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable. |
 | `message` | `string` | message is a human readable message indicating details about the transition. This may be an empty string. |
 | `observedGeneration` | `integer` | observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. |
-| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition’s last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
+| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.ownerPod {id="_statusownerpod"}
+### .status.ownerPod {id="_status_ownerpod"}
 
 Description
 :   The name of the pod holding the IPAMClaim
@@ -131,7 +131,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified IPAMClaim
     *   `PUT`: replace status of the specified IPAMClaim
 
-### /apis/k8s.cni.cncf.io/v1alpha1/ipamclaims {id="_apisk8scnicncfiov1alpha1ipamclaims"}
+### /apis/k8s.cni.cncf.io/v1alpha1/ipamclaims {id="_apisk8s_cni_cncf_iov1alpha1ipamclaims"}
 
 
 HTTP method
@@ -148,7 +148,7 @@ Description
 | 200 - OK | [`IPAMClaimList`](/rest_api/objects/index#io-cncf-cni-k8s-v1alpha1-IPAMClaimList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.cni.cncf.io/v1alpha1/namespaces/{{ namespace }}/ipamclaims {id="_apisk8scnicncfiov1alpha1namespaces_namespace_ipamclaims"}
+### /apis/k8s.cni.cncf.io/v1alpha1/namespaces/{{ namespace }}/ipamclaims {asciidoc-title="/apis/k8s.cni.cncf.io/v1alpha1/namespaces/{{ namespace }}/ipamclaims"}
 
 
 HTTP method
@@ -210,7 +210,7 @@ Description
 | 202 - Accepted | [`IPAMClaim`](/rest_api/network_apis/ipamclaim-k8s-cni-cncf-io-v1alpha1#ipamclaim-k8s-cni-cncf-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.cni.cncf.io/v1alpha1/namespaces/{{ namespace }}/ipamclaims/{{ name }} {id="_apisk8scnicncfiov1alpha1namespaces_namespace_ipamclaims_name"}
+### /apis/k8s.cni.cncf.io/v1alpha1/namespaces/{{ namespace }}/ipamclaims/{{ name }} {asciidoc-title="/apis/k8s.cni.cncf.io/v1alpha1/namespaces/{{ namespace }}/ipamclaims/{{ name }}"}
 
 **Global path parameters**
 
@@ -306,7 +306,7 @@ Description
 | 201 - Created | [`IPAMClaim`](/rest_api/network_apis/ipamclaim-k8s-cni-cncf-io-v1alpha1#ipamclaim-k8s-cni-cncf-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/k8s.cni.cncf.io/v1alpha1/namespaces/{{ namespace }}/ipamclaims/{{ name }}/status {id="_apisk8scnicncfiov1alpha1namespaces_namespace_ipamclaims_name_status"}
+### /apis/k8s.cni.cncf.io/v1alpha1/namespaces/{{ namespace }}/ipamclaims/{{ name }}/status {asciidoc-title="/apis/k8s.cni.cncf.io/v1alpha1/namespaces/{{ namespace }}/ipamclaims/{{ name }}/status"}
 
 **Global path parameters**
 

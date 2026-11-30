@@ -39,8 +39,8 @@ You can schedule upgrades for a {{ product_title }} cluster manually either one 
 1.  The **Update cluster** dialog opens. Recommended cluster upgrades appear in the **Select version** pane. Select the version you want to upgrade your cluster to, and click **Next**.
 1.  Optional: For {{ product_title }} clusters that use AWS {{ sts_first }}, the account-level and cluster-specific Operator roles might need to be updated, depending on the selected target version.
     1.  In the {{ rosa_cli }}, run the `rosa list account-roles` command to list and verify that the account roles are compatible with the target minor version chosen for the upgrade. If the roles are not compatible, run the `rosa upgrade account-roles` command to upgrade the account roles to the latest {{ OCP_short }} version.
-    1.  In the {{ rosa_cli }}, run the `rosa list operator-roles` command to list and verify that Operator roles associated with the cluster are compatible with the target minor version chosen for the upgrade. If not, run the `rosa upgrade operators-roles` command to upgrade the cluster’s Operator roles to the latest {{ OCP_short }} version.
-    1.  If you select an update version that requires approval, provide an administrator’s acknowledgment by typing **Acknowledge** into the field provided, and click **Next**.
+    1.  In the {{ rosa_cli }}, run the `rosa list operator-roles` command to list and verify that Operator roles associated with the cluster are compatible with the target minor version chosen for the upgrade. If not, run the `rosa upgrade operators-roles` command to upgrade the cluster's Operator roles to the latest {{ OCP_short }} version.
+    1.  If you select an update version that requires approval, provide an administrator's acknowledgment by typing **Acknowledge** into the field provided, and click **Next**.
 1.  In the **Schedule update** dialog, schedule your cluster upgrade.
     *   To upgrade within 10 minutes, select **Update now** and click **Next**.
     *   To upgrade at a later time, select **Schedule a different time** and set a time and date for your upgrade. Click **Next** to proceed to the confirmation dialog.

@@ -3,7 +3,7 @@
 
 Review the following information for troubleshooting tips for working with secrets. {._abstract}
 
-If a service certificate generation fails with (service’s
+If a service certificate generation fails with (service's
 `service.beta.openshift.io/serving-cert-generation-error` annotation
 contains):
 

@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | Desired state of ClusterAutoscaler resource |
 | `status` | `object` | Most recently observed status of ClusterAutoscaler resource |
 
@@ -43,13 +43,13 @@ Type
 | `logVerbosity` | `integer` | Sets the autoscaler log level. Default value is 1, level 4 is recommended for DEBUGGING and level 6 will enable almost everything.<br>This option has priority over log level set by the `CLUSTER_AUTOSCALER_VERBOSITY` environment variable. |
 | `maxNodeProvisionTime` | `string` | Maximum time CA waits for node to be provisioned |
 | `maxPodGracePeriod` | `integer` | Gives pods graceful termination time before scaling down |
-| `podPriorityThreshold` | `integer` | To allow users to schedule "best-effort" pods, which shouldn’t trigger Cluster Autoscaler actions, but only run when there are spare resources available, More info: https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/FAQ.md#how-does-cluster-autoscaler-work-with-pod-priority-and-preemption |
+| `podPriorityThreshold` | `integer` | To allow users to schedule "best-effort" pods, which shouldn't trigger Cluster Autoscaler actions, but only run when there are spare resources available, More info: https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/FAQ.md#how-does-cluster-autoscaler-work-with-pod-priority-and-preemption |
 | `resourceLimits` | `object` | Constraints of autoscaling resources |
 | `scaleDown` | `object` | Configuration of scale down operation |
 | `scaleUp` | `object` | Configuration of scale up operation |
 | `skipNodesWithLocalStorage` | `boolean` | Enables/Disables `--skip-nodes-with-local-storage` CA feature flag. If true cluster autoscaler will never delete nodes with pods with local storage, e.g. EmptyDir or HostPath. true by default at autoscaler |
 
-### .spec.resourceLimits {id="_specresourcelimits"}
+### .spec.resourceLimits {id="_spec_resourcelimits"}
 
 Description
 :   Constraints of autoscaling resources
@@ -66,7 +66,7 @@ Type
 | `maxNodesTotal` | `integer` | Maximum number of nodes in all node groups. Cluster autoscaler will not grow the cluster beyond this number. |
 | `memory` | `object` | Minimum and maximum number of GiB of memory in cluster, in the format &lt;min>:&lt;max>. Cluster autoscaler will not scale the cluster beyond these numbers. |
 
-### .spec.resourceLimits.cores {id="_specresourcelimitscores"}
+### .spec.resourceLimits.cores {id="_spec_resourcelimits_cores"}
 
 Description
 :   Minimum and maximum number of cores in cluster, in the format &lt;min>:&lt;max>.
@@ -86,7 +86,7 @@ Required
 | `max` | `integer` |  |
 | `min` | `integer` |  |
 
-### .spec.resourceLimits.gpus {id="_specresourcelimitsgpus"}
+### .spec.resourceLimits.gpus {id="_spec_resourcelimits_gpus"}
 
 Description
 :   Minimum and maximum number of different GPUs in cluster, in the format &lt;gpu_type>:&lt;min>:&lt;max>.
@@ -96,7 +96,7 @@ Description
 Type
 :     `array`
 
-### .spec.resourceLimits.gpus[] {id="_specresourcelimitsgpus"}
+### .spec.resourceLimits.gpus[] {id="_spec_resourcelimits_gpus_2"}
 
 Description
 
@@ -116,7 +116,7 @@ Required
 | `min` | `integer` |  |
 | `type` | `string` | The type of GPU to associate with the minimum and maximum limits. This value is used by the Cluster Autoscaler to identify Nodes that will have GPU capacity by searching for it as a label value on the Node objects. For example, Nodes that carry the label key `cluster-api/accelerator` with the label value being the same as the Type field will be counted towards the resource limits by the Cluster Autoscaler. |
 
-### .spec.resourceLimits.memory {id="_specresourcelimitsmemory"}
+### .spec.resourceLimits.memory {id="_spec_resourcelimits_memory"}
 
 Description
 :   Minimum and maximum number of GiB of memory in cluster, in the format &lt;min>:&lt;max>.
@@ -136,7 +136,7 @@ Required
 | `max` | `integer` |  |
 | `min` | `integer` |  |
 
-### .spec.scaleDown {id="_specscaledown"}
+### .spec.scaleDown {id="_spec_scaledown"}
 
 Description
 :   Configuration of scale down operation
@@ -159,7 +159,7 @@ Required
 | `unneededTime` | `string` | How long a node should be unneeded before it is eligible for scale down |
 | `utilizationThreshold` | `string` | Node utilization level, defined as sum of requested resources divided by capacity, below which a node can be considered for scale down |
 
-### .spec.scaleUp {id="_specscaleup"}
+### .spec.scaleUp {id="_spec_scaleup"}
 
 Description
 :   Configuration of scale up operation
@@ -199,7 +199,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified ClusterAutoscaler
     *   `PUT`: replace status of the specified ClusterAutoscaler
 
-### /apis/autoscaling.openshift.io/v1/clusterautoscalers {id="_apisautoscalingopenshiftiov1clusterautoscalers"}
+### /apis/autoscaling.openshift.io/v1/clusterautoscalers {id="_apisautoscaling_openshift_iov1clusterautoscalers"}
 
 
 HTTP method
@@ -261,7 +261,7 @@ Description
 | 202 - Accepted | [`ClusterAutoscaler`](/rest_api/autoscale_apis/clusterautoscaler-autoscaling-openshift-io-v1#clusterautoscaler-autoscaling-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/autoscaling.openshift.io/v1/clusterautoscalers/{{ name }} {id="_apisautoscalingopenshiftiov1clusterautoscalers_name"}
+### /apis/autoscaling.openshift.io/v1/clusterautoscalers/{{ name }} {asciidoc-title="/apis/autoscaling.openshift.io/v1/clusterautoscalers/{{ name }}"}
 
 **Global path parameters**
 
@@ -357,7 +357,7 @@ Description
 | 201 - Created | [`ClusterAutoscaler`](/rest_api/autoscale_apis/clusterautoscaler-autoscaling-openshift-io-v1#clusterautoscaler-autoscaling-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/autoscaling.openshift.io/v1/clusterautoscalers/{{ name }}/status {id="_apisautoscalingopenshiftiov1clusterautoscalers_name_status"}
+### /apis/autoscaling.openshift.io/v1/clusterautoscalers/{{ name }}/status {asciidoc-title="/apis/autoscaling.openshift.io/v1/clusterautoscalers/{{ name }}/status"}
 
 **Global path parameters**
 

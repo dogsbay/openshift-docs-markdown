@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Create an Ingress Controller with global access on {{ gcp_short }} {id="nw-gcp-global-access-configuration_{{ context }}"}
 
-You can create an Ingress Controller that has global access to a {{ gcp_first }} cluster, which allows clients from any region to reach your cluster’s internal load balancer. Global access is available only to Ingress Controllers that use internal load balancers. {._abstract}
+You can create an Ingress Controller that has global access to a {{ gcp_first }} cluster, which allows clients from any region to reach your cluster's internal load balancer. Global access is available only to Ingress Controllers that use internal load balancers. {._abstract}
 
 **Prerequisites**
 

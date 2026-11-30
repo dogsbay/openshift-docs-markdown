@@ -50,7 +50,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec describes the desired state of this AlertingRule object. |
 | `status` | `object` | status describes the current state of this AlertOverrides object. |
 
@@ -69,10 +69,10 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `groups` | `array` | groups is a list of grouped alerting rules.  Rule groups are the unit at which Prometheus parallelizes rule processing.  All rules in a single group share a configured evaluation interval.  All rules in the group will be processed together on this interval, sequentially, and all rules will be processed.<br>It’s common to group related alerting rules into a single AlertingRule resources, and within that resource, closely related alerts, or simply alerts with the same interval, into individual groups.  You are also free to create AlertingRule resources with only a single rule group, but be aware that this can have a performance impact on Prometheus if the group is extremely large or has very complex query expressions to evaluate. Spreading very complex rules across multiple groups to allow them to be processed in parallel is also a common use-case. |
+| `groups` | `array` | groups is a list of grouped alerting rules.  Rule groups are the unit at which Prometheus parallelizes rule processing.  All rules in a single group share a configured evaluation interval.  All rules in the group will be processed together on this interval, sequentially, and all rules will be processed.<br>It's common to group related alerting rules into a single AlertingRule resources, and within that resource, closely related alerts, or simply alerts with the same interval, into individual groups.  You are also free to create AlertingRule resources with only a single rule group, but be aware that this can have a performance impact on Prometheus if the group is extremely large or has very complex query expressions to evaluate. Spreading very complex rules across multiple groups to allow them to be processed in parallel is also a common use-case. |
 | `groups[]` | `object` | RuleGroup is a list of sequentially evaluated alerting rules. |
 
-### .spec.groups {id="_specgroups"}
+### .spec.groups {id="_spec_groups"}
 
 Description
 :   groups is a list of grouped alerting rules.  Rule groups are the unit at
@@ -82,7 +82,7 @@ Description
     processed.
 
 
-    It’s common to group related alerting rules into a single AlertingRule
+    It's common to group related alerting rules into a single AlertingRule
     resources, and within that resource, closely related alerts, or simply
     alerts with the same interval, into individual groups.  You are also free
     to create AlertingRule resources with only a single rule group, but be
@@ -95,7 +95,7 @@ Description
 Type
 :     `array`
 
-### .spec.groups[] {id="_specgroups"}
+### .spec.groups[] {id="_spec_groups_2"}
 
 Description
 :   RuleGroup is a list of sequentially evaluated alerting rules.
@@ -116,7 +116,7 @@ Required
 | `rules` | `array` | rules is a list of sequentially evaluated alerting rules.  Prometheus may process rule groups in parallel, but rules within a single group are always processed sequentially, and all rules are processed. |
 | `rules[]` | `object` | Rule describes an alerting rule. See Prometheus documentation: - https://www.prometheus.io/docs/prometheus/latest/configuration/alerting_rules |
 
-### .spec.groups[].rules {id="_specgroupsrules"}
+### .spec.groups[].rules {id="_spec_groups_rules"}
 
 Description
 :   rules is a list of sequentially evaluated alerting rules.  Prometheus may
@@ -127,7 +127,7 @@ Description
 Type
 :     `array`
 
-### .spec.groups[].rules[] {id="_specgroupsrules"}
+### .spec.groups[].rules[] {id="_spec_groups_rules_2"}
 
 Description
 :   Rule describes an alerting rule.
@@ -146,7 +146,7 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `alert` | `string` | alert is the name of the alert. Must be a valid label value, i.e. may contain any Unicode character. |
-| `annotations` | `object (string)` | annotations to add to each alert.  These are values that can be used to store longer additional information that you won’t query on, such as alert descriptions or runbook links. |
+| `annotations` | `object (string)` | annotations to add to each alert.  These are values that can be used to store longer additional information that you won't query on, such as alert descriptions or runbook links. |
 | `expr` | `integer-or-string` | expr is the PromQL expression to evaluate. Every evaluation cycle this is evaluated at the current time, and all resultant time series become pending or firing alerts.  This is most often a string representing a PromQL expression, e.g.: mapi_current_pending_csr > mapi_max_pending_csr In rare cases this could be a simple integer, e.g. a simple "1" if the intent is to create an alert that is always firing.  This is sometimes used to create an always-firing "Watchdog" alert in order to ensure the alerting pipeline is functional. |
 | `for` | `string` | for is the time period after which alerts are considered firing after first returning results.  Alerts which have not yet fired for long enough are considered pending. |
 | `labels` | `object (string)` | labels to add or overwrite for each alert.  The results of the PromQL expression for the alert will result in an existing set of labels for the alert, after evaluating the expression, for any label specified here with the same name as a label in that set, the label here wins and overwrites the previous value.  These should typically be short identifying values that may be useful to query against.  A common example is the alert severity, where one sets `severity: warning` under the `labels` key: |
@@ -162,10 +162,10 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `observedGeneration` | `integer` | observedGeneration is the last generation change you’ve dealt with. |
+| `observedGeneration` | `integer` | observedGeneration is the last generation change you've dealt with. |
 | `prometheusRule` | `object` | prometheusRule is the generated PrometheusRule for this AlertingRule.  Each AlertingRule instance results in a generated PrometheusRule object in the same namespace, which is always the openshift-monitoring namespace. |
 
-### .status.prometheusRule {id="_statusprometheusrule"}
+### .status.prometheusRule {id="_status_prometheusrule"}
 
 Description
 :   prometheusRule is the generated PrometheusRule for this AlertingRule.  Each
@@ -204,7 +204,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified AlertingRule
     *   `PUT`: replace status of the specified AlertingRule
 
-### /apis/monitoring.openshift.io/v1/alertingrules {id="_apismonitoringopenshiftiov1alertingrules"}
+### /apis/monitoring.openshift.io/v1/alertingrules {id="_apismonitoring_openshift_iov1alertingrules"}
 
 
 HTTP method
@@ -221,7 +221,7 @@ Description
 | 200 - OK | [`AlertingRuleList`](/rest_api/objects/index#io-openshift-monitoring-v1-AlertingRuleList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/monitoring.openshift.io/v1/namespaces/{{ namespace }}/alertingrules {id="_apismonitoringopenshiftiov1namespaces_namespace_alertingrules"}
+### /apis/monitoring.openshift.io/v1/namespaces/{{ namespace }}/alertingrules {asciidoc-title="/apis/monitoring.openshift.io/v1/namespaces/{{ namespace }}/alertingrules"}
 
 
 HTTP method
@@ -283,7 +283,7 @@ Description
 | 202 - Accepted | [`AlertingRule`](/rest_api/monitoring_apis/alertingrule-monitoring-openshift-io-v1#alertingrule-monitoring-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/monitoring.openshift.io/v1/namespaces/{{ namespace }}/alertingrules/{{ name }} {id="_apismonitoringopenshiftiov1namespaces_namespace_alertingrules_name"}
+### /apis/monitoring.openshift.io/v1/namespaces/{{ namespace }}/alertingrules/{{ name }} {asciidoc-title="/apis/monitoring.openshift.io/v1/namespaces/{{ namespace }}/alertingrules/{{ name }}"}
 
 **Global path parameters**
 
@@ -379,7 +379,7 @@ Description
 | 201 - Created | [`AlertingRule`](/rest_api/monitoring_apis/alertingrule-monitoring-openshift-io-v1#alertingrule-monitoring-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/monitoring.openshift.io/v1/namespaces/{{ namespace }}/alertingrules/{{ name }}/status {id="_apismonitoringopenshiftiov1namespaces_namespace_alertingrules_name_status"}
+### /apis/monitoring.openshift.io/v1/namespaces/{{ namespace }}/alertingrules/{{ name }}/status {asciidoc-title="/apis/monitoring.openshift.io/v1/namespaces/{{ namespace }}/alertingrules/{{ name }}/status"}
 
 **Global path parameters**
 

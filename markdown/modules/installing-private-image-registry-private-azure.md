@@ -3,7 +3,7 @@
 
 By installing a private image registry on a private Microsoft Azure cluster, you can create private storage endpoints. {._abstract}
 
-Private storage endpoints disable public facing endpoints to the registry’s storage account, adding an extra layer of security to your {{ product_title }} deployment.
+Private storage endpoints disable public facing endpoints to the registry's storage account, adding an extra layer of security to your {{ product_title }} deployment.
 
 
 :::important

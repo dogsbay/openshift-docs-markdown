@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Manage DNS zones {id="ocm-cli-manage-dns-zones_{{ context }}"}
 
-Use the {{ cluster_manager }} CLI (`ocm`) to view and manage your existing managed Domain Name System (DNS) zones associated with your account. This allows you to monitor DNS configurations, apply updates, and ensure that your cluster’s network settings are up-to-date and secure. {._abstract}
+Use the {{ cluster_manager }} CLI (`ocm`) to view and manage your existing managed Domain Name System (DNS) zones associated with your account. This allows you to monitor DNS configurations, apply updates, and ensure that your cluster's network settings are up-to-date and secure. {._abstract}
 
 **Procedure**
 

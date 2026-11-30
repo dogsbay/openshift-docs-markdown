@@ -48,7 +48,7 @@ The following table shows the possible CLI flags you can use when creating your 
     ```
     1.  The name of your external authentication provider. This name should be a lower-case with numbers and dashes.
     1.  The audience IDs that this authentication provider issues tokens for.
-    1.  The issuer’s URL that serves the token.
+    1.  The issuer's URL that serves the token.
     1.  Optional: The certificate file to use when making requests.
     1.  The name of the claim that is used to construct the user names for cluster identity, such as using `email`.
     1.  The method with which to transform the ID token into a cluster identity, such as using `groups`.

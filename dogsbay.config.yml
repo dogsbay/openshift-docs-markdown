@@ -13,6 +13,8 @@ content:
     - snippets
     - includes
   routablesFrom: nav
+markdown:
+  typography: asciidoctor
 attributes:
   product_title: OpenShift Container Platform
   product_version: 4.22

@@ -30,7 +30,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | ProjectSpec describes the attributes on a Project |
 | `status` | `object` | ProjectStatus is information about the current status of a Project |
 
@@ -78,7 +78,7 @@ The following API endpoints are available:
 *   `/apis/project.openshift.io/v1/watch/projects/{{ name }}`{minja}
     *   `GET`: watch changes to an object of kind Project. deprecated: use the &#x27;watch&#x27; parameter with a list operation instead, filtered to a single item with the &#x27;fieldSelector&#x27; parameter.
 
-### /apis/project.openshift.io/v1/projects {id="_apisprojectopenshiftiov1projects"}
+### /apis/project.openshift.io/v1/projects {id="_apisproject_openshift_iov1projects"}
 
 
 HTTP method
@@ -125,7 +125,7 @@ Description
 | 202 - Accepted | [`Project`](/rest_api/project_apis/project-project-openshift-io-v1#project-project-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/project.openshift.io/v1/watch/projects {id="_apisprojectopenshiftiov1watchprojects"}
+### /apis/project.openshift.io/v1/watch/projects {id="_apisproject_openshift_iov1watchprojects"}
 
 
 HTTP method
@@ -142,7 +142,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/project.openshift.io/v1/projects/{{ name }} {id="_apisprojectopenshiftiov1projects_name"}
+### /apis/project.openshift.io/v1/projects/{{ name }} {asciidoc-title="/apis/project.openshift.io/v1/projects/{{ name }}"}
 
 **Global path parameters**
 
@@ -239,7 +239,7 @@ Description
 | 201 - Created | [`Project`](/rest_api/project_apis/project-project-openshift-io-v1#project-project-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/project.openshift.io/v1/watch/projects/{{ name }} {id="_apisprojectopenshiftiov1watchprojects_name"}
+### /apis/project.openshift.io/v1/watch/projects/{{ name }} {asciidoc-title="/apis/project.openshift.io/v1/watch/projects/{{ name }}"}
 
 **Global path parameters**
 

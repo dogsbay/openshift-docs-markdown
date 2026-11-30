@@ -19,7 +19,7 @@ If you need to modify aspects of a compute machine set outside of scaling, see "
 
 ## Prerequisites {id="_prerequisites"}
 
-*   If you enabled the cluster-wide proxy and scale up compute machines not included in `networking.machineNetwork[].cidr` from the installation configuration, you must add the compute machines to the Proxy object’s `noProxy` field to prevent connection issues. See "Add the compute machines to the Proxy object’s `noProxy` field" for more information.
+*   If you enabled the cluster-wide proxy and scale up compute machines not included in `networking.machineNetwork[].cidr` from the installation configuration, you must add the compute machines to the Proxy object's `noProxy` field to prevent connection issues. See "Add the compute machines to the Proxy object's `noProxy` field" for more information.
 
 {% leveloffset +1 %}{% include "./snippets/machine-user-provisioned-limitations.md" %}{% endleveloffset %}
 
@@ -29,5 +29,5 @@ If you need to modify aspects of a compute machine set outside of scaling, see "
 
 ## Additional resources {id="additional-resources_manually-scaling-machineset" ._additional-resources}
 *   [Modifying a compute machine set](/machine_management/modifying-machineset#modifying-machineset)
-*   [Add the compute machines to the Proxy object’s `noProxy` field](/networking/configuring_network_settings/enable-cluster-wide-proxy#nw-proxy-configure-object_config-cluster-wide-proxy)
+*   [Add the compute machines to the Proxy object's `noProxy` field](/networking/configuring_network_settings/enable-cluster-wide-proxy#nw-proxy-configure-object_config-cluster-wide-proxy)
 *   [Lifecycle hooks for the machine deletion phase](/machine_management/deleting-machine#machine-lifecycle-hook-deletion_deleting-machine)

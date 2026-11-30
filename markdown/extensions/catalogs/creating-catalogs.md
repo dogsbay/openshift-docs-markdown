@@ -23,8 +23,8 @@ Catalog maintainers can create new catalogs in the file-based catalog format for
 **Additional resources**
 {._additional-resources}
 
-*   [Packaging format → Schemas → olm.deprecations schema](/operators/understanding/olm-packaging-format#olm-deprecations-schema_olm-packaging-format)
-*   [Mirroring images for a disconnected installation using the oc-mirror plugin → Keeping your mirror registry content updated](/disconnected/installing-mirroring-disconnected#updating-mirror-registry-content)
+*   [Packaging format -> Schemas -> olm.deprecations schema](/operators/understanding/olm-packaging-format#olm-deprecations-schema_olm-packaging-format)
+*   [Mirroring images for a disconnected installation using the oc-mirror plugin -> Keeping your mirror registry content updated](/disconnected/installing-mirroring-disconnected#updating-mirror-registry-content)
 *   [Adding a catalog source to a cluster](/disconnected/using-olm#olm-creating-catalog-from-index_olm-restricted-networks)
 
 {% endif %}

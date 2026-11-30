@@ -11,7 +11,7 @@
 
 You can determine what mode the Cloud Credential Operator (CCO) is configured to use by using the CLI. {._abstract}
 
-Before you perform upgrades or troubleshoot, ensure you understand your cluster’s credential management configuration.
+Before you perform upgrades or troubleshoot, ensure you understand your cluster's credential management configuration.
 
 
 :::note

@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Enable an existing cluster to be private {id="enable-private-cluster-existing_{{ context }}"}
 
-Configure an existing public cluster to be private by restricting Application Programming Interface (API) endpoint access to private connections only. This enhances security by preventing public internet access to your cluster’s control plane. {._abstract}
+Configure an existing public cluster to be private by restricting Application Programming Interface (API) endpoint access to private connections only. This enhances security by preventing public internet access to your cluster's control plane. {._abstract}
 
 **Prerequisites**
 

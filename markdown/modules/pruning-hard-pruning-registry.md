@@ -4,13 +4,13 @@
 Hard prune the {{ product_registry }} to remove orphaned image blobs that are not referenced in etcd and reclaim registry storage space when standard image pruning is insufficient. {._abstract}
 
 The {{ product_registry }} can accumulate blobs that are not referenced by
-the {{ product_title }} cluster’s etcd. The basic pruning images procedure,
+the {{ product_title }} cluster's etcd. The basic pruning images procedure,
 therefore, is unable to operate on them. These are called _orphaned blobs_.
 
 Orphaned blobs can occur from the following scenarios:
 
 *   Manually deleting an image with `oc delete image <sha256:image-id>` command,
-which only removes the image from etcd, but not from the registry’s storage.
+which only removes the image from etcd, but not from the registry's storage.
 *   Pushing to the registry initiated by daemon failures, which causes some blobs to
 get uploaded, but the image manifest (which is uploaded as the very last
 component) does not. All unique image blobs become orphans.

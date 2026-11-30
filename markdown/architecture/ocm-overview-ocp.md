@@ -32,7 +32,7 @@ On the top right of the cluster page, there are some actions that a user can per
 
 ## Cluster tabs {id="ocm-cluster-tabs-ocp"}
 
-Selecting an active, installed cluster shows tabs associated with that cluster. The following tabs display after the cluster’s installation completes:
+Selecting an active, installed cluster shows tabs associated with that cluster. The following tabs display after the cluster's installation completes:
 
 *   Overview
 *   Access control

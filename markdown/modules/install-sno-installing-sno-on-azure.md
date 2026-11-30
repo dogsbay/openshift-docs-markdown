@@ -4,7 +4,7 @@
 
 {% endif %}
 {% if openshift_origin %}
-# Installing {{ sno_okd }} on Azure {id="_installing_sno_okd_on_azure"}
+# Installing {{ sno_okd }} on Azure {asciidoc-title="Installing {{ sno_okd }} on Azure"}
 
 {% endif %}
 

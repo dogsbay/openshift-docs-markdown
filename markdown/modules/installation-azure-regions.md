@@ -3,7 +3,7 @@
 
 Based on your subscription, the installation program dynamically generates the list of available {{ azure_full }} public regions. {._abstract}
 
-## Supported {{ azure_short }} public regions {id="_supported_azure_short_public_regions"}
+## Supported {{ azure_short }} public regions {asciidoc-title="Supported {{ azure_short }} public regions"}
 
 *   `australiacentral` (Australia Central)
 *   `australiaeast` (Australia East)
@@ -53,7 +53,7 @@ Based on your subscription, the installation program dynamically generates the l
 *   `westus2` (West US 2)
 *   `westus3` (West US 3)
 
-## Supported {{ azure_short }} Government regions {id="_supported_azure_short_government_regions"}
+## Supported {{ azure_short }} Government regions {asciidoc-title="Supported {{ azure_short }} Government regions"}
 
 Support for the following Microsoft Azure Government (MAG) regions was added in {{ product_title }} version 4.6:
 

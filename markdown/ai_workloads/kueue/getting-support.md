@@ -17,7 +17,7 @@ From the Customer Portal, you can:
 
 ## About the Red Hat Knowledgebase {id="getting-support-rh-kb"}
 
-The Red&#160;Hat Knowledgebase provides rich content aimed at helping you make the most of Red&#160;Hat’s products and technologies. The Red&#160;Hat Knowledgebase consists of articles, product documentation, and videos outlining best practices on installing, configuring, and using Red&#160;Hat products. In addition, you can search for solutions to known issues, each providing concise root cause descriptions and remedial steps.
+The Red&#160;Hat Knowledgebase provides rich content aimed at helping you make the most of Red&#160;Hat's products and technologies. The Red&#160;Hat Knowledgebase consists of articles, product documentation, and videos outlining best practices on installing, configuring, and using Red&#160;Hat products. In addition, you can search for solutions to known issues, each providing concise root cause descriptions and remedial steps.
 
 {% leveloffset +1 %}{% include "./modules/kueue-gathering-cluster-data.md" %}{% endleveloffset %}
 

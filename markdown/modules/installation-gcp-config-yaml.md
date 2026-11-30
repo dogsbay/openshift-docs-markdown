@@ -18,7 +18,7 @@
 {%- set _mod_docs_content_type = "REFERENCE" %}
 # Sample customized install-config.yaml file for {{ gcp_short }} {id="installation-gcp-config-yaml_{{ context }}"}
 
-You can customize the `install-config.yaml` file to specify more details about your {{ product_title }} cluster’s platform or to change the values of the required parameters. {._abstract}
+You can customize the `install-config.yaml` file to specify more details about your {{ product_title }} cluster's platform or to change the values of the required parameters. {._abstract}
 
 
 :::important
@@ -197,7 +197,7 @@ where:
     
     :::
 
-*   `encryptionKey`: Specifies the custom encryption key section to encrypt both virtual machines and persistent volumes. Optional. Your default compute service account must have the permissions granted to use your KMS key and have the correct IAM role assigned. The default service account name follows the `service-<project_number>@compute-system.iam.gserviceaccount.com` pattern. For more information about granting the correct permissions for your service account, see "Machine management" → "Creating compute machine sets" → "Creating a compute machine set on {{ gcp_short }}".
+*   `encryptionKey`: Specifies the custom encryption key section to encrypt both virtual machines and persistent volumes. Optional. Your default compute service account must have the permissions granted to use your KMS key and have the correct IAM role assigned. The default service account name follows the `service-<project_number>@compute-system.iam.gserviceaccount.com` pattern. For more information about granting the correct permissions for your service account, see "Machine management" -> "Creating compute machine sets" -> "Creating a compute machine set on {{ gcp_short }}".
 *   `tags`: Specifies a set of network tags to apply to the control plane or compute machine sets. Optional. The `platform.gcp.defaultMachinePlatform.tags` parameter applies to both control plane and compute machines. If the `compute.platform.gcp.tags` or `controlPlane.platform.gcp.tags` parameters are set, they override the `platform.gcp.defaultMachinePlatform.tags` parameter.
 *   `osImage`: Specifies a custom {{ op_system_first }} to boot control plane and compute machines. Optional. The `project` and `name` parameters under `platform.gcp.defaultMachinePlatform.osImage` apply to both control plane and compute machines. If the `project` and `name` parameters under `controlPlane.platform.gcp.osImage` or `compute.platform.gcp.osImage` are set, they override the `platform.gcp.defaultMachinePlatform.osImage` parameters.
 *   `networkType`: Specifies the cluster network plugin to install. The default value `OVNKubernetes` is the only supported value.

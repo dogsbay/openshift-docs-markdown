@@ -17,7 +17,7 @@ A comparison string is a list of space- or comma-separated values and one or mor
 | `>=` | Greater than or equal to |
 | `\<=` | Less than or equal to |
 
-You can specify a version range in an Operator or extension’s CR by using a range comparison similar to the following example:
+You can specify a version range in an Operator or extension's CR by using a range comparison similar to the following example:
 
 ```yaml title="Example version range comparison"
 apiVersion: olm.operatorframework.io/v1
@@ -58,7 +58,7 @@ You can make patch release comparisons by using the tilde (`~`) comparison opera
 | `~1.12.x` | `>=1.12.0, <1.13.0` |
 | `~1.x` | `>=1, <2` |
 
-You can use the caret (`^`) comparison operator to make a comparison for a major release. If you make a major release comparison before the first stable release is published, the minor versions define the API’s level of stability. In the semantic versioning (semver) specification, the first stable release is published as the `1.0.0` version.
+You can use the caret (`^`) comparison operator to make a comparison for a major release. If you make a major release comparison before the first stable release is published, the minor versions define the API's level of stability. In the semantic versioning (semver) specification, the first stable release is published as the `1.0.0` version.
 
 **Example major release comparisons**
 

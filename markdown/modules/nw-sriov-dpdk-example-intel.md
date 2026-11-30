@@ -80,7 +80,7 @@ You can use a virtual function (VF) in Data Plane Development Kit (DPDK) mode wi
     
     :::
 
-    An optional library, app-netutil, provides several API methods for gathering network information about a container’s parent pod.
+    An optional library, app-netutil, provides several API methods for gathering network information about a container's parent pod.
 
 1.  Create the `SriovNetwork` object by running the following command:
     ```terminal

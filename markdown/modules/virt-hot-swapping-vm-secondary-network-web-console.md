@@ -10,7 +10,7 @@ You can hot swap the secondary network of a running virtual machine (VM) by usin
 
 **Procedure**
 
-1.  Navigate to **Virtualization** → **VirtualMachines** in the web console.
+1.  Navigate to **Virtualization** -> **VirtualMachines** in the web console.
 1.  Click a running VM to view the **VirtualMachine details** page.
 1.  Click the **Configuration** tab and then click the **Network interfaces** tab.
 1.  Click the Options menu {{ kebab }} beside the network interface that you want to modify and select **Edit**.

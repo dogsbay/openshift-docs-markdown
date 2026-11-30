@@ -10,7 +10,7 @@ same port can run on the same node, and pod anti-affinity is achieved. If the
 routers are relying on IP failover for high availability, there is nothing else that is needed.
 
 For router pods relying on an external service such as AWS Elastic Load Balancing for high
-availability, it is that service’s responsibility to react to router pod restarts.
+availability, it is that service's responsibility to react to router pod restarts.
 
 In rare cases, a router pod may not have a host port configured. In those cases,
 it is important to follow the recommended restart process for infrastructure nodes.

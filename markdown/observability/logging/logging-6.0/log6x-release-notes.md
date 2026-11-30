@@ -27,7 +27,7 @@ This release includes [{{ logging_uc }} {{ for }} Bug Fix Release 6.0.0](https:/
 
 :::note
 
-In order to continue to use Elasticsearch and Kibana managed by the elasticsearch-operator, the administrator must modify those object’s ownerRefs before deleting the ClusterLogging resource.
+In order to continue to use Elasticsearch and Kibana managed by the elasticsearch-operator, the administrator must modify those object's ownerRefs before deleting the ClusterLogging resource.
 
 :::
 
@@ -39,7 +39,7 @@ In order to continue to use Elasticsearch and Kibana managed by the elasticsearc
     {% include "./snippets/logging-support-exception-for-cluster-observability-operator-due-to-logging-ui-plugin.md" %}
 *   This enhancement sets default requests and limits for Vector collector deployments' memory and CPU usage based on Vector documentation recommendations. ([LOG-4745](https://issues.redhat.com/browse/LOG-4745))
 *   This enhancement updates Vector to align with the upstream version v0.37.1. ([LOG-5296](https://issues.redhat.com/browse/LOG-5296))
-*   This enhancement introduces an alert that triggers when log collectors buffer logs to a node’s file system and use over 15% of the available space, indicating potential back pressure issues. ([LOG-5381](https://issues.redhat.com/browse/LOG-5381))
+*   This enhancement introduces an alert that triggers when log collectors buffer logs to a node's file system and use over 15% of the available space, indicating potential back pressure issues. ([LOG-5381](https://issues.redhat.com/browse/LOG-5381))
 *   This enhancement updates the selectors for all components to use common Kubernetes labels. ([LOG-5906](https://issues.redhat.com/browse/LOG-5906))
 *   This enhancement changes the collector configuration to deploy as a ConfigMap instead of a secret, allowing users to view and edit the configuration when the ClusterLogForwarder is set to Unmanaged. ([LOG-5599](https://issues.redhat.com/browse/LOG-5599))
 *   This enhancement adds the ability to configure the Vector collector log level using an annotation on the ClusterLogForwarder, with options including trace, debug, info, warn, error, or off. ([LOG-5372](https://issues.redhat.com/browse/LOG-5372))

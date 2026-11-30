@@ -39,9 +39,9 @@ Support for new {{ gcp_short }} instances
 
 
 {{ product_title }} managed DNS zones are available
-:   You can create and manage your own DNS zones for Shared VPC deployments on {{ GCP }}, giving you greater control over your {{ product_title }} cluster’s network configuration and security. This new capability allows you to maintain ownership of your DNS infrastructure while still leveraging the powerful features of {{ product_title }}.
+:   You can create and manage your own DNS zones for Shared VPC deployments on {{ GCP }}, giving you greater control over your {{ product_title }} cluster's network configuration and security. This new capability allows you to maintain ownership of your DNS infrastructure while still leveraging the powerful features of {{ product_title }}.
 
-    By using managed DNS zones, you can ensure that your cluster’s DNS records are managed according to your organization’s policies and compliance requirements, without granting broad administrative access to your host projects. This improvement enhances security and provides a more flexible deployment option for customers with strict governance needs.
+    By using managed DNS zones, you can ensure that your cluster's DNS records are managed according to your organization's policies and compliance requirements, without granting broad administrative access to your host projects. This improvement enhances security and provides a more flexible deployment option for customers with strict governance needs.
 
     To support these managed DNS zones, additional permissions have been added to the Workload Identity Federation (WIF) template for {{ product_title }} versions [4.20](https://github.com/openshift/managed-cluster-config/blob/master/resources/wif/4.20/vanilla.yaml) and [4.21](https://github.com/openshift/managed-cluster-config/blob/master/resources/wif/4.21/vanilla.yaml). The deployer service account now includes the `dns.managedZones.update` permission so that the deployer can perform update operations on managed DNS zones.
 

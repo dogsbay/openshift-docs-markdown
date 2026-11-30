@@ -24,23 +24,23 @@ If you update the operators in the wrong order, Kibana does not update and the K
 **Procedure**
 
 1.  Update the OpenShift Elasticsearch Operator:
-    1.  From the web console, click **Ecosystem** → **Installed Operators**.
+    1.  From the web console, click **Ecosystem** -> **Installed Operators**.
     1.  Select the `openshift-operators-redhat` project.
     1.  Click the **OpenShift Elasticsearch Operator**.
-    1.  Click **Subscription** → **Channel**.
+    1.  Click **Subscription** -> **Channel**.
     1.  In the **Change Subscription Update Channel** window, select **stable-5.x** and click **Save**.
-    1.  Wait for a few seconds, then click **Ecosystem** → **Installed Operators**.
+    1.  Wait for a few seconds, then click **Ecosystem** -> **Installed Operators**.
 
         Verify that the OpenShift Elasticsearch Operator version is 5.x.x.
 
         Wait for the **Status** field to report **Succeeded**.
 1.  Update the Red Hat OpenShift Logging Operator:
-    1.  From the web console, click **Ecosystem** → **Installed Operators**.
+    1.  From the web console, click **Ecosystem** -> **Installed Operators**.
     1.  Select the `openshift-logging` project.
     1.  Click the **Red Hat OpenShift Logging Operator**.
-    1.  Click **Subscription** → **Channel**.
+    1.  Click **Subscription** -> **Channel**.
     1.  In the **Change Subscription Update Channel** window, select **stable-5.x** and click **Save**.
-    1.  Wait for a few seconds, then click **Ecosystem** → **Installed Operators**.
+    1.  Wait for a few seconds, then click **Ecosystem** -> **Installed Operators**.
 
         Verify that the Red Hat OpenShift Logging Operator version is 5.x.x.
 

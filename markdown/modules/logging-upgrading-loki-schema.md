@@ -36,4 +36,4 @@ If you are using the {{ clo }} with the {{ loki_op }}, the {{ clo }} 5.9 or late
 
 **Verification**
 
-*   On or after the specified `effectiveDate` date, check that there is no **LokistackSchemaUpgradesRequired** alert in the web console in **Administrator** → **Observe** → **Alerting**.
+*   On or after the specified `effectiveDate` date, check that there is no **LokistackSchemaUpgradesRequired** alert in the web console in **Administrator** -> **Observe** -> **Alerting**.

@@ -24,7 +24,7 @@ With the `legacy` convention, this is `<vm-name>` only.
 | GET | `/redfish/v1/Systems` | List all VMs exposed as Redfish systems. |
 | GET | `/redfish/v1/Systems/{{ system_id }}`{minja} | Get details for a specific VM, including power state and boot settings. |
 | POST | `/redfish/v1/Systems/{{ system_id }}/Actions/ComputerSystem.Reset`{minja} | Power operations. Supported `ResetType` values: `On`, `ForceOff`, `GracefulShutdown`. |
-| GET | `/redfish/v1/Systems/{{ system_id }}/VirtualMedia/Cd`{minja} | Get VirtualMedia status for the VM’s virtual CD drive. |
+| GET | `/redfish/v1/Systems/{{ system_id }}/VirtualMedia/Cd`{minja} | Get VirtualMedia status for the VM's virtual CD drive. |
 | POST | `/redfish/v1/Systems/{{ system_id }}/VirtualMedia/Cd/Actions/VirtualMedia.InsertMedia`{minja} | Attach an ISO image to the VM. Requires `Image` URL parameter. |
 | POST | `/redfish/v1/Systems/{{ system_id }}/VirtualMedia/Cd/Actions/VirtualMedia.EjectMedia`{minja} | Detach the ISO image from the VM. |
 | PATCH | `/redfish/v1/Systems/{{ system_id }}`{minja} | Modify boot settings. Set `Boot.BootSourceOverrideTarget` (`Cd`, `Hdd`, `Pxe`) and `Boot.BootSourceOverrideEnabled` (`Once`, `Continuous`, `Disabled`). |

@@ -3,7 +3,7 @@
 
 To create a private cluster on Microsoft Azure, you must provide an existing private VNet and subnets to host the cluster. The installation program resolves required DNS records and configures the Ingress Operator and API server for internal traffic only. {._abstract}
 
-Depending how your network connects to the private VNET, you might need to use a DNS forwarder to resolve the cluster’s private DNS records. The cluster’s machines use `168.63.129.16` internally for DNS resolution. For more information, see "What is Azure Private DNS?" and "What is IP address 168.63.129.16?".
+Depending how your network connects to the private VNET, you might need to use a DNS forwarder to resolve the cluster's private DNS records. The cluster's machines use `168.63.129.16` internally for DNS resolution. For more information, see "What is Azure Private DNS?" and "What is IP address 168.63.129.16?".
 
 The cluster still requires access to internet to access the Azure APIs.
 

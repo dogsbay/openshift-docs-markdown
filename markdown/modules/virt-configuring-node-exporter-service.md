@@ -37,7 +37,7 @@ The node-exporter agent is deployed on every virtual machine in the cluster from
     *   `spec.ports.name` defines the name given to the port that exposes metrics on port 9100 for the `ClusterIP` service.
     *   `spec.ports.port` defines the target port used by `node-exporter-service` to listen for requests.
     *   `spec.ports.targetPort` defines the TCP port number of the virtual machine that is configured with the `monitor` label.
-    *   `spec.selector.monitor` defines the label used to match the virtual machine’s pods. In this example, any virtual machine’s pod with the label `monitor` and a value of `metrics` will be matched.
+    *   `spec.selector.monitor` defines the label used to match the virtual machine's pods. In this example, any virtual machine's pod with the label `monitor` and a value of `metrics` will be matched.
 1.  Create the node-exporter service:
     ```terminal
     $ oc create -f node-exporter-service.yaml

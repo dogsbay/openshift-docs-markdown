@@ -3,7 +3,7 @@
 # GPUs and CSPs {id="nvidia-gpu-csps_{{ context }}"}
 {% endif %}
 {% if openshift_rosa or openshift_dedicated %}
-# GPUs and {{ product_title }} {id="_gpus_and_product_title"}
+# GPUs and {{ product_title }} {asciidoc-title="GPUs and {{ product_title }}"}
 {% endif %}
 
 {% if not (openshift_dedicated or openshift_rosa) %}

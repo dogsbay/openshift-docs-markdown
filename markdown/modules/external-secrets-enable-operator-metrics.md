@@ -150,7 +150,7 @@ You can configure metrics collection for the Operator by creating a `ServiceMoni
 
 **Verification**
 
-1.  In the {{ product_title }} web console, navigate to **Observe** → **Targets**.
+1.  In the {{ product_title }} web console, navigate to **Observe** -> **Targets**.
 1.  In the Label filter field, enter the following labels to filter the metrics targets for each operand:
     ```terminal
     $ service=external-secrets-operator-controller-manager-metrics-service

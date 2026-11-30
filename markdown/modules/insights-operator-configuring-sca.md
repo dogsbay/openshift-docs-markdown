@@ -18,7 +18,7 @@ This procedure describes how to update the import interval to two hours (2h). Yo
 
 **Procedure**
 
-1.  Go to **Workloads** → **ConfigMaps** and select **Project: openshift-insights**.
+1.  Go to **Workloads** -> **ConfigMaps** and select **Project: openshift-insights**.
 1.  Click on the **insights-config** `ConfigMap` object to open it.
 1.  Click **Actions** and select **Edit ConfigMap**.
 1.  Click the **YAML view** radio button.

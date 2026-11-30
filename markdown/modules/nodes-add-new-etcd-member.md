@@ -11,7 +11,7 @@ Finish adding the new control plane node by adding the new etcd member to the cl
         $ oc get nodes -owide -l node-role.kubernetes.io/control-plane
         ```
 
-        Make note of the node’s IP address for later use.
+        Make note of the node's IP address for later use.
     1.  List the etcd pods by running the following command:
         ```terminal
         $ oc get -n openshift-etcd pods -l k8s-app=etcd -o wide

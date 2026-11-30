@@ -42,7 +42,7 @@ _Simple Authentication and Security Layer_ (SASL) is used by Apache Kafka for au
           --from-literal=user=<username> \
           --from-literal=password=<password>
         ```
-        1.  The `ca.crt` can be omitted to use the system’s root CA set if you are using a public cloud managed Kafka service.
+        1.  The `ca.crt` can be omitted to use the system's root CA set if you are using a public cloud managed Kafka service.
     *   For authentication and encryption using TLS:
         ```terminal
         $ oc create secret -n <namespace> generic <secret_name> \
@@ -51,7 +51,7 @@ _Simple Authentication and Security Layer_ (SASL) is used by Apache Kafka for au
           --from-file=user.crt=<my_cert.pem_file_path> \
           --from-file=user.key=<my_key.pem_file_path>
         ```
-        1.  The `ca.crt` can be omitted to use the system’s root CA set if you are using a public cloud managed Kafka service.
+        1.  The `ca.crt` can be omitted to use the system's root CA set if you are using a public cloud managed Kafka service.
 1.  Create or modify a `KafkaSink` object and add a reference to your secret in the `auth` spec:
     ```yaml
     apiVersion: eventing.knative.dev/v1alpha1

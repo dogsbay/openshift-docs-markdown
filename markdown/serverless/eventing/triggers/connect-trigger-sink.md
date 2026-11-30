@@ -3,7 +3,7 @@
 # Connecting a trigger to a sink {id="connect-trigger-sink"}
 {%- set context = "connect-trigger-sink" %}
 
-You can connect a trigger to a sink, so that events from a broker are filtered before they are sent to the sink. A sink that is connected to a trigger is configured as a `subscriber` in the `Trigger` object’s resource spec.
+You can connect a trigger to a sink, so that events from a broker are filtered before they are sent to the sink. A sink that is connected to a trigger is configured as a `subscriber` in the `Trigger` object's resource spec.
 
 ```yaml title="Example of a Trigger object connected to an Apache Kafka sink"
 apiVersion: eventing.knative.dev/v1

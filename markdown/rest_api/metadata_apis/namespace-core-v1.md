@@ -19,7 +19,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta meta/v1`](/rest_api/objects/index#objectmeta-meta-v1) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta meta/v1`](/rest_api/objects/index#objectmeta-meta-v1) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | NamespaceSpec describes the attributes on a Namespace. |
 | `status` | `object` | NamespaceStatus is information about the current status of a Namespace. |
 
@@ -51,7 +51,7 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `conditions` | [`array (NamespaceCondition core/v1)`](/rest_api/objects/index#namespacecondition-core-v1) | Represents the latest available observations of a namespace’s current state. |
+| `conditions` | [`array (NamespaceCondition core/v1)`](/rest_api/objects/index#namespacecondition-core-v1) | Represents the latest available observations of a namespace's current state. |
 | `phase` | `string` | Phase is the current lifecycle phase of the namespace. More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/ |
 
 ## API endpoints {id="_api_endpoints"}
@@ -136,7 +136,7 @@ Description
 | --- | --- |
 | 200 - OK | [`Namespace core/v1`](/rest_api/metadata_apis/namespace-core-v1#namespace-core-v1) |
 
-### /api/v1/namespaces/{{ name }} {id="_apiv1namespaces_name"}
+### /api/v1/namespaces/{{ name }} {asciidoc-title="/api/v1/namespaces/{{ name }}"}
 
 **Global path parameters**
 
@@ -248,7 +248,7 @@ Description
 | --- | --- |
 | 200 - OK | [`Namespace core/v1`](/rest_api/metadata_apis/namespace-core-v1#namespace-core-v1) |
 
-### /api/v1/namespaces/{{ name }}/status {id="_apiv1namespaces_name_status"}
+### /api/v1/namespaces/{{ name }}/status {asciidoc-title="/api/v1/namespaces/{{ name }}/status"}
 
 **Global path parameters**
 
@@ -331,7 +331,7 @@ Description
 | --- | --- |
 | 200 - OK | [`Namespace core/v1`](/rest_api/metadata_apis/namespace-core-v1#namespace-core-v1) |
 
-### /api/v1/namespaces/{{ name }}/finalize {id="_apiv1namespaces_name_finalize"}
+### /api/v1/namespaces/{{ name }}/finalize {asciidoc-title="/api/v1/namespaces/{{ name }}/finalize"}
 
 **Global path parameters**
 

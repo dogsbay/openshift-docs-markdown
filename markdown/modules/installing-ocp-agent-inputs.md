@@ -213,7 +213,7 @@ Configuring the `install-config.yaml` and `agent-config.yaml` files is the prefe
 
     `rendezvousIP`
     :   Specifies the IP address used to determine which node performs the bootstrapping process as well as running the `assisted-service` component.
-        You must provide the rendezvous IP address when you do not specify at least one host’s IP address in the `networkConfig` parameter. If this address is not provided, one IP address is selected from the provided hosts' `networkConfig`.
+        You must provide the rendezvous IP address when you do not specify at least one host's IP address in the `networkConfig` parameter. If this address is not provided, one IP address is selected from the provided hosts' `networkConfig`.
 
 
     `hosts`

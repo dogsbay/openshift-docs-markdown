@@ -17,7 +17,7 @@ If it is necessary to allow unauthenticated users access to a cluster, you can d
 
 :::important
 
-Always verify compliance with your organization’s security standards when modifying unauthenticated access.
+Always verify compliance with your organization's security standards when modifying unauthenticated access.
 
 :::
 

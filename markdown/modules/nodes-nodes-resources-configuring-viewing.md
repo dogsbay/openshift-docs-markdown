@@ -4,7 +4,7 @@ As an administrator, you can view the current capacity and allocatable resources
 
 **Procedure**
 
-To see a node’s current capacity and allocatable resources:
+To see a node's current capacity and allocatable resources:
 
 1.  Run the following command:
 

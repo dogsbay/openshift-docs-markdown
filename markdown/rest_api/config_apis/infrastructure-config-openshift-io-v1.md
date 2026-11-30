@@ -28,7 +28,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec holds user settable values for configuration |
 | `status` | `object` | status holds observed values from the cluster. They may not be overridden. |
 
@@ -46,7 +46,7 @@ Type
 | `cloudConfig` | `object` | cloudConfig is a reference to a ConfigMap containing the cloud provider configuration file. This configuration file is used to configure the Kubernetes cloud provider integration when using the built-in cloud provider integration or the external cloud controller manager. The namespace for this config map is openshift-config.<br>cloudConfig should only be consumed by the kube_cloud_config controller. The controller is responsible for using the user configuration in the spec for various platforms and combining that with the user provided ConfigMap in this field to create a stitched kube cloud config. The controller generates a ConfigMap `kube-cloud-config` in `openshift-config-managed` namespace with the kube cloud config is stored in `cloud.conf` key. All the clients are expected to use the generated ConfigMap only. |
 | `platformSpec` | `object` | platformSpec holds desired information specific to the underlying infrastructure provider. |
 
-### .spec.cloudConfig {id="_speccloudconfig"}
+### .spec.cloudConfig {id="_spec_cloudconfig"}
 
 Description
 :   cloudConfig is a reference to a ConfigMap containing the cloud provider configuration file.
@@ -72,7 +72,7 @@ Type
 | `key` | `string` | key allows pointing to a specific key/value inside of the configmap.  This is useful for logical file references. |
 | `name` | `string` |  |
 
-### .spec.platformSpec {id="_specplatformspec"}
+### .spec.platformSpec {id="_spec_platformspec"}
 
 Description
 :   platformSpec holds desired information specific to the underlying
@@ -100,7 +100,7 @@ Type
 | `type` | `string` | type is the underlying infrastructure provider for the cluster. This value controls whether infrastructure automation such as service load balancers, dynamic volume provisioning, machine creation and deletion, and other integrations are enabled. If None, no infrastructure automation is enabled. Allowed values are "AWS", "Azure", "BareMetal", "GCP", "Libvirt", "OpenStack", "VSphere", "oVirt", "IBMCloud", "KubeVirt", "EquinixMetal", "PowerVS", "AlibabaCloud", "Nutanix", "External", and "None". Individual components may not support all platforms, and must handle unrecognized platforms as None if they do not support that platform. |
 | `vsphere` | `object` | vsphere contains settings specific to the VSphere infrastructure provider. |
 
-### .spec.platformSpec.alibabaCloud {id="_specplatformspecalibabacloud"}
+### .spec.platformSpec.alibabaCloud {id="_spec_platformspec_alibabacloud"}
 
 Description
 :   alibabaCloud contains settings specific to the Alibaba Cloud infrastructure provider.
@@ -109,7 +109,7 @@ Description
 Type
 :     `object`
 
-### .spec.platformSpec.aws {id="_specplatformspecaws"}
+### .spec.platformSpec.aws {id="_spec_platformspec_aws"}
 
 Description
 :   aws contains settings specific to the Amazon Web Services infrastructure provider.
@@ -123,7 +123,7 @@ Type
 | `serviceEndpoints` | `array` | serviceEndpoints list contains custom endpoints which will override default service endpoint of AWS Services. There must be only one ServiceEndpoint for a service. |
 | `serviceEndpoints[]` | `object` | AWSServiceEndpoint store the configuration of a custom url to override existing defaults of AWS Services. |
 
-### .spec.platformSpec.aws.serviceEndpoints {id="_specplatformspecawsserviceendpoints"}
+### .spec.platformSpec.aws.serviceEndpoints {id="_spec_platformspec_aws_serviceendpoints"}
 
 Description
 :   serviceEndpoints list contains custom endpoints which will override default
@@ -134,7 +134,7 @@ Description
 Type
 :     `array`
 
-### .spec.platformSpec.aws.serviceEndpoints[] {id="_specplatformspecawsserviceendpoints"}
+### .spec.platformSpec.aws.serviceEndpoints[] {id="_spec_platformspec_aws_serviceendpoints_2"}
 
 Description
 :   AWSServiceEndpoint store the configuration of a custom url to
@@ -149,7 +149,7 @@ Type
 | `name` | `string` | name is the name of the AWS service. The list of all the service names can be found at https://docs.aws.amazon.com/general/latest/gr/aws-service-information.html This must be provided and cannot be empty. |
 | `url` | `string` | url is fully qualified URI with scheme https, that overrides the default generated endpoint for a client. This must be provided and cannot be empty. |
 
-### .spec.platformSpec.azure {id="_specplatformspecazure"}
+### .spec.platformSpec.azure {id="_spec_platformspec_azure"}
 
 Description
 :   azure contains settings specific to the Azure infrastructure provider.
@@ -158,7 +158,7 @@ Description
 Type
 :     `object`
 
-### .spec.platformSpec.baremetal {id="_specplatformspecbaremetal"}
+### .spec.platformSpec.baremetal {id="_spec_platformspec_baremetal"}
 
 Description
 :   baremetal contains settings specific to the BareMetal platform.
@@ -173,7 +173,7 @@ Type
 | `ingressIPs` | `array (string)` | ingressIPs are the external IPs which route to the default ingress controller. The IPs are suitable targets of a wildcard DNS record used to resolve default route host names. In dual stack clusters this list contains two IP addresses, one from IPv4 family and one from IPv6. In single stack clusters a single IP address is expected. When omitted, values from the status.ingressIPs will be used. Once set, the list cannot be completely removed (but its second entry can). |
 | `machineNetworks` | `array (string)` | machineNetworks are IP networks used to connect all the OpenShift cluster nodes. Each network is provided in the CIDR format and should be IPv4 or IPv6, for example "10.0.0.0/8" or "fd00::/8". |
 
-### .spec.platformSpec.equinixMetal {id="_specplatformspecequinixmetal"}
+### .spec.platformSpec.equinixMetal {id="_spec_platformspec_equinixmetal"}
 
 Description
 :   equinixMetal contains settings specific to the Equinix Metal infrastructure provider.
@@ -182,7 +182,7 @@ Description
 Type
 :     `object`
 
-### .spec.platformSpec.external {id="_specplatformspecexternal"}
+### .spec.platformSpec.external {id="_spec_platformspec_external"}
 
 Description
 :   ExternalPlatformType represents generic infrastructure provider.
@@ -196,7 +196,7 @@ Type
 | --- | --- | --- |
 | `platformName` | `string` | platformName holds the arbitrary string representing the infrastructure provider name, expected to be set at the installation time. This field is solely for informational and reporting purposes and is not expected to be used for decision-making. |
 
-### .spec.platformSpec.gcp {id="_specplatformspecgcp"}
+### .spec.platformSpec.gcp {id="_spec_platformspec_gcp"}
 
 Description
 :   gcp contains settings specific to the Google Cloud Platform infrastructure provider.
@@ -205,7 +205,7 @@ Description
 Type
 :     `object`
 
-### .spec.platformSpec.ibmcloud {id="_specplatformspecibmcloud"}
+### .spec.platformSpec.ibmcloud {id="_spec_platformspec_ibmcloud"}
 
 Description
 :   ibmcloud contains settings specific to the IBMCloud infrastructure provider.
@@ -214,7 +214,7 @@ Description
 Type
 :     `object`
 
-### .spec.platformSpec.kubevirt {id="_specplatformspeckubevirt"}
+### .spec.platformSpec.kubevirt {id="_spec_platformspec_kubevirt"}
 
 Description
 :   kubevirt contains settings specific to the kubevirt infrastructure provider.
@@ -223,7 +223,7 @@ Description
 Type
 :     `object`
 
-### .spec.platformSpec.nutanix {id="_specplatformspecnutanix"}
+### .spec.platformSpec.nutanix {id="_spec_platformspec_nutanix"}
 
 Description
 :   nutanix contains settings specific to the Nutanix infrastructure provider.
@@ -245,7 +245,7 @@ Required
 | `prismElements` | `array` | prismElements holds one or more endpoint address and port data to access the Nutanix Prism Elements (clusters) of the Nutanix Prism Central. Currently we only support one Prism Element (cluster) for an OpenShift cluster, where all the Nutanix resources (VMs, subnets, volumes, etc.) used in the OpenShift cluster are located. In the future, we may support Nutanix resources (VMs, etc.) spread over multiple Prism Elements (clusters) of the Prism Central. |
 | `prismElements[]` | `object` | NutanixPrismElementEndpoint holds the name and endpoint data for a Prism Element (cluster) |
 
-### .spec.platformSpec.nutanix.failureDomains {id="_specplatformspecnutanixfailuredomains"}
+### .spec.platformSpec.nutanix.failureDomains {id="_spec_platformspec_nutanix_failuredomains"}
 
 Description
 :   failureDomains configures failure domains information for the Nutanix platform.
@@ -256,7 +256,7 @@ Description
 Type
 :     `array`
 
-### .spec.platformSpec.nutanix.failureDomains[] {id="_specplatformspecnutanixfailuredomains"}
+### .spec.platformSpec.nutanix.failureDomains[] {id="_spec_platformspec_nutanix_failuredomains_2"}
 
 Description
 :   NutanixFailureDomain configures failure domain information for the Nutanix platform.
@@ -273,16 +273,16 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `cluster` | `object` | cluster is to identify the cluster (the Prism Element under management of the Prism Central), in which the Machine’s VM will be created. The cluster identifier (uuid or name) can be obtained from the Prism Central console or using the prism_central API. |
+| `cluster` | `object` | cluster is to identify the cluster (the Prism Element under management of the Prism Central), in which the Machine's VM will be created. The cluster identifier (uuid or name) can be obtained from the Prism Central console or using the prism_central API. |
 | `name` | `string` | name defines the unique name of a failure domain. Name is required and must be at most 64 characters in length. It must consist of only lower case alphanumeric characters and hyphens (-). It must start and end with an alphanumeric character. This value is arbitrary and is used to identify the failure domain within the platform. |
-| `subnets` | `array` | subnets holds a list of identifiers (one or more) of the cluster’s network subnets If the feature gate NutanixMultiSubnets is enabled, up to 32 subnets may be configured. for the Machine’s VM to connect to. The subnet identifiers (uuid or name) can be obtained from the Prism Central console or using the prism_central API. |
+| `subnets` | `array` | subnets holds a list of identifiers (one or more) of the cluster's network subnets If the feature gate NutanixMultiSubnets is enabled, up to 32 subnets may be configured. for the Machine's VM to connect to. The subnet identifiers (uuid or name) can be obtained from the Prism Central console or using the prism_central API. |
 | `subnets[]` | `object` | NutanixResourceIdentifier holds the identity of a Nutanix PC resource (cluster, image, subnet, etc.) |
 
-### .spec.platformSpec.nutanix.failureDomains[].cluster {id="_specplatformspecnutanixfailuredomainscluster"}
+### .spec.platformSpec.nutanix.failureDomains[].cluster {id="_spec_platformspec_nutanix_failuredomains_cluster"}
 
 Description
 :   cluster is to identify the cluster (the Prism Element under management of the Prism Central),
-    in which the Machine’s VM will be created. The cluster identifier (uuid or name) can be obtained
+    in which the Machine's VM will be created. The cluster identifier (uuid or name) can be obtained
     from the Prism Central console or using the prism_central API.
 
 
@@ -299,19 +299,19 @@ Required
 | `type` | `string` | type is the identifier type to use for this resource. |
 | `uuid` | `string` | uuid is the UUID of the resource in the PC. It cannot be empty if the type is UUID. |
 
-### .spec.platformSpec.nutanix.failureDomains[].subnets {id="_specplatformspecnutanixfailuredomainssubnets"}
+### .spec.platformSpec.nutanix.failureDomains[].subnets {id="_spec_platformspec_nutanix_failuredomains_subnets"}
 
 Description
-:   subnets holds a list of identifiers (one or more) of the cluster’s network subnets
+:   subnets holds a list of identifiers (one or more) of the cluster's network subnets
     If the feature gate NutanixMultiSubnets is enabled, up to 32 subnets may be configured.
-    for the Machine’s VM to connect to. The subnet identifiers (uuid or name) can be
+    for the Machine's VM to connect to. The subnet identifiers (uuid or name) can be
     obtained from the Prism Central console or using the prism_central API.
 
 
 Type
 :     `array`
 
-### .spec.platformSpec.nutanix.failureDomains[].subnets[] {id="_specplatformspecnutanixfailuredomainssubnets"}
+### .spec.platformSpec.nutanix.failureDomains[].subnets[] {id="_spec_platformspec_nutanix_failuredomains_subnets_2"}
 
 Description
 :   NutanixResourceIdentifier holds the identity of a Nutanix PC resource (cluster, image, subnet, etc.)
@@ -330,7 +330,7 @@ Required
 | `type` | `string` | type is the identifier type to use for this resource. |
 | `uuid` | `string` | uuid is the UUID of the resource in the PC. It cannot be empty if the type is UUID. |
 
-### .spec.platformSpec.nutanix.prismCentral {id="_specplatformspecnutanixprismcentral"}
+### .spec.platformSpec.nutanix.prismCentral {id="_spec_platformspec_nutanix_prismcentral"}
 
 Description
 :   prismCentral holds the endpoint address and port to access the Nutanix Prism Central.
@@ -352,7 +352,7 @@ Required
 | `address` | `string` | address is the endpoint address (DNS name or IP address) of the Nutanix Prism Central or Element (cluster) |
 | `port` | `integer` | port is the port number to access the Nutanix Prism Central or Element (cluster) |
 
-### .spec.platformSpec.nutanix.prismElements {id="_specplatformspecnutanixprismelements"}
+### .spec.platformSpec.nutanix.prismElements {id="_spec_platformspec_nutanix_prismelements"}
 
 Description
 :   prismElements holds one or more endpoint address and port data to access the Nutanix
@@ -365,7 +365,7 @@ Description
 Type
 :     `array`
 
-### .spec.platformSpec.nutanix.prismElements[] {id="_specplatformspecnutanixprismelements"}
+### .spec.platformSpec.nutanix.prismElements[] {id="_spec_platformspec_nutanix_prismelements_2"}
 
 Description
 :   NutanixPrismElementEndpoint holds the name and endpoint data for a Prism Element (cluster)
@@ -384,7 +384,7 @@ Required
 | `endpoint` | `object` | endpoint holds the endpoint address and port data of the Prism Element (cluster). When a cluster-wide proxy is installed, by default, this endpoint will be accessed via the proxy. Should you wish for communication with this endpoint not to be proxied, please add the endpoint to the proxy spec.noProxy list. |
 | `name` | `string` | name is the name of the Prism Element (cluster). This value will correspond with the cluster field configured on other resources (eg Machines, PVCs, etc). |
 
-### .spec.platformSpec.nutanix.prismElements[].endpoint {id="_specplatformspecnutanixprismelementsendpoint"}
+### .spec.platformSpec.nutanix.prismElements[].endpoint {id="_spec_platformspec_nutanix_prismelements_endpoint"}
 
 Description
 :   endpoint holds the endpoint address and port data of the Prism Element (cluster).
@@ -406,7 +406,7 @@ Required
 | `address` | `string` | address is the endpoint address (DNS name or IP address) of the Nutanix Prism Central or Element (cluster) |
 | `port` | `integer` | port is the port number to access the Nutanix Prism Central or Element (cluster) |
 
-### .spec.platformSpec.openstack {id="_specplatformspecopenstack"}
+### .spec.platformSpec.openstack {id="_spec_platformspec_openstack"}
 
 Description
 :   openstack contains settings specific to the OpenStack infrastructure provider.
@@ -421,7 +421,7 @@ Type
 | `ingressIPs` | `array (string)` | ingressIPs are the external IPs which route to the default ingress controller. The IPs are suitable targets of a wildcard DNS record used to resolve default route host names. In dual stack clusters this list contains two IP addresses, one from IPv4 family and one from IPv6. In single stack clusters a single IP address is expected. When omitted, values from the status.ingressIPs will be used. Once set, the list cannot be completely removed (but its second entry can). |
 | `machineNetworks` | `array (string)` | machineNetworks are IP networks used to connect all the OpenShift cluster nodes. Each network is provided in the CIDR format and should be IPv4 or IPv6, for example "10.0.0.0/8" or "fd00::/8". |
 
-### .spec.platformSpec.ovirt {id="_specplatformspecovirt"}
+### .spec.platformSpec.ovirt {id="_spec_platformspec_ovirt"}
 
 Description
 :   ovirt contains settings specific to the oVirt infrastructure provider.
@@ -430,7 +430,7 @@ Description
 Type
 :     `object`
 
-### .spec.platformSpec.powervs {id="_specplatformspecpowervs"}
+### .spec.platformSpec.powervs {id="_spec_platformspec_powervs"}
 
 Description
 :   powervs contains settings specific to the IBM Power Systems Virtual Servers infrastructure provider.
@@ -444,7 +444,7 @@ Type
 | `serviceEndpoints` | `array` | serviceEndpoints is a list of custom endpoints which will override the default service endpoints of a Power VS service. |
 | `serviceEndpoints[]` | `object` | PowervsServiceEndpoint stores the configuration of a custom url to override existing defaults of PowerVS Services. |
 
-### .spec.platformSpec.powervs.serviceEndpoints {id="_specplatformspecpowervsserviceendpoints"}
+### .spec.platformSpec.powervs.serviceEndpoints {id="_spec_platformspec_powervs_serviceendpoints"}
 
 Description
 :   serviceEndpoints is a list of custom endpoints which will override the default
@@ -454,7 +454,7 @@ Description
 Type
 :     `array`
 
-### .spec.platformSpec.powervs.serviceEndpoints[] {id="_specplatformspecpowervsserviceendpoints"}
+### .spec.platformSpec.powervs.serviceEndpoints[] {id="_spec_platformspec_powervs_serviceendpoints_2"}
 
 Description
 :   PowervsServiceEndpoint stores the configuration of a custom url to
@@ -474,7 +474,7 @@ Required
 | `name` | `string` | name is the name of the Power VS service. Few of the services are IAM - https://cloud.ibm.com/apidocs/iam-identity-token-api ResourceController - https://cloud.ibm.com/apidocs/resource-controller/resource-controller Power Cloud - https://cloud.ibm.com/apidocs/power-cloud |
 | `url` | `string` | url is fully qualified URI with scheme https, that overrides the default generated endpoint for a client. This must be provided and cannot be empty. |
 
-### .spec.platformSpec.vsphere {id="_specplatformspecvsphere"}
+### .spec.platformSpec.vsphere {id="_spec_platformspec_vsphere"}
 
 Description
 :   vsphere contains settings specific to the VSphere infrastructure provider.
@@ -490,11 +490,11 @@ Type
 | `failureDomains[]` | `object` | VSpherePlatformFailureDomainSpec holds the region and zone failure domain and the vCenter topology of that failure domain. |
 | `ingressIPs` | `array (string)` | ingressIPs are the external IPs which route to the default ingress controller. The IPs are suitable targets of a wildcard DNS record used to resolve default route host names. In dual stack clusters this list contains two IP addresses, one from IPv4 family and one from IPv6. In single stack clusters a single IP address is expected. When omitted, values from the status.ingressIPs will be used. Once set, the list cannot be completely removed (but its second entry can). |
 | `machineNetworks` | `array (string)` | machineNetworks are IP networks used to connect all the OpenShift cluster nodes. Each network is provided in the CIDR format and should be IPv4 or IPv6, for example "10.0.0.0/8" or "fd00::/8". |
-| `nodeNetworking` | `object` | nodeNetworking contains the definition of internal and external network constraints for assigning the node’s networking. If this field is omitted, networking defaults to the legacy address selection behavior which is to only support a single address and return the first one found. |
+| `nodeNetworking` | `object` | nodeNetworking contains the definition of internal and external network constraints for assigning the node's networking. If this field is omitted, networking defaults to the legacy address selection behavior which is to only support a single address and return the first one found. |
 | `vcenters` | `array` | vcenters holds the connection details for services to communicate with vCenter. Currently, only a single vCenter is supported, but in tech preview 3 vCenters are supported. Once the cluster has been installed, you are unable to change the current number of defined vCenters except in the case where the cluster has been upgraded from a version of OpenShift where the vsphere platform spec was not present.  You may make modifications to the existing vCenters that are defined in the vcenters list in order to match with any added or modified failure domains. |
 | `vcenters[]` | `object` | VSpherePlatformVCenterSpec stores the vCenter connection fields. This is used by the vSphere CCM. |
 
-### .spec.platformSpec.vsphere.failureDomains {id="_specplatformspecvspherefailuredomains"}
+### .spec.platformSpec.vsphere.failureDomains {id="_spec_platformspec_vsphere_failuredomains"}
 
 Description
 :   failureDomains contains the definition of region, zone and the vCenter topology.
@@ -504,7 +504,7 @@ Description
 Type
 :     `array`
 
-### .spec.platformSpec.vsphere.failureDomains[] {id="_specplatformspecvspherefailuredomains"}
+### .spec.platformSpec.vsphere.failureDomains[] {id="_spec_platformspec_vsphere_failuredomains_2"}
 
 Description
 :   VSpherePlatformFailureDomainSpec holds the region and zone failure domain and the vCenter topology of that failure domain.
@@ -531,7 +531,7 @@ Required
 | `zone` | `string` | zone defines the name of a zone tag that will be attached to a vCenter cluster. The tag category in vCenter must be named openshift-zone. |
 | `zoneAffinity` | `object` | zoneAffinity holds the type of the zone and the hostGroup which vmGroup and the hostGroup names in vCenter corresponds to a vm-host group of type Virtual Machine and Host respectively. Is also contains the vmHostRule which is an affinity vm-host rule in vCenter. |
 
-### .spec.platformSpec.vsphere.failureDomains[].regionAffinity {id="_specplatformspecvspherefailuredomainsregionaffinity"}
+### .spec.platformSpec.vsphere.failureDomains[].regionAffinity {id="_spec_platformspec_vsphere_failuredomains_regionaffinity"}
 
 Description
 :   regionAffinity holds the type of region, Datacenter or ComputeCluster.
@@ -550,7 +550,7 @@ Required
 | --- | --- | --- |
 | `type` | `string` | type determines the vSphere object type for a region within this failure domain. Available types are Datacenter and ComputeCluster. When set to Datacenter, this means the vCenter Datacenter defined is the region. When set to ComputeCluster, this means the vCenter cluster defined is the region. |
 
-### .spec.platformSpec.vsphere.failureDomains[].topology {id="_specplatformspecvspherefailuredomainstopology"}
+### .spec.platformSpec.vsphere.failureDomains[].topology {id="_spec_platformspec_vsphere_failuredomains_topology"}
 
 Description
 :   topology describes a given failure domain using vSphere constructs
@@ -576,7 +576,7 @@ Required
 | `resourcePool` | `string` | resourcePool is the absolute path of the resource pool where virtual machines will be created. The absolute path is of the form /&lt;datacenter>/host/&lt;cluster>/Resources/&lt;resourcepool>. The maximum length of the path is 2048 characters. |
 | `template` | `string` | template is the full inventory path of the virtual machine or template that will be cloned when creating new machines in this failure domain. The maximum length of the path is 2048 characters.<br>When omitted, the template will be calculated by the control plane machineset operator based on the region and zone defined in VSpherePlatformFailureDomainSpec. For example, for zone=zonea, region=region1, and infrastructure name=test, the template path would be calculated as /&lt;datacenter>/vm/test-rhcos-region1-zonea. |
 
-### .spec.platformSpec.vsphere.failureDomains[].zoneAffinity {id="_specplatformspecvspherefailuredomainszoneaffinity"}
+### .spec.platformSpec.vsphere.failureDomains[].zoneAffinity {id="_spec_platformspec_vsphere_failuredomains_zoneaffinity"}
 
 Description
 :   zoneAffinity holds the type of the zone and the hostGroup which
@@ -597,7 +597,7 @@ Required
 | `hostGroup` | `object` | hostGroup holds the vmGroup and the hostGroup names in vCenter corresponds to a vm-host group of type Virtual Machine and Host respectively. Is also contains the vmHostRule which is an affinity vm-host rule in vCenter. |
 | `type` | `string` | type determines the vSphere object type for a zone within this failure domain. Available types are ComputeCluster and HostGroup. When set to ComputeCluster, this means the vCenter cluster defined is the zone. When set to HostGroup, hostGroup must be configured with hostGroup, vmGroup and vmHostRule and this means the zone is defined by the grouping of those fields. |
 
-### .spec.platformSpec.vsphere.failureDomains[].zoneAffinity.hostGroup {id="_specplatformspecvspherefailuredomainszoneaffinityhostgroup"}
+### .spec.platformSpec.vsphere.failureDomains[].zoneAffinity.hostGroup {id="_spec_platformspec_vsphere_failuredomains_zoneaffinity_hostgroup"}
 
 Description
 :   hostGroup holds the vmGroup and the hostGroup names in vCenter
@@ -620,11 +620,11 @@ Required
 | `vmGroup` | `string` | vmGroup is the name of the vm-host group of type virtual machine within vCenter for this failure domain. vmGroup is limited to 80 characters. This field is required when the VSphereFailureDomain ZoneType is HostGroup |
 | `vmHostRule` | `string` | vmHostRule is the name of the affinity vm-host rule within vCenter for this failure domain. vmHostRule is limited to 80 characters. This field is required when the VSphereFailureDomain ZoneType is HostGroup |
 
-### .spec.platformSpec.vsphere.nodeNetworking {id="_specplatformspecvspherenodenetworking"}
+### .spec.platformSpec.vsphere.nodeNetworking {id="_spec_platformspec_vsphere_nodenetworking"}
 
 Description
 :   nodeNetworking contains the definition of internal and external network constraints for
-    assigning the node’s networking.
+    assigning the node's networking.
     If this field is omitted, networking defaults to the legacy
     address selection behavior which is to only support a single address and
     return the first one found.
@@ -638,7 +638,7 @@ Type
 | `external` | `object` | external represents the network configuration of the node that is externally routable. |
 | `internal` | `object` | internal represents the network configuration of the node that is routable only within the cluster. |
 
-### .spec.platformSpec.vsphere.nodeNetworking.external {id="_specplatformspecvspherenodenetworkingexternal"}
+### .spec.platformSpec.vsphere.nodeNetworking.external {id="_spec_platformspec_vsphere_nodenetworking_external"}
 
 Description
 :   external represents the network configuration of the node that is externally routable.
@@ -649,11 +649,11 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `excludeNetworkSubnetCidr` | `array (string)` | excludeNetworkSubnetCidr IP addresses in subnet ranges will be excluded when selecting the IP address from the VirtualMachine’s VM for use in the status.addresses fields. |
-| `network` | `string` | network VirtualMachine’s VM Network names that will be used to when searching for status.addresses fields. Note that if internal.networkSubnetCIDR and external.networkSubnetCIDR are not set, then the vNIC associated to this network must only have a single IP address assigned to it. The available networks (port groups) can be listed using `govc ls 'network/*'` |
-| `networkSubnetCidr` | `array (string)` | networkSubnetCidr IP address on VirtualMachine’s network interfaces included in the fields' CIDRs that will be used in respective status.addresses fields. |
+| `excludeNetworkSubnetCidr` | `array (string)` | excludeNetworkSubnetCidr IP addresses in subnet ranges will be excluded when selecting the IP address from the VirtualMachine's VM for use in the status.addresses fields. |
+| `network` | `string` | network VirtualMachine's VM Network names that will be used to when searching for status.addresses fields. Note that if internal.networkSubnetCIDR and external.networkSubnetCIDR are not set, then the vNIC associated to this network must only have a single IP address assigned to it. The available networks (port groups) can be listed using `govc ls 'network/*'` |
+| `networkSubnetCidr` | `array (string)` | networkSubnetCidr IP address on VirtualMachine's network interfaces included in the fields' CIDRs that will be used in respective status.addresses fields. |
 
-### .spec.platformSpec.vsphere.nodeNetworking.internal {id="_specplatformspecvspherenodenetworkinginternal"}
+### .spec.platformSpec.vsphere.nodeNetworking.internal {id="_spec_platformspec_vsphere_nodenetworking_internal"}
 
 Description
 :   internal represents the network configuration of the node that is routable only within the cluster.
@@ -664,11 +664,11 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `excludeNetworkSubnetCidr` | `array (string)` | excludeNetworkSubnetCidr IP addresses in subnet ranges will be excluded when selecting the IP address from the VirtualMachine’s VM for use in the status.addresses fields. |
-| `network` | `string` | network VirtualMachine’s VM Network names that will be used to when searching for status.addresses fields. Note that if internal.networkSubnetCIDR and external.networkSubnetCIDR are not set, then the vNIC associated to this network must only have a single IP address assigned to it. The available networks (port groups) can be listed using `govc ls 'network/*'` |
-| `networkSubnetCidr` | `array (string)` | networkSubnetCidr IP address on VirtualMachine’s network interfaces included in the fields' CIDRs that will be used in respective status.addresses fields. |
+| `excludeNetworkSubnetCidr` | `array (string)` | excludeNetworkSubnetCidr IP addresses in subnet ranges will be excluded when selecting the IP address from the VirtualMachine's VM for use in the status.addresses fields. |
+| `network` | `string` | network VirtualMachine's VM Network names that will be used to when searching for status.addresses fields. Note that if internal.networkSubnetCIDR and external.networkSubnetCIDR are not set, then the vNIC associated to this network must only have a single IP address assigned to it. The available networks (port groups) can be listed using `govc ls 'network/*'` |
+| `networkSubnetCidr` | `array (string)` | networkSubnetCidr IP address on VirtualMachine's network interfaces included in the fields' CIDRs that will be used in respective status.addresses fields. |
 
-### .spec.platformSpec.vsphere.vcenters {id="_specplatformspecvspherevcenters"}
+### .spec.platformSpec.vsphere.vcenters {id="_spec_platformspec_vsphere_vcenters"}
 
 Description
 :   vcenters holds the connection details for services to communicate with vCenter.
@@ -683,7 +683,7 @@ Description
 Type
 :     `array`
 
-### .spec.platformSpec.vsphere.vcenters[] {id="_specplatformspecvspherevcenters"}
+### .spec.platformSpec.vsphere.vcenters[] {id="_spec_platformspec_vsphere_vcenters_2"}
 
 Description
 :   VSpherePlatformVCenterSpec stores the vCenter connection fields.
@@ -725,7 +725,7 @@ Type
 | `platform` | `string` | platform is the underlying infrastructure provider for the cluster.<br>Deprecated: Use platformStatus.type instead. |
 | `platformStatus` | `object` | platformStatus holds status information specific to the underlying infrastructure provider. |
 
-### .status.platformStatus {id="_statusplatformstatus"}
+### .status.platformStatus {id="_status_platformstatus"}
 
 Description
 :   platformStatus holds status information specific to the underlying
@@ -753,7 +753,7 @@ Type
 | `type` | `string` | type is the underlying infrastructure provider for the cluster. This value controls whether infrastructure automation such as service load balancers, dynamic volume provisioning, machine creation and deletion, and other integrations are enabled. If None, no infrastructure automation is enabled. Allowed values are "AWS", "Azure", "BareMetal", "GCP", "Libvirt", "OpenStack", "VSphere", "oVirt", "EquinixMetal", "PowerVS", "AlibabaCloud", "Nutanix" and "None". Individual components may not support all platforms, and must handle unrecognized platforms as None if they do not support that platform.<br>This value will be synced with to the `status.platform` and `status.platformStatus.type`. Currently this value cannot be changed once set. |
 | `vsphere` | `object` | vsphere contains settings specific to the VSphere infrastructure provider. |
 
-### .status.platformStatus.alibabaCloud {id="_statusplatformstatusalibabacloud"}
+### .status.platformStatus.alibabaCloud {id="_status_platformstatus_alibabacloud"}
 
 Description
 :   alibabaCloud contains settings specific to the Alibaba Cloud infrastructure provider.
@@ -773,7 +773,7 @@ Required
 | `resourceTags` | `array` | resourceTags is a list of additional tags to apply to Alibaba Cloud resources created for the cluster. |
 | `resourceTags[]` | `object` | AlibabaCloudResourceTag is the set of tags to add to apply to resources. |
 
-### .status.platformStatus.alibabaCloud.resourceTags {id="_statusplatformstatusalibabacloudresourcetags"}
+### .status.platformStatus.alibabaCloud.resourceTags {id="_status_platformstatus_alibabacloud_resourcetags"}
 
 Description
 :   resourceTags is a list of additional tags to apply to Alibaba Cloud resources created for the cluster.
@@ -782,7 +782,7 @@ Description
 Type
 :     `array`
 
-### .status.platformStatus.alibabaCloud.resourceTags[] {id="_statusplatformstatusalibabacloudresourcetags"}
+### .status.platformStatus.alibabaCloud.resourceTags[] {id="_status_platformstatus_alibabacloud_resourcetags_2"}
 
 Description
 :   AlibabaCloudResourceTag is the set of tags to add to apply to resources.
@@ -801,7 +801,7 @@ Required
 | `key` | `string` | key is the key of the tag. |
 | `value` | `string` | value is the value of the tag. |
 
-### .status.platformStatus.aws {id="_statusplatformstatusaws"}
+### .status.platformStatus.aws {id="_status_platformstatus_aws"}
 
 Description
 :   aws contains settings specific to the Amazon Web Services infrastructure provider.
@@ -818,7 +818,7 @@ Type
 | `serviceEndpoints` | `array` | serviceEndpoints list contains custom endpoints which will override default service endpoint of AWS Services. There must be only one ServiceEndpoint for a service. |
 | `serviceEndpoints[]` | `object` | AWSServiceEndpoint store the configuration of a custom url to override existing defaults of AWS Services. |
 
-### .status.platformStatus.aws.resourceTags {id="_statusplatformstatusawsresourcetags"}
+### .status.platformStatus.aws.resourceTags {id="_status_platformstatus_aws_resourcetags"}
 
 Description
 :   resourceTags is a list of additional tags to apply to AWS resources created for the cluster.
@@ -830,7 +830,7 @@ Description
 Type
 :     `array`
 
-### .status.platformStatus.aws.resourceTags[] {id="_statusplatformstatusawsresourcetags"}
+### .status.platformStatus.aws.resourceTags[] {id="_status_platformstatus_aws_resourcetags_2"}
 
 Description
 :   AWSResourceTag is a tag to apply to AWS resources created for the cluster.
@@ -849,7 +849,7 @@ Required
 | `key` | `string` | key sets the key of the AWS resource tag key-value pair. Key is required when defining an AWS resource tag. Key should consist of between 1 and 128 characters, and may contain only the set of alphanumeric characters, space (' '), '_', '.', '/', '=', '+', '-', ':', and '@'. |
 | `value` | `string` | value sets the value of the AWS resource tag key-value pair. Value is required when defining an AWS resource tag. Value should consist of between 1 and 256 characters, and may contain only the set of alphanumeric characters, space (' '), '_', '.', '/', '=', '+', '-', ':', and '@'. Some AWS service do not support empty values. Since tags are added to resources in many services, the length of the tag value must meet the requirements of all services. |
 
-### .status.platformStatus.aws.serviceEndpoints {id="_statusplatformstatusawsserviceendpoints"}
+### .status.platformStatus.aws.serviceEndpoints {id="_status_platformstatus_aws_serviceendpoints"}
 
 Description
 :   serviceEndpoints list contains custom endpoints which will override default
@@ -860,7 +860,7 @@ Description
 Type
 :     `array`
 
-### .status.platformStatus.aws.serviceEndpoints[] {id="_statusplatformstatusawsserviceendpoints"}
+### .status.platformStatus.aws.serviceEndpoints[] {id="_status_platformstatus_aws_serviceendpoints_2"}
 
 Description
 :   AWSServiceEndpoint store the configuration of a custom url to
@@ -875,7 +875,7 @@ Type
 | `name` | `string` | name is the name of the AWS service. The list of all the service names can be found at https://docs.aws.amazon.com/general/latest/gr/aws-service-information.html This must be provided and cannot be empty. |
 | `url` | `string` | url is fully qualified URI with scheme https, that overrides the default generated endpoint for a client. This must be provided and cannot be empty. |
 
-### .status.platformStatus.azure {id="_statusplatformstatusazure"}
+### .status.platformStatus.azure {id="_status_platformstatus_azure"}
 
 Description
 :   azure contains settings specific to the Azure infrastructure provider.
@@ -894,7 +894,7 @@ Type
 | `resourceTags` | `array` | resourceTags is a list of additional tags to apply to Azure resources created for the cluster. See https://docs.microsoft.com/en-us/rest/api/resources/tags for information on tagging Azure resources. Due to limitations on Automation, Content Delivery Network, DNS Azure resources, a maximum of 15 tags may be applied. OpenShift reserves 5 tags for internal use, allowing 10 tags for user configuration. |
 | `resourceTags[]` | `object` | AzureResourceTag is a tag to apply to Azure resources created for the cluster. |
 
-### .status.platformStatus.azure.cloudLoadBalancerConfig {id="_statusplatformstatusazurecloudloadbalancerconfig"}
+### .status.platformStatus.azure.cloudLoadBalancerConfig {id="_status_platformstatus_azure_cloudloadbalancerconfig"}
 
 Description
 :   cloudLoadBalancerConfig holds configuration related to DNS and cloud
@@ -911,9 +911,9 @@ Type
 | Property | Type | Description |
 | --- | --- | --- |
 | `clusterHosted` | `object` | clusterHosted holds the IP addresses of API, API-Int and Ingress Load Balancers on Cloud Platforms. The DNS solution hosted within the cluster use these IP addresses to provide resolution for API, API-Int and Ingress services. |
-| `dnsType` | `string` | dnsType indicates the type of DNS solution in use within the cluster. Its default value of `PlatformDefault` indicates that the cluster’s DNS is the default provided by the cloud platform. It can be set to `ClusterHosted` to bypass the configuration of the cloud default DNS. In this mode, the cluster needs to provide a self-hosted DNS solution for the cluster’s installation to succeed. The cluster’s use of the cloud’s Load Balancers is unaffected by this setting. The value is immutable after it has been set at install time. Currently, there is no way for the customer to add additional DNS entries into the cluster hosted DNS. Enabling this functionality allows the user to start their own DNS solution outside the cluster after installation is complete. The customer would be responsible for configuring this custom DNS solution, and it can be run in addition to the in-cluster DNS solution. |
+| `dnsType` | `string` | dnsType indicates the type of DNS solution in use within the cluster. Its default value of `PlatformDefault` indicates that the cluster's DNS is the default provided by the cloud platform. It can be set to `ClusterHosted` to bypass the configuration of the cloud default DNS. In this mode, the cluster needs to provide a self-hosted DNS solution for the cluster's installation to succeed. The cluster's use of the cloud's Load Balancers is unaffected by this setting. The value is immutable after it has been set at install time. Currently, there is no way for the customer to add additional DNS entries into the cluster hosted DNS. Enabling this functionality allows the user to start their own DNS solution outside the cluster after installation is complete. The customer would be responsible for configuring this custom DNS solution, and it can be run in addition to the in-cluster DNS solution. |
 
-### .status.platformStatus.azure.cloudLoadBalancerConfig.clusterHosted {id="_statusplatformstatusazurecloudloadbalancerconfigclusterhosted"}
+### .status.platformStatus.azure.cloudLoadBalancerConfig.clusterHosted {id="_status_platformstatus_azure_cloudloadbalancerconfig_clusterhosted"}
 
 Description
 :   clusterHosted holds the IP addresses of API, API-Int and Ingress Load
@@ -931,7 +931,7 @@ Type
 | `apiLoadBalancerIPs` | `array (string)` | apiLoadBalancerIPs holds Load Balancer IPs for the API service. These Load Balancer IP addresses can be IPv4 and/or IPv6 addresses. Could be empty for private clusters. Entries in the apiLoadBalancerIPs must be unique. A maximum of 16 IP addresses are permitted. |
 | `ingressLoadBalancerIPs` | `array (string)` | ingressLoadBalancerIPs holds IPs for Ingress Load Balancers. These Load Balancer IP addresses can be IPv4 and/or IPv6 addresses. Entries in the ingressLoadBalancerIPs must be unique. A maximum of 16 IP addresses are permitted. |
 
-### .status.platformStatus.azure.resourceTags {id="_statusplatformstatusazureresourcetags"}
+### .status.platformStatus.azure.resourceTags {id="_status_platformstatus_azure_resourcetags"}
 
 Description
 :   resourceTags is a list of additional tags to apply to Azure resources created for the cluster.
@@ -943,7 +943,7 @@ Description
 Type
 :     `array`
 
-### .status.platformStatus.azure.resourceTags[] {id="_statusplatformstatusazureresourcetags"}
+### .status.platformStatus.azure.resourceTags[] {id="_status_platformstatus_azure_resourcetags_2"}
 
 Description
 :   AzureResourceTag is a tag to apply to Azure resources created for the cluster.
@@ -962,7 +962,7 @@ Required
 | `key` | `string` | key is the key part of the tag. A tag key can have a maximum of 128 characters and cannot be empty. Key must begin with a letter, end with a letter, number or underscore, and must contain only alphanumeric characters and the following special characters `_ . -`. |
 | `value` | `string` | value is the value part of the tag. A tag value can have a maximum of 256 characters and cannot be empty. Value must contain only alphanumeric characters and the following special characters `_ + , - . / : ; < = > ? @`. |
 
-### .status.platformStatus.baremetal {id="_statusplatformstatusbaremetal"}
+### .status.platformStatus.baremetal {id="_status_platformstatus_baremetal"}
 
 Description
 :   baremetal contains settings specific to the BareMetal platform.
@@ -981,7 +981,7 @@ Type
 | `machineNetworks` | `array (string)` | machineNetworks are IP networks used to connect all the OpenShift cluster nodes. |
 | `nodeDNSIP` | `string` | nodeDNSIP is the IP address for the internal DNS used by the nodes. Unlike the one managed by the DNS operator, `NodeDNSIP` provides name resolution for the nodes themselves. There is no DNS-as-a-service for BareMetal deployments. In order to minimize necessary changes to the datacenter DNS, a DNS service is hosted as a static pod to serve those hostnames to the nodes in the cluster. |
 
-### .status.platformStatus.baremetal.loadBalancer {id="_statusplatformstatusbaremetalloadbalancer"}
+### .status.platformStatus.baremetal.loadBalancer {id="_status_platformstatus_baremetal_loadbalancer"}
 
 Description
 :   loadBalancer defines how the load balancer used by the cluster is configured.
@@ -994,7 +994,7 @@ Type
 | --- | --- | --- |
 | `type` | `string` | type defines the type of load balancer used by the cluster on BareMetal platform which can be a user-managed or openshift-managed load balancer that is to be used for the OpenShift API and Ingress endpoints. When set to OpenShiftManagedDefault the static pods in charge of API and Ingress traffic load-balancing defined in the machine config operator will be deployed. When set to UserManaged these static pods will not be deployed and it is expected that the load balancer is configured out of band by the deployer. When omitted, this means no opinion and the platform is left to choose a reasonable default. The default value is OpenShiftManagedDefault. |
 
-### .status.platformStatus.equinixMetal {id="_statusplatformstatusequinixmetal"}
+### .status.platformStatus.equinixMetal {id="_status_platformstatus_equinixmetal"}
 
 Description
 :   equinixMetal contains settings specific to the Equinix Metal infrastructure provider.
@@ -1008,7 +1008,7 @@ Type
 | `apiServerInternalIP` | `string` | apiServerInternalIP is an IP address to contact the Kubernetes API server that can be used by components inside the cluster, like kubelets using the infrastructure rather than Kubernetes networking. It is the IP that the Infrastructure.status.apiServerInternalURI points to. It is the IP for a self-hosted load balancer in front of the API servers. |
 | `ingressIP` | `string` | ingressIP is an external IP which routes to the default ingress controller. The IP is a suitable target of a wildcard DNS record used to resolve default route host names. |
 
-### .status.platformStatus.external {id="_statusplatformstatusexternal"}
+### .status.platformStatus.external {id="_status_platformstatus_external"}
 
 Description
 :   external contains settings specific to the generic External infrastructure provider.
@@ -1021,7 +1021,7 @@ Type
 | --- | --- | --- |
 | `cloudControllerManager` | `object` | cloudControllerManager contains settings specific to the external Cloud Controller Manager (a.k.a. CCM or CPI). When omitted, new nodes will be not tainted and no extra initialization from the cloud controller manager is expected. |
 
-### .status.platformStatus.external.cloudControllerManager {id="_statusplatformstatusexternalcloudcontrollermanager"}
+### .status.platformStatus.external.cloudControllerManager {id="_status_platformstatus_external_cloudcontrollermanager"}
 
 Description
 :   cloudControllerManager contains settings specific to the external Cloud Controller Manager (a.k.a. CCM or CPI).
@@ -1036,7 +1036,7 @@ Type
 | --- | --- | --- |
 | `state` | `string` | state determines whether or not an external Cloud Controller Manager is expected to be installed within the cluster. https://kubernetes.io/docs/tasks/administer-cluster/running-cloud-controller/#running-cloud-controller-manager<br>Valid values are "External", "None" and omitted. When set to "External", new nodes will be tainted as uninitialized when created, preventing them from running workloads until they are initialized by the cloud controller manager. When omitted or set to "None", new nodes will be not tainted and no extra initialization from the cloud controller manager is expected. |
 
-### .status.platformStatus.gcp {id="_statusplatformstatusgcp"}
+### .status.platformStatus.gcp {id="_status_platformstatus_gcp"}
 
 Description
 :   gcp contains settings specific to the Google Cloud Platform infrastructure provider.
@@ -1055,7 +1055,7 @@ Type
 | `resourceTags` | `array` | resourceTags is a list of additional tags to apply to GCP resources created for the cluster. See https://cloud.google.com/resource-manager/docs/tags/tags-overview for information on tagging GCP resources. GCP supports a maximum of 50 tags per resource. |
 | `resourceTags[]` | `object` | GCPResourceTag is a tag to apply to GCP resources created for the cluster. |
 
-### .status.platformStatus.gcp.resourceLabels {id="_statusplatformstatusgcpresourcelabels"}
+### .status.platformStatus.gcp.resourceLabels {id="_status_platformstatus_gcp_resourcelabels"}
 
 Description
 :   resourceLabels is a list of additional labels to apply to GCP resources created for the cluster.
@@ -1067,7 +1067,7 @@ Description
 Type
 :     `array`
 
-### .status.platformStatus.gcp.resourceLabels[] {id="_statusplatformstatusgcpresourcelabels"}
+### .status.platformStatus.gcp.resourceLabels[] {id="_status_platformstatus_gcp_resourcelabels_2"}
 
 Description
 :   GCPResourceLabel is a label to apply to GCP resources created for the cluster.
@@ -1086,7 +1086,7 @@ Required
 | `key` | `string` | key is the key part of the label. A label key can have a maximum of 63 characters and cannot be empty. Label key must begin with a lowercase letter, and must contain only lowercase letters, numeric characters, and the following special characters `_-`. Label key must not have the reserved prefixes `kubernetes-io` and `openshift-io`. |
 | `value` | `string` | value is the value part of the label. A label value can have a maximum of 63 characters and cannot be empty. Value must contain only lowercase letters, numeric characters, and the following special characters `_-`. |
 
-### .status.platformStatus.gcp.resourceTags {id="_statusplatformstatusgcpresourcetags"}
+### .status.platformStatus.gcp.resourceTags {id="_status_platformstatus_gcp_resourcetags"}
 
 Description
 :   resourceTags is a list of additional tags to apply to GCP resources created for the cluster.
@@ -1097,7 +1097,7 @@ Description
 Type
 :     `array`
 
-### .status.platformStatus.gcp.resourceTags[] {id="_statusplatformstatusgcpresourcetags"}
+### .status.platformStatus.gcp.resourceTags[] {id="_status_platformstatus_gcp_resourcetags_2"}
 
 Description
 :   GCPResourceTag is a tag to apply to GCP resources created for the cluster.
@@ -1118,7 +1118,7 @@ Required
 | `parentID` | `string` | parentID is the ID of the hierarchical resource where the tags are defined, e.g. at the Organization or the Project level. To find the Organization or Project ID refer to the following pages: https://cloud.google.com/resource-manager/docs/creating-managing-organization#retrieving_your_organization_id, https://cloud.google.com/resource-manager/docs/creating-managing-projects#identifying_projects. An OrganizationID must consist of decimal numbers, and cannot have leading zeroes. A ProjectID must be 6 to 30 characters in length, can only contain lowercase letters, numbers, and hyphens, and must start with a letter, and cannot end with a hyphen. |
 | `value` | `string` | value is the value part of the tag. A tag value can have a maximum of 63 characters and cannot be empty. Tag value must begin and end with an alphanumeric character, and must contain only uppercase, lowercase alphanumeric characters, and the following special characters `_-.@%=+:,*#&(){}[]` and spaces. |
 
-### .status.platformStatus.ibmcloud {id="_statusplatformstatusibmcloud"}
+### .status.platformStatus.ibmcloud {id="_status_platformstatus_ibmcloud"}
 
 Description
 :   ibmcloud contains settings specific to the IBMCloud infrastructure provider.
@@ -1129,15 +1129,15 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `cisInstanceCRN` | `string` | cisInstanceCRN is the CRN of the Cloud Internet Services instance managing the DNS zone for the cluster’s base domain |
-| `dnsInstanceCRN` | `string` | dnsInstanceCRN is the CRN of the DNS Services instance managing the DNS zone for the cluster’s base domain |
+| `cisInstanceCRN` | `string` | cisInstanceCRN is the CRN of the Cloud Internet Services instance managing the DNS zone for the cluster's base domain |
+| `dnsInstanceCRN` | `string` | dnsInstanceCRN is the CRN of the DNS Services instance managing the DNS zone for the cluster's base domain |
 | `location` | `string` | location is where the cluster has been deployed |
 | `providerType` | `string` | providerType indicates the type of cluster that was created |
 | `resourceGroupName` | `string` | resourceGroupName is the Resource Group for new IBMCloud resources created for the cluster. |
 | `serviceEndpoints` | `array` | serviceEndpoints is a list of custom endpoints which will override the default service endpoints of an IBM service. These endpoints are used by components within the cluster when trying to reach the IBM Cloud Services that have been overridden. The CCCMO reads in the IBMCloudPlatformSpec and validates each endpoint is resolvable. Once validated, the cloud config and IBMCloudPlatformStatus are updated to reflect the same custom endpoints. |
 | `serviceEndpoints[]` | `object` | IBMCloudServiceEndpoint stores the configuration of a custom url to override existing defaults of IBM Cloud Services. |
 
-### .status.platformStatus.ibmcloud.serviceEndpoints {id="_statusplatformstatusibmcloudserviceendpoints"}
+### .status.platformStatus.ibmcloud.serviceEndpoints {id="_status_platformstatus_ibmcloud_serviceendpoints"}
 
 Description
 :   serviceEndpoints is a list of custom endpoints which will override the default
@@ -1151,7 +1151,7 @@ Description
 Type
 :     `array`
 
-### .status.platformStatus.ibmcloud.serviceEndpoints[] {id="_statusplatformstatusibmcloudserviceendpoints"}
+### .status.platformStatus.ibmcloud.serviceEndpoints[] {id="_status_platformstatus_ibmcloud_serviceendpoints_2"}
 
 Description
 :   IBMCloudServiceEndpoint stores the configuration of a custom url to
@@ -1171,7 +1171,7 @@ Required
 | `name` | `string` | name is the name of the IBM Cloud service. Possible values are: CIS, COS, COSConfig, DNSServices, GlobalCatalog, GlobalSearch, GlobalTagging, HyperProtect, IAM, KeyProtect, ResourceController, ResourceManager, or VPC. For example, the IBM Cloud Private IAM service could be configured with the service `name` of `IAM` and `url` of `https://private.iam.cloud.ibm.com` Whereas the IBM Cloud Private VPC service for US South (Dallas) could be configured with the service `name` of `VPC` and `url` of `https://us.south.private.iaas.cloud.ibm.com` |
 | `url` | `string` | url is fully qualified URI with scheme https, that overrides the default generated endpoint for a client. This must be provided and cannot be empty. The path must follow the pattern /v[0,9]+ or /api/v[0,9]+ |
 
-### .status.platformStatus.kubevirt {id="_statusplatformstatuskubevirt"}
+### .status.platformStatus.kubevirt {id="_status_platformstatus_kubevirt"}
 
 Description
 :   kubevirt contains settings specific to the kubevirt infrastructure provider.
@@ -1185,7 +1185,7 @@ Type
 | `apiServerInternalIP` | `string` | apiServerInternalIP is an IP address to contact the Kubernetes API server that can be used by components inside the cluster, like kubelets using the infrastructure rather than Kubernetes networking. It is the IP that the Infrastructure.status.apiServerInternalURI points to. It is the IP for a self-hosted load balancer in front of the API servers. |
 | `ingressIP` | `string` | ingressIP is an external IP which routes to the default ingress controller. The IP is a suitable target of a wildcard DNS record used to resolve default route host names. |
 
-### .status.platformStatus.nutanix {id="_statusplatformstatusnutanix"}
+### .status.platformStatus.nutanix {id="_status_platformstatus_nutanix"}
 
 Description
 :   nutanix contains settings specific to the Nutanix infrastructure provider.
@@ -1202,7 +1202,7 @@ Type
 | `ingressIPs` | `array (string)` | ingressIPs are the external IPs which route to the default ingress controller. The IPs are suitable targets of a wildcard DNS record used to resolve default route host names. In dual stack clusters this list contains two IPs otherwise only one. |
 | `loadBalancer` | `object` | loadBalancer defines how the load balancer used by the cluster is configured. |
 
-### .status.platformStatus.nutanix.loadBalancer {id="_statusplatformstatusnutanixloadbalancer"}
+### .status.platformStatus.nutanix.loadBalancer {id="_status_platformstatus_nutanix_loadbalancer"}
 
 Description
 :   loadBalancer defines how the load balancer used by the cluster is configured.
@@ -1215,7 +1215,7 @@ Type
 | --- | --- | --- |
 | `type` | `string` | type defines the type of load balancer used by the cluster on Nutanix platform which can be a user-managed or openshift-managed load balancer that is to be used for the OpenShift API and Ingress endpoints. When set to OpenShiftManagedDefault the static pods in charge of API and Ingress traffic load-balancing defined in the machine config operator will be deployed. When set to UserManaged these static pods will not be deployed and it is expected that the load balancer is configured out of band by the deployer. When omitted, this means no opinion and the platform is left to choose a reasonable default. The default value is OpenShiftManagedDefault. |
 
-### .status.platformStatus.openstack {id="_statusplatformstatusopenstack"}
+### .status.platformStatus.openstack {id="_status_platformstatus_openstack"}
 
 Description
 :   openstack contains settings specific to the OpenStack infrastructure provider.
@@ -1235,7 +1235,7 @@ Type
 | `machineNetworks` | `array (string)` | machineNetworks are IP networks used to connect all the OpenShift cluster nodes. |
 | `nodeDNSIP` | `string` | nodeDNSIP is the IP address for the internal DNS used by the nodes. Unlike the one managed by the DNS operator, `NodeDNSIP` provides name resolution for the nodes themselves. There is no DNS-as-a-service for OpenStack deployments. In order to minimize necessary changes to the datacenter DNS, a DNS service is hosted as a static pod to serve those hostnames to the nodes in the cluster. |
 
-### .status.platformStatus.openstack.loadBalancer {id="_statusplatformstatusopenstackloadbalancer"}
+### .status.platformStatus.openstack.loadBalancer {id="_status_platformstatus_openstack_loadbalancer"}
 
 Description
 :   loadBalancer defines how the load balancer used by the cluster is configured.
@@ -1248,7 +1248,7 @@ Type
 | --- | --- | --- |
 | `type` | `string` | type defines the type of load balancer used by the cluster on OpenStack platform which can be a user-managed or openshift-managed load balancer that is to be used for the OpenShift API and Ingress endpoints. When set to OpenShiftManagedDefault the static pods in charge of API and Ingress traffic load-balancing defined in the machine config operator will be deployed. When set to UserManaged these static pods will not be deployed and it is expected that the load balancer is configured out of band by the deployer. When omitted, this means no opinion and the platform is left to choose a reasonable default. The default value is OpenShiftManagedDefault. |
 
-### .status.platformStatus.ovirt {id="_statusplatformstatusovirt"}
+### .status.platformStatus.ovirt {id="_status_platformstatus_ovirt"}
 
 Description
 :   ovirt contains settings specific to the oVirt infrastructure provider.
@@ -1266,7 +1266,7 @@ Type
 | `loadBalancer` | `object` | loadBalancer defines how the load balancer used by the cluster is configured. |
 | `nodeDNSIP` | `string` | deprecated: as of 4.6, this field is no longer set or honored.  It will be removed in a future release. |
 
-### .status.platformStatus.ovirt.loadBalancer {id="_statusplatformstatusovirtloadbalancer"}
+### .status.platformStatus.ovirt.loadBalancer {id="_status_platformstatus_ovirt_loadbalancer"}
 
 Description
 :   loadBalancer defines how the load balancer used by the cluster is configured.
@@ -1279,7 +1279,7 @@ Type
 | --- | --- | --- |
 | `type` | `string` | type defines the type of load balancer used by the cluster on Ovirt platform which can be a user-managed or openshift-managed load balancer that is to be used for the OpenShift API and Ingress endpoints. When set to OpenShiftManagedDefault the static pods in charge of API and Ingress traffic load-balancing defined in the machine config operator will be deployed. When set to UserManaged these static pods will not be deployed and it is expected that the load balancer is configured out of band by the deployer. When omitted, this means no opinion and the platform is left to choose a reasonable default. The default value is OpenShiftManagedDefault. |
 
-### .status.platformStatus.powervs {id="_statusplatformstatuspowervs"}
+### .status.platformStatus.powervs {id="_status_platformstatus_powervs"}
 
 Description
 :   powervs contains settings specific to the Power Systems Virtual Servers infrastructure provider.
@@ -1290,15 +1290,15 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `cisInstanceCRN` | `string` | cisInstanceCRN is the CRN of the Cloud Internet Services instance managing the DNS zone for the cluster’s base domain |
-| `dnsInstanceCRN` | `string` | dnsInstanceCRN is the CRN of the DNS Services instance managing the DNS zone for the cluster’s base domain |
+| `cisInstanceCRN` | `string` | cisInstanceCRN is the CRN of the Cloud Internet Services instance managing the DNS zone for the cluster's base domain |
+| `dnsInstanceCRN` | `string` | dnsInstanceCRN is the CRN of the DNS Services instance managing the DNS zone for the cluster's base domain |
 | `region` | `string` | region holds the default Power VS region for new Power VS resources created by the cluster. |
-| `resourceGroup` | `string` | resourceGroup is the resource group name for new IBMCloud resources created for a cluster. The resource group specified here will be used by cluster-image-registry-operator to set up a COS Instance in IBMCloud for the cluster registry. More about resource groups can be found here: https://cloud.ibm.com/docs/account?topic=account-rgs. When omitted, the image registry operator won’t be able to configure storage, which results in the image registry cluster operator not being in an available state. |
+| `resourceGroup` | `string` | resourceGroup is the resource group name for new IBMCloud resources created for a cluster. The resource group specified here will be used by cluster-image-registry-operator to set up a COS Instance in IBMCloud for the cluster registry. More about resource groups can be found here: https://cloud.ibm.com/docs/account?topic=account-rgs. When omitted, the image registry operator won't be able to configure storage, which results in the image registry cluster operator not being in an available state. |
 | `serviceEndpoints` | `array` | serviceEndpoints is a list of custom endpoints which will override the default service endpoints of a Power VS service. |
 | `serviceEndpoints[]` | `object` | PowervsServiceEndpoint stores the configuration of a custom url to override existing defaults of PowerVS Services. |
 | `zone` | `string` | zone holds the default zone for the new Power VS resources created by the cluster. Note: Currently only single-zone OCP clusters are supported |
 
-### .status.platformStatus.powervs.serviceEndpoints {id="_statusplatformstatuspowervsserviceendpoints"}
+### .status.platformStatus.powervs.serviceEndpoints {id="_status_platformstatus_powervs_serviceendpoints"}
 
 Description
 :   serviceEndpoints is a list of custom endpoints which will override the default
@@ -1308,7 +1308,7 @@ Description
 Type
 :     `array`
 
-### .status.platformStatus.powervs.serviceEndpoints[] {id="_statusplatformstatuspowervsserviceendpoints"}
+### .status.platformStatus.powervs.serviceEndpoints[] {id="_status_platformstatus_powervs_serviceendpoints_2"}
 
 Description
 :   PowervsServiceEndpoint stores the configuration of a custom url to
@@ -1328,7 +1328,7 @@ Required
 | `name` | `string` | name is the name of the Power VS service. Few of the services are IAM - https://cloud.ibm.com/apidocs/iam-identity-token-api ResourceController - https://cloud.ibm.com/apidocs/resource-controller/resource-controller Power Cloud - https://cloud.ibm.com/apidocs/power-cloud |
 | `url` | `string` | url is fully qualified URI with scheme https, that overrides the default generated endpoint for a client. This must be provided and cannot be empty. |
 
-### .status.platformStatus.vsphere {id="_statusplatformstatusvsphere"}
+### .status.platformStatus.vsphere {id="_status_platformstatus_vsphere"}
 
 Description
 :   vsphere contains settings specific to the VSphere infrastructure provider.
@@ -1347,7 +1347,7 @@ Type
 | `machineNetworks` | `array (string)` | machineNetworks are IP networks used to connect all the OpenShift cluster nodes. |
 | `nodeDNSIP` | `string` | nodeDNSIP is the IP address for the internal DNS used by the nodes. Unlike the one managed by the DNS operator, `NodeDNSIP` provides name resolution for the nodes themselves. There is no DNS-as-a-service for vSphere deployments. In order to minimize necessary changes to the datacenter DNS, a DNS service is hosted as a static pod to serve those hostnames to the nodes in the cluster. |
 
-### .status.platformStatus.vsphere.loadBalancer {id="_statusplatformstatusvsphereloadbalancer"}
+### .status.platformStatus.vsphere.loadBalancer {id="_status_platformstatus_vsphere_loadbalancer"}
 
 Description
 :   loadBalancer defines how the load balancer used by the cluster is configured.
@@ -1378,7 +1378,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified Infrastructure
     *   `PUT`: replace status of the specified Infrastructure
 
-### /apis/config.openshift.io/v1/infrastructures {id="_apisconfigopenshiftiov1infrastructures"}
+### /apis/config.openshift.io/v1/infrastructures {id="_apisconfig_openshift_iov1infrastructures"}
 
 
 HTTP method
@@ -1440,7 +1440,7 @@ Description
 | 202 - Accepted | [`Infrastructure`](/rest_api/config_apis/infrastructure-config-openshift-io-v1#infrastructure-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/infrastructures/{{ name }} {id="_apisconfigopenshiftiov1infrastructures_name"}
+### /apis/config.openshift.io/v1/infrastructures/{{ name }} {asciidoc-title="/apis/config.openshift.io/v1/infrastructures/{{ name }}"}
 
 **Global path parameters**
 
@@ -1536,7 +1536,7 @@ Description
 | 201 - Created | [`Infrastructure`](/rest_api/config_apis/infrastructure-config-openshift-io-v1#infrastructure-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/infrastructures/{{ name }}/status {id="_apisconfigopenshiftiov1infrastructures_name_status"}
+### /apis/config.openshift.io/v1/infrastructures/{{ name }}/status {asciidoc-title="/apis/config.openshift.io/v1/infrastructures/{{ name }}/status"}
 
 **Global path parameters**
 

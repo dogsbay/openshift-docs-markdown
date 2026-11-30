@@ -3,7 +3,7 @@
 # {{ VirtProductName }} release notes {id="virt-4-10-release-notes"}
 {%- set context = "virt-4-10-release-notes" %}
 
-## About Red Hat {{ VirtProductName }} {id="_about_red_hat_virtproductname"}
+## About Red Hat {{ VirtProductName }} {asciidoc-title="About Red Hat {{ VirtProductName }}"}
 
 Red Hat {{ VirtProductName }} enables you to bring traditional virtual machines (VMs) into {{ product_title }} where they run alongside containers, and are managed as native Kubernetes objects.
 
@@ -100,7 +100,7 @@ Some features in this release are currently in Technology Preview. These experim
 *   The web console does not display virtual machine templates that are deployed to a custom namespace. Only templates deployed to the default namespace will display in the web console. ([**BZ#2056623**](https://bugzilla.redhat.com/show_bug.cgi?id=2054650))
     *   As a workaround, avoid deploying templates to a custom namespace.
 
-*   If you hot-plug a virtual disk and then force delete the `virt-launcher` pod, you might lose data. This is due to a race condition that can cause the VM disk’s contents to be wiped from the persistent volume. ([**BZ#2007397**](https://bugzilla.redhat.com/show_bug.cgi?id=2007397))
+*   If you hot-plug a virtual disk and then force delete the `virt-launcher` pod, you might lose data. This is due to a race condition that can cause the VM disk's contents to be wiped from the persistent volume. ([**BZ#2007397**](https://bugzilla.redhat.com/show_bug.cgi?id=2007397))
 
 *   Editing a virtual machine fails if the VM references a deleted template that was provided by {{ VirtProductName }} before version 4.8. In {{ VirtProductName }} 4.8 and later, deleted {{ VirtProductName }}-provided templates are automatically recreated by the {{ VirtProductName }} Operator.
 *   If a cloning operation is initiated before the source is available to be cloned, the operation stalls indefinitely. This is because the clone authorization expires before the cloning operation starts. ([**BZ#1855182**](https://bugzilla.redhat.com/show_bug.cgi?id=1855182))
@@ -136,7 +136,7 @@ Some features in this release are currently in Technology Preview. These experim
         $ ovirt-aaa-jdbc-tool user unlock admin
         ```
 *   If you run {{ VirtProductName }} 2.6.5 with {{ product_title }} 4.8 or later, various issues occur. You can avoid these issues by upgrading {{ VirtProductName }} to version 4.8 or later.
-    *   In the web console, if you navigate to the **Virtualization** page and select **Create** → **With YAML** the following error message is displayed:
+    *   In the web console, if you navigate to the **Virtualization** page and select **Create** -> **With YAML** the following error message is displayed:
         ```text
         The server doesn't have a resource type "kind: VirtualMachine, apiVersion: kubevirt.io/v1"
         ```

@@ -16,7 +16,7 @@ You can use labels selectors to add a project to the {{ SMProductShortName }} wi
 
 **Procedure**
 
-1.  Navigate to **Ecosystem** → **Installed Operators**.
+1.  Navigate to **Ecosystem** -> **Installed Operators**.
 1.  Click the **Project** menu, and from the drop-down list, select the project where your `ServiceMeshMemberRoll` resource is deployed. For example, **istio-system**.
 1.  Click the {{ SMProductName }} Operator.
 1.  Click the **Istio Service Mesh Member Roll** tab.

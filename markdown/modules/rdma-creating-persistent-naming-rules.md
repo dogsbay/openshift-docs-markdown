@@ -2,7 +2,7 @@
 
 # Creating persistent naming rules {id="rdma-creating-persistent-naming-rules_{{ context }}"}
 
-In some cases, device names won’t persist following a reboot. For example, on R760xa systems Mellanox devices might be renamed after a reboot. You can avoid this problem by using a `MachineConfig` to set persistence. {._abstract}
+In some cases, device names won't persist following a reboot. For example, on R760xa systems Mellanox devices might be renamed after a reboot. You can avoid this problem by using a `MachineConfig` to set persistence. {._abstract}
 
 **Procedure**
 

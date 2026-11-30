@@ -11,11 +11,11 @@ To access {{ product_title }} in AWS GovCloud using Keycloak for identity manage
 *   **Customer Configuration Options (Schemas)**
 Identify which of the three categories customers are based on their Identity Provider (IdP) setup, each corresponding to a specific YAML schema:
     *   **Customer with Configurable IdP:** For customers who use their own external IdP and can configure it to send a specific essential claim to automatically validate users with the following details:
-        *   **Discovery Endpoint:** The IdP’s OIDC discovery URL (typically ending in _/.well-known/openid-configuration_). This allows Keycloak to automatically fetch most of the IdP’s settings.
-        *   **Client ID & Secret:** Credentials that allow Keycloak to authenticate with the customer’s IdP.
+        *   **Discovery Endpoint:** The IdP's OIDC discovery URL (typically ending in _/.well-known/openid-configuration_). This allows Keycloak to automatically fetch most of the IdP's settings.
+        *   **Client ID & Secret:** Credentials that allow Keycloak to authenticate with the customer's IdP.
         *   **Email Domain(s):** A list of approved email domains. Only users with an email address from one of these domains will be allowed to log in.
-        *   **Essential Claim:** A specific key-value pair (e.g., _"rh-approved": "true"_) that must be present in a user’s token from the IdP to grant them access. This is a crucial mechanism for controlling access from the customer’s side. This claim must be a custom one, not a standard OIDC claim.
-    *   **Customer without IdP:** For customers who use the platform’s Keycloak instance as their direct identity provider.
+        *   **Essential Claim:** A specific key-value pair (e.g., _"rh-approved": "true"_) that must be present in a user's token from the IdP to grant them access. This is a crucial mechanism for controlling access from the customer's side. This claim must be a custom one, not a standard OIDC claim.
+    *   **Customer without IdP:** For customers who use the platform's Keycloak instance as their direct identity provider.
     *   **Customer with Unchangeable IdP:** For customers who use their own external IdP but cannot configure it to send the essential claim. These customers rely on manual user approval.
 
 **Procedure**

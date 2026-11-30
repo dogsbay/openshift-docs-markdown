@@ -30,7 +30,7 @@ The base BFB is layered with the NVIDIA DOCA stack at provisioning time, and the
 | DOCA Telemetry Service (DTS) | 1.25.5 |
 | OVN-Kubernetes | Delivered by the DPF OVN-Kubernetes Helm chart |
 
-## Required command-line tools {id="_required_command-line_tools"}
+## Required command-line tools {id="_required_command_line_tools"}
 
 Install the following tools on the workstation from which you run the deployment commands:
 

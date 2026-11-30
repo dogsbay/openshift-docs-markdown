@@ -4,13 +4,13 @@ Generated. Do not edit by hand; the next sync overwrites everything.
 
 | | |
 |---|---|
-| Upstream | [openshift/openshift-docs@`0d3597ab`](https://github.com/openshift/openshift-docs/commit/0d3597abb524d4e19875fa23cb815b47020ccf99) |
+| Upstream | [openshift/openshift-docs@`f0a6cb71`](https://github.com/openshift/openshift-docs/commit/f0a6cb713f7ed81ec0ee43b693a8c393765f0047) |
 | Upstream branch | `enterprise-4.22` |
-| Upstream commit date | 2026-11-20T09:17:35-05:00 |
+| Upstream commit date | 2026-11-30T09:35:34-05:00 |
 | Distro filter | `openshift-enterprise` |
 | Product version | 4.22 |
-| Pages | 13658 |
-| Converted by | dogsbay 0.2.0-beta.183 |
+| Pages | 13660 |
+| Converted by | dogsbay 0.2.0-beta.186 |
 
 `MIGRATION.md` reports what survived conversion and what did not.
 

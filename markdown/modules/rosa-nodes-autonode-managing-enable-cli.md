@@ -51,7 +51,7 @@ Enable the {{ autonode }} on your cluster by using {{ rosa_cli_first }} after it
 
     :::note
 
-    The `OpenshiftEC2NodeClass` resource is Red&#160;Hat’s wrapper to communicate with the `EC2NodeClass` resource.
+    The `OpenshiftEC2NodeClass` resource is Red&#160;Hat's wrapper to communicate with the `EC2NodeClass` resource.
     
     :::
 

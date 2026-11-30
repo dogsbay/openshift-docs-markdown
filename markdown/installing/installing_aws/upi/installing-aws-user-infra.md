@@ -8,9 +8,9 @@ title: Installing a cluster on user-provisioned infrastructure in AWS by using C
 {%- set context = "installing-aws-user-infra" -%}
 {%- set platform = "AWS" %}
 
-To deploy {{ product_title }} version {{ product_version }} on Amazon Web Services (AWS) with your own infrastructure, use the `CloudFormation` templates or create resources according to your company’s policies. {._abstract}
+To deploy {{ product_title }} version {{ product_version }} on Amazon Web Services (AWS) with your own infrastructure, use the `CloudFormation` templates or create resources according to your company's policies. {._abstract}
 
-One way to create this infrastructure is to use the `CloudFormation` templates. You can change the templates to customize your infrastructure or use the information that they contain to create AWS objects according to your company’s policies.
+One way to create this infrastructure is to use the `CloudFormation` templates. You can change the templates to customize your infrastructure or use the information that they contain to create AWS objects according to your company's policies.
 
 
 :::important

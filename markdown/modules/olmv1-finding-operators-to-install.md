@@ -62,7 +62,7 @@ After you add a catalog to your cluster, you can query the catalog to find Opera
     ...
     ```
 
-1.  Inspect the contents of an extension’s metadata by running the following command:
+1.  Inspect the contents of an extension's metadata by running the following command:
     ```terminal
     $ opm render <catalog_registry_url>:<tag> \
       | jq -s '.[] | select( .schema == "olm.package") \

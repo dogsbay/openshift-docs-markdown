@@ -23,7 +23,7 @@ You can monitor high-level installation, bootstrap, and control plane logs as an
     ```terminal
     $ tail -f ~/<installation_directory>/.openshift_install.log
     ```
-1.  Monitor the `bootkube.service` journald unit log on the bootstrap node, after it has booted. This provides visibility into the bootstrapping of the first control plane. Replace `<bootstrap_fqdn>` with the bootstrap node’s fully qualified domain name:
+1.  Monitor the `bootkube.service` journald unit log on the bootstrap node, after it has booted. This provides visibility into the bootstrapping of the first control plane. Replace `<bootstrap_fqdn>` with the bootstrap node's fully qualified domain name:
     ```terminal
     $ ssh core@<bootstrap_fqdn> journalctl -b -f -u bootkube.service
     ```

@@ -110,7 +110,7 @@ loki
 :   Forwards logs to a Loki logging backend.
 
 lokistack
-:   Forwards logs to the logging supported combination of Loki and web proxy with {{ Product_Title }} authentication integration. LokiStack’s proxy uses {{ Product_Title }} authentication to enforce multi-tenancy
+:   Forwards logs to the logging supported combination of Loki and web proxy with {{ Product_Title }} authentication integration. LokiStack's proxy uses {{ Product_Title }} authentication to enforce multi-tenancy
 
 otlp
 :   Forwards logs using the OpenTelemetry Protocol.

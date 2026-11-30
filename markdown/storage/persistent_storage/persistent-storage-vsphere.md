@@ -7,7 +7,7 @@ title: Persistent storage using VMware vSphere volumes
 # Persistent storage using VMware vSphere volumes {id="persistent-storage-using-vsphere"}
 {%- set context = "persistent-storage-efs" %}
 
-{{ product_title }} allows use of VMware vSphere’s Virtual Machine Disk (VMDK) volumes. You can provision your {{ product_title }} cluster with persistent storage using VMware vSphere. Some familiarity with Kubernetes and VMware vSphere is assumed. {._abstract}
+{{ product_title }} allows use of VMware vSphere's Virtual Machine Disk (VMDK) volumes. You can provision your {{ product_title }} cluster with persistent storage using VMware vSphere. Some familiarity with Kubernetes and VMware vSphere is assumed. {._abstract}
 
 VMware vSphere volumes can be provisioned dynamically. {{ product_title }} creates the disk in vSphere and attaches this disk to the correct image.
 

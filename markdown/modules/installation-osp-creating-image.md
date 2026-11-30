@@ -9,7 +9,7 @@ The {{ product_title }} installation program requires that a {{ op_system_first 
 
 **Procedure**
 
-1.  Log in to the Red Hat Customer Portal’s [Product Downloads page](https://access.redhat.com/downloads/content/290).
+1.  Log in to the Red Hat Customer Portal's [Product Downloads page](https://access.redhat.com/downloads/content/290).
 1.  Under **Version**, select the most recent release of {{ product_title }} {{ product_version }} for {{ op_system_base_full }} 8.
 
     :::important

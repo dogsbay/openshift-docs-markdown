@@ -11,7 +11,7 @@ Jenkins offers declarative and scripted pipelines that are extensible using shar
 *   **Stage**: A conceptually distinct subset of tasks performed in a pipeline. Plugins or user interfaces often use this block to display the status or progress of tasks.
 *   **Step**: A single task that specifies the exact action to be taken, either by using a command or a script.
 
-## {{ pipelines_shortname }} terminology {id="_pipelines_shortname_terminology"}
+## {{ pipelines_shortname }} terminology {asciidoc-title="{{ pipelines_shortname }} terminology"}
 {{ pipelines_shortname }} uses [YAML](https://yaml.org/) syntax for declarative pipelines and consists of tasks. Some basic terms in {{ pipelines_shortname }} are as follows:
 
 *   **Pipeline**: A set of tasks in a series, in parallel, or both.

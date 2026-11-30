@@ -3,7 +3,7 @@
 
 You can use Confidential VMs when installing your {{ product_title }} cluster. Confidential VMs encrypt data during processing. {._abstract}
 
-For more information, see Google’s documentation on [Confidential Computing](https://cloud.google.com/confidential-computing). You can enable Confidential VMs and Shielded VMs at the same time, although they are not dependent on each other.
+For more information, see Google's documentation on [Confidential Computing](https://cloud.google.com/confidential-computing). You can enable Confidential VMs and Shielded VMs at the same time, although they are not dependent on each other.
 
 
 :::note

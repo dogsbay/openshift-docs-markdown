@@ -28,7 +28,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec contains the desired machine config pool configuration. |
 | `status` | `object` | status contains observed information about the machine config pool. |
 
@@ -51,7 +51,7 @@ Type
 | `pinnedImageSets` | `array` | pinnedImageSets specifies a sequence of PinnedImageSetRef objects for the pool. Nodes within this pool will preload and pin images defined in the PinnedImageSet. Before pulling images the MachineConfigDaemon will ensure the total uncompressed size of all the images does not exceed available resources. If the total size of the images exceeds the available resources the controller will report a Degraded status to the MachineConfigPool and not attempt to pull any images. Also to help ensure the kubelet can mitigate storage risk, the pinned_image configuration and subsequent service reload will happen only after all of the images have been pulled for each set. Images from multiple PinnedImageSets are loaded and pinned sequentially as listed. Duplicate and existing images will be skipped.<br>Any failure to prefetch or pin images will result in a Degraded pool. Resolving these failures is the responsibility of the user. The admin should be proactive in ensuring adequate storage and proper image authentication exists in advance. |
 | `pinnedImageSets[]` | `object` |  |
 
-### .spec.configuration {id="_specconfiguration"}
+### .spec.configuration {id="_spec_configuration"}
 
 Description
 :   The targeted MachineConfig object for the machine config pool.
@@ -72,7 +72,7 @@ Type
 | `source[]` | `object` | ObjectReference contains enough information to let you inspect or modify the referred object. |
 | `uid` | `string` | UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids |
 
-### .spec.configuration.source {id="_specconfigurationsource"}
+### .spec.configuration.source {id="_spec_configuration_source"}
 
 Description
 :   source is the list of MachineConfig objects that were used to generate the single MachineConfig object specified in `content`.
@@ -81,7 +81,7 @@ Description
 Type
 :     `array`
 
-### .spec.configuration.source[] {id="_specconfigurationsource"}
+### .spec.configuration.source[] {id="_spec_configuration_source_2"}
 
 Description
 :   ObjectReference contains enough information to let you inspect or modify the referred object.
@@ -100,7 +100,7 @@ Type
 | `resourceVersion` | `string` | Specific resourceVersion to which this reference is made, if any. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency |
 | `uid` | `string` | UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids |
 
-### .spec.machineConfigSelector {id="_specmachineconfigselector"}
+### .spec.machineConfigSelector {id="_spec_machineconfigselector"}
 
 Description
 :   machineConfigSelector specifies a label selector for MachineConfigs.
@@ -116,7 +116,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.machineConfigSelector.matchExpressions {id="_specmachineconfigselectormatchexpressions"}
+### .spec.machineConfigSelector.matchExpressions {id="_spec_machineconfigselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -125,7 +125,7 @@ Description
 Type
 :     `array`
 
-### .spec.machineConfigSelector.matchExpressions[] {id="_specmachineconfigselectormatchexpressions"}
+### .spec.machineConfigSelector.matchExpressions[] {id="_spec_machineconfigselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -143,10 +143,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.nodeSelector {id="_specnodeselector"}
+### .spec.nodeSelector {id="_spec_nodeselector"}
 
 Description
 :   nodeSelector specifies a label selector for Machines
@@ -161,7 +161,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.nodeSelector.matchExpressions {id="_specnodeselectormatchexpressions"}
+### .spec.nodeSelector.matchExpressions {id="_spec_nodeselector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -170,7 +170,7 @@ Description
 Type
 :     `array`
 
-### .spec.nodeSelector.matchExpressions[] {id="_specnodeselectormatchexpressions"}
+### .spec.nodeSelector.matchExpressions[] {id="_spec_nodeselector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -188,10 +188,10 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
-### .spec.pinnedImageSets {id="_specpinnedimagesets"}
+### .spec.pinnedImageSets {id="_spec_pinnedimagesets"}
 
 Description
 :   pinnedImageSets specifies a sequence of PinnedImageSetRef objects for the
@@ -217,7 +217,7 @@ Description
 Type
 :     `array`
 
-### .spec.pinnedImageSets[] {id="_specpinnedimagesets"}
+### .spec.pinnedImageSets[] {id="_spec_pinnedimagesets_2"}
 
 Description
 
@@ -258,7 +258,7 @@ Type
 | `unavailableMachineCount` | `integer` | unavailableMachineCount represents the total number of unavailable (non-ready) machines targeted by the pool. A node is marked unavailable if it is in updating state or NodeReady condition is false. |
 | `updatedMachineCount` | `integer` | updatedMachineCount represents the total number of machines targeted by the pool that have the CurrentMachineConfig as their config. |
 
-### .status.certExpirys {id="_statuscertexpirys"}
+### .status.certExpirys {id="_status_certexpirys"}
 
 Description
 :   certExpirys keeps track of important certificate expiration data
@@ -267,7 +267,7 @@ Description
 Type
 :     `array`
 
-### .status.certExpirys[] {id="_statuscertexpirys"}
+### .status.certExpirys[] {id="_status_certexpirys_2"}
 
 Description
 :   ceryExpiry contains the bundle name and the expiry date
@@ -287,7 +287,7 @@ Required
 | `expiry` | `string` | expiry is the date after which the certificate will no longer be valid |
 | `subject` | `string` | subject is the subject of the certificate |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   conditions represents the latest available observations of current state.
@@ -296,7 +296,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   MachineConfigPoolCondition contains condition information for an MachineConfigPool.
@@ -309,11 +309,11 @@ Type
 | --- | --- | --- |
 | `lastTransitionTime` | `` | lastTransitionTime is the timestamp corresponding to the last status change of this condition. |
 | `message` | `string` | message is a human readable description of the details of the last transition, complementing reason. |
-| `reason` | `string` | reason is a brief machine readable explanation for the condition’s last transition. |
+| `reason` | `string` | reason is a brief machine readable explanation for the condition's last transition. |
 | `status` | `string` | status of the condition, one of ('True', 'False', 'Unknown'). |
 | `type` | `string` | type of the condition, currently ('Done', 'Updating', 'Failed'). |
 
-### .status.configuration {id="_statusconfiguration"}
+### .status.configuration {id="_status_configuration"}
 
 Description
 :   configuration represents the current MachineConfig object for the machine config pool.
@@ -334,7 +334,7 @@ Type
 | `source[]` | `object` | ObjectReference contains enough information to let you inspect or modify the referred object. |
 | `uid` | `string` | UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids |
 
-### .status.configuration.source {id="_statusconfigurationsource"}
+### .status.configuration.source {id="_status_configuration_source"}
 
 Description
 :   source is the list of MachineConfig objects that were used to generate the single MachineConfig object specified in `content`.
@@ -343,7 +343,7 @@ Description
 Type
 :     `array`
 
-### .status.configuration.source[] {id="_statusconfigurationsource"}
+### .status.configuration.source[] {id="_status_configuration_source_2"}
 
 Description
 :   ObjectReference contains enough information to let you inspect or modify the referred object.
@@ -362,7 +362,7 @@ Type
 | `resourceVersion` | `string` | Specific resourceVersion to which this reference is made, if any. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency |
 | `uid` | `string` | UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids |
 
-### .status.poolSynchronizersStatus {id="_statuspoolsynchronizersstatus"}
+### .status.poolSynchronizersStatus {id="_status_poolsynchronizersstatus"}
 
 Description
 :   poolSynchronizersStatus is the status of the machines managed by the pool synchronizers.
@@ -371,7 +371,7 @@ Description
 Type
 :     `array`
 
-### .status.poolSynchronizersStatus[] {id="_statuspoolsynchronizersstatus"}
+### .status.poolSynchronizersStatus[] {id="_status_poolsynchronizersstatus_2"}
 
 Description
 
@@ -416,7 +416,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified MachineConfigPool
     *   `PUT`: replace status of the specified MachineConfigPool
 
-### /apis/machineconfiguration.openshift.io/v1/machineconfigpools {id="_apismachineconfigurationopenshiftiov1machineconfigpools"}
+### /apis/machineconfiguration.openshift.io/v1/machineconfigpools {id="_apismachineconfiguration_openshift_iov1machineconfigpools"}
 
 
 HTTP method
@@ -478,7 +478,7 @@ Description
 | 202 - Accepted | [`MachineConfigPool`](/rest_api/machine_apis/machineconfigpool-machineconfiguration-openshift-io-v1#machineconfigpool-machineconfiguration-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machineconfiguration.openshift.io/v1/machineconfigpools/{{ name }} {id="_apismachineconfigurationopenshiftiov1machineconfigpools_name"}
+### /apis/machineconfiguration.openshift.io/v1/machineconfigpools/{{ name }} {asciidoc-title="/apis/machineconfiguration.openshift.io/v1/machineconfigpools/{{ name }}"}
 
 **Global path parameters**
 
@@ -574,7 +574,7 @@ Description
 | 201 - Created | [`MachineConfigPool`](/rest_api/machine_apis/machineconfigpool-machineconfiguration-openshift-io-v1#machineconfigpool-machineconfiguration-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machineconfiguration.openshift.io/v1/machineconfigpools/{{ name }}/status {id="_apismachineconfigurationopenshiftiov1machineconfigpools_name_status"}
+### /apis/machineconfiguration.openshift.io/v1/machineconfigpools/{{ name }}/status {asciidoc-title="/apis/machineconfiguration.openshift.io/v1/machineconfigpools/{{ name }}/status"}
 
 **Global path parameters**
 

@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "CONCEPT" %}
 # Monitoring {id="sdpolicy-monitoring_{{ context }}"}
 
-Review the tools you need to monitor cluster performance and stay informed about your cluster’s status. {._abstract}
+Review the tools you need to monitor cluster performance and stay informed about your cluster's status. {._abstract}
 
 ## Cluster metrics {id="cluster-metrics_{{ context }}"}
 

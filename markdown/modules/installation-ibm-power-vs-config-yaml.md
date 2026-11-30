@@ -14,7 +14,7 @@
 {%- set _mod_docs_content_type = "REFERENCE" %}
 # Sample customized install-config.yaml file for {{ ibm_power_server_title }} {id="installation-ibm-power-vs-config-yaml_{{ context }}"}
 
-You can customize the `install-config.yaml` file to specify more details about your {{ product_title }} cluster’s platform or change the values of the required parameters. {._abstract}
+You can customize the `install-config.yaml` file to specify more details about your {{ product_title }} cluster's platform or change the values of the required parameters. {._abstract}
 
 
 :::important

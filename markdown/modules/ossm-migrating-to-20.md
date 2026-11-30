@@ -61,7 +61,7 @@ To upgrade {{ SMProductName }}, you must create an instance of {{ SMProductName 
     ```
 
     Alternatively, you can use the console to create the {{ SMProductShortName }} control plane. In the {{ product_title }} web console, click **Project**. Then, select the project name you just entered.
-    1.  Click **Ecosystem** → **Installed Operators**.
+    1.  Click **Ecosystem** -> **Installed Operators**.
     1.  Click **Create ServiceMeshControlPlane**.
     1.  Select **YAML view** and paste text of the YAML file you retrieved into the field. Check that the `apiVersion` field is set to `maistra.io/v2` and modify the `metadata.namespace` field to use the new namespace, for example `istio-system-upgrade`.
     1.  Click **Create**.
@@ -86,7 +86,7 @@ The following annotations are no longer supported in v2.0. If you are using one 
 *   `sidecar.maistra.io/proxyMemoryLimit` has been replaced with `sidecar.istio.io/proxyMemoryLimit`
 *   `sidecar.istio.io/discoveryAddress` is no longer supported. Also, the default discovery address has moved from `pilot.<control_plane_namespace>.svc:15010` (or port 15011, if mtls is enabled) to `istiod-<smcp_name>.<control_plane_namespace>.svc:15012`.
 *   The health status port is no longer configurable and is hard-coded to 15021.  * If you were defining a custom status port, for example, `status.sidecar.istio.io/port`, you must remove the override before moving the workload to a v2.0 {{ SMProductShortName }} control plane. Readiness checks can still be disabled by setting the status port to `0`.
-*   Kubernetes Secret resources are no longer used to distribute client certificates for sidecars. Certificates are now distributed through Istiod’s SDS service. If you were relying on mounted secrets, they are longer available for workloads in v2.0 {{ SMProductShortName }} control planes.
+*   Kubernetes Secret resources are no longer used to distribute client certificates for sidecars. Certificates are now distributed through Istiod's SDS service. If you were relying on mounted secrets, they are longer available for workloads in v2.0 {{ SMProductShortName }} control planes.
 
 ### Behavioral changes {id="ossm-migrating-differences-behavior_{{ context }}"}
 
@@ -105,7 +105,7 @@ Policy resources must be migrated to new resource types for use with v2.0 {{ SMP
 
 **Mutual TLS**
 
-Mutual TLS enforcement is accomplished using the `security.istio.io/v1beta1` PeerAuthentication resource. The legacy `spec.peers.mtls.mode` field maps directly to the new resource’s `spec.mtls.mode` field. Selection criteria has changed from specifying a service name in `spec.targets[x].name` to a label selector in `spec.selector.matchLabels`. In PeerAuthentication, the labels must match the selector on the services named in the targets list. Any port-specific settings will need to be mapped into `spec.portLevelMtls`.
+Mutual TLS enforcement is accomplished using the `security.istio.io/v1beta1` PeerAuthentication resource. The legacy `spec.peers.mtls.mode` field maps directly to the new resource's `spec.mtls.mode` field. Selection criteria has changed from specifying a service name in `spec.targets[x].name` to a label selector in `spec.selector.matchLabels`. In PeerAuthentication, the labels must match the selector on the services named in the targets list. Any port-specific settings will need to be mapped into `spec.portLevelMtls`.
 
 **Authentication**
 
@@ -134,7 +134,7 @@ AuthorizationPolicy includes configuration for both the selector to which the co
 
 **ServiceMeshRbacConfig (maistra.io/v1)**
 
-This resource is replaced by using a `security.istio.io/v1beta1` AuthorizationPolicy resource with an empty spec.selector in the {{ SMProductShortName }} control plane’s namespace.  This policy will be the default authorization policy applied to all workloads in the mesh.  For specific migration details, see RbacConfig above.
+This resource is replaced by using a `security.istio.io/v1beta1` AuthorizationPolicy resource with an empty spec.selector in the {{ SMProductShortName }} control plane's namespace.  This policy will be the default authorization policy applied to all workloads in the mesh.  For specific migration details, see RbacConfig above.
 
 ### Mixer plugins {id="ossm-migrating-mixer_{{ context }}"}
 

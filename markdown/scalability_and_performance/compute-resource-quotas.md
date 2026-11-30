@@ -68,7 +68,7 @@ Quotas are set by cluster administrators and are scoped to a given project. {{ p
 
 {% leveloffset +2 %}{% include "./modules/persistent-volume-claim-limits.md" %}{% endleveloffset %}
 
-## Additional resources {id="_additional_resources" ._additional-resources}
+## Additional resources {id="_additional_resources_2" ._additional-resources}
 
 *   [Managing images streams](/openshift_images/image-streams-manage#images-imagestream-use_image-streams-managing)
 *   [Restrict resource consumption with limit ranges](/nodes/clusters/nodes-cluster-limit-ranges#nodes-cluster-limit-stream-limits_nodes-cluster-limit-stream-limits)
@@ -78,6 +78,6 @@ Quotas are set by cluster administrators and are scoped to a given project. {{ p
 
 {% leveloffset +1 %}{% include "./modules/admin-limit-operations.md" %}{% endleveloffset %}
 
-## Additional resources {id="_additional_resources" ._additional-resources}
+## Additional resources {id="_additional_resources_3" ._additional-resources}
 
 *   [Resource quotas per projects](/applications/quotas/quotas-setting-per-project#quotas-setting-per-project_quotas-setting-per-project)

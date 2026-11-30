@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "CONCEPT" %}
 # About using a custom VPC {id="installation-about-custom-gcp-vpc_{{ context }}"}
 
-In {{ product_title }} {{ product_version }}, you can deploy a cluster into an existing VPC and subnets in {{ gcp_first }} to help avoid limit constraints in new accounts or to more easily abide by the operational constraints that your company’s guidelines set. {._abstract}
+In {{ product_title }} {{ product_version }}, you can deploy a cluster into an existing VPC and subnets in {{ gcp_first }} to help avoid limit constraints in new accounts or to more easily abide by the operational constraints that your company's guidelines set. {._abstract}
 
 You must also use existing routing rules. This installation option is a good choice if you cannot obtain the infrastructure creation permissions that are required to create the VPC yourself.
 
@@ -38,7 +38,7 @@ The {{ gcp_short }} credentials that you use when you create your cluster do not
 
 ## Isolation between clusters {id="installation-about-custom-gcp-vpcs-isolation_{{ context }}"}
 
-If you deploy {{ product_title }} to an existing network, the isolation of cluster services is preserved by firewall rules that reference the machines in your cluster by the cluster’s infrastructure ID. Only traffic within the cluster is allowed.
+If you deploy {{ product_title }} to an existing network, the isolation of cluster services is preserved by firewall rules that reference the machines in your cluster by the cluster's infrastructure ID. Only traffic within the cluster is allowed.
 
 If you deploy multiple clusters to the same VPC, the following components might share access between clusters:
 

@@ -34,9 +34,9 @@ You can use the Knative (`kn`) CLI to initiate a function project build and then
       contextDir: <directory_path> (3)
     ...
     ```
-    1.  Required. Specify the Git repository that contains your function’s source code.
+    1.  Required. Specify the Git repository that contains your function's source code.
     1.  Optional. Specify the Git repository revision to be used. This can be a branch, tag, or commit.
-    1.  Optional. Specify the function’s directory path if the function is not located in the Git repository root folder.
+    1.  Optional. Specify the function's directory path if the function is not located in the Git repository root folder.
 1.  Implement the business logic of your function. Then, use Git to commit and push the changes.
 1.  Deploy your function:
     ```terminal

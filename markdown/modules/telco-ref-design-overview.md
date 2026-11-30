@@ -3,7 +3,7 @@
 
 Red Hat and certified partners offer deep technical expertise and support for networking and operational capabilities required to run telco applications on {{ product_title }} {{ product_version }} clusters. {._abstract}
 
-Red Hat’s telco partners require a well-integrated, well-tested, and stable environment that can be replicated at scale for enterprise 5G solutions.
+Red Hat's telco partners require a well-integrated, well-tested, and stable environment that can be replicated at scale for enterprise 5G solutions.
 The telco core and RAN DU reference design specifications (RDS) outline the recommended solution architecture based on a specific version of {{ product_title }}.
 Each RDS describes a tested and validated platform configuration for telco core and RAN DU use models.
 The RDS ensures an optimal experience when running your applications by defining the set of critical KPIs for telco 5G core and RAN DU.

@@ -33,7 +33,7 @@ Required
 | `images` | `object` | images is a map between an image name and the names of the blobs and config that comprise the image. |
 | `images{}` | `object` | ImageBlobReferences describes the blob references within an image. |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 
 ### .blobs {id="_blobs"}
 
@@ -44,7 +44,7 @@ Description
 Type
 :     `object`
 
-### .blobs{} {id="_blobs"}
+### .blobs{} {id="_blobs_2"}
 
 Description
 :   ImageLayerData contains metadata about an image layer.
@@ -72,7 +72,7 @@ Description
 Type
 :     `object`
 
-### .images{} {id="_images"}
+### .images{} {id="_images_2"}
 
 Description
 :   ImageBlobReferences describes the blob references within an image.
@@ -86,7 +86,7 @@ Type
 | `config` | `string` | config, if set, is the blob that contains the image config. Some images do not have separate config blobs and this field will be set to nil if so. |
 | `imageMissing` | `boolean` | imageMissing is true if the image is referenced by the image stream but the image object has been deleted from the API by an administrator. When this field is set, layers and config fields may be empty and callers that depend on the image metadata should consider the image to be unavailable for download or viewing. |
 | `layers` | `array (string)` | layers is the list of blobs that compose this image, from base layer to top layer. All layers referenced by this array will be defined in the blobs map. Some images may have zero layers. |
-| `manifests` | `array (string)` | manifests is the list of other image names that this image points to. For a single architecture image, it is empty. For a multi-arch image, it consists of the digests of single architecture images, such images shouldn’t have layers nor config. |
+| `manifests` | `array (string)` | manifests is the list of other image names that this image points to. For a single architecture image, it is empty. For a multi-arch image, it consists of the digests of single architecture images, such images shouldn't have layers nor config. |
 
 ## API endpoints {id="_api_endpoints"}
 
@@ -95,7 +95,7 @@ The following API endpoints are available:
 *   `/apis/image.openshift.io/v1/namespaces/{{ namespace }}/imagestreams/{{ name }}/layers`{minja}
     *   `GET`: read layers of the specified ImageStream
 
-### /apis/image.openshift.io/v1/namespaces/{{ namespace }}/imagestreams/{{ name }}/layers {id="_apisimageopenshiftiov1namespaces_namespace_imagestreams_name_layers"}
+### /apis/image.openshift.io/v1/namespaces/{{ namespace }}/imagestreams/{{ name }}/layers {asciidoc-title="/apis/image.openshift.io/v1/namespaces/{{ namespace }}/imagestreams/{{ name }}/layers"}
 
 **Global path parameters**
 

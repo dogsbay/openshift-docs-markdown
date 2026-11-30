@@ -5,12 +5,12 @@ You can configure a workload to require a certain security context constraint (S
 
 To require a specific SCC, set the `openshift.io/required-scc` annotation on your workload. You can set this annotation on any resource that can set a pod manifest template, such as a deployment or daemon set.
 
-The SCC must exist in the cluster and must be applicable to the workload, otherwise pod admission fails. An SCC is considered applicable to the workload if the user creating the pod or the pod’s service account has `use` permissions for the SCC in the pod’s namespace.
+The SCC must exist in the cluster and must be applicable to the workload, otherwise pod admission fails. An SCC is considered applicable to the workload if the user creating the pod or the pod's service account has `use` permissions for the SCC in the pod's namespace.
 
 
 :::warning
 
-Do not change the `openshift.io/required-scc` annotation in the live pod’s manifest, because doing so causes the pod admission to fail. To change the required SCC, update the annotation in the underlying pod template, which causes the pod to be deleted and re-created.
+Do not change the `openshift.io/required-scc` annotation in the live pod's manifest, because doing so causes the pod admission to fail. To change the required SCC, update the annotation in the underlying pod template, which causes the pod to be deleted and re-created.
 
 :::
 
@@ -42,7 +42,7 @@ Do not change the `openshift.io/required-scc` annotation in the live pod’s man
 **Verification**
 
 *   Verify that the deployment used the specified SCC:
-    1.  View the value of the pod’s `openshift.io/scc` annotation by running the following command, replacing `<pod_name>` with the name of your deployment pod:
+    1.  View the value of the pod's `openshift.io/scc` annotation by running the following command, replacing `<pod_name>` with the name of your deployment pod:
         ```terminal
         $ oc get pod <pod_name> -o jsonpath='{.metadata.annotations.openshift\.io\/scc}{"\n"}' (1)
         ```

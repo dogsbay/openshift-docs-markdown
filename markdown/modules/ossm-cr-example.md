@@ -40,7 +40,7 @@ The following table lists the specifications for the `ServiceMeshControlPlane` r
 | Name | Description | Type |
 | --- | --- | --- |
 | `annotations` | The `annotations` parameter stores additional, usually redundant status information, such as the number of components deployed by the `ServiceMeshControlPlane`. These statuses are used by the command-line tool, `oc`, which does not yet allow counting objects in JSONPath expressions. | Not configurable |
-| `conditions` | Represents the latest available observations of the object’s current state. `Reconciled` indicates whether the operator has finished reconciling the actual state of deployed components with the configuration in the `ServiceMeshControlPlane` resource. `Installed` indicates whether the {{ SMProductShortName }} control plane has been installed. `Ready` indicates whether all {{ SMProductShortName }} control plane components are ready. | string |
+| `conditions` | Represents the latest available observations of the object's current state. `Reconciled` indicates whether the operator has finished reconciling the actual state of deployed components with the configuration in the `ServiceMeshControlPlane` resource. `Installed` indicates whether the {{ SMProductShortName }} control plane has been installed. `Ready` indicates whether all {{ SMProductShortName }} control plane components are ready. | string |
 | `components` | Shows the status of each deployed {{ SMProductShortName }} control plane component. | string |
 | `appliedSpec` | The resulting specification of the configuration options after all profiles have been applied. | `ControlPlaneSpec` |
 | `appliedValues` | The resulting values.yaml used to generate the charts. | `ControlPlaneSpec` |

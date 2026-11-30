@@ -49,7 +49,7 @@ Your workload may require access to other sites that provide resources for progr
 *   Allow access to sites that provide resources required by your builds.
 *   Allow access to outbound URLs required for your workload, for example, [OpenShift Outbound URLs to Allow](https://access.redhat.com/solutions/2998411).
 
-## Optional domains to enable third-party content {id="_optional_domains_to_enable_third-party_content"}
+## Optional domains to enable third-party content {id="_optional_domains_to_enable_third_party_content"}
 | Domain | Port | Function |
 | --- | --- | --- |
 | `registry.connect.redhat.com` | 443 | Optional. Required for all third-party-images and certified operators. |

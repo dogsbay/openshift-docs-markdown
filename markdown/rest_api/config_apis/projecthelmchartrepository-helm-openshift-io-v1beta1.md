@@ -28,7 +28,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec holds user settable values for configuration |
 | `status` | `object` | Observed status of the repository within the namespace.. |
 
@@ -48,7 +48,7 @@ Type
 | `disabled` | `boolean` | If set to true, disable the repo usage in the namespace |
 | `name` | `string` | Optional associated human readable repository name, it can be used by UI for displaying purposes |
 
-### .spec.connectionConfig {id="_specconnectionconfig"}
+### .spec.connectionConfig {id="_spec_connectionconfig"}
 
 Description
 :   Required configuration for connecting to the chart repo
@@ -64,7 +64,7 @@ Type
 | `tlsClientConfig` | `object` | tlsClientConfig is an optional reference to a secret by name that contains the PEM-encoded TLS client certificate and private key to present when connecting to the server. The key "tls.crt" is used to locate the client certificate. The key "tls.key" is used to locate the private key. The namespace for this secret must be same as the namespace where the project helm chart repository is getting instantiated. |
 | `url` | `string` | Chart repository URL |
 
-### .spec.connectionConfig.basicAuthConfig {id="_specconnectionconfigbasicauthconfig"}
+### .spec.connectionConfig.basicAuthConfig {id="_spec_connectionconfig_basicauthconfig"}
 
 Description
 :   basicAuthConfig is an optional reference to a secret by name that contains
@@ -85,7 +85,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced secret |
 
-### .spec.connectionConfig.ca {id="_specconnectionconfigca"}
+### .spec.connectionConfig.ca {id="_spec_connectionconfig_ca"}
 
 Description
 :   ca is an optional reference to a config map by name containing the PEM-encoded CA bundle.
@@ -106,7 +106,7 @@ Required
 | --- | --- | --- |
 | `name` | `string` | name is the metadata.name of the referenced config map |
 
-### .spec.connectionConfig.tlsClientConfig {id="_specconnectionconfigtlsclientconfig"}
+### .spec.connectionConfig.tlsClientConfig {id="_spec_connectionconfig_tlsclientconfig"}
 
 Description
 :   tlsClientConfig is an optional reference to a secret by name that contains the
@@ -141,7 +141,7 @@ Type
 | `conditions` | `array` | conditions is a list of conditions and their statuses |
 | `conditions[]` | `object` | Condition contains details for one aspect of the current state of this API Resource. |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   conditions is a list of conditions and their statuses
@@ -150,7 +150,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   Condition contains details for one aspect of the current state of this API Resource.
@@ -172,7 +172,7 @@ Required
 | `lastTransitionTime` | `string` | lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable. |
 | `message` | `string` | message is a human readable message indicating details about the transition. This may be an empty string. |
 | `observedGeneration` | `integer` | observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. |
-| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition’s last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
+| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
@@ -196,7 +196,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified ProjectHelmChartRepository
     *   `PUT`: replace status of the specified ProjectHelmChartRepository
 
-### /apis/helm.openshift.io/v1beta1/projecthelmchartrepositories {id="_apishelmopenshiftiov1beta1projecthelmchartrepositories"}
+### /apis/helm.openshift.io/v1beta1/projecthelmchartrepositories {id="_apishelm_openshift_iov1beta1projecthelmchartrepositories"}
 
 
 HTTP method
@@ -213,7 +213,7 @@ Description
 | 200 - OK | [`ProjectHelmChartRepositoryList`](/rest_api/objects/index#io-openshift-helm-v1beta1-ProjectHelmChartRepositoryList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/helm.openshift.io/v1beta1/namespaces/{{ namespace }}/projecthelmchartrepositories {id="_apishelmopenshiftiov1beta1namespaces_namespace_projecthelmchartrepositories"}
+### /apis/helm.openshift.io/v1beta1/namespaces/{{ namespace }}/projecthelmchartrepositories {asciidoc-title="/apis/helm.openshift.io/v1beta1/namespaces/{{ namespace }}/projecthelmchartrepositories"}
 
 
 HTTP method
@@ -275,7 +275,7 @@ Description
 | 202 - Accepted | [`ProjectHelmChartRepository`](/rest_api/config_apis/projecthelmchartrepository-helm-openshift-io-v1beta1#projecthelmchartrepository-helm-openshift-io-v1beta1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/helm.openshift.io/v1beta1/namespaces/{{ namespace }}/projecthelmchartrepositories/{{ name }} {id="_apishelmopenshiftiov1beta1namespaces_namespace_projecthelmchartrepositories_name"}
+### /apis/helm.openshift.io/v1beta1/namespaces/{{ namespace }}/projecthelmchartrepositories/{{ name }} {asciidoc-title="/apis/helm.openshift.io/v1beta1/namespaces/{{ namespace }}/projecthelmchartrepositories/{{ name }}"}
 
 **Global path parameters**
 
@@ -371,7 +371,7 @@ Description
 | 201 - Created | [`ProjectHelmChartRepository`](/rest_api/config_apis/projecthelmchartrepository-helm-openshift-io-v1beta1#projecthelmchartrepository-helm-openshift-io-v1beta1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/helm.openshift.io/v1beta1/namespaces/{{ namespace }}/projecthelmchartrepositories/{{ name }}/status {id="_apishelmopenshiftiov1beta1namespaces_namespace_projecthelmchartrepositories_name_status"}
+### /apis/helm.openshift.io/v1beta1/namespaces/{{ namespace }}/projecthelmchartrepositories/{{ name }}/status {asciidoc-title="/apis/helm.openshift.io/v1beta1/namespaces/{{ namespace }}/projecthelmchartrepositories/{{ name }}/status"}
 
 **Global path parameters**
 

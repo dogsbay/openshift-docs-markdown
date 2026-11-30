@@ -25,7 +25,7 @@ Power and Thermal Profiles
 
 
 Device ID and Vendor ID
-:   Pods can request GPUs based on the GPU’s hardware specifics, which allows applications that require specific vendors or device types to make targeted requests.
+:   Pods can request GPUs based on the GPU's hardware specifics, which allows applications that require specific vendors or device types to make targeted requests.
 
 
 Driver Version

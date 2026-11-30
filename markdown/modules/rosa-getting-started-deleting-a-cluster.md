@@ -76,8 +76,8 @@ Account-wide IAM roles and policies might be used by other {{ product_title }} c
 1.  Delete the account-wide and Operator IAM policies that you created for {{ product_title }} deployments that use STS:
 {% endif %}
     1.  Log in to the [AWS IAM Console](https://console.aws.amazon.com/iamv2/home#/home).
-    1.  Go to **Access management** → **Policies** and select the checkbox for one of the account-wide policies.
-    1.  With the policy selected, click **Actions** → **Delete** to open the delete policy dialog.
+    1.  Go to **Access management** -> **Policies** and select the checkbox for one of the account-wide policies.
+    1.  With the policy selected, click **Actions** -> **Delete** to open the delete policy dialog.
     1.  Enter the policy name to confirm the deletion and select **Delete** to delete the policy.
     1.  Repeat this step to delete each of the account-wide and Operator policies for the cluster.
 

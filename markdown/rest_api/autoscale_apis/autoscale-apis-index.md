@@ -7,7 +7,7 @@ title: Autoscale APIs
 {%- set toc = "macro" -%}
 {%- set toc_title = true %}
 
-## ClusterAutoscaler [autoscaling.openshift.io/v1] {id="_clusterautoscaler_autoscalingopenshiftiov1"}
+## ClusterAutoscaler [autoscaling.openshift.io/v1] {id="_clusterautoscaler_autoscaling_openshift_iov1"}
 
 
 Description
@@ -17,7 +17,7 @@ Description
 Type
 :     `object`
 
-## MachineAutoscaler [autoscaling.openshift.io/v1beta1] {id="_machineautoscaler_autoscalingopenshiftiov1beta1"}
+## MachineAutoscaler [autoscaling.openshift.io/v1beta1] {id="_machineautoscaler_autoscaling_openshift_iov1beta1"}
 
 
 Description

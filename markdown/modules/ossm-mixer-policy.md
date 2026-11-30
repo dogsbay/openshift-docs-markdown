@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Updating Mixer policy enforcement {id="ossm-mixer-policy_{{ context }}"}
 
-In previous versions of {{ SMProductName }}, Mixer’s policy enforcement was enabled by default. Mixer policy enforcement is now disabled by default. You must enable it before running policy tasks.
+In previous versions of {{ SMProductName }}, Mixer's policy enforcement was enabled by default. Mixer policy enforcement is now disabled by default. You must enable it before running policy tasks.
 
 **Prerequisites**
 

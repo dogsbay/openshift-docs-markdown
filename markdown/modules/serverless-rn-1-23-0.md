@@ -18,7 +18,7 @@
 ## Known issues {id="known-issues-1-23-0_{{ context }}"}
 
 *   The Federal Information Processing Standards (FIPS) mode is disabled for Kafka broker, Kafka source, and Kafka sink.
-*   If you delete a namespace that includes a Kafka broker, the namespace finalizer may fail to be removed if the broker’s `auth.secret.ref.name` secret is deleted before the broker.
+*   If you delete a namespace that includes a Kafka broker, the namespace finalizer may fail to be removed if the broker's `auth.secret.ref.name` secret is deleted before the broker.
 *   Running {{ ServerlessProductName }} with a large number of Knative services can cause Knative activator pods to run close to their default memory limits of 600MB. These pods might be restarted if memory consumption reaches this limit. Requests and limits for the activator deployment can be configured by modifying the `KnativeServing` custom resource:
     ```yaml
     apiVersion: operator.knative.dev/v1beta1

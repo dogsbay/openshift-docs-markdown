@@ -53,7 +53,7 @@ Required
 | `nodeName` | `string` | nodeName represents the node that the volume should be attached to. |
 | `source` | `object` | VolumeAttachmentSource represents a volume that should be attached. Right now only PersistentVolumes can be attached via external attacher, in the future we may allow also inline volumes in pods. Exactly one member can be set. |
 
-### .spec.source {id="_specsource"}
+### .spec.source {id="_spec_source"}
 
 Description
 :   VolumeAttachmentSource represents a volume that should be attached. Right now only PersistentVolumes can be attached via external attacher, in the future we may allow also inline volumes in pods. Exactly one member can be set.
@@ -64,7 +64,7 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `inlineVolumeSpec` | [`PersistentVolumeSpec`](/rest_api/objects/index#io-k8s-api-core-v1-PersistentVolumeSpec) | inlineVolumeSpec contains all the information necessary to attach a persistent volume defined by a pod’s inline VolumeSource. This field is populated only for the CSIMigration feature. It contains translated fields from a pod’s inline VolumeSource to a PersistentVolumeSpec. This field is beta-level and is only honored by servers that enabled the CSIMigration feature. |
+| `inlineVolumeSpec` | [`PersistentVolumeSpec`](/rest_api/objects/index#io-k8s-api-core-v1-PersistentVolumeSpec) | inlineVolumeSpec contains all the information necessary to attach a persistent volume defined by a pod's inline VolumeSource. This field is populated only for the CSIMigration feature. It contains translated fields from a pod's inline VolumeSource to a PersistentVolumeSpec. This field is beta-level and is only honored by servers that enabled the CSIMigration feature. |
 | `persistentVolumeName` | `string` | persistentVolumeName represents the name of the persistent volume to attach. |
 
 ### .status {id="_status"}
@@ -87,7 +87,7 @@ Required
 | `attachmentMetadata` | `object (string)` | attachmentMetadata is populated with any information returned by the attach operation, upon successful attach, that must be passed into subsequent WaitForAttach or Mount calls. This field must only be set by the entity completing the attach operation, i.e. the external-attacher. |
 | `detachError` | `object` | VolumeError captures an error encountered during a volume operation. |
 
-### .status.attachError {id="_statusattacherror"}
+### .status.attachError {id="_status_attacherror"}
 
 Description
 :   VolumeError captures an error encountered during a volume operation.
@@ -102,7 +102,7 @@ Type
 | `message` | `string` | message represents the error encountered during Attach or Detach operation. This string may be logged, so it should not contain sensitive information. |
 | `time` | [`Time`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | time represents the time the error was encountered. |
 
-### .status.detachError {id="_statusdetacherror"}
+### .status.detachError {id="_status_detacherror"}
 
 Description
 :   VolumeError captures an error encountered during a volume operation.
@@ -139,7 +139,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified VolumeAttachment
     *   `PUT`: replace status of the specified VolumeAttachment
 
-### /apis/storage.k8s.io/v1/volumeattachments {id="_apisstoragek8siov1volumeattachments"}
+### /apis/storage.k8s.io/v1/volumeattachments {id="_apisstorage_k8s_iov1volumeattachments"}
 
 
 HTTP method
@@ -207,7 +207,7 @@ Description
 | 202 - Accepted | [`VolumeAttachment`](/rest_api/storage_apis/volumeattachment-storage-k8s-io-v1#volumeattachment-storage-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/watch/volumeattachments {id="_apisstoragek8siov1watchvolumeattachments"}
+### /apis/storage.k8s.io/v1/watch/volumeattachments {id="_apisstorage_k8s_iov1watchvolumeattachments"}
 
 
 HTTP method
@@ -224,7 +224,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/volumeattachments/{{ name }} {id="_apisstoragek8siov1volumeattachments_name"}
+### /apis/storage.k8s.io/v1/volumeattachments/{{ name }} {asciidoc-title="/apis/storage.k8s.io/v1/volumeattachments/{{ name }}"}
 
 **Global path parameters**
 
@@ -321,7 +321,7 @@ Description
 | 201 - Created | [`VolumeAttachment`](/rest_api/storage_apis/volumeattachment-storage-k8s-io-v1#volumeattachment-storage-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/watch/volumeattachments/{{ name }} {id="_apisstoragek8siov1watchvolumeattachments_name"}
+### /apis/storage.k8s.io/v1/watch/volumeattachments/{{ name }} {asciidoc-title="/apis/storage.k8s.io/v1/watch/volumeattachments/{{ name }}"}
 
 **Global path parameters**
 
@@ -344,7 +344,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/storage.k8s.io/v1/volumeattachments/{{ name }}/status {id="_apisstoragek8siov1volumeattachments_name_status"}
+### /apis/storage.k8s.io/v1/volumeattachments/{{ name }}/status {asciidoc-title="/apis/storage.k8s.io/v1/volumeattachments/{{ name }}/status"}
 
 **Global path parameters**
 

@@ -96,7 +96,7 @@ Also, you can optionally use the `procMount` parameter in a pod specification to
         :   Specifies that processes inside the container run with a user that has any UID other than 0.
 
         `spec.containers.securityContext.procMount`
-        :   Specifies the type of proc mount to use for the containers. The `unmasked` value ensures that a container’s `/proc` file system is mounted as read/write by the container process. The default is `Default`. This value is optional.
+        :   Specifies the type of proc mount to use for the containers. The `unmasked` value ensures that a container's `/proc` file system is mounted as read/write by the container process. The default is `Default`. This value is optional.
 
         `spec.containers.securityContext.capabilities.add`
         :   Specifies Linux capabilities to set in the user namespace. This permits privileged actions without giving full root access. Technically, setting capabilities inside of a user namespace is safer than setting them outside, as the scope of the capabilities are limited by being inside user namespace, and can generally be considered to be safe. However, giving pods capabilities like `CAP_SYS_ADMIN` to any untrusted workload could increase the potential kernel surface area that a containerized process has access to and could find exploits in. Thus, capabilities inside of a user namespace are allowed at `baseline` level in pod security admission. This value is optional.

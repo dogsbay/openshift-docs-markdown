@@ -16,7 +16,7 @@ Running a cluster with a mixture of RHCOS 9.x and 10.x nodes is not supported. Y
 **Prerequisites**
 
 *   You have updated the boot image in your cluster to at least {{ op_system }} 9.x. Note that the boot image on each node remains at {{ op_system }} 9.x after installing or upgrading to {{ op_system }} 10.x. After you configure {{ op_system }} 10.x in your cluster, new nodes boot using {{ op_system }} 9.x initially and automatically upgrade to {{ op_system }} 10.x. For more information, see "Manually updating the boot image".
-*   You have enabled the `TechPreviewNoUpgrade` feature set in your cluster’s `FeatureGate` custom resource (CR).
+*   You have enabled the `TechPreviewNoUpgrade` feature set in your cluster's `FeatureGate` custom resource (CR).
 For more information, see "Enabling features using feature gates".
 
 **Procedure**

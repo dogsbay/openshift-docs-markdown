@@ -19,7 +19,7 @@ The repository keys are usually located in the `$HOME/.ssh/` directory, and are 
     :::
 
 
-    Two files are created: the public key and a corresponding private key (one of `id_dsa`, `id_ecdsa`, `id_ed25519`, or `id_rsa`). With both of these in place, consult your source control management (SCM) system’s manual on how to upload
+    Two files are created: the public key and a corresponding private key (one of `id_dsa`, `id_ecdsa`, `id_ed25519`, or `id_rsa`). With both of these in place, consult your source control management (SCM) system's manual on how to upload
     the public key. The private key is used to access your private repository.
 1.  Before using the SSH key to access the private repository, create the secret:
     ```terminal

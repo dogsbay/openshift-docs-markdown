@@ -7,7 +7,7 @@ title: Template APIs
 {%- set toc = "macro" -%}
 {%- set toc_title = true %}
 
-## BrokerTemplateInstance [template.openshift.io/v1] {id="_brokertemplateinstance_templateopenshiftiov1"}
+## BrokerTemplateInstance [template.openshift.io/v1] {id="_brokertemplateinstance_template_openshift_iov1"}
 
 
 Description
@@ -30,7 +30,7 @@ Description
 Type
 :     `object`
 
-## Template [template.openshift.io/v1] {id="_template_templateopenshiftiov1"}
+## Template [template.openshift.io/v1] {id="_template_template_openshift_iov1"}
 
 
 Description
@@ -43,7 +43,7 @@ Description
 Type
 :     `object`
 
-## TemplateInstance [template.openshift.io/v1] {id="_templateinstance_templateopenshiftiov1"}
+## TemplateInstance [template.openshift.io/v1] {id="_templateinstance_template_openshift_iov1"}
 
 
 Description

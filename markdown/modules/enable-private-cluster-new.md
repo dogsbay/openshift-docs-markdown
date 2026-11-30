@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Enable a private cluster during cluster creation {id="enable-private-cluster-new_{{ context }}"}
 
-Enable private cluster settings when creating a new cluster to restrict Application Programming Interface (API) endpoint access to private connections only. This enhances security by preventing public internet access to your cluster’s control plane. {._abstract}
+Enable private cluster settings when creating a new cluster to restrict Application Programming Interface (API) endpoint access to private connections only. This enhances security by preventing public internet access to your cluster's control plane. {._abstract}
 
 **Prerequisites**
 
@@ -15,7 +15,7 @@ Enable private cluster settings when creating a new cluster to restrict Applicat
 **Procedure**
 
 1.  Log in to {{ cluster_manager_url }}.
-1.  Click **Create cluster** → **{{ product_title }}** → **Create cluster**.
+1.  Click **Create cluster** -> **{{ product_title }}** -> **Create cluster**.
 1.  Configure your cluster details.
 1.  When selecting your preferred network configuration, select **Advanced**.
 1.  Select **Private**.

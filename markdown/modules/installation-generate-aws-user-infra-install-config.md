@@ -110,7 +110,7 @@ is required for an installation in a restricted network.
 {% endif %}
 
 {% if three_node_cluster %}
-1.  If you are installing a three-node cluster, modify the `install-config.yaml` file by setting the `compute.replicas` parameter to `0`. This ensures that the cluster’s control planes are schedulable. For more information, see "Installing a three-node cluster on AWS".
+1.  If you are installing a three-node cluster, modify the `install-config.yaml` file by setting the `compute.replicas` parameter to `0`. This ensures that the cluster's control planes are schedulable. For more information, see "Installing a three-node cluster on AWS".
 {% endif %}
 1.  Optional: Back up the `install-config.yaml` file.
 

@@ -9,11 +9,11 @@ One by one, {{ cgu_operator }} adds each cluster from the current batch to the p
 
 If a spoke cluster does not report any compliant state to {{ rh_rhacm }}, the managed policies on the hub cluster can be missing status information that {{ cgu_operator }} needs. {{ cgu_operator }} handles these cases in the following ways:
 
-*   If a policy’s `status.compliant` field is missing, {{ cgu_operator }} ignores the policy and adds a log entry. Then, {{ cgu_operator }} continues looking at the policy’s `status.status` field.
-*   If a policy’s `status.status` is missing, {{ cgu_operator }} produces an error.
-*   If a cluster’s compliance status is missing in the policy’s `status.status` field, {{ cgu_operator }} considers that cluster to be non-compliant with that policy.
+*   If a policy's `status.compliant` field is missing, {{ cgu_operator }} ignores the policy and adds a log entry. Then, {{ cgu_operator }} continues looking at the policy's `status.status` field.
+*   If a policy's `status.status` is missing, {{ cgu_operator }} produces an error.
+*   If a cluster's compliance status is missing in the policy's `status.status` field, {{ cgu_operator }} considers that cluster to be non-compliant with that policy.
 
-The `ClusterGroupUpgrade` CR’s `batchTimeoutAction` determines what happens if an upgrade fails for a cluster. You can specify `continue` to skip the failing cluster and continue to upgrade other clusters, or specify `abort` to stop the policy remediation for all clusters. Once the timeout elapses, {{ cgu_operator }} removes all the resources it created to ensure that no further updates are made to clusters.
+The `ClusterGroupUpgrade` CR's `batchTimeoutAction` determines what happens if an upgrade fails for a cluster. You can specify `continue` to skip the failing cluster and continue to upgrade other clusters, or specify `abort` to stop the policy remediation for all clusters. Once the timeout elapses, {{ cgu_operator }} removes all the resources it created to ensure that no further updates are made to clusters.
 
 {% include "./snippets/cnf-example-upgrade-policy.md" %}
 

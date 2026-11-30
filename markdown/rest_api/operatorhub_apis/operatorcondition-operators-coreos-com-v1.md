@@ -23,7 +23,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta_v2 meta/v1`](/rest_api/objects/index#objectmeta_v2-meta-v1) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta_v2 meta/v1`](/rest_api/objects/index#objectmeta_v2-meta-v1) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | OperatorConditionSpec allows a cluster admin to convey information about the state of an operator to OLM, potentially overriding state reported by the operator. |
 | `status` | `object` | OperatorConditionStatus allows an operator to convey information its state to OLM. The status may trail the actual state of a system. |
 
@@ -42,7 +42,7 @@ Type
 | --- | --- | --- |
 | `deployments` | `array (string)` |  |
 | `overrides` | `array` |  |
-| `overrides[]` | `object` | Condition contains details for one aspect of the current state of this API Resource. --- This struct is intended for direct use as an array at the field path .status.conditions.  For example, type FooStatus struct{     // Represents the observations of a foo’s current state.     // Known .status.conditions.type are: "Available", "Progressing", and "Degraded"     // +patchMergeKey=type     // +patchStrategy=merge     // +listType=map     // +listMapKey=type     Conditions []metav1.Condition `json:"conditions,omitempty" patchStrategy:"merge" patchMergeKey:"type" protobuf:"bytes,1,rep,name=conditions"`      // other fields } |
+| `overrides[]` | `object` | Condition contains details for one aspect of the current state of this API Resource. --- This struct is intended for direct use as an array at the field path .status.conditions.  For example, type FooStatus struct{     // Represents the observations of a foo's current state.     // Known .status.conditions.type are: "Available", "Progressing", and "Degraded"     // +patchMergeKey=type     // +patchStrategy=merge     // +listType=map     // +listMapKey=type     Conditions []metav1.Condition `json:"conditions,omitempty" patchStrategy:"merge" patchMergeKey:"type" protobuf:"bytes,1,rep,name=conditions"`      // other fields } |
 | `serviceAccounts` | `array (string)` |  |
 
 
@@ -59,7 +59,7 @@ Description
 
 **.spec.overrides[]**
 
-:   Condition contains details for one aspect of the current state of this API Resource. --- This struct is intended for direct use as an array at the field path .status.conditions.  For example, type FooStatus struct{     // Represents the observations of a foo’s current state.     // Known .status.conditions.type are: "Available", "Progressing", and "Degraded"     // +patchMergeKey=type     // +patchStrategy=merge     // +listType=map     // +listMapKey=type     Conditions []metav1.Condition `json:"conditions,omitempty" patchStrategy:"merge" patchMergeKey:"type" protobuf:"bytes,1,rep,name=conditions"` 
+:   Condition contains details for one aspect of the current state of this API Resource. --- This struct is intended for direct use as an array at the field path .status.conditions.  For example, type FooStatus struct{     // Represents the observations of a foo's current state.     // Known .status.conditions.type are: "Available", "Progressing", and "Degraded"     // +patchMergeKey=type     // +patchStrategy=merge     // +listType=map     // +listMapKey=type     Conditions []metav1.Condition `json:"conditions,omitempty" patchStrategy:"merge" patchMergeKey:"type" protobuf:"bytes,1,rep,name=conditions"` 
          // other fields }
 
 
@@ -78,7 +78,7 @@ Required
 | `lastTransitionTime` | `string` | lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable. |
 | `message` | `string` | message is a human readable message indicating details about the transition. This may be an empty string. |
 | `observedGeneration` | `integer` | observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. |
-| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition’s last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
+| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. --- Many .condition.type values are consistent across resources like Available, but because arbitrary conditions can be useful (see .node.status.conditions), the ability to deconflict is important. The regex it matches is (dns1123SubdomainFmt/)?(qualifiedNameFmt) |
 
@@ -96,7 +96,7 @@ Type
 | Property | Type | Description |
 | --- | --- | --- |
 | `conditions` | `array` |  |
-| `conditions[]` | `object` | Condition contains details for one aspect of the current state of this API Resource. --- This struct is intended for direct use as an array at the field path .status.conditions.  For example, type FooStatus struct{     // Represents the observations of a foo’s current state.     // Known .status.conditions.type are: "Available", "Progressing", and "Degraded"     // +patchMergeKey=type     // +patchStrategy=merge     // +listType=map     // +listMapKey=type     Conditions []metav1.Condition `json:"conditions,omitempty" patchStrategy:"merge" patchMergeKey:"type" protobuf:"bytes,1,rep,name=conditions"`      // other fields } |
+| `conditions[]` | `object` | Condition contains details for one aspect of the current state of this API Resource. --- This struct is intended for direct use as an array at the field path .status.conditions.  For example, type FooStatus struct{     // Represents the observations of a foo's current state.     // Known .status.conditions.type are: "Available", "Progressing", and "Degraded"     // +patchMergeKey=type     // +patchStrategy=merge     // +listType=map     // +listMapKey=type     Conditions []metav1.Condition `json:"conditions,omitempty" patchStrategy:"merge" patchMergeKey:"type" protobuf:"bytes,1,rep,name=conditions"`      // other fields } |
 
 
 Description
@@ -112,7 +112,7 @@ Description
 
 **.status.conditions[]**
 
-:   Condition contains details for one aspect of the current state of this API Resource. --- This struct is intended for direct use as an array at the field path .status.conditions.  For example, type FooStatus struct{     // Represents the observations of a foo’s current state.     // Known .status.conditions.type are: "Available", "Progressing", and "Degraded"     // +patchMergeKey=type     // +patchStrategy=merge     // +listType=map     // +listMapKey=type     Conditions []metav1.Condition `json:"conditions,omitempty" patchStrategy:"merge" patchMergeKey:"type" protobuf:"bytes,1,rep,name=conditions"` 
+:   Condition contains details for one aspect of the current state of this API Resource. --- This struct is intended for direct use as an array at the field path .status.conditions.  For example, type FooStatus struct{     // Represents the observations of a foo's current state.     // Known .status.conditions.type are: "Available", "Progressing", and "Degraded"     // +patchMergeKey=type     // +patchStrategy=merge     // +listType=map     // +listMapKey=type     Conditions []metav1.Condition `json:"conditions,omitempty" patchStrategy:"merge" patchMergeKey:"type" protobuf:"bytes,1,rep,name=conditions"` 
          // other fields }
 
 
@@ -132,7 +132,7 @@ Required
 | `lastTransitionTime` | `string` | lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable. |
 | `message` | `string` | message is a human readable message indicating details about the transition. This may be an empty string. |
 | `observedGeneration` | `integer` | observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. |
-| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition’s last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
+| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. --- Many .condition.type values are consistent across resources like Available, but because arbitrary conditions can be useful (see .node.status.conditions), the ability to deconflict is important. The regex it matches is (dns1123SubdomainFmt/)?(qualifiedNameFmt) |
 
@@ -156,7 +156,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified OperatorCondition
     *   `PUT`: replace status of the specified OperatorCondition
 
-### /apis/operators.coreos.com/v1/operatorconditions {id="_apisoperatorscoreoscomv1operatorconditions"}
+### /apis/operators.coreos.com/v1/operatorconditions {id="_apisoperators_coreos_comv1operatorconditions"}
 
 **Global query parameters**
 
@@ -187,7 +187,7 @@ Description
 | --- | --- |
 | 200 - OK | [`OperatorConditionList operators.coreos.com/v1`](/rest_api/objects/index#operatorconditionlist-operators-coreos-com-v1) |
 
-### /apis/operators.coreos.com/v1/namespaces/{{ namespace }}/operatorconditions {id="_apisoperatorscoreoscomv1namespaces_namespace_operatorconditions"}
+### /apis/operators.coreos.com/v1/namespaces/{{ namespace }}/operatorconditions {asciidoc-title="/apis/operators.coreos.com/v1/namespaces/{{ namespace }}/operatorconditions"}
 
 **Global path parameters**
 
@@ -284,7 +284,7 @@ Description
 | --- | --- |
 | 200 - OK | [`OperatorCondition operators.coreos.com/v1`](/rest_api/operatorhub_apis/operatorcondition-operators-coreos-com-v1#operatorcondition-operators-coreos-com-v1) |
 
-### /apis/operators.coreos.com/v1/namespaces/{{ namespace }}/operatorconditions/{{ name }} {id="_apisoperatorscoreoscomv1namespaces_namespace_operatorconditions_name"}
+### /apis/operators.coreos.com/v1/namespaces/{{ namespace }}/operatorconditions/{{ name }} {asciidoc-title="/apis/operators.coreos.com/v1/namespaces/{{ namespace }}/operatorconditions/{{ name }}"}
 
 **Global path parameters**
 
@@ -402,7 +402,7 @@ Description
 | --- | --- |
 | 200 - OK | [`OperatorCondition operators.coreos.com/v1`](/rest_api/operatorhub_apis/operatorcondition-operators-coreos-com-v1#operatorcondition-operators-coreos-com-v1) |
 
-### /apis/operators.coreos.com/v1/namespaces/{{ namespace }}/operatorconditions/{{ name }}/status {id="_apisoperatorscoreoscomv1namespaces_namespace_operatorconditions_name_status"}
+### /apis/operators.coreos.com/v1/namespaces/{{ namespace }}/operatorconditions/{{ name }}/status {asciidoc-title="/apis/operators.coreos.com/v1/namespaces/{{ namespace }}/operatorconditions/{{ name }}/status"}
 
 **Global path parameters**
 

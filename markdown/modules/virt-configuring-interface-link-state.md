@@ -37,7 +37,7 @@ You can set the link state of a primary or secondary virtual machine (VM) networ
 
             :::important
 
-            If you have defined readiness or liveness probes to run VM health checks, setting the primary interface’s link state to `down` causes the probes to fail. If a liveness probe fails, the VM is deleted and a new VM is created to restore responsiveness.
+            If you have defined readiness or liveness probes to run VM health checks, setting the primary interface's link state to `down` causes the probes to fail. If a liveness probe fails, the VM is deleted and a new VM is created to restore responsiveness.
             
             :::
 

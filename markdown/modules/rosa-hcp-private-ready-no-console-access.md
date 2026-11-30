@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Verify access to {{ hybrid_console }} for private {{ product_title }} clusters {id="rosa-hcp-private-ready-no-console-access_{{ context }}"}
 
-The console of the private cluster is private by default. During cluster installation, the default Ingress Controller managed by OpenShift’s Ingress Operator is configured with an internal AWS Network Load Balancer (NLB). {._abstract}
+The console of the private cluster is private by default. During cluster installation, the default Ingress Controller managed by OpenShift's Ingress Operator is configured with an internal AWS Network Load Balancer (NLB). {._abstract}
 
 **Procedure**
 

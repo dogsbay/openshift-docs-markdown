@@ -3,7 +3,7 @@ Some features available in previous releases have been deprecated or removed.
 
 Deprecated functionality is still included in {{ product_title }} and continues to be supported; however, it will be removed in a future release of this product and is not recommended for new deployments.
 
-## Deprecated features {{ SMProductName }} 1.1.5 {id="_deprecated_features_smproductname_115"}
+## Deprecated features {{ SMProductName }} 1.1.5 {asciidoc-title="Deprecated features {{ SMProductName }} 1.1.5"}
 
 The following custom resources were deprecated in release 1.1.5 and were removed in release 1.1.12
 

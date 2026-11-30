@@ -82,7 +82,7 @@ Replace `<aws_region>` with the AWS region to use for the {{ sts_short }} endpoi
     :::
 
     1.  Install the OADP Operator:
-1.  In the {{ product_title }} web console, browse to **Ecosystem** → **Software Catalog**.
+1.  In the {{ product_title }} web console, browse to **Ecosystem** -> **Software Catalog**.
 1.  Search for the **OADP Operator**.
 1.  In the **role_ARN** field, paste the role_arn that you created previously and click **Install**.
     1.  Create {{ aws_short }} cloud storage using your {{ aws_short }} credentials by entering the following command:
@@ -103,7 +103,7 @@ Replace `<aws_region>` with the AWS region to use for the {{ sts_short }} endpoi
             region: $REGION
         EOF
         ```
-    1.  Check your application’s storage default storage class by entering the following command:
+    1.  Check your application's storage default storage class by entering the following command:
         ```terminal
         $ oc get pvc -n <namespace>
         ```

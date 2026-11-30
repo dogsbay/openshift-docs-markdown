@@ -154,7 +154,7 @@ where:
 Collectively the `network-as-egress-peer` ANP and `default` BANP using `networks` peers enforces the following egress policy:
 
 *   All pods cannot talk to external DNS servers at the listed IP addresses.
-*   All pods can talk to rest of the company’s intranet.
+*   All pods can talk to rest of the company's intranet.
 *   All pods can talk to other pods, nodes, and services.
 *   All pods cannot talk to the internet. Combining the last ANP `Pass` rule and the strong BANP `Deny` rule a guardrail policy is created that secures traffic in the cluster.
 

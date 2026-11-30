@@ -27,8 +27,8 @@ You can specify ports by using the following formats:
     in the pod.
 
 {{ product_title }} handles port-forward requests from clients. Upon receiving a request, {{ product_title }} upgrades the response and waits for the client
-to create port-forwarding streams. When {{ product_title }} receives a new stream, it copies data between the stream and the pod’s port.
+to create port-forwarding streams. When {{ product_title }} receives a new stream, it copies data between the stream and the pod's port.
 
-Architecturally, there are options for forwarding to a pod’s port. The supported {{ product_title }} implementation invokes `nsenter` directly on the node host
-to enter the pod’s network namespace, then invokes `socat` to copy data between the stream and the pod’s port. However, a custom implementation could
+Architecturally, there are options for forwarding to a pod's port. The supported {{ product_title }} implementation invokes `nsenter` directly on the node host
+to enter the pod's network namespace, then invokes `socat` to copy data between the stream and the pod's port. However, a custom implementation could
 include running a _helper_ pod that then runs `nsenter` and `socat`, so that those binaries are not required to be installed on the host.

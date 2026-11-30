@@ -31,7 +31,7 @@ Required
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `image` | `object` | Image is an immutable representation of a container image and its metadata at a point in time. Images are named by taking a hash of their contents (metadata and content) and any change in format, content, or metadata results in a new name. The images resource is primarily for use by cluster administrators and integrations like the cluster image registry - end users, instead, access images via the imagestreamtags or imagestreamimages resources. While image metadata is stored in the API, any integration that implements the container image registry API must provide its own storage for the raw manifest data, image config, and layer contents.<br>Compatibility level 1: Stable within a major release for a minimum of 12 months or 3 minor releases (whichever is longer). |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | TagReference specifies optional annotations for images using this tag and an optional reference to an ImageStreamTag, ImageStreamImage, or DockerImage this tag should track. |
 | `status` | `object` | NamedTagEventList relates a tag to its image history. |
 
@@ -62,11 +62,11 @@ Type
 | `dockerImageReference` | `string` | dockerImageReference is the string that can be used to pull this image. |
 | `dockerImageSignatures` | `array (string)` | dockerImageSignatures provides the signatures as opaque blobs. This is a part of manifest schema v1. |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `signatures` | `array` | signatures holds all signatures of the image. |
-| `signatures[]` | `object` | ImageSignature holds a signature of an image. It allows to verify image identity and possibly other claims as long as the signature is trusted. Based on this information it is possible to restrict runnable images to those matching cluster-wide policy. Mandatory fields should be parsed by clients doing image verification. The others are parsed from signature’s content by the server. They serve just an informative purpose.<br>Compatibility level 1: Stable within a major release for a minimum of 12 months or 3 minor releases (whichever is longer). |
+| `signatures[]` | `object` | ImageSignature holds a signature of an image. It allows to verify image identity and possibly other claims as long as the signature is trusted. Based on this information it is possible to restrict runnable images to those matching cluster-wide policy. Mandatory fields should be parsed by clients doing image verification. The others are parsed from signature's content by the server. They serve just an informative purpose.<br>Compatibility level 1: Stable within a major release for a minimum of 12 months or 3 minor releases (whichever is longer). |
 
-### .image.dockerImageLayers {id="_imagedockerimagelayers"}
+### .image.dockerImageLayers {id="_image_dockerimagelayers"}
 
 Description
 :   dockerImageLayers represents the layers in the image. May not be set if the image does not define that data or if the image represents a manifest list.
@@ -75,7 +75,7 @@ Description
 Type
 :     `array`
 
-### .image.dockerImageLayers[] {id="_imagedockerimagelayers"}
+### .image.dockerImageLayers[] {id="_image_dockerimagelayers_2"}
 
 Description
 :   ImageLayer represents a single layer of the image. Some images may have multiple layers. Some may have none.
@@ -96,7 +96,7 @@ Required
 | `name` | `string` | name of the layer as defined by the underlying store. |
 | `size` | `integer` | size of the layer in bytes as defined by the underlying store. |
 
-### .image.dockerImageManifests {id="_imagedockerimagemanifests"}
+### .image.dockerImageManifests {id="_image_dockerimagemanifests"}
 
 Description
 :   dockerImageManifests holds information about sub-manifests when the image represents a manifest list. When this field is present, no DockerImageLayers should be specified.
@@ -105,7 +105,7 @@ Description
 Type
 :     `array`
 
-### .image.dockerImageManifests[] {id="_imagedockerimagemanifests"}
+### .image.dockerImageManifests[] {id="_image_dockerimagemanifests_2"}
 
 Description
 :   ImageManifest represents sub-manifests of a manifest list. The Digest field points to a regular Image object.
@@ -131,7 +131,7 @@ Required
 | `os` | `string` | os specifies the operating system, for example `linux`. |
 | `variant` | `string` | variant is an optional field repreenting a variant of the CPU, for example v6 to specify a particular CPU variant of the ARM CPU. |
 
-### .image.signatures {id="_imagesignatures"}
+### .image.signatures {id="_image_signatures"}
 
 Description
 :   signatures holds all signatures of the image.
@@ -140,10 +140,10 @@ Description
 Type
 :     `array`
 
-### .image.signatures[] {id="_imagesignatures"}
+### .image.signatures[] {id="_image_signatures_2"}
 
 Description
-:   ImageSignature holds a signature of an image. It allows to verify image identity and possibly other claims as long as the signature is trusted. Based on this information it is possible to restrict runnable images to those matching cluster-wide policy. Mandatory fields should be parsed by clients doing image verification. The others are parsed from signature’s content by the server. They serve just an informative purpose.
+:   ImageSignature holds a signature of an image. It allows to verify image identity and possibly other claims as long as the signature is trusted. Based on this information it is possible to restrict runnable images to those matching cluster-wide policy. Mandatory fields should be parsed by clients doing image verification. The others are parsed from signature's content by the server. They serve just an informative purpose.
 
 
     Compatibility level 1: Stable within a major release for a minimum of 12 months or 3 minor releases (whichever is longer).
@@ -160,28 +160,28 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
-| `conditions` | `array` | conditions represent the latest available observations of a signature’s current state. |
+| `conditions` | `array` | conditions represent the latest available observations of a signature's current state. |
 | `conditions[]` | `object` | SignatureCondition describes an image signature condition of particular kind at particular probe time. |
-| `content` | `string` | Required: An opaque binary string which is an image’s signature. |
-| `created` | [`Time`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | If specified, it is the time of signature’s creation. |
-| `imageIdentity` | `string` | A human readable string representing image’s identity. It could be a product name and version, or an image pull spec (e.g. "registry.access.redhat.com/rhel7/rhel:7.2"). |
+| `content` | `string` | Required: An opaque binary string which is an image's signature. |
+| `created` | [`Time`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | If specified, it is the time of signature's creation. |
+| `imageIdentity` | `string` | A human readable string representing image's identity. It could be a product name and version, or an image pull spec (e.g. "registry.access.redhat.com/rhel7/rhel:7.2"). |
 | `issuedBy` | `object` | SignatureIssuer holds information about an issuer of signing certificate or key. |
 | `issuedTo` | `object` | SignatureSubject holds information about a person or entity who created the signature. |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `signedClaims` | `object (string)` | Contains claims from the signature. |
 | `type` | `string` | Required: Describes a type of stored blob. |
 
-### .image.signatures[].conditions {id="_imagesignaturesconditions"}
+### .image.signatures[].conditions {id="_image_signatures_conditions"}
 
 Description
-:   conditions represent the latest available observations of a signature’s current state.
+:   conditions represent the latest available observations of a signature's current state.
 
 
 Type
 :     `array`
 
-### .image.signatures[].conditions[] {id="_imagesignaturesconditions"}
+### .image.signatures[].conditions[] {id="_image_signatures_conditions_2"}
 
 Description
 :   SignatureCondition describes an image signature condition of particular kind at particular probe time.
@@ -200,11 +200,11 @@ Required
 | `lastProbeTime` | [`Time`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | Last time the condition was checked. |
 | `lastTransitionTime` | [`Time`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | Last time the condition transit from one status to another. |
 | `message` | `string` | Human readable message indicating details about last transition. |
-| `reason` | `string` | (brief) reason for the condition’s last transition. |
+| `reason` | `string` | (brief) reason for the condition's last transition. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of signature condition, Complete or Failed. |
 
-### .image.signatures[].issuedBy {id="_imagesignaturesissuedby"}
+### .image.signatures[].issuedBy {id="_image_signatures_issuedby"}
 
 Description
 :   SignatureIssuer holds information about an issuer of signing certificate or key.
@@ -218,7 +218,7 @@ Type
 | `commonName` | `string` | Common name (e.g. openshift-signing-service). |
 | `organization` | `string` | organization name. |
 
-### .image.signatures[].issuedTo {id="_imagesignaturesissuedto"}
+### .image.signatures[].issuedTo {id="_image_signatures_issuedto"}
 
 Description
 :   SignatureSubject holds information about a person or entity who created the signature.
@@ -235,7 +235,7 @@ Required
 | --- | --- | --- |
 | `commonName` | `string` | Common name (e.g. openshift-signing-service). |
 | `organization` | `string` | organization name. |
-| `publicKeyID` | `string` | If present, it is a human readable key id of public key belonging to the subject used to verify image signature. It should contain at least 64 lowest bits of public key’s fingerprint (e.g. 0x685ebe62bf278440). |
+| `publicKeyID` | `string` | If present, it is a human readable key id of public key belonging to the subject used to verify image signature. It should contain at least 64 lowest bits of public key's fingerprint (e.g. 0x685ebe62bf278440). |
 
 ### .spec {id="_spec"}
 
@@ -260,7 +260,7 @@ Required
 | `reference` | `boolean` | reference states if the tag will be imported. Default value is false, which means the tag will be imported. |
 | `referencePolicy` | `object` | TagReferencePolicy describes how pull-specs for images in this image stream tag are generated when image change triggers in deployment configs or builds are resolved. This allows the image stream author to control how images are accessed. |
 
-### .spec.importPolicy {id="_specimportpolicy"}
+### .spec.importPolicy {id="_spec_importpolicy"}
 
 Description
 :   TagImportPolicy controls how images related to this tag will be imported.
@@ -275,7 +275,7 @@ Type
 | `insecure` | `boolean` | insecure is true if the server may bypass certificate verification or connect directly over HTTP during image import. |
 | `scheduled` | `boolean` | scheduled indicates to the server that this tag should be periodically checked to ensure it is up to date, and imported |
 
-### .spec.referencePolicy {id="_specreferencepolicy"}
+### .spec.referencePolicy {id="_spec_referencepolicy"}
 
 Description
 :   TagReferencePolicy describes how pull-specs for images in this image stream tag are generated when image change triggers in deployment configs or builds are resolved. This allows the image stream author to control how images are accessed.
@@ -290,7 +290,7 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `type` | `string` | type determines how the image pull spec should be transformed when the image stream tag is used in deployment config triggers or new builds. The default value is `Source`, indicating the original location of the image should be used (if imported). The user may also specify `Local`, indicating that the pull spec should point to the integrated container image registry and leverage the registry’s ability to proxy the pull to an upstream registry. `Local` allows the credentials used to pull this image to be managed from the image stream’s namespace, so others on the platform can access a remote image but have no access to the remote secret. It also allows the image layers to be mirrored into the local registry which the images can still be pulled even if the upstream registry is unavailable. |
+| `type` | `string` | type determines how the image pull spec should be transformed when the image stream tag is used in deployment config triggers or new builds. The default value is `Source`, indicating the original location of the image should be used (if imported). The user may also specify `Local`, indicating that the pull spec should point to the integrated container image registry and leverage the registry's ability to proxy the pull to an upstream registry. `Local` allows the credentials used to pull this image to be managed from the image stream's namespace, so others on the platform can access a remote image but have no access to the remote secret. It also allows the image layers to be mirrored into the local registry which the images can still be pulled even if the upstream registry is unavailable. |
 
 ### .status {id="_status"}
 
@@ -310,11 +310,11 @@ Required
 | --- | --- | --- |
 | `conditions` | `array` | conditions is an array of conditions that apply to the tag event list. |
 | `conditions[]` | `object` | TagEventCondition contains condition information for a tag event. |
-| `items` | `array` | Standard object’s metadata. |
+| `items` | `array` | Standard object's metadata. |
 | `items[]` | `object` | TagEvent is used by ImageStreamStatus to keep a historical record of images associated with a tag. |
 | `tag` | `string` | tag is the tag for which the history is recorded |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   conditions is an array of conditions that apply to the tag event list.
@@ -323,7 +323,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   TagEventCondition contains condition information for a tag event.
@@ -343,20 +343,20 @@ Required
 | `generation` | `integer` | generation is the spec tag generation that this status corresponds to |
 | `lastTransitionTime` | [`Time`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | lastTransitionTime is the time the condition transitioned from one status to another. |
 | `message` | `string` | message is a human readable description of the details about last transition, complementing reason. |
-| `reason` | `string` | reason is a brief machine readable explanation for the condition’s last transition. |
+| `reason` | `string` | reason is a brief machine readable explanation for the condition's last transition. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of tag event condition, currently only ImportSuccess |
 
-### .status.items {id="_statusitems"}
+### .status.items {id="_status_items"}
 
 Description
-:   Standard object’s metadata.
+:   Standard object's metadata.
 
 
 Type
 :     `array`
 
-### .status.items[] {id="_statusitems"}
+### .status.items[] {id="_status_items_2"}
 
 Description
 :   TagEvent is used by ImageStreamStatus to keep a historical record of images associated with a tag.
@@ -394,7 +394,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update the specified ImageTag
     *   `PUT`: replace the specified ImageTag
 
-### /apis/image.openshift.io/v1/imagetags {id="_apisimageopenshiftiov1imagetags"}
+### /apis/image.openshift.io/v1/imagetags {id="_apisimage_openshift_iov1imagetags"}
 
 
 HTTP method
@@ -411,7 +411,7 @@ Description
 | 200 - OK | [`ImageTagList`](/rest_api/objects/index#com-github-openshift-api-image-v1-ImageTagList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/image.openshift.io/v1/namespaces/{{ namespace }}/imagetags {id="_apisimageopenshiftiov1namespaces_namespace_imagetags"}
+### /apis/image.openshift.io/v1/namespaces/{{ namespace }}/imagetags {asciidoc-title="/apis/image.openshift.io/v1/namespaces/{{ namespace }}/imagetags"}
 
 
 HTTP method
@@ -458,7 +458,7 @@ Description
 | 202 - Accepted | [`ImageTag`](/rest_api/image_apis/imagetag-image-openshift-io-v1#imagetag-image-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/image.openshift.io/v1/namespaces/{{ namespace }}/imagetags/{{ name }} {id="_apisimageopenshiftiov1namespaces_namespace_imagetags_name"}
+### /apis/image.openshift.io/v1/namespaces/{{ namespace }}/imagetags/{{ name }} {asciidoc-title="/apis/image.openshift.io/v1/namespaces/{{ namespace }}/imagetags/{{ name }}"}
 
 **Global path parameters**
 

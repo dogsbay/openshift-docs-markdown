@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | IngressClassSpec provides information about the class of an Ingress. |
 
 ### .spec {id="_spec"}
@@ -38,7 +38,7 @@ Type
 | `controller` | `string` | controller refers to the name of the controller that should handle this class. This allows for different "flavors" that are controlled by the same controller. For example, you may have different parameters for the same implementing controller. This should be specified as a domain-prefixed path no more than 250 characters in length, e.g. "acme.io/ingress-controller". This field is immutable. |
 | `parameters` | `object` | IngressClassParametersReference identifies an API object. This can be used to specify a cluster or namespace-scoped resource. |
 
-### .spec.parameters {id="_specparameters"}
+### .spec.parameters {id="_spec_parameters"}
 
 Description
 :   IngressClassParametersReference identifies an API object. This can be used to specify a cluster or namespace-scoped resource.
@@ -78,7 +78,7 @@ The following API endpoints are available:
 *   `/apis/networking.k8s.io/v1/watch/ingressclasses/{{ name }}`{minja}
     *   `GET`: watch changes to an object of kind IngressClass. deprecated: use the &#x27;watch&#x27; parameter with a list operation instead, filtered to a single item with the &#x27;fieldSelector&#x27; parameter.
 
-### /apis/networking.k8s.io/v1/ingressclasses {id="_apisnetworkingk8siov1ingressclasses"}
+### /apis/networking.k8s.io/v1/ingressclasses {id="_apisnetworking_k8s_iov1ingressclasses"}
 
 
 HTTP method
@@ -146,7 +146,7 @@ Description
 | 202 - Accepted | [`IngressClass`](/rest_api/network_apis/ingressclass-networking-k8s-io-v1#ingressclass-networking-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/networking.k8s.io/v1/watch/ingressclasses {id="_apisnetworkingk8siov1watchingressclasses"}
+### /apis/networking.k8s.io/v1/watch/ingressclasses {id="_apisnetworking_k8s_iov1watchingressclasses"}
 
 
 HTTP method
@@ -163,7 +163,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/networking.k8s.io/v1/ingressclasses/{{ name }} {id="_apisnetworkingk8siov1ingressclasses_name"}
+### /apis/networking.k8s.io/v1/ingressclasses/{{ name }} {asciidoc-title="/apis/networking.k8s.io/v1/ingressclasses/{{ name }}"}
 
 **Global path parameters**
 
@@ -260,7 +260,7 @@ Description
 | 201 - Created | [`IngressClass`](/rest_api/network_apis/ingressclass-networking-k8s-io-v1#ingressclass-networking-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/networking.k8s.io/v1/watch/ingressclasses/{{ name }} {id="_apisnetworkingk8siov1watchingressclasses_name"}
+### /apis/networking.k8s.io/v1/watch/ingressclasses/{{ name }} {asciidoc-title="/apis/networking.k8s.io/v1/watch/ingressclasses/{{ name }}"}
 
 **Global path parameters**
 

@@ -7,6 +7,6 @@ z
 
 
 Stop reconciliation of a resource
-:   Mark a resource as unmanaged so that the controller does not reconcile it after it is created. You take full ownership of that resource’s configuration.
+:   Mark a resource as unmanaged so that the controller does not reconcile it after it is created. You take full ownership of that resource's configuration.
 
 You can combine these approaches across different resources in the same cluster.

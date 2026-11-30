@@ -435,7 +435,7 @@ You can install the Grafana Operator and a Grafana instance to provide enhanced 
     1.  In Grafana, go to **Dashboards** and open **DOCA DPU Telemetry (DTS)**.
     1.  Use the **DPU (source)** dropdown menu to focus on a specific DPU or select **All**.
     1.  Adjust the time range by using the **time-range** control on the dashboard toolbar. The dashboard refreshes every 30 seconds.
-    1.  Optional: In the {{ product_title }} web console, go to **Observe** → **Dashboards** and open **DOCA DPU Telemetry (DTS)** to view the console-integrated dashboard.
+    1.  Optional: In the {{ product_title }} web console, go to **Observe** -> **Dashboards** and open **DOCA DPU Telemetry (DTS)** to view the console-integrated dashboard.
     1.  Review the following metrics:
         *   PCIe status: current and maximum link speed and width
         *   Throughput: receive (RX) and transmit (TX) data rates for uplink ports `p0` and `p1`

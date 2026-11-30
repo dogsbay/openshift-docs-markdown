@@ -7,7 +7,7 @@ title: Role APIs
 {%- set toc = "macro" -%}
 {%- set toc_title = true %}
 
-## ClusterRoleBinding [authorization.openshift.io/v1] {id="_clusterrolebinding_authorizationopenshiftiov1"}
+## ClusterRoleBinding [authorization.openshift.io/v1] {id="_clusterrolebinding_authorization_openshift_iov1"}
 
 
 Description
@@ -20,7 +20,7 @@ Description
 Type
 :     `object`
 
-## ClusterRole [authorization.openshift.io/v1] {id="_clusterrole_authorizationopenshiftiov1"}
+## ClusterRole [authorization.openshift.io/v1] {id="_clusterrole_authorization_openshift_iov1"}
 
 
 Description
@@ -33,7 +33,7 @@ Description
 Type
 :     `object`
 
-## RoleBindingRestriction [authorization.openshift.io/v1] {id="_rolebindingrestriction_authorizationopenshiftiov1"}
+## RoleBindingRestriction [authorization.openshift.io/v1] {id="_rolebindingrestriction_authorization_openshift_iov1"}
 
 
 Description
@@ -50,7 +50,7 @@ Description
 Type
 :     `object`
 
-## RoleBinding [authorization.openshift.io/v1] {id="_rolebinding_authorizationopenshiftiov1"}
+## RoleBinding [authorization.openshift.io/v1] {id="_rolebinding_authorization_openshift_iov1"}
 
 
 Description
@@ -63,7 +63,7 @@ Description
 Type
 :     `object`
 
-## Role [authorization.openshift.io/v1] {id="_role_authorizationopenshiftiov1"}
+## Role [authorization.openshift.io/v1] {id="_role_authorization_openshift_iov1"}
 
 
 Description

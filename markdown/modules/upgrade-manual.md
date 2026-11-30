@@ -11,7 +11,7 @@ You can use {{ cluster_manager }} to manually upgrade your {{ product_title }} c
 1.  To schedule an individual upgrade, select **Individual updates**.
 1.  Click **Update** in the **Update Status** box.
 1.  Select the version you want to upgrade your cluster to. Recommended cluster upgrades appear in the UI. To learn more about each available upgrade version, click **View release notes**.
-1.  If you select an update version that requires approval, provide an administrator’s acknowledgment and click **Approve and continue**.
+1.  If you select an update version that requires approval, provide an administrator's acknowledgment and click **Approve and continue**.
 
     :::important
 

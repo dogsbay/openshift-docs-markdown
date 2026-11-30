@@ -27,7 +27,7 @@ You prepare to install an {{ product_title }} cluster on vSphere by completing t
     
     :::
 
-*   Generating an SSH key pair. You can use this key pair to authenticate into the {{ product_title }} cluster’s nodes after it is deployed.
+*   Generating an SSH key pair. You can use this key pair to authenticate into the {{ product_title }} cluster's nodes after it is deployed.
 *   Adding your vCenter’s trusted root CA certificates to your system trust.
 
 {% leveloffset +1 %}{% include "./modules/installation-obtaining-installer.md" %}{% endleveloffset %}

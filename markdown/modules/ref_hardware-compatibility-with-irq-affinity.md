@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "REFERENCE" %}
 # Hardware compatibility with IRQ affinity {id="ref_hardware-compatibility-with-irq-affinity_{{ context }}"}
 
-For core isolation, all server hardware components must support IRQ affinity. To check if the hardware components of your server support IRQ affinity, view the server’s hardware specifications or contact your hardware provider.
+For core isolation, all server hardware components must support IRQ affinity. To check if the hardware components of your server support IRQ affinity, view the server's hardware specifications or contact your hardware provider.
 
 {{ product_title }} supports the following hardware devices for dynamic load balancing:
 

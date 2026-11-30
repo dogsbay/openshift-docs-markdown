@@ -67,7 +67,7 @@ After you enable the cluster-wide proxy capability for your cluster and you save
         :   Specifies the data key that must be named `ca-bundle.crt`.
 
         `<MY_PEM_ENCODED_CERTS>`
-        :   Specifies one or more PEM-encoded X.509 certificates used to sign the proxy’s identity certificate.
+        :   Specifies one or more PEM-encoded X.509 certificates used to sign the proxy's identity certificate.
 
         `user-ca-bundle`
         :   Specifies the config map name that is referenced from the `Proxy` object.
@@ -127,5 +127,5 @@ After you enable the cluster-wide proxy capability for your cluster and you save
 
 
     `trustedCA`
-    :   Specifies a reference to the config map in the `openshift-config` namespace that contains additional CA certificates required for proxying HTTPS connections. Note that the config map must already exist before referencing it here. This field is required unless the proxy’s identity certificate is signed by an authority from the {{ op_system }} trust bundle.
+    :   Specifies a reference to the config map in the `openshift-config` namespace that contains additional CA certificates required for proxying HTTPS connections. Note that the config map must already exist before referencing it here. This field is required unless the proxy's identity certificate is signed by an authority from the {{ op_system }} trust bundle.
 1.  Save the file to apply the changes.

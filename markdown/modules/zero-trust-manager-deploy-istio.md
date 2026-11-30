@@ -184,7 +184,7 @@ Deploy {{ SMProductName }} by creating the `IstioCNI` and `Istio` CRs with SPIRE
                 Subject: C=US, O=SPIRE
         ```
 
-        If you see `SPIRE` in both `Issuer` and `Subject`, the integration is working. Envoy is getting its certificates from SPIRE, not from Istio’s built-in CA.
+        If you see `SPIRE` in both `Issuer` and `Subject`, the integration is working. Envoy is getting its certificates from SPIRE, not from Istio's built-in CA.
     1.  Remove the namespace by running the following command:
         ```terminal
         $ oc delete namespace "${VERIFY_NS}"

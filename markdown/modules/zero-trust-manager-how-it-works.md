@@ -14,9 +14,9 @@ The following is a high-level workflow of the {{ zero_trust_full }} within the R
     *   SPIFFE CSI Driver - `SpiffeCSIDriver`
     *   SPIRE OIDC discovery provider - `SpireOIDCDiscoveryProvider`
 1.  When a node starts, the SPIRE Agent initializes, and connects to the SPIRE Server.
-1.  The SPIRE Agent begins the node attestation process. The agent collects information on the node’s identity such as label name and namespace. The agent securely provides the information it gathered through the attestation to the SPIRE Server.
+1.  The SPIRE Agent begins the node attestation process. The agent collects information on the node's identity such as label name and namespace. The agent securely provides the information it gathered through the attestation to the SPIRE Server.
 1.  The SPIRE Server then evaluates this information against its configured attestation policies and registration entries. If successful, the server generates an agent SVID and the Trust Bundle (CA Certificate) and securely sends this back to the SPIRE Agent.
-1.  A workload starts on the node and needs a secure identity. The workload connects to the agent’s Workload API and requests a SVID.
+1.  A workload starts on the node and needs a secure identity. The workload connects to the agent's Workload API and requests a SVID.
 1.  The SPIRE Agent receives the request and begins a workload attestation to gather information about the workload.
 1.  After the SPIRE Agent gathers the information, the information is sent to the SPIRE Server and the server checks its configured registration entries.
 1.  The SPIRE Agent receives the workload SVID and Trust Bundle and passes it on to the workload. The workload can now present their SVIDs to other SPIFFE-aware devices to communicate with them.

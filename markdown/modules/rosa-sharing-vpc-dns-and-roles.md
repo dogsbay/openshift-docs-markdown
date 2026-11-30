@@ -118,7 +118,7 @@ For shared VPC clusters, you can choose to create the Operator roles after the c
     :::note
 
     The Installer account role and the shared VPC roles must have a one-to-one relationship. If you want to create multiple shared VPC roles, you should create one set of account roles per shared VPC role.
-    Take note of the Support role ARN and Worker role ARN, since you will use them in the cluster’s creation command.
+    Take note of the Support role ARN and Worker role ARN, since you will use them in the cluster's creation command.
     
     :::
 

@@ -3,7 +3,7 @@
 
 Before you can configure your cluster to use an external registry, you must prepare your environment with an image registry and perform an update using images on the registry. {._abstract}
 
-To prevent the accidental deletion of the cluster’s internal image registry, you cannot delete the `InternalReleaseImage` custom resource without first having completed the following tasks:
+To prevent the accidental deletion of the cluster's internal image registry, you cannot delete the `InternalReleaseImage` custom resource without first having completed the following tasks:
 
 *   You have created a mirror registry in your environment.
 For more information, see "Creating a mirror registry with mirror registry for Red&#160;Hat OpenShift".

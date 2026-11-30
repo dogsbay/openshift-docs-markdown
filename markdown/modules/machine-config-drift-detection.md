@@ -58,7 +58,7 @@ $ oc describe mcp worker
  ...
 ```
 
-In this example, the text in the `Message` field shows that a node’s `/etc/mco-test-file` file, which was added by the machine config, has changed outside of the machine config. In response, the `Type` field show that state of the node is `NodeDegraded`.
+In this example, the text in the `Message` field shows that a node's `/etc/mco-test-file` file, which was added by the machine config, has changed outside of the machine config. In response, the `Type` field show that state of the node is `NodeDegraded`.
 
 Or, if you know which node is degraded, examine that node:
 

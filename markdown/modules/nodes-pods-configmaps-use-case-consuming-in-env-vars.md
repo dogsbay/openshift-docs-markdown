@@ -94,7 +94,7 @@ where:
     :   Specifies the environment variables to pull from a config map.
 
     `spec.containers.env.name`
-    :   Specifies the name of a pod environment variable that you are injecting a key’s value into.
+    :   Specifies the name of a pod environment variable that you are injecting a key's value into.
 
     `spec.containers.env.valueFrom.configMapKeyRef.name`
     :   Specifies the name of the config map to pull specific environment variables from.

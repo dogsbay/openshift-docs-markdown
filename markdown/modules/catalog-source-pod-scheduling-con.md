@@ -14,7 +14,7 @@ As an administrator, you can override these defaults by configuring fields in th
 
 :::important
 
-The Marketplace Operator, `openshift-marketplace`, manages the default `OperatorHub` custom resource (CR). This CR manages `CatalogSource` objects. If you change fields in the `CatalogSource` object’s `spec.grpcPodConfig` section, the Marketplace Operator automatically reverts these changes.
+The Marketplace Operator, `openshift-marketplace`, manages the default `OperatorHub` custom resource (CR). This CR manages `CatalogSource` objects. If you change fields in the `CatalogSource` object's `spec.grpcPodConfig` section, the Marketplace Operator automatically reverts these changes.
 
 To apply persistent changes to a `CatalogSource` object, you must first disable a default `CatalogSource` object.
 

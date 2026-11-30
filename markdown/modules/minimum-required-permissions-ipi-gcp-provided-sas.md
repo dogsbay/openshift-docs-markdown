@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "REFERENCE" %}
 # Required {{ gcp_short }} permissions for user-provided service accounts {id="minimum-required-permissions-ipi-gcp-provided-sas_{{ context }}"}
 
-If your organization’s security policies prevent the installation program from creating service accounts, you can provide your own service accounts with the required roles for the control plane and compute nodes. {._abstract}
+If your organization's security policies prevent the installation program from creating service accounts, you can provide your own service accounts with the required roles for the control plane and compute nodes. {._abstract}
 
 By default, the installation program creates a service account for the control plane and compute nodes.
 The service account that the installation program uses requires the roles and permissions that are listed in the _Creating a service account in {{ gcp_short }}_ section, and the `resourcemanager.projects.getIamPolicy` and `resourcemanager.projects.setIamPolicy` permissions.

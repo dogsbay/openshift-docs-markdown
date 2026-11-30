@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "CONCEPT" %}
 # Upgrade changes from version 2.5 to version 2.6 {id="ossm-upgrade-25-26-changes_{{ context }}"}
 
-## {{ JaegerName }} default setting change {id="_jaegername_default_setting_change"}
+## {{ JaegerName }} default setting change {asciidoc-title="{{ JaegerName }} default setting change"}
 
 This release disables {{ JaegerName }} by default for new instances of the `ServiceMeshControlPlane` resource.
 
@@ -11,4 +11,4 @@ When updating existing instances of the `ServiceMeshControlPlane` resource to {{
 
 ## Envoy sidecar container default setting change {id="_envoy_sidecar_container_default_setting_change"}
 
-To enhance pod startup times, Istio now includes a `startupProbe` in sidecar containers by default. The pod’s readiness probes do not start until the Envoy sidecar has started.
+To enhance pod startup times, Istio now includes a `startupProbe` in sidecar containers by default. The pod's readiness probes do not start until the Envoy sidecar has started.

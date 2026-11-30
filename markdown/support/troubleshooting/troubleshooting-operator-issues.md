@@ -10,7 +10,7 @@ title: Troubleshooting Operator issues
 
 A cluster administrator can do the following to resolve Operator issues: verify Operator subscription status, check Operator pod health, and gather Operator logs. {._abstract}
 
-Operators are a method of packaging, deploying, and managing an {{ product_title }} application. They act like an extension of the software vendor’s engineering team, watching over an {{ product_title }} environment and using its current state to make decisions in real time. Operators are designed to handle upgrades seamlessly, react to failures automatically, and not take shortcuts, such as skipping a software backup process to save time.
+Operators are a method of packaging, deploying, and managing an {{ product_title }} application. They act like an extension of the software vendor's engineering team, watching over an {{ product_title }} environment and using its current state to make decisions in real time. Operators are designed to handle upgrades seamlessly, react to failures automatically, and not take shortcuts, such as skipping a software backup process to save time.
 
 {{ product_title }} {{ product_version }} includes a default set of Operators that are required for proper functioning of the cluster. These default Operators are managed by the Cluster Version Operator (CVO).
 
@@ -30,10 +30,10 @@ If you experience Operator issues, verify Operator subscription status. Check Op
 
 {% leveloffset +1 %}{% include "./modules/olm-cs-status-cli.md" %}{% endleveloffset %}
 
-## Additional resources {id="_additional_resources" ._additional-resources}
+## Additional resources {id="_additional_resources_2" ._additional-resources}
 
 {%- if not openshift_rosa_hcp %}
-*   [Operator Lifecycle Manager concepts and resources → Catalog source](/operators/understanding/olm/olm-understanding-olm#olm-catalogsource_olm-understanding-olm)
+*   [Operator Lifecycle Manager concepts and resources -> Catalog source](/operators/understanding/olm/olm-understanding-olm#olm-catalogsource_olm-understanding-olm)
 {%- endif %}
 *   [States of Connectivity (gRPC documentation)](https://grpc.github.io/grpc/core/md_doc_connectivity-semantics-and-api.html)
 {%- if not (openshift_rosa or openshift_rosa_hcp or openshift_dedicated) %}
@@ -64,7 +64,7 @@ If you experience Operator issues, verify Operator subscription status. Check Op
 {%- if not (openshift_rosa or openshift_rosa_hcp or openshift_dedicated) %}
 {% leveloffset +1 %}{% include "./modules/olm-reinstall.md" %}{% endleveloffset %}
 
-## Additional resources {id="_additional_resources" ._additional-resources}
+## Additional resources {id="_additional_resources_3" ._additional-resources}
 
 *   [Deleting Operators from a cluster](/operators/admin/olm-deleting-operators-from-cluster#olm-deleting-operators-from-a-cluster)
 *   [Adding Operators to a cluster](/operators/admin/olm-adding-operators-to-cluster#olm-adding-operators-to-a-cluster)

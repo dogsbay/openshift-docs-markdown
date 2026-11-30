@@ -4,7 +4,7 @@
 Before you add bare-metal compute machines to your {{ vmw_first }} cluster, you must meet the following infrastructure and network requirements. {._abstract}
 
 *   You have an existing {{ product_title }} cluster installed on {{ vmw_short }}.
-*   You have bare-metal hardware with network connectivity to the existing cluster’s machine network.
+*   You have bare-metal hardware with network connectivity to the existing cluster's machine network.
 *   You have configured the network for the new bare-metal compute machines, including:
     *   DHCP: Persistent IP addresses and hostname reservations.
     *   DNS: Forward and reverse DNS resolution for the new hostnames.

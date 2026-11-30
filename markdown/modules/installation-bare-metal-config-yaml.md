@@ -38,13 +38,13 @@
 # Sample install-config.yaml file for bare metal {id="installation-bare-metal-config-yaml_{{ context }}"}
 {% endif %}
 {% if ibm_z or ibm_z_kvm %}
-# Sample install-config.yaml file for {{ ibm_z_title }} {id="_sample_install-configyaml_file_for_ibm_z_title"}
+# Sample install-config.yaml file for {{ ibm_z_title }} {asciidoc-title="Sample install-config.yaml file for {{ ibm_z_title }}"}
 {% endif %}
 {% if ibm_power %}
-# Sample install-config.yaml file for {{ ibm_power_title }} {id="_sample_install-configyaml_file_for_ibm_power_title"}
+# Sample install-config.yaml file for {{ ibm_power_title }} {asciidoc-title="Sample install-config.yaml file for {{ ibm_power_title }}"}
 {% endif %}
 {% if agnostic %}
-# Sample install-config.yaml file for other platforms {id="_sample_install-configyaml_file_for_other_platforms"}
+# Sample install-config.yaml file for other platforms {id="_sample_install_config_yaml_file_for_other_platforms"}
 {% endif %}
 
 You can customize the `install-config.yaml` file to specify more details about your {{ product_title }} cluster platform or modify the values of the required parameters. {._abstract}

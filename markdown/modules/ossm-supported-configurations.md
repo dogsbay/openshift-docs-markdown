@@ -50,7 +50,7 @@ Explicitly unsupported cases include:
 ## Supported configurations for Kiali {id="ossm-supported-configurations-kiali_{{ context }}"}
 
 *   The Kiali console is only supported on the two most recent releases of the Google Chrome, Microsoft Edge, Mozilla Firefox, or Apple Safari browsers.
-*   The `openshift` authentication strategy is the only supported authentication configuration when Kiali is deployed with {{ SMProductName }} (OSSM). The `openshift` strategy controls access based on the individual’s role-based access control (RBAC) roles of the {{ product_title }}.
+*   The `openshift` authentication strategy is the only supported authentication configuration when Kiali is deployed with {{ SMProductName }} (OSSM). The `openshift` strategy controls access based on the individual's role-based access control (RBAC) roles of the {{ product_title }}.
 
 ## Supported configurations for Distributed Tracing {id="ossm-supported-configurations-jaeger_{{ context }}"}
 

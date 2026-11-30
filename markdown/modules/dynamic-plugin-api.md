@@ -182,11 +182,11 @@ Hook that provides information about user access to a given resource. It returns
 
 ## `useResolvedExtensions` {id="_useresolvedextensions"}
 
-React hook for consuming Console extensions with resolved `CodeRef` properties. This hook accepts the same argument(s) as `useExtensions` hook and returns an adapted list of extension instances, resolving all code references within each extension’s properties.
+React hook for consuming Console extensions with resolved `CodeRef` properties. This hook accepts the same argument(s) as `useExtensions` hook and returns an adapted list of extension instances, resolving all code references within each extension's properties.
 
 Initially, the hook returns an empty array. After the resolution is complete, the React component is re-rendered with the hook returning an adapted list of extensions. When the list of matching extensions changes, the resolution is restarted. The hook continues to return the previous result until the resolution completes.
 
-The hook’s result elements are guaranteed to be referentially stable across re-renders. It returns a tuple containing a list of adapted extension instances with resolved code references, a boolean flag indicating whether the resolution is complete, and a list of errors detected during the resolution.
+The hook's result elements are guaranteed to be referentially stable across re-renders. It returns a tuple containing a list of adapted extension instances with resolved code references, a boolean flag indicating whether the resolution is complete, and a list of errors detected during the resolution.
 
 **Example**
 ```ts
@@ -632,7 +632,7 @@ It deletes resources from the cluster, based on the provided model, resource. Th
 | `options.path` | Appends as subpath if provided |
 | `options.queryParams` | The query parameters to be included in the URL. |
 | `options.requestInit` | The fetch init object to use. This can have request headers, method, redirect, and so on. See [Interface RequestInit]({{ power_bi_url }}) for more. |
-| `options.json` | Can control garbage collection of resources explicitly if provided or else it defaults to the model’s "propagationPolicy". |
+| `options.json` | Can control garbage collection of resources explicitly if provided or else it defaults to the model's "propagationPolicy". |
 
 ## `k8sListResource` {id="_k8slistresource"}
 
@@ -643,7 +643,7 @@ Lists the resources as an array in the cluster, based on provided options. It re
 | Parameter Name | Description |
 | `options` | Which are passed as key-value pairs in the map |
 | `options.model` | k8s model |
-| `options.queryParams` | The query parameters to be included in the URL and can pass label selector’s as well with key "labelSelector". |
+| `options.queryParams` | The query parameters to be included in the URL and can pass label selector's as well with key "labelSelector". |
 | `options.requestInit` | The fetch init object to use. This can have request headers, method, redirect, and so on. See [Interface RequestInit]({{ power_bi_url }}) for more. |
 
 ## `k8sListResourceItems` {id="_k8slistresourceitems"}
@@ -962,7 +962,7 @@ A component to render timestamp. The timestamps are synchronized between individ
 
 ## `useOverlay` {id="_useoverlay"}
 
-The `useOverlay` hook inserts a component directly to the DOM outside the web console’s page structure. This allows the component to be freely styled and positioning with CSS. For example, to float the overlay in the top right corner of the UI: `style={{ position: 'absolute', right: '2rem', top: '2rem', zIndex: 999 }}`. It is possible to add multiple overlays by calling `useOverlay` multiple times. A `closeOverlay` function is passed to the overlay component. Calling it removes the component from the DOM without affecting any other overlays that might have been added with `useOverlay`. Additional props can be passed to `useOverlay` and they will be passed through to the overlay component.
+The `useOverlay` hook inserts a component directly to the DOM outside the web console's page structure. This allows the component to be freely styled and positioning with CSS. For example, to float the overlay in the top right corner of the UI: `style={{ position: 'absolute', right: '2rem', top: '2rem', zIndex: 999 }}`. It is possible to add multiple overlays by calling `useOverlay` multiple times. A `closeOverlay` function is passed to the overlay component. Calling it removes the component from the DOM without affecting any other overlays that might have been added with `useOverlay`. Additional props can be passed to `useOverlay` and they will be passed through to the overlay component.
 
 ```tsx title="Example"
 const OverlayComponent = ({ closeOverlay, heading }) => {
@@ -1124,7 +1124,7 @@ const PodAnnotationsButton = ({ pod }) => {
 | `resource` | The resource to edit annotations for an object of K8sResourceCommon type. |
 
 **Returns**
-A function which launches a modal for editing a resource’s annotations.
+A function which launches a modal for editing a resource's annotations.
 
 ## `useDeleteModal` {id="_usedeletemodal"}
 
@@ -1168,7 +1168,7 @@ const PodLabelsButton = ({ pod }) => {
 | `resource` | The resource to edit labels for, an object of K8sResourceCommon type. |
 
 **Returns**
-A function which launches a modal for editing a resource’s labels.
+A function which launches a modal for editing a resource's labels.
 
 ## `useActiveNamespace` {id="_useactivenamespace"}
 
@@ -1260,7 +1260,7 @@ Deprecated: This hook is not related to console functionality. Hook that ensures
 
 ## `VirtualizedTable` {id="_virtualizedtable"}
 
-Deprecated: Use PatternFly’s [Data view](https://www.patternfly.org/extensions/data-view/overview/) instead. A component for making virtualized tables.
+Deprecated: Use PatternFly's [Data view](https://www.patternfly.org/extensions/data-view/overview/) instead. A component for making virtualized tables.
 
 ```text title="Example"
 const MachineList: React.FC<MachineListProps> = (props) => {
@@ -1295,7 +1295,7 @@ const MachineList: React.FC<MachineListProps> = (props) => {
 
 ## `ListPageFilter` {id="_listpagefilter"}
 
-Deprecated: Use PatternFly’s [Data view](https://www.patternfly.org/extensions/data-view/overview/) instead. Component that generates filter for list page.
+Deprecated: Use PatternFly's [Data view](https://www.patternfly.org/extensions/data-view/overview/) instead. Component that generates filter for list page.
 
 ```tsx title="Example"
   // See implementation for more details on RowFilter and FilterValue types
@@ -1332,7 +1332,7 @@ Deprecated: Use PatternFly’s [Data view](https://www.patternfly.org/extensions
 
 ## `useListPageFilter` {id="_uselistpagefilter"}
 
-Deprecated: Use PatternFly’s [Data view](https://www.patternfly.org/extensions/data-view/overview/) instead. A hook that manages filter state for the ListPageFilter component. It returns a tuple containing the data filtered by all static filters, the data filtered by all static and row filters, and a callback that updates rowFilters.
+Deprecated: Use PatternFly's [Data view](https://www.patternfly.org/extensions/data-view/overview/) instead. A hook that manages filter state for the ListPageFilter component. It returns a tuple containing the data filtered by all static filters, the data filtered by all static and row filters, and a callback that updates rowFilters.
 
 ```tsx title="Example"
   // See implementation for more details on RowFilter and FilterValue types

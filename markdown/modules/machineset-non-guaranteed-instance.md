@@ -19,7 +19,7 @@
 # Machine sets that deploy machines as Spot VMs {id="_machine_sets_that_deploy_machines_as_spot_vms"}
 {% endif %}
 {% if gcp %}
-# Machine sets that deploy machines as Spot VMs {id="_machine_sets_that_deploy_machines_as_spot_vms"}
+# Machine sets that deploy machines as Spot VMs {id="_machine_sets_that_deploy_machines_as_spot_vms_2"}
 {% endif %}
 {% if gcp_legacy_preempt %}
 # Machine sets that deploy machines preemptible VM instances {id="_machine_sets_that_deploy_machines_preemptible_vm_instances"}

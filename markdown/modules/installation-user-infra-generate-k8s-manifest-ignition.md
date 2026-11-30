@@ -428,7 +428,7 @@ For a restricted network installation, these files are on your mirror host.
     ```
 
 {% if osp %}
-1.  Export the metadata file’s `infraID` key as an environment variable:
+1.  Export the metadata file's `infraID` key as an environment variable:
     ```terminal
     $ export INFRA_ID=$(jq -r .infraID metadata.json)
     ```

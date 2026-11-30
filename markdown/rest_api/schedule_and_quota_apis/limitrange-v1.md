@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | LimitRangeSpec defines a min/max usage limit for resources that match on kind. |
 
 ### .spec {id="_spec"}
@@ -42,7 +42,7 @@ Required
 | `limits` | `array` | Limits is the list of LimitRangeItem objects that are enforced. |
 | `limits[]` | `object` | LimitRangeItem defines a min/max usage limit for any resource that matches on kind. |
 
-### .spec.limits {id="_speclimits"}
+### .spec.limits {id="_spec_limits"}
 
 Description
 :   Limits is the list of LimitRangeItem objects that are enforced.
@@ -51,7 +51,7 @@ Description
 Type
 :     `array`
 
-### .spec.limits[] {id="_speclimits"}
+### .spec.limits[] {id="_spec_limits_2"}
 
 Description
 :   LimitRangeItem defines a min/max usage limit for any resource that matches on kind.
@@ -129,7 +129,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/{{ namespace }}/limitranges {id="_apiv1namespaces_namespace_limitranges"}
+### /api/v1/namespaces/{{ namespace }}/limitranges {asciidoc-title="/api/v1/namespaces/{{ namespace }}/limitranges"}
 
 
 HTTP method
@@ -197,7 +197,7 @@ Description
 | 202 - Accepted | [`LimitRange`](/rest_api/schedule_and_quota_apis/limitrange-v1#limitrange-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/namespaces/{{ namespace }}/limitranges {id="_apiv1watchnamespaces_namespace_limitranges"}
+### /api/v1/watch/namespaces/{{ namespace }}/limitranges {asciidoc-title="/api/v1/watch/namespaces/{{ namespace }}/limitranges"}
 
 
 HTTP method
@@ -214,7 +214,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/{{ namespace }}/limitranges/{{ name }} {id="_apiv1namespaces_namespace_limitranges_name"}
+### /api/v1/namespaces/{{ namespace }}/limitranges/{{ name }} {asciidoc-title="/api/v1/namespaces/{{ namespace }}/limitranges/{{ name }}"}
 
 **Global path parameters**
 
@@ -311,7 +311,7 @@ Description
 | 201 - Created | [`LimitRange`](/rest_api/schedule_and_quota_apis/limitrange-v1#limitrange-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/namespaces/{{ namespace }}/limitranges/{{ name }} {id="_apiv1watchnamespaces_namespace_limitranges_name"}
+### /api/v1/watch/namespaces/{{ namespace }}/limitranges/{{ name }} {asciidoc-title="/api/v1/watch/namespaces/{{ namespace }}/limitranges/{{ name }}"}
 
 **Global path parameters**
 

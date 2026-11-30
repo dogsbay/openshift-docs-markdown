@@ -15,7 +15,7 @@ Consider querying Prometheus rather than Loki
 
 
 Consider using the FlowMetrics API to create your own metric
-:   If the data that you need isn’t available as a Prometheus metric, you can use the FlowMetrics API to create your own metric. For more information, see "FlowMetrics API Reference" and "Configuring custom metrics by using FlowMetric API".
+:   If the data that you need isn't available as a Prometheus metric, you can use the FlowMetrics API to create your own metric. For more information, see "FlowMetrics API Reference" and "Configuring custom metrics by using FlowMetric API".
 
 
 Configure Loki to improve the query performance

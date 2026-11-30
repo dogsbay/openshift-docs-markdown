@@ -25,17 +25,17 @@ To update the {{ es_op }} to the current version, you must modify the subscripti
 **Procedure**
 
 {% if not (openshift_rosa or openshift_dedicated) %}
-1.  In the {{ product_title }} web console, click **Ecosystem** → **Installed Operators**.
+1.  In the {{ product_title }} web console, click **Ecosystem** -> **Installed Operators**.
 {% endif %}
 {% if openshift_rosa or openshift_dedicated %}
-1.  In the {{ hybrid_console }}, click **Ecosystem** → **Installed Operators**.
+1.  In the {{ hybrid_console }}, click **Ecosystem** -> **Installed Operators**.
 {% endif %}
 1.  Select the **openshift-operators-redhat** project.
 1.  Click **OpenShift Elasticsearch Operator**.
-1.  Click **Subscription** → **Channel**.
+1.  Click **Subscription** -> **Channel**.
 1.  In the **Change Subscription Update Channel** window, select **stable-5.y** and click **Save**. Note the `elasticsearch-operator.v5.y.z` version.
-1.  Wait for a few seconds, then click **Ecosystem** → **Installed Operators**. Verify that the {{ es_op }} version matches the latest `elasticsearch-operator.v5.y.z` version.
-1.  On the **Ecosystem** → **Installed Operators** page, wait for the **Status** field to report **Succeeded**.
+1.  Wait for a few seconds, then click **Ecosystem** -> **Installed Operators**. Verify that the {{ es_op }} version matches the latest `elasticsearch-operator.v5.y.z` version.
+1.  On the **Ecosystem** -> **Installed Operators** page, wait for the **Status** field to report **Succeeded**.
 
 **Verification**
 

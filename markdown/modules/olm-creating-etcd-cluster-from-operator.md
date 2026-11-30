@@ -16,7 +16,7 @@ You can create an etcd cluster using the etcd Operator in the {{ product_title }
 **Procedure**
 
 1.  Create a new project in the {{ product_title }} web console for this procedure. This example uses a project called `my-etcd`.
-1.  Navigate to the **Ecosystem** → **Installed Operators** page.
+1.  Navigate to the **Ecosystem** -> **Installed Operators** page.
 
     The Operators installed on the cluster by the
 {%- if not (openshift_dedicated or openshift_rosa or openshift_rosa_hcp) %}

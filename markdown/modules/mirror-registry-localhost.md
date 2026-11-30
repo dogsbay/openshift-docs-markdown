@@ -23,7 +23,7 @@ After installation, a systemd service (`quay.service`) is created and started. T
 
     :::note
 
-    Up to 1 TB per stream or more is suggested. Storage requirements can vary based on your organization’s needs. To remove unnecessary images and free up space, use `skopeo delete` to delete individual tags or `oc-mirror delete` for bulk cleanup of mirrored {{ product_title }} content. The registry reclaims space automatically through its built-in garbage collector.
+    Up to 1 TB per stream or more is suggested. Storage requirements can vary based on your organization's needs. To remove unnecessary images and free up space, use `skopeo delete` to delete individual tags or `oc-mirror delete` for bulk cleanup of mirrored {{ product_title }} content. The registry reclaims space automatically through its built-in garbage collector.
     
     :::
 
@@ -73,7 +73,7 @@ After installation, a systemd service (`quay.service`) is created and started. T
     ```
     *   Substitute `<data_dir>` with the data directory you specified during installation.
 
-        You can avoid running `--tls-verify=false` by adding `/ssl.cert` to your system’s trusted certificate store. For example:
+        You can avoid running `--tls-verify=false` by adding `/ssl.cert` to your system's trusted certificate store. For example:
         ```terminal
         $ sudo cp <data_dir>/ssl.cert /etc/pki/ca-trust/source/anchors/ && sudo update-ca-trust
         ```

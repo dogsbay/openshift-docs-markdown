@@ -19,7 +19,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta meta/v1`](/rest_api/objects/index#objectmeta-meta-v1) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta meta/v1`](/rest_api/objects/index#objectmeta-meta-v1) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | NodeSpec describes the attributes that a node is created with. |
 | `status` | `object` | NodeStatus is information about the current status of a node. |
 
@@ -36,12 +36,12 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `configSource` | [`NodeConfigSource core/v1`](/rest_api/objects/index#nodeconfigsource-core-v1) | Deprecated. If specified, the source of the node’s configuration. The DynamicKubeletConfig feature gate must be enabled for the Kubelet to use this field. This field is deprecated as of 1.22: https://git.k8s.io/enhancements/keps/sig-node/281-dynamic-kubelet-configuration |
+| `configSource` | [`NodeConfigSource core/v1`](/rest_api/objects/index#nodeconfigsource-core-v1) | Deprecated. If specified, the source of the node's configuration. The DynamicKubeletConfig feature gate must be enabled for the Kubelet to use this field. This field is deprecated as of 1.22: https://git.k8s.io/enhancements/keps/sig-node/281-dynamic-kubelet-configuration |
 | `externalID` | `string` | Deprecated. Not all kubelets will set this field. Remove field after 1.13. see: https://issues.k8s.io/61966 |
 | `podCIDR` | `string` | PodCIDR represents the pod IP range assigned to the node. |
 | `podCIDRs` | `array (string)` | podCIDRs represents the IP ranges assigned to the node for usage by Pods on that node. If this field is specified, the 0th entry must match the podCIDR field. It may contain at most 1 value for each of IPv4 and IPv6. |
 | `providerID` | `string` | ID of the node assigned by the cloud provider in the format: &lt;ProviderName>://&lt;ProviderSpecificNodeID> |
-| `taints` | [`array (Taint core/v1)`](/rest_api/objects/index#taint-core-v1) | If specified, the node’s taints. |
+| `taints` | [`array (Taint core/v1)`](/rest_api/objects/index#taint-core-v1) | If specified, the node's taints. |
 | `unschedulable` | `boolean` | Unschedulable controls node schedulability of new pods. By default, node is schedulable. More info: https://kubernetes.io/docs/concepts/nodes/node/#manual-node-administration |
 
 
@@ -85,7 +85,7 @@ Type
 | `active` | [`NodeConfigSource core/v1`](/rest_api/objects/index#nodeconfigsource-core-v1) | Active reports the checkpointed config the node is actively using. Active will represent either the current version of the Assigned config, or the current LastKnownGood config, depending on whether attempting to use the Assigned config results in an error. |
 | `assigned` | [`NodeConfigSource core/v1`](/rest_api/objects/index#nodeconfigsource-core-v1) | Assigned reports the checkpointed config the node will try to use. When Node.Spec.ConfigSource is updated, the node checkpoints the associated config payload to local disk, along with a record indicating intended config. The node refers to this record to choose its config checkpoint, and reports this record in Assigned. Assigned only updates in the status after the record has been checkpointed to disk. When the Kubelet is restarted, it tries to make the Assigned config the Active config by loading and validating the checkpointed payload identified by Assigned. |
 | `error` | `string` | Error describes any problems reconciling the Spec.ConfigSource to the Active config. Errors may occur, for example, attempting to checkpoint Spec.ConfigSource to the local Assigned record, attempting to checkpoint the payload associated with Spec.ConfigSource, attempting to load or validate the Assigned config, etc. Errors may occur at different points while syncing config. Earlier errors (e.g. download or checkpointing errors) will not result in a rollback to LastKnownGood, and may resolve across Kubelet retries. Later errors (e.g. loading or validating a checkpointed config) will result in a rollback to LastKnownGood. In the latter case, it is usually possible to resolve the error by fixing the config assigned in Spec.ConfigSource. You can find additional information for debugging by searching the error message in the Kubelet log. Error is a human-readable description of the error state; machines can check whether or not Error is empty, but should not rely on the stability of the Error text across Kubelet versions. |
-| `lastKnownGood` | [`NodeConfigSource core/v1`](/rest_api/objects/index#nodeconfigsource-core-v1) | LastKnownGood reports the checkpointed config the node will fall back to when it encounters an error attempting to use the Assigned config. The Assigned config becomes the LastKnownGood config when the node determines that the Assigned config is stable and correct. This is currently implemented as a 10-minute soak period starting when the local record of Assigned config is updated. If the Assigned config is Active at the end of this period, it becomes the LastKnownGood. Note that if Spec.ConfigSource is reset to nil (use local defaults), the LastKnownGood is also immediately reset to nil, because the local default config is always assumed good. You should not make assumptions about the node’s method of determining config stability and correctness, as this may change or become configurable in the future. |
+| `lastKnownGood` | [`NodeConfigSource core/v1`](/rest_api/objects/index#nodeconfigsource-core-v1) | LastKnownGood reports the checkpointed config the node will fall back to when it encounters an error attempting to use the Assigned config. The Assigned config becomes the LastKnownGood config when the node determines that the Assigned config is stable and correct. This is currently implemented as a 10-minute soak period starting when the local record of Assigned config is updated. If the Assigned config is Active at the end of this period, it becomes the LastKnownGood. Note that if Spec.ConfigSource is reset to nil (use local defaults), the LastKnownGood is also immediately reset to nil, because the local default config is always assumed good. You should not make assumptions about the node's method of determining config stability and correctness, as this may change or become configurable in the future. |
 
 ## API endpoints {id="_api_endpoints"}
 
@@ -220,7 +220,7 @@ Description
 | --- | --- |
 | 200 - OK | [`Node core/v1`](/rest_api/node_apis/node-core-v1#node-core-v1) |
 
-### /api/v1/nodes/{{ name }} {id="_apiv1nodes_name"}
+### /api/v1/nodes/{{ name }} {asciidoc-title="/api/v1/nodes/{{ name }}"}
 
 **Global path parameters**
 
@@ -332,7 +332,7 @@ Description
 | --- | --- |
 | 200 - OK | [`Node core/v1`](/rest_api/node_apis/node-core-v1#node-core-v1) |
 
-### /api/v1/nodes/{{ name }}/proxy {id="_apiv1nodes_name_proxy"}
+### /api/v1/nodes/{{ name }}/proxy {asciidoc-title="/api/v1/nodes/{{ name }}/proxy"}
 
 **Global path parameters**
 
@@ -444,7 +444,7 @@ Description
 | --- | --- |
 | 200 - OK | `string` |
 
-### /api/v1/nodes/{{ name }}/status {id="_apiv1nodes_name_status"}
+### /api/v1/nodes/{{ name }}/status {asciidoc-title="/api/v1/nodes/{{ name }}/status"}
 
 **Global path parameters**
 
@@ -527,7 +527,7 @@ Description
 | --- | --- |
 | 200 - OK | [`Node core/v1`](/rest_api/node_apis/node-core-v1#node-core-v1) |
 
-### /api/v1/nodes/{{ name }}/proxy/{{ path }} {id="_apiv1nodes_name_proxy_path"}
+### /api/v1/nodes/{{ name }}/proxy/{{ path }} {asciidoc-title="/api/v1/nodes/{{ name }}/proxy/{{ path }}"}
 
 **Global path parameters**
 

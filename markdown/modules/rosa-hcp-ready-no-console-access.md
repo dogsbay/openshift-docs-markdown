@@ -3,7 +3,7 @@
 
 Even when a {{ product_title }} cluster returns a `ready` status, the web console is not accessible until the worker nodes have joined the cluster and the console workloads are running. {._abstract}
 
-{{ product_title }} clusters return a `ready` status when the control plane hosted in the {{ product_title }} service account becomes ready. Cluster console workloads are deployed on the cluster’s worker nodes.
+{{ product_title }} clusters return a `ready` status when the control plane hosted in the {{ product_title }} service account becomes ready. Cluster console workloads are deployed on the cluster's worker nodes.
 
 **Procedure**
 

@@ -1,15 +1,15 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Configure reduced permissions for a Shared VPC host project on {{ gcp_short }} {id="osd-gcp-shared-vpc-firewall-rules_{{ context }}"}
 
-Instead of granting broad administrative roles such as `roles/compute.networkAdmin` and `roles/compute.securityAdmin` on the host project, you can grant a custom role with minimal permissions. This approach significantly reduces the permissions required for Shared VPC installations and improves the security posture of your {{ gcp_short }} environment. {._abstract}
+When you pre-create the firewall rules for your cluster, you can replace the broad `roles/compute.networkAdmin` and `roles/compute.securityAdmin` roles on the host project with a custom role that grants only the minimal required permissions. This approach reduces the permissions required for Shared VPC installations and improves the security posture of your {{ gcp_short }} environment. {._abstract}
 
 **Prerequisites**
 
-*   You have a {{ gcp_short }} Shared VPC host project configured and enabled. For more information, see _Enable a host project_ in the _Additional Resources_ section.
+*   You have a {{ gcp_short }} Shared VPC host project configured and enabled. For more information, see _Enable a host project_.
 *   You have the `gcloud` CLI installed and authenticated with sufficient permissions to create custom roles and manage IAM policy bindings on the host project.
-*   You have created the required firewall rules for your cluster on the host project. For more information, see _Create firewall rules for reduced Workload Identity Federation permissions on {{ gcp_short }}_ in the _Additional Resources_ section.
-*   You have created a Workload Identity Federation (WIF) configuration and know the service account emails for `osd-deployer`, `osd-control-plane`, and `openshift-machine-api-gcp` in the service project. For more information, see _Create a Workload Identity Federation configuration_ in the _Additional Resources_ section.
-*   You have created your own DNS zone in the host project and configured the required DNS records for your cluster. For more information, see _Create a DNS zone for your cluster on {{ gcp_short }}_ in the _Additional Resources_ section.
+*   You have created the required firewall rules for your cluster on the host project. For more information, see _Create firewall rules for reduced Workload Identity Federation permissions on {{ gcp_short }}_.
+*   You have created a Workload Identity Federation (WIF) configuration and know the service account emails for `osd-deployer`, `osd-control-plane`, and `openshift-machine-api-gcp` in the service project. For more information, see _Create a Workload Identity Federation configuration_.
+*   You have created your own DNS zone in the host project and configured the required DNS records for your cluster. For more information, see _Create a DNS zone for your cluster on {{ gcp_short }}_.
 
 **Procedure**
 
@@ -45,7 +45,7 @@ Instead of granting broad administrative roles such as `roles/compute.networkAdm
 
     :::note
 
-    For Private Service Connect (PSC) clusters with bring your own (BYO) DNS Zones and BYO firewall rules, you can omit the `compute.subnetworks.useExternalIp` permission from the custom role. This permission is only required for public clusters.
+    For Private Service Connect (PSC) clusters, you can omit the `compute.subnetworks.useExternalIp` permission from the custom role. This permission is required for public clusters only.
     
     :::
 

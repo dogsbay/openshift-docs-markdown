@@ -95,7 +95,7 @@ The `spec` section of the `BareMetalHost` resource defines the desired state of 
 
 ## The `BareMetalHost` status {id="_the_baremetalhost_status"}
 
-The `BareMetalHost` status represents the host’s current state, and includes tested credentials, current hardware details, and other information.
+The `BareMetalHost` status represents the host's current state, and includes tested credentials, current hardware details, and other information.
 
 **BareMetalHost status**
 

@@ -5,7 +5,7 @@ Apply a Volume Attributes Class to a new or existing persistent volume claim (PV
 
 **Procedure**
 
-*   Set the PVC’s `volumeAttributesClassName` parameter to the Volume Attributes Class’s name:
+*   Set the PVC's `volumeAttributesClassName` parameter to the Volume Attributes Class's name:
     ```yaml title="Example"
     apiVersion: v1
     kind: PersistentVolumeClaim

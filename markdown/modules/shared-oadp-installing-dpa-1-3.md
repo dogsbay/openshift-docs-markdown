@@ -23,7 +23,7 @@ You install the Data Protection Application (DPA) by creating an instance of the
 
 **Procedure**
 
-1.  Click **Ecosystem** → **Installed Operators** and select the OADP Operator.
+1.  Click **Ecosystem** -> **Installed Operators** and select the OADP Operator.
 1.  Under **Provided APIs**, click **Create instance** in the **DataProtectionApplication** box.
 1.  Click **YAML View** and update the parameters of the `DataProtectionApplication` manifest for your storage provider.
 1.  Click **Create**.

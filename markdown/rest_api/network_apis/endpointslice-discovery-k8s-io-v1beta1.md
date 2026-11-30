@@ -27,7 +27,7 @@ Required
 | `endpoints` | `array` | endpoints is a list of unique endpoints in this slice. Each slice may include a maximum of 1000 endpoints. |
 | `endpoints[]` | `object` | Endpoint represents a single logical "backend" implementing a service. |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta meta/v1`](/rest_api/objects/index#objectmeta-meta-v1) | Standard object’s metadata. |
+| `metadata` | [`ObjectMeta meta/v1`](/rest_api/objects/index#objectmeta-meta-v1) | Standard object's metadata. |
 | `ports` | `array` | ports specifies the list of network ports exposed by each endpoint in this slice. Each port must have a unique name. When ports is empty, it indicates that there are no defined ports. When a port is defined with a nil port value, it indicates "all ports". Each slice may include a maximum of 100 ports. |
 | `ports[]` | `object` | EndpointPort represents a Port used by an EndpointSlice |
 
@@ -175,7 +175,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update the specified EndpointSlice
     *   `PUT`: replace the specified EndpointSlice
 
-### /apis/discovery.k8s.io/v1beta1/endpointslices {id="_apisdiscoveryk8siov1beta1endpointslices"}
+### /apis/discovery.k8s.io/v1beta1/endpointslices {id="_apisdiscovery_k8s_iov1beta1endpointslices"}
 
 **Global query parameters**
 
@@ -206,7 +206,7 @@ Description
 | --- | --- |
 | 200 - OK | [`EndpointSliceList discovery.k8s.io/v1beta1`](/rest_api/objects/index#endpointslicelist-discovery-k8s-io-v1beta1) |
 
-### /apis/discovery.k8s.io/v1beta1/namespaces/{{ namespace }}/endpointslices {id="_apisdiscoveryk8siov1beta1namespaces_namespace_endpointslices"}
+### /apis/discovery.k8s.io/v1beta1/namespaces/{{ namespace }}/endpointslices {asciidoc-title="/apis/discovery.k8s.io/v1beta1/namespaces/{{ namespace }}/endpointslices"}
 
 **Global path parameters**
 
@@ -311,7 +311,7 @@ Description
 | --- | --- |
 | 200 - OK | [`EndpointSlice discovery.k8s.io/v1beta1`](/rest_api/network_apis/endpointslice-discovery-k8s-io-v1beta1#endpointslice-discovery-k8s-io-v1beta1) |
 
-### /apis/discovery.k8s.io/v1beta1/namespaces/{{ namespace }}/endpointslices/{{ name }} {id="_apisdiscoveryk8siov1beta1namespaces_namespace_endpointslices_name"}
+### /apis/discovery.k8s.io/v1beta1/namespaces/{{ namespace }}/endpointslices/{{ name }} {asciidoc-title="/apis/discovery.k8s.io/v1beta1/namespaces/{{ namespace }}/endpointslices/{{ name }}"}
 
 **Global path parameters**
 

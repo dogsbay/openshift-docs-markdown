@@ -7,7 +7,7 @@ title: Schedule and quota APIs
 {%- set toc = "macro" -%}
 {%- set toc_title = true %}
 
-## AppliedClusterResourceQuota [quota.openshift.io/v1] {id="_appliedclusterresourcequota_quotaopenshiftiov1"}
+## AppliedClusterResourceQuota [quota.openshift.io/v1] {id="_appliedclusterresourcequota_quota_openshift_iov1"}
 
 
 Description
@@ -20,7 +20,7 @@ Description
 Type
 :     `object`
 
-## ClusterResourceQuota [quota.openshift.io/v1] {id="_clusterresourcequota_quotaopenshiftiov1"}
+## ClusterResourceQuota [quota.openshift.io/v1] {id="_clusterresourcequota_quota_openshift_iov1"}
 
 
 Description
@@ -34,7 +34,7 @@ Description
 Type
 :     `object`
 
-## DeviceClass [resource.k8s.io/v1] {id="_deviceclass_resourcek8siov1"}
+## DeviceClass [resource.k8s.io/v1] {id="_deviceclass_resource_k8s_iov1"}
 
 
 Description
@@ -47,7 +47,7 @@ Description
 Type
 :     `object`
 
-## FlowSchema [flowcontrol.apiserver.k8s.io/v1] {id="_flowschema_flowcontrolapiserverk8siov1"}
+## FlowSchema [flowcontrol.apiserver.k8s.io/v1] {id="_flowschema_flowcontrol_apiserver_k8s_iov1"}
 
 
 Description
@@ -67,7 +67,7 @@ Description
 Type
 :     `object`
 
-## PriorityClass [scheduling.k8s.io/v1] {id="_priorityclass_schedulingk8siov1"}
+## PriorityClass [scheduling.k8s.io/v1] {id="_priorityclass_scheduling_k8s_iov1"}
 
 
 Description
@@ -77,7 +77,7 @@ Description
 Type
 :     `object`
 
-## PriorityLevelConfiguration [flowcontrol.apiserver.k8s.io/v1] {id="_prioritylevelconfiguration_flowcontrolapiserverk8siov1"}
+## PriorityLevelConfiguration [flowcontrol.apiserver.k8s.io/v1] {id="_prioritylevelconfiguration_flowcontrol_apiserver_k8s_iov1"}
 
 
 Description
@@ -97,7 +97,7 @@ Description
 Type
 :     `object`
 
-## ResourceClaim [resource.k8s.io/v1] {id="_resourceclaim_resourcek8siov1"}
+## ResourceClaim [resource.k8s.io/v1] {id="_resourceclaim_resource_k8s_iov1"}
 
 
 Description
@@ -110,7 +110,7 @@ Description
 Type
 :     `object`
 
-## ResourceClaimTemplate [resource.k8s.io/v1] {id="_resourceclaimtemplate_resourcek8siov1"}
+## ResourceClaimTemplate [resource.k8s.io/v1] {id="_resourceclaimtemplate_resource_k8s_iov1"}
 
 
 Description
@@ -123,7 +123,7 @@ Description
 Type
 :     `object`
 
-## ResourceSlice [resource.k8s.io/v1] {id="_resourceslice_resourcek8siov1"}
+## ResourceSlice [resource.k8s.io/v1] {id="_resourceslice_resource_k8s_iov1"}
 
 
 Description

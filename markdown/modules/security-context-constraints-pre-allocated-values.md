@@ -27,11 +27,11 @@ values. If the pod needs a parameter value, such as a group ID, you
 must define the value in the pod specification.
 1.  `MustRunAs` (single value) strategies provide a default value that is
 always used. For example, for group IDs, even if the pod specification defines
-its own ID value, the namespace’s default parameter value also appears in the pod’s
+its own ID value, the namespace's default parameter value also appears in the pod's
 groups.
 1.  `MustRunAsRange` and `MustRunAs` (range-based) strategies provide the
 minimum value of the range. As with a single value `MustRunAs` strategy, the
-namespace’s default parameter value appears in the running pod. If a range-based
+namespace's default parameter value appears in the running pod. If a range-based
 strategy is configurable with multiple ranges, it provides the minimum value
 of the first configured range.
 

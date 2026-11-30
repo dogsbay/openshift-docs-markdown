@@ -28,7 +28,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | ConsoleNotificationSpec is the desired console notification configuration. |
 
 ### .spec {id="_spec"}
@@ -52,7 +52,7 @@ Required
 | `location` | `string` | location is the location of the notification in the console. Valid values are: "BannerTop", "BannerBottom", "BannerTopBottom". |
 | `text` | `string` | text is the visible text of the notification. |
 
-### .spec.link {id="_speclink"}
+### .spec.link {id="_spec_link"}
 
 Description
 :   link is an object that holds notification link details.
@@ -89,7 +89,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified ConsoleNotification
     *   `PUT`: replace status of the specified ConsoleNotification
 
-### /apis/console.openshift.io/v1/consolenotifications {id="_apisconsoleopenshiftiov1consolenotifications"}
+### /apis/console.openshift.io/v1/consolenotifications {id="_apisconsole_openshift_iov1consolenotifications"}
 
 
 HTTP method
@@ -151,7 +151,7 @@ Description
 | 202 - Accepted | [`ConsoleNotification`](/rest_api/console_apis/consolenotification-console-openshift-io-v1#consolenotification-console-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/console.openshift.io/v1/consolenotifications/{{ name }} {id="_apisconsoleopenshiftiov1consolenotifications_name"}
+### /apis/console.openshift.io/v1/consolenotifications/{{ name }} {asciidoc-title="/apis/console.openshift.io/v1/consolenotifications/{{ name }}"}
 
 **Global path parameters**
 
@@ -247,7 +247,7 @@ Description
 | 201 - Created | [`ConsoleNotification`](/rest_api/console_apis/consolenotification-console-openshift-io-v1#consolenotification-console-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/console.openshift.io/v1/consolenotifications/{{ name }}/status {id="_apisconsoleopenshiftiov1consolenotifications_name_status"}
+### /apis/console.openshift.io/v1/consolenotifications/{{ name }}/status {asciidoc-title="/apis/console.openshift.io/v1/consolenotifications/{{ name }}/status"}
 
 **Global path parameters**
 

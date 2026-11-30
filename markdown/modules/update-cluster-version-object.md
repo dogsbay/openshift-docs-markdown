@@ -4,7 +4,7 @@
 One of the resources that the Cluster Version Operator (CVO) monitors is the `ClusterVersion` resource. {._abstract}
 
 Administrators and {{ product_title }} components can communicate or interact with the CVO through the `ClusterVersion` object.
-The desired CVO state is declared through the `ClusterVersion` object and the current CVO state is reflected in the object’s status.
+The desired CVO state is declared through the `ClusterVersion` object and the current CVO state is reflected in the object's status.
 
 
 :::note

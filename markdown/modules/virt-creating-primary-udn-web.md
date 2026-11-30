@@ -10,7 +10,7 @@ You can create an isolated primary network in your project namespace by creating
 
 **Procedure**
 
-1.  From the **Administrator** perspective, click **Networking** → **UserDefinedNetworks**.
+1.  From the **Administrator** perspective, click **Networking** -> **UserDefinedNetworks**.
 1.  Click **Create UserDefinedNetwork**.
 1.  From the **Project name** list, select the namespace that you previously created.
 1.  Specify a value in the **Subnet** field.

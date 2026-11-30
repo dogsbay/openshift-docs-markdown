@@ -1,9 +1,9 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Modifying monitoring settings {id="modifying-monitoring-settings_{{ context }}"}
 
-Modify the monitoring settings according to your organization’s requirements to ensure users can access and view the pending workloads in a timely and reliable manner. {._abstract}
+Modify the monitoring settings according to your organization's requirements to ensure users can access and view the pending workloads in a timely and reliable manner. {._abstract}
 
-This procedure tells you how to modify the resource flow control for the {{ kueue_name }} `VisibilityOnDemand` feature. Modifications directly impact the system’s ability to handle concurrent requests for job visibility information.
+This procedure tells you how to modify the resource flow control for the {{ kueue_name }} `VisibilityOnDemand` feature. Modifications directly impact the system's ability to handle concurrent requests for job visibility information.
 
 **Procedure**
 

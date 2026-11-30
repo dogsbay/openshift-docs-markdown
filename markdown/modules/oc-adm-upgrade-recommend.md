@@ -7,7 +7,7 @@ When you run the `oc adm upgrade recommend` command, the output displays the fol
 
 *   Any issues that cause the Cluster Version Operator to have a status of `Failing=True`
 *   Any firing alerts that might be a cause for concern about a cluster update
-*   Information about your current update channel and your cluster’s update service
+*   Information about your current update channel and your cluster's update service
 *   Recommended target versions and any relevant known issues associated with each version
 
 You can use the information provided by the output to make informed decisions about the state of your cluster. Examples include whether any critical cluster issues should be addressed before attempting an update, or which specific target version would have less risk for your cluster.
@@ -27,7 +27,7 @@ The `oc adm upgrade recommend` command is read-only and does not affect the stat
 
     :::note
 
-    The `oc adm upgrade recommend` command requires a bearer token to query the cluster’s Thanos monitoring service for firing alerts. Certificate-based authentication, such as the `system:admin` identity provided in the default `kubeconfig` file from the installation program, does not satisfy this requirement. If you use certificate-based authentication, the command output displays the following message and skips all alert-based precondition checks:
+    The `oc adm upgrade recommend` command requires a bearer token to query the cluster's Thanos monitoring service for firing alerts. Certificate-based authentication, such as the `system:admin` identity provided in the default `kubeconfig` file from the installation program, does not satisfy this requirement. If you use certificate-based authentication, the command output displays the following message and skips all alert-based precondition checks:
 
     ```terminal
     Failed to check for at least some preconditions: no token is currently in use for this session

@@ -33,7 +33,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec defines the specification of desired Pod selection for target discovery by Prometheus. |
 | `status` | `object` | status defines the status subresource. It is under active development and is updated only when the "StatusForConfigurationResources" feature gate is enabled.<br>Most recent observed status of the PodMonitor. Read-only. More info: https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api-conventions.md#spec-and-status |
 
@@ -76,7 +76,7 @@ Required
 | `selectorMechanism` | `string` | selectorMechanism defines the mechanism used to select the endpoints to scrape. By default, the selection process relies on relabel configurations to filter the discovered targets. Alternatively, you can opt in for role selectors, which may offer better efficiency in large clusters. Which strategy is best for your use case needs to be carefully evaluated.<br>It requires Prometheus >= v2.17.0. |
 | `targetLimit` | `integer` | targetLimit defines a limit on the number of scraped targets that will be accepted. |
 
-### .spec.attachMetadata {id="_specattachmetadata"}
+### .spec.attachMetadata {id="_spec_attachmetadata"}
 
 Description
 :   attachMetadata defines additional metadata which is added to the
@@ -93,7 +93,7 @@ Type
 | --- | --- | --- |
 | `node` | `boolean` | node when set to true, Prometheus attaches node metadata to the discovered targets.<br>The Prometheus service account must have the `list` and `watch` permissions on the `Nodes` objects. |
 
-### .spec.namespaceSelector {id="_specnamespaceselector"}
+### .spec.namespaceSelector {id="_spec_namespaceselector"}
 
 Description
 :   namespaceSelector defines in which namespace(s) Prometheus should discover the pods.
@@ -108,7 +108,7 @@ Type
 | `any` | `boolean` | any defines the boolean describing whether all namespaces are selected in contrast to a list restricting them. |
 | `matchNames` | `array (string)` | matchNames defines the list of namespace names to select from. |
 
-### .spec.podMetricsEndpoints {id="_specpodmetricsendpoints"}
+### .spec.podMetricsEndpoints {id="_spec_podmetricsendpoints"}
 
 Description
 :   podMetricsEndpoints defines how to scrape metrics from the selected pods.
@@ -117,7 +117,7 @@ Description
 Type
 :     `array`
 
-### .spec.podMetricsEndpoints[] {id="_specpodmetricsendpoints"}
+### .spec.podMetricsEndpoints[] {id="_spec_podmetricsendpoints_2"}
 
 Description
 :   PodMetricsEndpoint defines an endpoint serving Prometheus metrics to be scraped by
@@ -135,7 +135,7 @@ Type
 | `enableHttp2` | `boolean` | enableHttp2 can be used to disable HTTP2. |
 | `filterRunning` | `boolean` | filterRunning when true, the pods which are not running (e.g. either in Failed or Succeeded state) are dropped during the target discovery.<br>If unset, the filtering is enabled.<br>More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-phase |
 | `followRedirects` | `boolean` | followRedirects defines whether the client should follow HTTP 3xx redirects. |
-| `honorLabels` | `boolean` | honorLabels when true preserves the metric’s labels when they collide with the target’s labels. |
+| `honorLabels` | `boolean` | honorLabels when true preserves the metric's labels when they collide with the target's labels. |
 | `honorTimestamps` | `boolean` | honorTimestamps defines whether Prometheus preserves the timestamps when exposed by the target. |
 | `interval` | `string` | interval at which Prometheus scrapes the metrics from the target.<br>If empty, Prometheus uses the global scrape interval. |
 | `metricRelabelings` | `array` | metricRelabelings defines the relabeling rules to apply to the samples before ingestion. |
@@ -145,22 +145,22 @@ Type
 | `params` | `object` | params define optional HTTP URL parameters. |
 | `params{}` | `array (string)` |  |
 | `path` | `string` | path defines the HTTP path from which to scrape for metrics.<br>If empty, Prometheus uses the default value (e.g. `/metrics`). |
-| `port` | `string` | port defines the `Pod` port name which exposes the endpoint.<br>If the pod doesn’t expose a port with the same name, it will result in no targets being discovered.<br>If a `Pod` has multiple `Port` values with the same name (which is not recommended), one target instance per unique port number will be generated.<br>It takes precedence over the `portNumber` and `targetPort` fields. |
-| `portNumber` | `integer` | portNumber defines the `Pod` port number which exposes the endpoint.<br>The `Pod` must declare the specified `Port` in its spec or the target will be dropped by Prometheus.<br>This cannot be used to enable scraping of an undeclared port. To scrape targets on a port which isn’t exposed, you need to use relabeling to override the `__address__` label (but beware of duplicate targets if the `Pod` has other declared ports).<br>In practice Prometheus will select targets for which the matches the target’s __meta_kubernetes_pod_container_port_number. |
+| `port` | `string` | port defines the `Pod` port name which exposes the endpoint.<br>If the pod doesn't expose a port with the same name, it will result in no targets being discovered.<br>If a `Pod` has multiple `Port` values with the same name (which is not recommended), one target instance per unique port number will be generated.<br>It takes precedence over the `portNumber` and `targetPort` fields. |
+| `portNumber` | `integer` | portNumber defines the `Pod` port number which exposes the endpoint.<br>The `Pod` must declare the specified `Port` in its spec or the target will be dropped by Prometheus.<br>This cannot be used to enable scraping of an undeclared port. To scrape targets on a port which isn't exposed, you need to use relabeling to override the `__address__` label (but beware of duplicate targets if the `Pod` has other declared ports).<br>In practice Prometheus will select targets for which the matches the target's __meta_kubernetes_pod_container_port_number. |
 | `proxyConnectHeader` | `object` | proxyConnectHeader optionally specifies headers to send to proxies during CONNECT requests.<br>It requires Prometheus >= v2.43.0, Alertmanager >= v0.25.0 or Thanos >= v0.32.0. |
 | `proxyConnectHeader{}` | `array` |  |
 | `proxyConnectHeader{}[]` | `object` | SecretKeySelector selects a key of a Secret. |
 | `proxyFromEnvironment` | `boolean` | proxyFromEnvironment defines whether to use the proxy configuration defined by environment variables (HTTP_PROXY, HTTPS_PROXY, and NO_PROXY).<br>It requires Prometheus >= v2.43.0, Alertmanager >= v0.25.0 or Thanos >= v0.32.0. |
 | `proxyUrl` | `string` | proxyUrl defines the HTTP proxy server to use. |
-| `relabelings` | `array` | relabelings defines the relabeling rules to apply the target’s metadata labels.<br>The Operator automatically adds relabelings for a few standard Kubernetes fields.<br>The original scrape job’s name is available via the `\__tmp_prometheus_job_name` label.<br>More info: https://prometheus.io/docs/prometheus/latest/configuration/configuration/#relabel_config |
+| `relabelings` | `array` | relabelings defines the relabeling rules to apply the target's metadata labels.<br>The Operator automatically adds relabelings for a few standard Kubernetes fields.<br>The original scrape job's name is available via the `\__tmp_prometheus_job_name` label.<br>More info: https://prometheus.io/docs/prometheus/latest/configuration/configuration/#relabel_config |
 | `relabelings[]` | `object` | RelabelConfig allows dynamic rewriting of the label set for targets, alerts, scraped samples and remote write samples.<br>More info: https://prometheus.io/docs/prometheus/latest/configuration/configuration/#relabel_config |
 | `scheme` | `string` | scheme defines the HTTP scheme to use for scraping. |
-| `scrapeTimeout` | `string` | scrapeTimeout defines the timeout after which Prometheus considers the scrape to be failed.<br>If empty, Prometheus uses the global scrape timeout unless it is less than the target’s scrape interval value in which the latter is used. The value cannot be greater than the scrape interval otherwise the operator will reject the resource. |
+| `scrapeTimeout` | `string` | scrapeTimeout defines the timeout after which Prometheus considers the scrape to be failed.<br>If empty, Prometheus uses the global scrape timeout unless it is less than the target's scrape interval value in which the latter is used. The value cannot be greater than the scrape interval otherwise the operator will reject the resource. |
 | `targetPort` | `integer-or-string` | targetPort defines the name or number of the target port of the `Pod` object behind the Service, the port must be specified with container port property.<br>Deprecated: use 'port' or 'portNumber' instead. |
 | `tlsConfig` | `object` | tlsConfig defines the TLS configuration used by the client. |
 | `trackTimestampsStaleness` | `boolean` | trackTimestampsStaleness defines whether Prometheus tracks staleness of the metrics that have an explicit timestamp present in scraped data. Has no effect if `honorTimestamps` is false.<br>It requires Prometheus >= v2.48.0. |
 
-### .spec.podMetricsEndpoints[].authorization {id="_specpodmetricsendpointsauthorization"}
+### .spec.podMetricsEndpoints[].authorization {id="_spec_podmetricsendpoints_authorization"}
 
 Description
 :   authorization configures the Authorization header credentials used by
@@ -178,7 +178,7 @@ Type
 | `credentials` | `object` | credentials defines a key of a Secret in the namespace that contains the credentials for authentication. |
 | `type` | `string` | type defines the authentication type. The value is case-insensitive.<br>"Basic" is not a supported value.<br>Default: "Bearer" |
 
-### .spec.podMetricsEndpoints[].authorization.credentials {id="_specpodmetricsendpointsauthorizationcredentials"}
+### .spec.podMetricsEndpoints[].authorization.credentials {id="_spec_podmetricsendpoints_authorization_credentials"}
 
 Description
 :   credentials defines a key of a Secret in the namespace that contains the credentials for authentication.
@@ -197,7 +197,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.podMetricsEndpoints[].basicAuth {id="_specpodmetricsendpointsbasicauth"}
+### .spec.podMetricsEndpoints[].basicAuth {id="_spec_podmetricsendpoints_basicauth"}
 
 Description
 :   basicAuth defines the Basic Authentication credentials used by the
@@ -215,7 +215,7 @@ Type
 | `password` | `object` | password defines a key of a Secret containing the password for authentication. |
 | `username` | `object` | username defines a key of a Secret containing the username for authentication. |
 
-### .spec.podMetricsEndpoints[].basicAuth.password {id="_specpodmetricsendpointsbasicauthpassword"}
+### .spec.podMetricsEndpoints[].basicAuth.password {id="_spec_podmetricsendpoints_basicauth_password"}
 
 Description
 :   password defines a key of a Secret containing the password for
@@ -235,7 +235,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.podMetricsEndpoints[].basicAuth.username {id="_specpodmetricsendpointsbasicauthusername"}
+### .spec.podMetricsEndpoints[].basicAuth.username {id="_spec_podmetricsendpoints_basicauth_username"}
 
 Description
 :   username defines a key of a Secret containing the username for
@@ -255,7 +255,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.podMetricsEndpoints[].bearerTokenSecret {id="_specpodmetricsendpointsbearertokensecret"}
+### .spec.podMetricsEndpoints[].bearerTokenSecret {id="_spec_podmetricsendpoints_bearertokensecret"}
 
 Description
 :   bearerTokenSecret defines a key of a Secret containing the bearer token
@@ -283,7 +283,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.podMetricsEndpoints[].metricRelabelings {id="_specpodmetricsendpointsmetricrelabelings"}
+### .spec.podMetricsEndpoints[].metricRelabelings {id="_spec_podmetricsendpoints_metricrelabelings"}
 
 Description
 :   metricRelabelings defines the relabeling rules to apply to the
@@ -293,7 +293,7 @@ Description
 Type
 :     `array`
 
-### .spec.podMetricsEndpoints[].metricRelabelings[] {id="_specpodmetricsendpointsmetricrelabelings"}
+### .spec.podMetricsEndpoints[].metricRelabelings[] {id="_spec_podmetricsendpoints_metricrelabelings_2"}
 
 Description
 :   RelabelConfig allows dynamic rewriting of the label set for targets, alerts,
@@ -316,7 +316,7 @@ Type
 | `sourceLabels` | `array (string)` | sourceLabels defines the source labels select values from existing labels. Their content is concatenated using the configured Separator and matched against the configured regular expression. |
 | `targetLabel` | `string` | targetLabel defines the label to which the resulting string is written in a replacement.<br>It is mandatory for `Replace`, `HashMod`, `Lowercase`, `Uppercase`, `KeepEqual` and `DropEqual` actions.<br>Regex capture groups are available. |
 
-### .spec.podMetricsEndpoints[].oauth2 {id="_specpodmetricsendpointsoauth2"}
+### .spec.podMetricsEndpoints[].oauth2 {id="_spec_podmetricsendpoints_oauth2"}
 
 Description
 :   oauth2 defines the OAuth2 settings used by the client.
@@ -339,8 +339,8 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `clientId` | `object` | clientId defines a key of a Secret or ConfigMap containing the OAuth2 client’s ID. |
-| `clientSecret` | `object` | clientSecret defines a key of a Secret containing the OAuth2 client’s secret. |
+| `clientId` | `object` | clientId defines a key of a Secret or ConfigMap containing the OAuth2 client's ID. |
+| `clientSecret` | `object` | clientSecret defines a key of a Secret containing the OAuth2 client's secret. |
 | `endpointParams` | `object (string)` | endpointParams configures the HTTP parameters to append to the token URL. |
 | `noProxy` | `string` | noProxy defines a comma-separated string that can contain IPs, CIDR notation, domain names that should be excluded from proxying. IP and domain names can contain port numbers.<br>It requires Prometheus >= v2.43.0, Alertmanager >= v0.25.0 or Thanos >= v0.32.0. |
 | `proxyConnectHeader` | `object` | proxyConnectHeader optionally specifies headers to send to proxies during CONNECT requests.<br>It requires Prometheus >= v2.43.0, Alertmanager >= v0.25.0 or Thanos >= v0.32.0. |
@@ -352,11 +352,11 @@ Required
 | `tlsConfig` | `object` | tlsConfig defines the TLS configuration to use when connecting to the OAuth2 server. It requires Prometheus >= v2.43.0. |
 | `tokenUrl` | `string` | tokenUrl defines the URL to fetch the token from. |
 
-### .spec.podMetricsEndpoints[].oauth2.clientId {id="_specpodmetricsendpointsoauth2clientid"}
+### .spec.podMetricsEndpoints[].oauth2.clientId {id="_spec_podmetricsendpoints_oauth2_clientid"}
 
 Description
 :   clientId defines a key of a Secret or ConfigMap containing the
-    OAuth2 client’s ID.
+    OAuth2 client's ID.
 
 
 Type
@@ -367,7 +367,7 @@ Type
 | `configMap` | `object` | configMap defines the ConfigMap containing data to use for the targets. |
 | `secret` | `object` | secret defines the Secret containing data to use for the targets. |
 
-### .spec.podMetricsEndpoints[].oauth2.clientId.configMap {id="_specpodmetricsendpointsoauth2clientidconfigmap"}
+### .spec.podMetricsEndpoints[].oauth2.clientId.configMap {id="_spec_podmetricsendpoints_oauth2_clientid_configmap"}
 
 Description
 :   configMap defines the ConfigMap containing data to use for the targets.
@@ -386,7 +386,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the ConfigMap or its key must be defined |
 
-### .spec.podMetricsEndpoints[].oauth2.clientId.secret {id="_specpodmetricsendpointsoauth2clientidsecret"}
+### .spec.podMetricsEndpoints[].oauth2.clientId.secret {id="_spec_podmetricsendpoints_oauth2_clientid_secret"}
 
 Description
 :   secret defines the Secret containing data to use for the targets.
@@ -405,11 +405,11 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.podMetricsEndpoints[].oauth2.clientSecret {id="_specpodmetricsendpointsoauth2clientsecret"}
+### .spec.podMetricsEndpoints[].oauth2.clientSecret {id="_spec_podmetricsendpoints_oauth2_clientsecret"}
 
 Description
 :   clientSecret defines a key of a Secret containing the OAuth2
-    client’s secret.
+    client's secret.
 
 
 Type
@@ -425,7 +425,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.podMetricsEndpoints[].oauth2.proxyConnectHeader {id="_specpodmetricsendpointsoauth2proxyconnectheader"}
+### .spec.podMetricsEndpoints[].oauth2.proxyConnectHeader {id="_spec_podmetricsendpoints_oauth2_proxyconnectheader"}
 
 Description
 :   proxyConnectHeader optionally specifies headers to send to
@@ -438,7 +438,7 @@ Description
 Type
 :     `object`
 
-### .spec.podMetricsEndpoints[].oauth2.proxyConnectHeader{} {id="_specpodmetricsendpointsoauth2proxyconnectheader"}
+### .spec.podMetricsEndpoints[].oauth2.proxyConnectHeader{} {id="_spec_podmetricsendpoints_oauth2_proxyconnectheader_2"}
 
 Description
 
@@ -446,7 +446,7 @@ Description
 Type
 :     `array`
 
-### .spec.podMetricsEndpoints[].oauth2.proxyConnectHeader{}[] {id="_specpodmetricsendpointsoauth2proxyconnectheader"}
+### .spec.podMetricsEndpoints[].oauth2.proxyConnectHeader{}[] {id="_spec_podmetricsendpoints_oauth2_proxyconnectheader_3"}
 
 Description
 :   SecretKeySelector selects a key of a Secret.
@@ -465,7 +465,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.podMetricsEndpoints[].oauth2.tlsConfig {id="_specpodmetricsendpointsoauth2tlsconfig"}
+### .spec.podMetricsEndpoints[].oauth2.tlsConfig {id="_spec_podmetricsendpoints_oauth2_tlsconfig"}
 
 Description
 :   tlsConfig defines the TLS configuration to use when connecting to the OAuth2 server.
@@ -485,7 +485,7 @@ Type
 | `minVersion` | `string` | minVersion defines the minimum acceptable TLS version.<br>It requires Prometheus >= v2.35.0 or Thanos >= v0.28.0. |
 | `serverName` | `string` | serverName is used to verify the hostname for the targets. |
 
-### .spec.podMetricsEndpoints[].oauth2.tlsConfig.ca {id="_specpodmetricsendpointsoauth2tlsconfigca"}
+### .spec.podMetricsEndpoints[].oauth2.tlsConfig.ca {id="_spec_podmetricsendpoints_oauth2_tlsconfig_ca"}
 
 Description
 :   ca defines the Certificate authority used when verifying server certificates.
@@ -499,7 +499,7 @@ Type
 | `configMap` | `object` | configMap defines the ConfigMap containing data to use for the targets. |
 | `secret` | `object` | secret defines the Secret containing data to use for the targets. |
 
-### .spec.podMetricsEndpoints[].oauth2.tlsConfig.ca.configMap {id="_specpodmetricsendpointsoauth2tlsconfigcaconfigmap"}
+### .spec.podMetricsEndpoints[].oauth2.tlsConfig.ca.configMap {id="_spec_podmetricsendpoints_oauth2_tlsconfig_ca_configmap"}
 
 Description
 :   configMap defines the ConfigMap containing data to use for the targets.
@@ -518,7 +518,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the ConfigMap or its key must be defined |
 
-### .spec.podMetricsEndpoints[].oauth2.tlsConfig.ca.secret {id="_specpodmetricsendpointsoauth2tlsconfigcasecret"}
+### .spec.podMetricsEndpoints[].oauth2.tlsConfig.ca.secret {id="_spec_podmetricsendpoints_oauth2_tlsconfig_ca_secret"}
 
 Description
 :   secret defines the Secret containing data to use for the targets.
@@ -537,7 +537,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.podMetricsEndpoints[].oauth2.tlsConfig.cert {id="_specpodmetricsendpointsoauth2tlsconfigcert"}
+### .spec.podMetricsEndpoints[].oauth2.tlsConfig.cert {id="_spec_podmetricsendpoints_oauth2_tlsconfig_cert"}
 
 Description
 :   cert defines the Client certificate to present when doing client-authentication.
@@ -551,7 +551,7 @@ Type
 | `configMap` | `object` | configMap defines the ConfigMap containing data to use for the targets. |
 | `secret` | `object` | secret defines the Secret containing data to use for the targets. |
 
-### .spec.podMetricsEndpoints[].oauth2.tlsConfig.cert.configMap {id="_specpodmetricsendpointsoauth2tlsconfigcertconfigmap"}
+### .spec.podMetricsEndpoints[].oauth2.tlsConfig.cert.configMap {id="_spec_podmetricsendpoints_oauth2_tlsconfig_cert_configmap"}
 
 Description
 :   configMap defines the ConfigMap containing data to use for the targets.
@@ -570,7 +570,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the ConfigMap or its key must be defined |
 
-### .spec.podMetricsEndpoints[].oauth2.tlsConfig.cert.secret {id="_specpodmetricsendpointsoauth2tlsconfigcertsecret"}
+### .spec.podMetricsEndpoints[].oauth2.tlsConfig.cert.secret {id="_spec_podmetricsendpoints_oauth2_tlsconfig_cert_secret"}
 
 Description
 :   secret defines the Secret containing data to use for the targets.
@@ -589,7 +589,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.podMetricsEndpoints[].oauth2.tlsConfig.keySecret {id="_specpodmetricsendpointsoauth2tlsconfigkeysecret"}
+### .spec.podMetricsEndpoints[].oauth2.tlsConfig.keySecret {id="_spec_podmetricsendpoints_oauth2_tlsconfig_keysecret"}
 
 Description
 :   keySecret defines the Secret containing the client key file for the targets.
@@ -608,7 +608,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.podMetricsEndpoints[].params {id="_specpodmetricsendpointsparams"}
+### .spec.podMetricsEndpoints[].params {id="_spec_podmetricsendpoints_params"}
 
 Description
 :   params define optional HTTP URL parameters.
@@ -617,7 +617,7 @@ Description
 Type
 :     `object`
 
-### .spec.podMetricsEndpoints[].proxyConnectHeader {id="_specpodmetricsendpointsproxyconnectheader"}
+### .spec.podMetricsEndpoints[].proxyConnectHeader {id="_spec_podmetricsendpoints_proxyconnectheader"}
 
 Description
 :   proxyConnectHeader optionally specifies headers to send to
@@ -630,7 +630,7 @@ Description
 Type
 :     `object`
 
-### .spec.podMetricsEndpoints[].proxyConnectHeader{} {id="_specpodmetricsendpointsproxyconnectheader"}
+### .spec.podMetricsEndpoints[].proxyConnectHeader{} {id="_spec_podmetricsendpoints_proxyconnectheader_2"}
 
 Description
 
@@ -638,7 +638,7 @@ Description
 Type
 :     `array`
 
-### .spec.podMetricsEndpoints[].proxyConnectHeader{}[] {id="_specpodmetricsendpointsproxyconnectheader"}
+### .spec.podMetricsEndpoints[].proxyConnectHeader{}[] {id="_spec_podmetricsendpoints_proxyconnectheader_3"}
 
 Description
 :   SecretKeySelector selects a key of a Secret.
@@ -657,17 +657,17 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.podMetricsEndpoints[].relabelings {id="_specpodmetricsendpointsrelabelings"}
+### .spec.podMetricsEndpoints[].relabelings {id="_spec_podmetricsendpoints_relabelings"}
 
 Description
-:   relabelings defines the relabeling rules to apply the target’s
+:   relabelings defines the relabeling rules to apply the target's
     metadata labels.
 
 
     The Operator automatically adds relabelings for a few standard Kubernetes fields.
 
 
-    The original scrape job’s name is available via the `\__tmp_prometheus_job_name` label.
+    The original scrape job's name is available via the `\__tmp_prometheus_job_name` label.
 
 
     More info: https://prometheus.io/docs/prometheus/latest/configuration/configuration/#relabel_config
@@ -676,7 +676,7 @@ Description
 Type
 :     `array`
 
-### .spec.podMetricsEndpoints[].relabelings[] {id="_specpodmetricsendpointsrelabelings"}
+### .spec.podMetricsEndpoints[].relabelings[] {id="_spec_podmetricsendpoints_relabelings_2"}
 
 Description
 :   RelabelConfig allows dynamic rewriting of the label set for targets, alerts,
@@ -699,7 +699,7 @@ Type
 | `sourceLabels` | `array (string)` | sourceLabels defines the source labels select values from existing labels. Their content is concatenated using the configured Separator and matched against the configured regular expression. |
 | `targetLabel` | `string` | targetLabel defines the label to which the resulting string is written in a replacement.<br>It is mandatory for `Replace`, `HashMod`, `Lowercase`, `Uppercase`, `KeepEqual` and `DropEqual` actions.<br>Regex capture groups are available. |
 
-### .spec.podMetricsEndpoints[].tlsConfig {id="_specpodmetricsendpointstlsconfig"}
+### .spec.podMetricsEndpoints[].tlsConfig {id="_spec_podmetricsendpoints_tlsconfig"}
 
 Description
 :   tlsConfig defines the TLS configuration used by the client.
@@ -718,7 +718,7 @@ Type
 | `minVersion` | `string` | minVersion defines the minimum acceptable TLS version.<br>It requires Prometheus >= v2.35.0 or Thanos >= v0.28.0. |
 | `serverName` | `string` | serverName is used to verify the hostname for the targets. |
 
-### .spec.podMetricsEndpoints[].tlsConfig.ca {id="_specpodmetricsendpointstlsconfigca"}
+### .spec.podMetricsEndpoints[].tlsConfig.ca {id="_spec_podmetricsendpoints_tlsconfig_ca"}
 
 Description
 :   ca defines the Certificate authority used when verifying server certificates.
@@ -732,7 +732,7 @@ Type
 | `configMap` | `object` | configMap defines the ConfigMap containing data to use for the targets. |
 | `secret` | `object` | secret defines the Secret containing data to use for the targets. |
 
-### .spec.podMetricsEndpoints[].tlsConfig.ca.configMap {id="_specpodmetricsendpointstlsconfigcaconfigmap"}
+### .spec.podMetricsEndpoints[].tlsConfig.ca.configMap {id="_spec_podmetricsendpoints_tlsconfig_ca_configmap"}
 
 Description
 :   configMap defines the ConfigMap containing data to use for the targets.
@@ -751,7 +751,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the ConfigMap or its key must be defined |
 
-### .spec.podMetricsEndpoints[].tlsConfig.ca.secret {id="_specpodmetricsendpointstlsconfigcasecret"}
+### .spec.podMetricsEndpoints[].tlsConfig.ca.secret {id="_spec_podmetricsendpoints_tlsconfig_ca_secret"}
 
 Description
 :   secret defines the Secret containing data to use for the targets.
@@ -770,7 +770,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.podMetricsEndpoints[].tlsConfig.cert {id="_specpodmetricsendpointstlsconfigcert"}
+### .spec.podMetricsEndpoints[].tlsConfig.cert {id="_spec_podmetricsendpoints_tlsconfig_cert"}
 
 Description
 :   cert defines the Client certificate to present when doing client-authentication.
@@ -784,7 +784,7 @@ Type
 | `configMap` | `object` | configMap defines the ConfigMap containing data to use for the targets. |
 | `secret` | `object` | secret defines the Secret containing data to use for the targets. |
 
-### .spec.podMetricsEndpoints[].tlsConfig.cert.configMap {id="_specpodmetricsendpointstlsconfigcertconfigmap"}
+### .spec.podMetricsEndpoints[].tlsConfig.cert.configMap {id="_spec_podmetricsendpoints_tlsconfig_cert_configmap"}
 
 Description
 :   configMap defines the ConfigMap containing data to use for the targets.
@@ -803,7 +803,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the ConfigMap or its key must be defined |
 
-### .spec.podMetricsEndpoints[].tlsConfig.cert.secret {id="_specpodmetricsendpointstlsconfigcertsecret"}
+### .spec.podMetricsEndpoints[].tlsConfig.cert.secret {id="_spec_podmetricsendpoints_tlsconfig_cert_secret"}
 
 Description
 :   secret defines the Secret containing data to use for the targets.
@@ -822,7 +822,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.podMetricsEndpoints[].tlsConfig.keySecret {id="_specpodmetricsendpointstlsconfigkeysecret"}
+### .spec.podMetricsEndpoints[].tlsConfig.keySecret {id="_spec_podmetricsendpoints_tlsconfig_keysecret"}
 
 Description
 :   keySecret defines the Secret containing the client key file for the targets.
@@ -841,7 +841,7 @@ Required
 | `name` | `string` | Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names |
 | `optional` | `boolean` | Specify whether the Secret or its key must be defined |
 
-### .spec.selector {id="_specselector"}
+### .spec.selector {id="_spec_selector"}
 
 Description
 :   selector defines the label selector to select the Kubernetes `Pod` objects to scrape metrics from.
@@ -856,7 +856,7 @@ Type
 | `matchExpressions[]` | `object` | A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values. |
 | `matchLabels` | `object (string)` | matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed. |
 
-### .spec.selector.matchExpressions {id="_specselectormatchexpressions"}
+### .spec.selector.matchExpressions {id="_spec_selector_matchexpressions"}
 
 Description
 :   matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -865,7 +865,7 @@ Description
 Type
 :     `array`
 
-### .spec.selector.matchExpressions[] {id="_specselectormatchexpressions"}
+### .spec.selector.matchExpressions[] {id="_spec_selector_matchexpressions_2"}
 
 Description
 :   A label selector requirement is a selector that contains values, a key, and an operator that
@@ -883,7 +883,7 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | key is the label key that the selector applies to. |
-| `operator` | `string` | operator represents a key’s relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
+| `operator` | `string` | operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. |
 | `values` | `array (string)` | values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
 ### .status {id="_status"}
@@ -906,7 +906,7 @@ Type
 | `bindings` | `array` | bindings defines the list of workload resources (Prometheus, PrometheusAgent, ThanosRuler or Alertmanager) which select the configuration resource. |
 | `bindings[]` | `object` | WorkloadBinding is a link between a configuration resource and a workload resource. |
 
-### .status.bindings {id="_statusbindings"}
+### .status.bindings {id="_status_bindings"}
 
 Description
 :   bindings defines the list of workload resources (Prometheus, PrometheusAgent, ThanosRuler or Alertmanager) which select the configuration resource.
@@ -915,7 +915,7 @@ Description
 Type
 :     `array`
 
-### .status.bindings[] {id="_statusbindings"}
+### .status.bindings[] {id="_status_bindings_2"}
 
 Description
 :   WorkloadBinding is a link between a configuration resource and a workload resource.
@@ -940,7 +940,7 @@ Required
 | `namespace` | `string` | namespace defines the namespace of the referenced object. |
 | `resource` | `string` | resource defines the type of resource being referenced (e.g. Prometheus, PrometheusAgent, ThanosRuler or Alertmanager). |
 
-### .status.bindings[].conditions {id="_statusbindingsconditions"}
+### .status.bindings[].conditions {id="_status_bindings_conditions"}
 
 Description
 :   conditions defines the current state of the configuration resource when bound to the referenced Workload object.
@@ -949,7 +949,7 @@ Description
 Type
 :     `array`
 
-### .status.bindings[].conditions[] {id="_statusbindingsconditions"}
+### .status.bindings[].conditions[] {id="_status_bindings_conditions_2"}
 
 Description
 :   ConfigResourceCondition describes the status of configuration resources linked to Prometheus, PrometheusAgent, Alertmanager or ThanosRuler.
@@ -967,9 +967,9 @@ Required
 | Property | Type | Description |
 | --- | --- | --- |
 | `lastTransitionTime` | `string` | lastTransitionTime defines the time of the last update to the current status property. |
-| `message` | `string` | message defines the human-readable message indicating details for the condition’s last transition. |
+| `message` | `string` | message defines the human-readable message indicating details for the condition's last transition. |
 | `observedGeneration` | `integer` | observedGeneration defines the .metadata.generation that the condition was set based upon. For instance, if `.metadata.generation` is currently 12, but the `.status.conditions[].observedGeneration` is 9, the condition is out of date with respect to the current state of the object. |
-| `reason` | `string` | reason for the condition’s last transition. |
+| `reason` | `string` | reason for the condition's last transition. |
 | `status` | `string` | status of the condition. |
 | `type` | `string` | type of the condition being reported. Currently, only "Accepted" is supported. |
 
@@ -993,7 +993,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified PodMonitor
     *   `PUT`: replace status of the specified PodMonitor
 
-### /apis/monitoring.coreos.com/v1/podmonitors {id="_apismonitoringcoreoscomv1podmonitors"}
+### /apis/monitoring.coreos.com/v1/podmonitors {id="_apismonitoring_coreos_comv1podmonitors"}
 
 
 HTTP method
@@ -1010,7 +1010,7 @@ Description
 | 200 - OK | [`PodMonitorList`](/rest_api/objects/index#com-coreos-monitoring-v1-PodMonitorList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/podmonitors {id="_apismonitoringcoreoscomv1namespaces_namespace_podmonitors"}
+### /apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/podmonitors {asciidoc-title="/apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/podmonitors"}
 
 
 HTTP method
@@ -1072,7 +1072,7 @@ Description
 | 202 - Accepted | [`PodMonitor`](/rest_api/monitoring_apis/podmonitor-monitoring-coreos-com-v1#podmonitor-monitoring-coreos-com-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/podmonitors/{{ name }} {id="_apismonitoringcoreoscomv1namespaces_namespace_podmonitors_name"}
+### /apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/podmonitors/{{ name }} {asciidoc-title="/apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/podmonitors/{{ name }}"}
 
 **Global path parameters**
 
@@ -1168,7 +1168,7 @@ Description
 | 201 - Created | [`PodMonitor`](/rest_api/monitoring_apis/podmonitor-monitoring-coreos-com-v1#podmonitor-monitoring-coreos-com-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/podmonitors/{{ name }}/status {id="_apismonitoringcoreoscomv1namespaces_namespace_podmonitors_name_status"}
+### /apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/podmonitors/{{ name }}/status {asciidoc-title="/apis/monitoring.coreos.com/v1/namespaces/{{ namespace }}/podmonitors/{{ name }}/status"}
 
 **Global path parameters**
 

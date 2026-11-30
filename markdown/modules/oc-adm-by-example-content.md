@@ -3,7 +3,7 @@
 
 Review the commands that cluster administrators can use to configure, maintain, and troubleshoot OpenShift Container Platform clusters. {._abstract}
 
-## oc adm build-chain {id="_oc_adm_build-chain"}
+## oc adm build-chain {id="_oc_adm_build_chain"}
 Output the inputs and dependencies of your builds
 
 ```bash title="Example usage"
@@ -58,7 +58,7 @@ Deny a certificate signing request
   oc adm certificate deny csr-sqgzp
 ```
 
-## oc adm copy-to-node {id="_oc_adm_copy-to-node"}
+## oc adm copy-to-node {id="_oc_adm_copy_to_node"}
 Copy specified files to the node
 
 ```bash title="Example usage"
@@ -74,7 +74,7 @@ Mark node as unschedulable
   oc adm cordon foo
 ```
 
-## oc adm create-bootstrap-project-template {id="_oc_adm_create-bootstrap-project-template"}
+## oc adm create-bootstrap-project-template {id="_oc_adm_create_bootstrap_project_template"}
 Create a bootstrap project template
 
 ```bash title="Example usage"
@@ -82,7 +82,7 @@ Create a bootstrap project template
   oc adm create-bootstrap-project-template -o yaml
 ```
 
-## oc adm create-error-template {id="_oc_adm_create-error-template"}
+## oc adm create-error-template {id="_oc_adm_create_error_template"}
 Create an error page template
 
 ```bash title="Example usage"
@@ -90,7 +90,7 @@ Create an error page template
   oc adm create-error-template
 ```
 
-## oc adm create-login-template {id="_oc_adm_create-login-template"}
+## oc adm create-login-template {id="_oc_adm_create_login_template"}
 Create a login template
 
 ```bash title="Example usage"
@@ -98,7 +98,7 @@ Create a login template
   oc adm create-login-template
 ```
 
-## oc adm create-provider-selection-template {id="_oc_adm_create-provider-selection-template"}
+## oc adm create-provider-selection-template {id="_oc_adm_create_provider_selection_template"}
 Create a provider selection template
 
 ```bash title="Example usage"
@@ -117,7 +117,7 @@ Drain node in preparation for maintenance
   oc adm drain foo --grace-period=900
 ```
 
-## oc adm groups add-users {id="_oc_adm_groups_add-users"}
+## oc adm groups add-users {id="_oc_adm_groups_add_users"}
 Add users to a group
 
 ```bash title="Example usage"
@@ -156,7 +156,7 @@ Remove old OpenShift groups referencing missing records from an external provide
   oc adm groups prune groups/group_name groups/other_name --sync-config=/path/to/ldap-sync-config.yaml --confirm
 ```
 
-## oc adm groups remove-users {id="_oc_adm_groups_remove-users"}
+## oc adm groups remove-users {id="_oc_adm_groups_remove_users"}
 Remove users from a group
 
 ```bash title="Example usage"
@@ -209,7 +209,7 @@ Update imagecontentsourcepolicy file(s) to imagedigestmirrorset file(s)
   oc adm migrate icsp imagecontentsourcepolicy.yaml --dest-dir mydir
 ```
 
-## oc adm migrate template-instances {id="_oc_adm_migrate_template-instances"}
+## oc adm migrate template-instances {id="_oc_adm_migrate_template_instances"}
 Update template instances to point to the latest group-version-kinds
 
 ```bash title="Example usage"
@@ -220,7 +220,7 @@ Update template instances to point to the latest group-version-kinds
   oc adm migrate template-instances --confirm
 ```
 
-## oc adm must-gather {id="_oc_adm_must-gather"}
+## oc adm must-gather {id="_oc_adm_must_gather"}
 Launch a new instance of a pod for gathering debug information
 
 ```bash title="Example usage"
@@ -243,7 +243,7 @@ Launch a new instance of a pod for gathering debug information
   oc adm must-gather --image=my/image:tag --source-dir=/pod/directory -- myspecial-command.sh
 ```
 
-## oc adm new-project {id="_oc_adm_new-project"}
+## oc adm new-project {id="_oc_adm_new_project"}
 Create a new project
 
 ```bash title="Example usage"
@@ -251,7 +251,7 @@ Create a new project
   oc adm new-project myproject --node-selector='type=user-node,region=east'
 ```
 
-## oc adm node-image create {id="_oc_adm_node-image_create"}
+## oc adm node-image create {id="_oc_adm_node_image_create"}
 Create an ISO image for booting the nodes to be added to the target cluster
 
 ```bash title="Example usage"
@@ -275,7 +275,7 @@ Create an ISO image for booting the nodes to be added to the target cluster
   oc adm node-image create --mac-address=00:d8:e7:c7:4b:bb --root-device-hint=deviceName:/dev/sda
 ```
 
-## oc adm node-image monitor {id="_oc_adm_node-image_monitor"}
+## oc adm node-image monitor {id="_oc_adm_node_image_monitor"}
 Monitor new nodes being added to an OpenShift cluster
 
 ```bash title="Example usage"
@@ -287,7 +287,7 @@ Monitor new nodes being added to an OpenShift cluster
   oc adm node-image monitor --ip-addresses 192.168.111.83,192.168.111.84
 ```
 
-## oc adm node-logs {id="_oc_adm_node-logs"}
+## oc adm node-logs {id="_oc_adm_node_logs"}
 Display and filter node logs
 
 ```bash title="Example usage"
@@ -301,7 +301,7 @@ Display and filter node logs
   oc adm node-logs --role master --path=cron
 ```
 
-## oc adm ocp-certificates monitor-certificates {id="_oc_adm_ocp-certificates_monitor-certificates"}
+## oc adm ocp-certificates monitor-certificates {id="_oc_adm_ocp_certificates_monitor_certificates"}
 Watch platform certificates
 
 ```bash title="Example usage"
@@ -309,7 +309,7 @@ Watch platform certificates
   oc adm ocp-certificates monitor-certificates
 ```
 
-## oc adm ocp-certificates regenerate-leaf {id="_oc_adm_ocp-certificates_regenerate-leaf"}
+## oc adm ocp-certificates regenerate-leaf {id="_oc_adm_ocp_certificates_regenerate_leaf"}
 Regenerate client and serving certificates of an OpenShift cluster
 
 ```bash title="Example usage"
@@ -317,7 +317,7 @@ Regenerate client and serving certificates of an OpenShift cluster
   oc adm ocp-certificates regenerate-leaf -n openshift-config-managed secret/kube-controller-manager-client-cert-key
 ```
 
-## oc adm ocp-certificates regenerate-machine-config-server-serving-cert {id="_oc_adm_ocp-certificates_regenerate-machine-config-server-serving-cert"}
+## oc adm ocp-certificates regenerate-machine-config-server-serving-cert {id="_oc_adm_ocp_certificates_regenerate_machine_config_server_serving_cert"}
 Regenerate the machine config operator certificates in an OpenShift cluster
 
 ```bash title="Example usage"
@@ -328,7 +328,7 @@ Regenerate the machine config operator certificates in an OpenShift cluster
   oc adm ocp-certificates update-ignition-ca-bundle-for-machine-config-server
 ```
 
-## oc adm ocp-certificates regenerate-top-level {id="_oc_adm_ocp-certificates_regenerate-top-level"}
+## oc adm ocp-certificates regenerate-top-level {id="_oc_adm_ocp_certificates_regenerate_top_level"}
 Regenerate the top level certificates in an OpenShift cluster
 
 ```bash title="Example usage"
@@ -336,7 +336,7 @@ Regenerate the top level certificates in an OpenShift cluster
   oc adm ocp-certificates regenerate-top-level -n openshift-kube-apiserver-operator secret/loadbalancer-serving-signer-key
 ```
 
-## oc adm ocp-certificates remove-old-trust {id="_oc_adm_ocp-certificates_remove-old-trust"}
+## oc adm ocp-certificates remove-old-trust {id="_oc_adm_ocp_certificates_remove_old_trust"}
 Remove old CAs from ConfigMaps representing platform trust bundles in an OpenShift cluster
 
 ```bash title="Example usage"
@@ -347,7 +347,7 @@ Remove old CAs from ConfigMaps representing platform trust bundles in an OpenShi
   oc adm ocp-certificates remove-old-trust configmaps -A --all --created-before 2023-06-05T14:44:06Z
 ```
 
-## oc adm ocp-certificates update-ignition-ca-bundle-for-machine-config-server {id="_oc_adm_ocp-certificates_update-ignition-ca-bundle-for-machine-config-server"}
+## oc adm ocp-certificates update-ignition-ca-bundle-for-machine-config-server {id="_oc_adm_ocp_certificates_update_ignition_ca_bundle_for_machine_config_server"}
 Update user-data secrets in an OpenShift cluster to use updated MCO certfs
 
 ```bash title="Example usage"
@@ -358,7 +358,7 @@ Update user-data secrets in an OpenShift cluster to use updated MCO certfs
   oc adm ocp-certificates update-ignition-ca-bundle-for-machine-config-server
 ```
 
-## oc adm policy add-cluster-role-to-group {id="_oc_adm_policy_add-cluster-role-to-group"}
+## oc adm policy add-cluster-role-to-group {id="_oc_adm_policy_add_cluster_role_to_group"}
 Add a role to groups for all projects in the cluster
 
 ```bash title="Example usage"
@@ -366,7 +366,7 @@ Add a role to groups for all projects in the cluster
   oc adm policy add-cluster-role-to-group cluster-admin cluster-admins
 ```
 
-## oc adm policy add-cluster-role-to-user {id="_oc_adm_policy_add-cluster-role-to-user"}
+## oc adm policy add-cluster-role-to-user {id="_oc_adm_policy_add_cluster_role_to_user"}
 Add a role to users for all projects in the cluster
 
 ```bash title="Example usage"
@@ -374,7 +374,7 @@ Add a role to users for all projects in the cluster
   oc adm policy add-cluster-role-to-user system:build-strategy-docker devuser
 ```
 
-## oc adm policy add-role-to-user {id="_oc_adm_policy_add-role-to-user"}
+## oc adm policy add-role-to-user {id="_oc_adm_policy_add_role_to_user"}
 Add a role to users or service accounts for the current project
 
 ```bash title="Example usage"
@@ -385,7 +385,7 @@ Add a role to users or service accounts for the current project
   oc adm policy add-role-to-user edit -z serviceaccount1
 ```
 
-## oc adm policy add-scc-to-group {id="_oc_adm_policy_add-scc-to-group"}
+## oc adm policy add-scc-to-group {id="_oc_adm_policy_add_scc_to_group"}
 Add a security context constraint to groups
 
 ```bash title="Example usage"
@@ -393,7 +393,7 @@ Add a security context constraint to groups
   oc adm policy add-scc-to-group restricted group1 group2
 ```
 
-## oc adm policy add-scc-to-user {id="_oc_adm_policy_add-scc-to-user"}
+## oc adm policy add-scc-to-user {id="_oc_adm_policy_add_scc_to_user"}
 Add a security context constraint to users or a service account
 
 ```bash title="Example usage"
@@ -404,7 +404,7 @@ Add a security context constraint to users or a service account
   oc adm policy add-scc-to-user privileged -z serviceaccount1
 ```
 
-## oc adm policy remove-cluster-role-from-group {id="_oc_adm_policy_remove-cluster-role-from-group"}
+## oc adm policy remove-cluster-role-from-group {id="_oc_adm_policy_remove_cluster_role_from_group"}
 Remove a role from groups for all projects in the cluster
 
 ```bash title="Example usage"
@@ -412,7 +412,7 @@ Remove a role from groups for all projects in the cluster
   oc adm policy remove-cluster-role-from-group cluster-admin cluster-admins
 ```
 
-## oc adm policy remove-cluster-role-from-user {id="_oc_adm_policy_remove-cluster-role-from-user"}
+## oc adm policy remove-cluster-role-from-user {id="_oc_adm_policy_remove_cluster_role_from_user"}
 Remove a role from users for all projects in the cluster
 
 ```bash title="Example usage"
@@ -420,7 +420,7 @@ Remove a role from users for all projects in the cluster
   oc adm policy remove-cluster-role-from-user system:build-strategy-docker devuser
 ```
 
-## oc adm policy scc-review {id="_oc_adm_policy_scc-review"}
+## oc adm policy scc-review {id="_oc_adm_policy_scc_review"}
 Check which service account can create a pod
 
 ```bash title="Example usage"
@@ -438,7 +438,7 @@ Check which service account can create a pod
   oc adm policy scc-review -f myresource_with_no_sa.yaml
 ```
 
-## oc adm policy scc-subject-review {id="_oc_adm_policy_scc-subject-review"}
+## oc adm policy scc-subject-review {id="_oc_adm_policy_scc_subject_review"}
 Check whether a user or a service account can create a pod
 
 ```bash title="Example usage"
@@ -548,7 +548,7 @@ Lists rendered MachineConfigs in an OpenShift cluster
   oc adm prune renderedmachineconfigs list --in-use
 ```
 
-## oc adm reboot-machine-config-pool {id="_oc_adm_reboot-machine-config-pool"}
+## oc adm reboot-machine-config-pool {id="_oc_adm_reboot_machine_config_pool"}
 Initiate reboot of the specified MachineConfigPool
 
 ```bash title="Example usage"
@@ -617,7 +617,7 @@ Create a new OpenShift release
   oc adm release new --from-release registry.ci.openshift.org/origin/release:v4.11
 ```
 
-## oc adm restart-kubelet {id="_oc_adm_restart-kubelet"}
+## oc adm restart-kubelet {id="_oc_adm_restart_kubelet"}
 Restart kubelet on the specified nodes
 
 ```bash title="Example usage"
@@ -732,7 +732,7 @@ Upgrade a cluster or adjust the upgrade channel
   oc adm upgrade --to-latest=true
 ```
 
-## oc adm verify-image-signature {id="_oc_adm_verify-image-signature"}
+## oc adm verify-image-signature {id="_oc_adm_verify_image_signature"}
 Verify the image identity contained in the image signature
 
 ```bash title="Example usage"
@@ -753,7 +753,7 @@ Verify the image identity contained in the image signature
   oc adm verify-image-signature sha256:c841e9b64e4579bd56c794bdd7c36e1c257110fd2404bebbb8b613e4935228c4 --remove-all
 ```
 
-## oc adm wait-for-node-reboot {id="_oc_adm_wait-for-node-reboot"}
+## oc adm wait-for-node-reboot {id="_oc_adm_wait_for_node_reboot"}
 Wait for nodes to reboot after running `oc adm reboot-machine-config-pool`
 
 ```bash title="Example usage"
@@ -767,7 +767,7 @@ Wait for nodes to reboot after running `oc adm reboot-machine-config-pool`
   oc adm wait-for-node-reboot nodes -l node-role.kubernetes.io/master --reboot-number=4
 ```
 
-## oc adm wait-for-stable-cluster {id="_oc_adm_wait-for-stable-cluster"}
+## oc adm wait-for-stable-cluster {id="_oc_adm_wait_for_stable_cluster"}
 Wait for the platform operators to become stable
 
 ```bash title="Example usage"

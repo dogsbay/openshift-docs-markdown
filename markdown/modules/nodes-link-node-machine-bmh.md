@@ -84,7 +84,7 @@ Continue creating the new control plane node by creating a machine and then link
         ```
 
         Replace `<new_machine_name>` with the name of the new machine.
-    1.  Define the `BMH_UID` by running the following commands to extract it from the new node’s `BareMetalHost` object:
+    1.  Define the `BMH_UID` by running the following commands to extract it from the new node's `BareMetalHost` object:
         ```terminal
         $ BMH_UID=$(oc get -n openshift-machine-api bmh $NEW_NODE_NAME -ojson | jq -r .metadata.uid)
         ```
@@ -103,15 +103,15 @@ Continue creating the new control plane node by creating a machine and then link
         ```terminal
         $ oc get node -l node-role.kubernetes.io/control-plane -ojson | jq -r '.items[] | .metadata.name + "  " + .spec.providerID'
         ```
-1.  Set the `BareMetalHost` object’s `poweredOn` status to `true` by running the following command:
+1.  Set the `BareMetalHost` object's `poweredOn` status to `true` by running the following command:
     ```terminal
     $ oc patch -n openshift-machine-api bmh $NEW_NODE_NAME --subresource status --type json -p '[{"op":"replace","path":"/status/poweredOn","value":true}]'
     ```
-1.  Review the `BareMetalHost` object’s `poweredOn` status by running the following command:
+1.  Review the `BareMetalHost` object's `poweredOn` status by running the following command:
     ```terminal
     $ oc get bmh -n openshift-machine-api -ojson | jq -r '.items[] | .metadata.name + "   PoweredOn:" +  (.status.poweredOn | tostring)'
     ```
-1.  Review the `BareMetalHost` object’s provisioning state by running the following command:
+1.  Review the `BareMetalHost` object's provisioning state by running the following command:
     ```terminal
     $ oc get bmh -n openshift-machine-api -ojson | jq -r '.items[] | .metadata.name + "   ProvisioningState:" +  .status.provisioning.state'
     ```
@@ -126,7 +126,7 @@ Continue creating the new control plane node by creating a machine and then link
     
     :::
 
-1.  Set the machine’s state to `Provisioned` by running the following command:
+1.  Set the machine's state to `Provisioned` by running the following command:
     ```terminal
     $ oc patch -n openshift-machine-api machines $NEW_MACHINE_NAME -n openshift-machine-api --subresource status --type json -p '[{"op":"replace","path":"/status/phase","value":"Provisioned"}]'
     ```

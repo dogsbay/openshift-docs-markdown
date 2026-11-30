@@ -44,7 +44,7 @@ The CVO waits until all cluster Operators in the Runlevel meet the following con
 *   The cluster Operators declare they have achieved the desired version in their ClusterOperator resource.
 
 Some actions can take significant time to finish. The CVO waits for the actions to complete in order to ensure the subsequent Runlevels can proceed safely.
-Initially reconciling the new release’s manifests is expected to take 60 to 120 minutes in total; see **Understanding {{ product_title }} update duration** for more information about factors that influence update duration.
+Initially reconciling the new release's manifests is expected to take 60 to 120 minutes in total; see **Understanding {{ product_title }} update duration** for more information about factors that influence update duration.
 
 ![A diagram displaying the sequence of Runlevels and the manifests of components within each level](/images/341_OpenShift_CVO_manifests_0526.png)
 

@@ -27,7 +27,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec is a required field that defines the desired state of the ClusterCatalog. The controller ensures that the catalog is unpacked and served over the catalog content HTTP server. |
 | `status` | `object` | status contains the following information about the state of the ClusterCatalog:   - Whether the catalog contents are being served via the catalog content HTTP server   - Whether the ClusterCatalog is progressing to a new state   - A reference to the source from which the catalog contents were retrieved |
 
@@ -47,11 +47,11 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `availabilityMode` | `string` | availabilityMode is an optional field that defines how the ClusterCatalog is made available to clients on the cluster.<br>Allowed values are "Available", "Unavailable", or omitted.<br>When omitted, the default value is "Available".<br>When set to "Available", the catalog contents are unpacked and served over the catalog content HTTP server. Clients should consider this ClusterCatalog and its contents as usable.<br>When set to "Unavailable", the catalog contents are no longer served over the catalog content HTTP server. Treat this the same as if the ClusterCatalog does not exist. Use "Unavailable" when you want to keep the ClusterCatalog but treat it as if it doesn’t exist. |
+| `availabilityMode` | `string` | availabilityMode is an optional field that defines how the ClusterCatalog is made available to clients on the cluster.<br>Allowed values are "Available", "Unavailable", or omitted.<br>When omitted, the default value is "Available".<br>When set to "Available", the catalog contents are unpacked and served over the catalog content HTTP server. Clients should consider this ClusterCatalog and its contents as usable.<br>When set to "Unavailable", the catalog contents are no longer served over the catalog content HTTP server. Treat this the same as if the ClusterCatalog does not exist. Use "Unavailable" when you want to keep the ClusterCatalog but treat it as if it doesn't exist. |
 | `priority` | `integer` | priority is an optional field that defines a priority for this ClusterCatalog.<br>Clients use the ClusterCatalog priority as a tie-breaker between ClusterCatalogs that meet their requirements. Higher numbers mean higher priority.<br>Clients decide how to handle scenarios where multiple ClusterCatalogs with the same priority meet their requirements. Clients should prompt users for additional input to break the tie.<br>When omitted, the default priority is 0.<br>Use negative numbers to specify a priority lower than the default. Use positive numbers to specify a priority higher than the default.<br>The lowest possible value is -2147483648. The highest possible value is 2147483647. |
 | `source` | `object` | source is a required field that defines the source of a catalog. A catalog contains information on content that can be installed on a cluster. The catalog source makes catalog contents discoverable and usable by other on-cluster components. These components can present the content in a GUI dashboard or install content from the catalog on the cluster. The catalog source must contain catalog metadata in the File-Based Catalog (FBC) format. For more information on FBC, see https://olm.operatorframework.io/docs/reference/file-based-catalogs/#docs.<br>Below is a minimal example of a ClusterCatalogSpec that sources a catalog from an image:<br> source:    type: Image    image:      ref: quay.io/operatorhubio/catalog:latest |
 
-### .spec.source {id="_specsource"}
+### .spec.source {id="_spec_source"}
 
 Description
 :   source is a required field that defines the source of a catalog.
@@ -82,7 +82,7 @@ Required
 | `image` | `object` | image configures how catalog contents are sourced from an OCI image. It is required when type is Image, and forbidden otherwise. |
 | `type` | `string` | type is a required field that specifies the type of source for the catalog.<br>The only allowed value is "Image".<br>When set to "Image", the ClusterCatalog content is sourced from an OCI image. When using an image source, the image field must be set and must be the only field defined for this type. |
 
-### .spec.source.image {id="_specsourceimage"}
+### .spec.source.image {id="_spec_source_image"}
 
 Description
 :   image configures how catalog contents are sourced from an OCI image.
@@ -121,7 +121,7 @@ Type
 | `resolvedSource` | `object` | resolvedSource contains information about the resolved source based on the source type. |
 | `urls` | `object` | urls contains the URLs that can be used to access the catalog. |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   conditions represents the current state of this ClusterCatalog.
@@ -150,7 +150,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   Condition contains details for one aspect of the current state of this API Resource.
@@ -172,11 +172,11 @@ Required
 | `lastTransitionTime` | `string` | lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable. |
 | `message` | `string` | message is a human readable message indicating details about the transition. This may be an empty string. |
 | `observedGeneration` | `integer` | observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. |
-| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition’s last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
+| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.resolvedSource {id="_statusresolvedsource"}
+### .status.resolvedSource {id="_status_resolvedsource"}
 
 Description
 :   resolvedSource contains information about the resolved source based on the source type.
@@ -195,7 +195,7 @@ Required
 | `image` | `object` | image contains resolution information for a catalog sourced from an image. It must be set when type is Image, and forbidden otherwise. |
 | `type` | `string` | type is a required field that specifies the type of source for the catalog.<br>The only allowed value is "Image".<br>When set to "Image", information about the resolved image source is set in the image field. |
 
-### .status.resolvedSource.image {id="_statusresolvedsourceimage"}
+### .status.resolvedSource.image {id="_status_resolvedsource_image"}
 
 Description
 :   image contains resolution information for a catalog sourced from an image.
@@ -213,7 +213,7 @@ Required
 | --- | --- | --- |
 | `ref` | `string` | ref contains the resolved image digest-based reference. The digest format allows you to use other tooling to fetch the exact OCI manifests that were used to extract the catalog contents. |
 
-### .status.urls {id="_statusurls"}
+### .status.urls {id="_status_urls"}
 
 Description
 :   urls contains the URLs that can be used to access the catalog.
@@ -248,7 +248,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified ClusterCatalog
     *   `PUT`: replace status of the specified ClusterCatalog
 
-### /apis/olm.operatorframework.io/v1/clustercatalogs {id="_apisolmoperatorframeworkiov1clustercatalogs"}
+### /apis/olm.operatorframework.io/v1/clustercatalogs {id="_apisolm_operatorframework_iov1clustercatalogs"}
 
 
 HTTP method
@@ -310,7 +310,7 @@ Description
 | 202 - Accepted | [`ClusterCatalog`](/rest_api/operatorhub_apis/clustercatalog-olm-operatorframework-io-v1#clustercatalog-olm-operatorframework-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/olm.operatorframework.io/v1/clustercatalogs/{{ name }} {id="_apisolmoperatorframeworkiov1clustercatalogs_name"}
+### /apis/olm.operatorframework.io/v1/clustercatalogs/{{ name }} {asciidoc-title="/apis/olm.operatorframework.io/v1/clustercatalogs/{{ name }}"}
 
 **Global path parameters**
 
@@ -406,7 +406,7 @@ Description
 | 201 - Created | [`ClusterCatalog`](/rest_api/operatorhub_apis/clustercatalog-olm-operatorframework-io-v1#clustercatalog-olm-operatorframework-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/olm.operatorframework.io/v1/clustercatalogs/{{ name }}/status {id="_apisolmoperatorframeworkiov1clustercatalogs_name_status"}
+### /apis/olm.operatorframework.io/v1/clustercatalogs/{{ name }}/status {asciidoc-title="/apis/olm.operatorframework.io/v1/clustercatalogs/{{ name }}/status"}
 
 **Global path parameters**
 

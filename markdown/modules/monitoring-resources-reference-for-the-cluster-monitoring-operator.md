@@ -22,37 +22,37 @@ To avoid these issues, follow these recommendations:
 
 ## CMO routes resources {id="cmo-routes-resources_{{ context }}"}
 
-### openshift-monitoring/alertmanager-main {id="_openshift-monitoringalertmanager-main"}
+### openshift-monitoring/alertmanager-main {id="_openshift_monitoringalertmanager_main"}
 
 Expose the `/api` endpoints of the `alertmanager-main` service via a router.
 
-### openshift-monitoring/prometheus-k8s {id="_openshift-monitoringprometheus-k8s"}
+### openshift-monitoring/prometheus-k8s {id="_openshift_monitoringprometheus_k8s"}
 
 Expose the `/api` endpoints of the `prometheus-k8s` service via a router.
 
-### openshift-monitoring/prometheus-k8s-federate {id="_openshift-monitoringprometheus-k8s-federate"}
+### openshift-monitoring/prometheus-k8s-federate {id="_openshift_monitoringprometheus_k8s_federate"}
 
 Expose the `/federate` endpoint of the `prometheus-k8s` service via a router.
 
-### openshift-user-workload-monitoring/federate {id="_openshift-user-workload-monitoringfederate"}
+### openshift-user-workload-monitoring/federate {id="_openshift_user_workload_monitoringfederate"}
 
 Expose the `/federate` endpoint of the `prometheus-user-workload` service via a router.
 
-### openshift-monitoring/thanos-querier {id="_openshift-monitoringthanos-querier"}
+### openshift-monitoring/thanos-querier {id="_openshift_monitoringthanos_querier"}
 
 Expose the `/api` endpoints of the `thanos-querier` service via a router.
 
-### openshift-user-workload-monitoring/thanos-ruler {id="_openshift-user-workload-monitoringthanos-ruler"}
+### openshift-user-workload-monitoring/thanos-ruler {id="_openshift_user_workload_monitoringthanos_ruler"}
 
 Expose the `/api` endpoints of the `thanos-ruler` service via a router.
 
 ## CMO services resources {id="cmo-services-resources_{{ context }}"}
 
-### openshift-monitoring/prometheus-operator-admission-webhook {id="_openshift-monitoringprometheus-operator-admission-webhook"}
+### openshift-monitoring/prometheus-operator-admission-webhook {id="_openshift_monitoringprometheus_operator_admission_webhook"}
 
 Expose the admission webhook service which validates `PrometheusRules` and `AlertmanagerConfig` custom resources on port 8443.
 
-### openshift-user-workload-monitoring/alertmanager-user-workload {id="_openshift-user-workload-monitoringalertmanager-user-workload"}
+### openshift-user-workload-monitoring/alertmanager-user-workload {id="_openshift_user_workload_monitoringalertmanager_user_workload"}
 
 Expose the user-defined Alertmanager web server within the cluster on the following ports:
 
@@ -60,7 +60,7 @@ Expose the user-defined Alertmanager web server within the cluster on the follow
 *   Port 9092 provides access to the Alertmanager endpoints restricted to a given project. Granting access requires binding a user to the `monitoring-rules-edit` cluster role or `monitoring-edit` cluster role in the project.
 *   Port 9097 provides access to the `/metrics` endpoint only. This port is for internal use, and no other usage is guaranteed.
 
-### openshift-monitoring/alertmanager-main {id="_openshift-monitoringalertmanager-main"}
+### openshift-monitoring/alertmanager-main {id="_openshift_monitoringalertmanager_main_2"}
 
 Expose the Alertmanager web server within the cluster on the following ports:
 
@@ -248,33 +248,33 @@ Example monitoring-rules-edit permissions
     ```
 *   Port 9097 provides access to the `/metrics` endpoint only. This port is for internal use, and no other usage is guaranteed.
 
-### openshift-monitoring/kube-state-metrics {id="_openshift-monitoringkube-state-metrics"}
+### openshift-monitoring/kube-state-metrics {id="_openshift_monitoringkube_state_metrics"}
 
 Expose kube-state-metrics `/metrics` endpoints within the cluster on the following ports:
 
 *   Port 8443 provides access to the Kubernetes resource metrics. This port is for internal use, and no other usage is guaranteed.
 *   Port 9443 provides access to the internal kube-state-metrics metrics. This port is for internal use, and no other usage is guaranteed.
 
-### openshift-monitoring/metrics-server {id="_openshift-monitoringmetrics-server"}
+### openshift-monitoring/metrics-server {id="_openshift_monitoringmetrics_server"}
 
 Expose the metrics-server web server on port 443. This port is for internal use, and no other usage is guaranteed.
 
-### openshift-monitoring/monitoring-plugin {id="_openshift-monitoringmonitoring-plugin"}
+### openshift-monitoring/monitoring-plugin {id="_openshift_monitoringmonitoring_plugin"}
 
 Expose the monitoring plugin service on port 9443. This port is for internal use, and no other usage is guaranteed.
 
-### openshift-monitoring/node-exporter {id="_openshift-monitoringnode-exporter"}
+### openshift-monitoring/node-exporter {id="_openshift_monitoringnode_exporter"}
 
 Expose the `/metrics` endpoint on port 9100. This port is for internal use, and no other usage is guaranteed.
 
-### openshift-monitoring/openshift-state-metrics {id="_openshift-monitoringopenshift-state-metrics"}
+### openshift-monitoring/openshift-state-metrics {id="_openshift_monitoringopenshift_state_metrics"}
 
 Expose openshift-state-metrics `/metrics` endpoints within the cluster on the following ports:
 
 *   Port 8443 provides access to the OpenShift resource metrics. This port is for internal use, and no other usage is guaranteed.
 *   Port 9443 provides access to the internal `openshift-state-metrics` metrics. This port is for internal use, and no other usage is guaranteed.
 
-### openshift-monitoring/prometheus-k8s {id="_openshift-monitoringprometheus-k8s"}
+### openshift-monitoring/prometheus-k8s {id="_openshift_monitoringprometheus_k8s_2"}
 
 Expose the Prometheus web server within the cluster on the following ports:
 
@@ -347,15 +347,15 @@ Example cluster-monitoring-view permissions
     ```
 *   Port 9092 provides access to the `/metrics` and `/federate` endpoints only. This port is for internal use, and no other usage is guaranteed.
 
-### openshift-user-workload-monitoring/prometheus-operator {id="_openshift-user-workload-monitoringprometheus-operator"}
+### openshift-user-workload-monitoring/prometheus-operator {id="_openshift_user_workload_monitoringprometheus_operator"}
 
 Expose the `/metrics` endpoint on port 8443. This port is for internal use, and no other usage is guaranteed.
 
-### openshift-monitoring/prometheus-operator {id="_openshift-monitoringprometheus-operator"}
+### openshift-monitoring/prometheus-operator {id="_openshift_monitoringprometheus_operator"}
 
 Expose the `/metrics` endpoint on port 8443. This port is for internal use, and no other usage is guaranteed.
 
-### openshift-user-workload-monitoring/prometheus-user-workload {id="_openshift-user-workload-monitoringprometheus-user-workload"}
+### openshift-user-workload-monitoring/prometheus-user-workload {id="_openshift_user_workload_monitoringprometheus_user_workload"}
 
 Expose the Prometheus web server within the cluster on the following ports:
 
@@ -364,11 +364,11 @@ Expose the Prometheus web server within the cluster on the following ports:
 
 This also exposes the `/metrics` endpoint of the Thanos sidecar web server on port 10902. This port is for internal use, and no other usage is guaranteed.
 
-### openshift-monitoring/telemeter-client {id="_openshift-monitoringtelemeter-client"}
+### openshift-monitoring/telemeter-client {id="_openshift_monitoringtelemeter_client"}
 
 Expose the `/metrics` endpoint on port 8443. This port is for internal use, and no other usage is guaranteed.
 
-### openshift-monitoring/thanos-querier {id="_openshift-monitoringthanos-querier"}
+### openshift-monitoring/thanos-querier {id="_openshift_monitoringthanos_querier_2"}
 
 Expose the Thanos Querier web server within the cluster on the following ports:
 
@@ -556,7 +556,7 @@ Example monitoring-rules-edit permissions
     ```
 *   Port 9094 provides access to the `/metrics` endpoint only. This port is for internal use, and no other usage is guaranteed.
 
-### openshift-user-workload-monitoring/thanos-ruler {id="_openshift-user-workload-monitoringthanos-ruler"}
+### openshift-user-workload-monitoring/thanos-ruler {id="_openshift_user_workload_monitoringthanos_ruler_2"}
 
 Expose the Thanos Ruler web server within the cluster on the following ports:
 
@@ -565,6 +565,6 @@ Expose the Thanos Ruler web server within the cluster on the following ports:
 
 This also exposes the gRPC endpoints on port 10901. This port is for internal use, and no other usage is guaranteed.
 
-### openshift-monitoring/cluster-monitoring-operator {id="_openshift-monitoringcluster-monitoring-operator"}
+### openshift-monitoring/cluster-monitoring-operator {id="_openshift_monitoringcluster_monitoring_operator"}
 
 Expose the `/metrics` and `/validate-webhook` endpoints on port 8443. This port is for internal use, and no other usage is guaranteed.

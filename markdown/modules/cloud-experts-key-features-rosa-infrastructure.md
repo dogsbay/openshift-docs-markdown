@@ -23,14 +23,14 @@ At installation you can select to deploy to an existing VPC or bring your own VP
 ## Network plugin {id="_network_plugin"}
 {{ product_title }} uses the OpenShift OVN-Kubernetes default CNI network provider.
 
-## Cross-namespace networking {id="_cross-namespace_networking"}
+## Cross-namespace networking {id="_cross_namespace_networking"}
 Cluster admins can customize, and deny, cross-namespace on a project basis using NetworkPolicy objects. Refer to  for more information.
 
 ## Using Prometheus and Grafana {id="_using_prometheus_and_grafana"}
 You can use Prometheus and Grafana to monitor containers and manage capacity using OpenShift User Workload Monitoring. This is a check-box option in the {{ cluster_manager_url }}.
 
-## Audit logs output from the cluster control-plane {id="_audit_logs_output_from_the_cluster_control-plane"}
-If the Cluster Logging Operator Add-on has been added to the cluster then audit logs are available through CloudWatch. If it has not, then a support request would allow you to request some audit logs. Small targeted and time-boxed logs can be requested for export and sent to a customer. The selection of audit logs available are at the discretion of SRE in the category of platform security and compliance. Requests for exports of a cluster’s entirety of logs will be rejected.
+## Audit logs output from the cluster control-plane {id="_audit_logs_output_from_the_cluster_control_plane"}
+If the Cluster Logging Operator Add-on has been added to the cluster then audit logs are available through CloudWatch. If it has not, then a support request would allow you to request some audit logs. Small targeted and time-boxed logs can be requested for export and sent to a customer. The selection of audit logs available are at the discretion of SRE in the category of platform security and compliance. Requests for exports of a cluster's entirety of logs will be rejected.
 
 ## AWS Permissions Boundary {id="_aws_permissions_boundary"}
 You can use an AWS Permissions Boundary around the policies for your cluster.
@@ -44,7 +44,7 @@ You can use an AWS Permissions Boundary around the policies for your cluster.
 ## Custom domain {id="_custom_domain"}
 You can define a custom domain for your applications.
 
-## {{ product_title }} domain certificates {id="_product_title_domain_certificates"}
+## {{ product_title }} domain certificates {asciidoc-title="{{ product_title }} domain certificates"}
 Red&#160;Hat infrastructure (Hive) manages certificate rotation for default application ingress.
 
 ## Disconnected environments {id="_disconnected_environments"}

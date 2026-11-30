@@ -7,7 +7,7 @@ If a cluster creation action fails, you might receive the following error messag
 OCM3031: Error deleting IAM Role (role-name): DeleteConflict: Cannot delete entity, must detach all policies first.\nlevel=error msg=\tstatus code: 409
 ```
 
-The cluster’s installation was blocked as the cluster installer was not able to delete the roles it used during the installation.
+The cluster's installation was blocked as the cluster installer was not able to delete the roles it used during the installation.
 
 **Procedure**
 

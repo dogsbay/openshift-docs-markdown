@@ -7,7 +7,7 @@ Consider a case where as a cluster administrator, you have to install an OLM Ope
 
 {{ gitops_title }} places your Kubernetes resources in your Git repository. As a cluster administrator, use {{ gitops_title }} to manage and automate the installation of other OLM Operators without any manual procedures. For example, after you place the Tekton subscription in your Git repository by using {{ gitops_title }}, the {{ gitops_title }} automatically takes this Tekton subscription from your Git repository and installs the Tekton Operator on your cluster.
 
-## Installing cluster-scoped Operators {id="_installing_cluster-scoped_operators"}
+## Installing cluster-scoped Operators {id="_installing_cluster_scoped_operators"}
 
 Operator Lifecycle Manager (OLM) uses a default `global-operators` Operator group in the `openshift-operators` namespace for cluster-scoped Operators. Hence you do not have to manage the `OperatorGroup` resource in your Gitops repository. However, for namespace-scoped Operators, you must manage the `OperatorGroup` resource in that namespace.
 
@@ -26,7 +26,7 @@ spec:
   sourceNamespace: openshift-marketplace
 ```
 
-## Installing namepace-scoped Operators {id="_installing_namepace-scoped_operators"}
+## Installing namepace-scoped Operators {id="_installing_namepace_scoped_operators"}
 
 To install namespace-scoped Operators, create and place the `Subscription` and `OperatorGroup` resources of the required Operator in your Git repository.
 

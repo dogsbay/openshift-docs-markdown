@@ -5,7 +5,7 @@ By partitioning CPUs, you can prevent noisy processes from interfering with late
 
 **Procedure**
 
-1.  Create a performance profile appropriate for the environment’s hardware and topology. The following example adds the `reserved` and `isolated` parameters with the CPUs you want reserved and isolated for the infra and application containers:
+1.  Create a performance profile appropriate for the environment's hardware and topology. The following example adds the `reserved` and `isolated` parameters with the CPUs you want reserved and isolated for the infra and application containers:
     ```yaml
     apiVersion: performance.openshift.io/v2
     kind: PerformanceProfile

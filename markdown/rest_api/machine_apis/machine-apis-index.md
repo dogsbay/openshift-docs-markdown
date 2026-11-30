@@ -7,7 +7,7 @@ title: Machine APIs
 {%- set toc = "macro" -%}
 {%- set toc_title = true %}
 
-## ContainerRuntimeConfig [machineconfiguration.openshift.io/v1] {id="_containerruntimeconfig_machineconfigurationopenshiftiov1"}
+## ContainerRuntimeConfig [machineconfiguration.openshift.io/v1] {id="_containerruntimeconfig_machineconfiguration_openshift_iov1"}
 
 
 Description
@@ -20,7 +20,7 @@ Description
 Type
 :     `object`
 
-## ControllerConfig [machineconfiguration.openshift.io/v1] {id="_controllerconfig_machineconfigurationopenshiftiov1"}
+## ControllerConfig [machineconfiguration.openshift.io/v1] {id="_controllerconfig_machineconfiguration_openshift_iov1"}
 
 
 Description
@@ -34,7 +34,7 @@ Description
 Type
 :     `object`
 
-## ControlPlaneMachineSet [machine.openshift.io/v1] {id="_controlplanemachineset_machineopenshiftiov1"}
+## ControlPlaneMachineSet [machine.openshift.io/v1] {id="_controlplanemachineset_machine_openshift_iov1"}
 
 
 Description
@@ -45,7 +45,7 @@ Description
 Type
 :     `object`
 
-## KubeletConfig [machineconfiguration.openshift.io/v1] {id="_kubeletconfig_machineconfigurationopenshiftiov1"}
+## KubeletConfig [machineconfiguration.openshift.io/v1] {id="_kubeletconfig_machineconfiguration_openshift_iov1"}
 
 
 Description
@@ -58,7 +58,7 @@ Description
 Type
 :     `object`
 
-## MachineConfig [machineconfiguration.openshift.io/v1] {id="_machineconfig_machineconfigurationopenshiftiov1"}
+## MachineConfig [machineconfiguration.openshift.io/v1] {id="_machineconfig_machineconfiguration_openshift_iov1"}
 
 
 Description
@@ -71,7 +71,7 @@ Description
 Type
 :     `object`
 
-## MachineConfigPool [machineconfiguration.openshift.io/v1] {id="_machineconfigpool_machineconfigurationopenshiftiov1"}
+## MachineConfigPool [machineconfiguration.openshift.io/v1] {id="_machineconfigpool_machineconfiguration_openshift_iov1"}
 
 
 Description
@@ -84,7 +84,7 @@ Description
 Type
 :     `object`
 
-## MachineHealthCheck [machine.openshift.io/v1beta1] {id="_machinehealthcheck_machineopenshiftiov1beta1"}
+## MachineHealthCheck [machine.openshift.io/v1beta1] {id="_machinehealthcheck_machine_openshift_iov1beta1"}
 
 
 Description
@@ -95,7 +95,7 @@ Description
 Type
 :     `object`
 
-## Machine [machine.openshift.io/v1beta1] {id="_machine_machineopenshiftiov1beta1"}
+## Machine [machine.openshift.io/v1beta1] {id="_machine_machine_openshift_iov1beta1"}
 
 
 Description
@@ -106,7 +106,7 @@ Description
 Type
 :     `object`
 
-## MachineSet [machine.openshift.io/v1beta1] {id="_machineset_machineopenshiftiov1beta1"}
+## MachineSet [machine.openshift.io/v1beta1] {id="_machineset_machine_openshift_iov1beta1"}
 
 
 Description
@@ -117,7 +117,7 @@ Description
 Type
 :     `object`
 
-## MachineConfigNode [machineconfiguration.openshift.io/v1] {id="_machineconfignode_machineconfigurationopenshiftiov1"}
+## MachineConfigNode [machineconfiguration.openshift.io/v1] {id="_machineconfignode_machineconfiguration_openshift_iov1"}
 
 
 Description
@@ -128,7 +128,7 @@ Description
 Type
 :     `object`
 
-## MachineOSBuild [machineconfiguration.openshift.io/v1] {id="_machineosbuild_machineconfigurationopenshiftiov1"}
+## MachineOSBuild [machineconfiguration.openshift.io/v1] {id="_machineosbuild_machineconfiguration_openshift_iov1"}
 
 
 Description
@@ -139,7 +139,7 @@ Description
 Type
 :     `object`
 
-## MachineOSConfig [machineconfiguration.openshift.io/v1] {id="_machineosconfig_machineconfigurationopenshiftiov1"}
+## MachineOSConfig [machineconfiguration.openshift.io/v1] {id="_machineosconfig_machineconfiguration_openshift_iov1"}
 
 
 Description
@@ -150,7 +150,7 @@ Description
 Type
 :     `object`
 
-## PinnedImageSet [machineconfiguration.openshift.io/v1] {id="_pinnedimageset_machineconfigurationopenshiftiov1"}
+## PinnedImageSet [machineconfiguration.openshift.io/v1] {id="_pinnedimageset_machineconfiguration_openshift_iov1"}
 
 
 Description

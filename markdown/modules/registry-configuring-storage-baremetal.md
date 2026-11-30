@@ -29,11 +29,11 @@
 
 {% endif %}
 {% if ibm_z %}
-# Configure registry storage for {{ ibm_z_title }} {id="_configure_registry_storage_for_ibm_z_title"}
+# Configure registry storage for {{ ibm_z_title }} {asciidoc-title="Configure registry storage for {{ ibm_z_title }}"}
 
 {% endif %}
 {% if ibm_power %}
-# Configure registry storage for {{ ibm_power_title }} {id="_configure_registry_storage_for_ibm_power_title"}
+# Configure registry storage for {{ ibm_power_title }} {asciidoc-title="Configure registry storage for {{ ibm_power_title }}"}
 
 {% endif %}
 

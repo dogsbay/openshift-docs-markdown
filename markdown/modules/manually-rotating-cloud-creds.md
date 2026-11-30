@@ -36,7 +36,7 @@ The process for rotating cloud credentials depends on the mode that the CCO is c
 
 **Procedure**
 
-1.  In the **Administrator** perspective of the web console, navigate to **Workloads** → **Secrets**.
+1.  In the **Administrator** perspective of the web console, navigate to **Workloads** -> **Secrets**.
 1.  In the table on the **Secrets** page, find the root secret for your cloud provider.
 <table>
 <thead>
@@ -150,7 +150,7 @@ The process for rotating cloud credentials depends on the mode that the CCO is c
 
 **Verification**
 
-1.  In the **Administrator** perspective of the web console, navigate to **Workloads** → **Secrets**.
+1.  In the **Administrator** perspective of the web console, navigate to **Workloads** -> **Secrets**.
 1.  Verify that the contents of the **Value** field or fields have changed.
 
 {% if context == "changing-cloud-credentials-configuration" %}

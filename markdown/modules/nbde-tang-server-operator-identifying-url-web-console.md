@@ -12,7 +12,7 @@ After you identify the URLs, you use the `clevis luks bind` command on your clie
 
 **Procedure**
 
-1.  In the {{ product_title }} web console, navigate to **Ecosystem** → **Installed Operators** → **Tang Server**.
+1.  In the {{ product_title }} web console, navigate to **Ecosystem** -> **Installed Operators** -> **Tang Server**.
 1.  On the NBDE Tang Server Operator details page, select **Tang Server**.
     ![NBDE Tang Server Operator details](/images/nbde-tang-server-operator-19-tangserver-details.png)
 1.  The list of Tang servers deployed and available for your cluster appears. Click the name of the Tang server you want to bind with a Clevis client.

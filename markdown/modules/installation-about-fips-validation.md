@@ -5,7 +5,7 @@
 
 For more information, see "RHEL core crypto components" in the _Additional resources_ section. For example, when users use SSH to connect to {{ product_title }} clusters and containers, those connections are properly encrypted.
 
-{{ product_title }} components are written in Go and built with Red Hat’s golang compiler. When you enable FIPS mode for your cluster, all {{ product_title }} components that require cryptographic signing call {{ op_system_base }} and {{ op_system }} cryptographic libraries.
+{{ product_title }} components are written in Go and built with Red Hat's golang compiler. When you enable FIPS mode for your cluster, all {{ product_title }} components that require cryptographic signing call {{ op_system_base }} and {{ op_system }} cryptographic libraries.
 
 **FIPS mode attributes and limitations in {{ product_title }} {{ product_version }}**
 

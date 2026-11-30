@@ -24,7 +24,7 @@ cluster and are logged into the web console.
 
     :::note
 
-    *   One `DevWorkspace` CR defines the web terminal of one user. This CR contains details about the user’s web terminal status and container image components.
+    *   One `DevWorkspace` CR defines the web terminal of one user. This CR contains details about the user's web terminal status and container image components.
     *   The `DevWorkspace` CR is created only if it does not already exist.
 {%- if not (openshift_rosa or openshift_dedicated) %}
     *   The `openshift-terminal` project is the default project used for cluster administrators. They do not have the option to choose another project. The {{ web_terminal_op }} installs the DevWorkspace Operator as a dependency.

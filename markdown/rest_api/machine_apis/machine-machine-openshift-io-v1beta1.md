@@ -22,7 +22,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | MachineSpec defines the desired state of Machine |
 | `status` | `object` | MachineStatus defines the observed state of Machine |
 
@@ -44,7 +44,7 @@ Type
 | `taints` | `array` | The list of the taints to be applied to the corresponding Node in additive manner. This list will not overwrite any other taints added to the Node on an ongoing basis by other entities. These taints should be actively reconciled e.g. if you ask the machine controller to apply a taint and then manually remove the taint the machine controller will put it back) but not have the machine controller remove any taints |
 | `taints[]` | `object` | The node this Taint is attached to has the "effect" on any pod that does not tolerate the Taint. |
 
-### .spec.lifecycleHooks {id="_speclifecyclehooks"}
+### .spec.lifecycleHooks {id="_spec_lifecyclehooks"}
 
 Description
 :   lifecycleHooks allow users to pause operations on the machine at
@@ -61,7 +61,7 @@ Type
 | `preTerminate` | `array` | preTerminate hooks prevent the machine from being terminated. PreTerminate hooks be actioned after the Machine has been drained. |
 | `preTerminate[]` | `object` | LifecycleHook represents a single instance of a lifecycle hook |
 
-### .spec.lifecycleHooks.preDrain {id="_speclifecyclehookspredrain"}
+### .spec.lifecycleHooks.preDrain {id="_spec_lifecyclehooks_predrain"}
 
 Description
 :   preDrain hooks prevent the machine from being drained.
@@ -71,7 +71,7 @@ Description
 Type
 :     `array`
 
-### .spec.lifecycleHooks.preDrain[] {id="_speclifecyclehookspredrain"}
+### .spec.lifecycleHooks.preDrain[] {id="_spec_lifecyclehooks_predrain_2"}
 
 Description
 :   LifecycleHook represents a single instance of a lifecycle hook
@@ -90,7 +90,7 @@ Required
 | `name` | `string` | name defines a unique name for the lifcycle hook. The name should be unique and descriptive, ideally 1-3 words, in CamelCase or it may be namespaced, eg. foo.example.com/CamelCase. Names must be unique and should only be managed by a single entity. |
 | `owner` | `string` | owner defines the owner of the lifecycle hook. This should be descriptive enough so that users can identify who/what is responsible for blocking the lifecycle. This could be the name of a controller (e.g. clusteroperator/etcd) or an administrator managing the hook. |
 
-### .spec.lifecycleHooks.preTerminate {id="_speclifecyclehookspreterminate"}
+### .spec.lifecycleHooks.preTerminate {id="_spec_lifecyclehooks_preterminate"}
 
 Description
 :   preTerminate hooks prevent the machine from being terminated.
@@ -100,7 +100,7 @@ Description
 Type
 :     `array`
 
-### .spec.lifecycleHooks.preTerminate[] {id="_speclifecyclehookspreterminate"}
+### .spec.lifecycleHooks.preTerminate[] {id="_spec_lifecyclehooks_preterminate_2"}
 
 Description
 :   LifecycleHook represents a single instance of a lifecycle hook
@@ -119,7 +119,7 @@ Required
 | `name` | `string` | name defines a unique name for the lifcycle hook. The name should be unique and descriptive, ideally 1-3 words, in CamelCase or it may be namespaced, eg. foo.example.com/CamelCase. Names must be unique and should only be managed by a single entity. |
 | `owner` | `string` | owner defines the owner of the lifecycle hook. This should be descriptive enough so that users can identify who/what is responsible for blocking the lifecycle. This could be the name of a controller (e.g. clusteroperator/etcd) or an administrator managing the hook. |
 
-### .spec.metadata {id="_specmetadata"}
+### .spec.metadata {id="_spec_metadata"}
 
 Description
 :   ObjectMeta will autopopulate the Node created. Use this to
@@ -140,7 +140,7 @@ Type
 | `ownerReferences` | `array` | List of objects depended by this object. If ALL objects in the list have been deleted, this object will be garbage collected. If this object is managed by a controller, then an entry in this list will point to this controller, with the controller field set to true. There cannot be more than one managing controller. |
 | `ownerReferences[]` | `object` | OwnerReference contains enough information to let you identify an owning object. An owning object must be in the same namespace as the dependent, or be cluster-scoped, so there is no namespace field. |
 
-### .spec.metadata.ownerReferences {id="_specmetadataownerreferences"}
+### .spec.metadata.ownerReferences {id="_spec_metadata_ownerreferences"}
 
 Description
 :   List of objects depended by this object. If ALL objects in the list have
@@ -152,7 +152,7 @@ Description
 Type
 :     `array`
 
-### .spec.metadata.ownerReferences[] {id="_specmetadataownerreferences"}
+### .spec.metadata.ownerReferences[] {id="_spec_metadata_ownerreferences_2"}
 
 Description
 :   OwnerReference contains enough information to let you identify an owning
@@ -179,7 +179,7 @@ Required
 | `name` | `string` | Name of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#names |
 | `uid` | `string` | UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#uids |
 
-### .spec.providerSpec {id="_specproviderspec"}
+### .spec.providerSpec {id="_spec_providerspec"}
 
 Description
 :   providerSpec details Provider-specific configuration to use during node creation.
@@ -192,7 +192,7 @@ Type
 | --- | --- | --- |
 | `value` | `` | value is an inlined, serialized representation of the resource configuration. It is recommended that providers maintain their own versioned API types that should be serialized/deserialized from this field, akin to component config. |
 
-### .spec.taints {id="_spectaints"}
+### .spec.taints {id="_spec_taints"}
 
 Description
 :   The list of the taints to be applied to the corresponding Node in additive
@@ -206,7 +206,7 @@ Description
 Type
 :     `array`
 
-### .spec.taints[] {id="_spectaints"}
+### .spec.taints[] {id="_spec_taints_2"}
 
 Description
 :   The node this Taint is attached to has the "effect" on
@@ -240,18 +240,18 @@ Type
 | Property | Type | Description |
 | --- | --- | --- |
 | `addresses` | `array` | addresses is a list of addresses assigned to the machine. Queried from cloud provider, if available. |
-| `addresses[]` | `object` | NodeAddress contains information for the node’s address. |
+| `addresses[]` | `object` | NodeAddress contains information for the node's address. |
 | `conditions` | `array` | conditions defines the current state of the Machine |
 | `conditions[]` | `object` | Condition defines an observation of a Machine API resource operational state. |
-| `errorMessage` | `string` | errorMessage will be set in the event that there is a terminal problem reconciling the Machine and will contain a more verbose string suitable for logging and human consumption.<br>This field should not be set for transitive errors that a controller faces that are expected to be fixed automatically over time (like service outages), but instead indicate that something is fundamentally wrong with the Machine’s spec or the configuration of the controller, and that manual intervention is required. Examples of terminal errors would be invalid combinations of settings in the spec, values that are unsupported by the controller, or the responsible controller itself being critically misconfigured.<br>Any transient errors that occur during the reconciliation of Machines can be added as events to the Machine object and/or logged in the controller’s output. |
-| `errorReason` | `string` | errorReason will be set in the event that there is a terminal problem reconciling the Machine and will contain a succinct value suitable for machine interpretation.<br>This field should not be set for transitive errors that a controller faces that are expected to be fixed automatically over time (like service outages), but instead indicate that something is fundamentally wrong with the Machine’s spec or the configuration of the controller, and that manual intervention is required. Examples of terminal errors would be invalid combinations of settings in the spec, values that are unsupported by the controller, or the responsible controller itself being critically misconfigured.<br>Any transient errors that occur during the reconciliation of Machines can be added as events to the Machine object and/or logged in the controller’s output. |
+| `errorMessage` | `string` | errorMessage will be set in the event that there is a terminal problem reconciling the Machine and will contain a more verbose string suitable for logging and human consumption.<br>This field should not be set for transitive errors that a controller faces that are expected to be fixed automatically over time (like service outages), but instead indicate that something is fundamentally wrong with the Machine's spec or the configuration of the controller, and that manual intervention is required. Examples of terminal errors would be invalid combinations of settings in the spec, values that are unsupported by the controller, or the responsible controller itself being critically misconfigured.<br>Any transient errors that occur during the reconciliation of Machines can be added as events to the Machine object and/or logged in the controller's output. |
+| `errorReason` | `string` | errorReason will be set in the event that there is a terminal problem reconciling the Machine and will contain a succinct value suitable for machine interpretation.<br>This field should not be set for transitive errors that a controller faces that are expected to be fixed automatically over time (like service outages), but instead indicate that something is fundamentally wrong with the Machine's spec or the configuration of the controller, and that manual intervention is required. Examples of terminal errors would be invalid combinations of settings in the spec, values that are unsupported by the controller, or the responsible controller itself being critically misconfigured.<br>Any transient errors that occur during the reconciliation of Machines can be added as events to the Machine object and/or logged in the controller's output. |
 | `lastOperation` | `object` | lastOperation describes the last-operation performed by the machine-controller. This API should be useful as a history in terms of the latest operation performed on the specific machine. It should also convey the state of the latest-operation for example if it is still on-going, failed or completed successfully. |
 | `lastUpdated` | `string` | lastUpdated identifies when this status was last observed. |
 | `nodeRef` | `object` | nodeRef will point to the corresponding Node if it exists. |
 | `phase` | `string` | phase represents the current phase of machine actuation. One of: Failed, Provisioning, Provisioned, Running, Deleting |
 | `providerStatus` | `` | providerStatus details a Provider-specific status. It is recommended that providers maintain their own versioned API types that should be serialized/deserialized from this field. |
 
-### .status.addresses {id="_statusaddresses"}
+### .status.addresses {id="_status_addresses"}
 
 Description
 :   addresses is a list of addresses assigned to the machine. Queried from cloud provider, if available.
@@ -260,10 +260,10 @@ Description
 Type
 :     `array`
 
-### .status.addresses[] {id="_statusaddresses"}
+### .status.addresses[] {id="_status_addresses_2"}
 
 Description
-:   NodeAddress contains information for the node’s address.
+:   NodeAddress contains information for the node's address.
 
 
 Type
@@ -279,7 +279,7 @@ Required
 | `address` | `string` | The node address. |
 | `type` | `string` | Node address type, one of Hostname, ExternalIP or InternalIP. |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   conditions defines the current state of the Machine
@@ -288,7 +288,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   Condition defines an observation of a Machine API resource operational state.
@@ -307,12 +307,12 @@ Required
 | --- | --- | --- |
 | `lastTransitionTime` | `string` | Last time the condition transitioned from one status to another. This should be when the underlying condition changed. If that is not known, then using the time when the API field changed is acceptable. |
 | `message` | `string` | A human readable message indicating details about the transition. This field may be empty. |
-| `reason` | `string` | The reason for the condition’s last transition in CamelCase. The specific API may choose whether or not this field is considered a guaranteed API. This field may not be empty. |
+| `reason` | `string` | The reason for the condition's last transition in CamelCase. The specific API may choose whether or not this field is considered a guaranteed API. This field may not be empty. |
 | `severity` | `string` | severity provides an explicit classification of Reason code, so the users or machines can immediately understand the current situation and act accordingly. The Severity field MUST be set only when Status=False. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. Many .condition.type values are consistent across resources like Available, but because arbitrary conditions can be useful (see .node.status.conditions), the ability to deconflict is important. |
 
-### .status.lastOperation {id="_statuslastoperation"}
+### .status.lastOperation {id="_status_lastoperation"}
 
 Description
 :   lastOperation describes the last-operation performed by the machine-controller.
@@ -331,7 +331,7 @@ Type
 | `state` | `string` | state is the current status of the last performed operation. E.g. Processing, Failed, Successful etc |
 | `type` | `string` | type is the type of operation which was last performed. E.g. Create, Delete, Update etc |
 
-### .status.nodeRef {id="_statusnoderef"}
+### .status.nodeRef {id="_status_noderef"}
 
 Description
 :   nodeRef will point to the corresponding Node if it exists.
@@ -370,7 +370,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified Machine
     *   `PUT`: replace status of the specified Machine
 
-### /apis/machine.openshift.io/v1beta1/machines {id="_apismachineopenshiftiov1beta1machines"}
+### /apis/machine.openshift.io/v1beta1/machines {id="_apismachine_openshift_iov1beta1machines"}
 
 
 HTTP method
@@ -387,7 +387,7 @@ Description
 | 200 - OK | [`MachineList`](/rest_api/objects/index#io-openshift-machine-v1beta1-MachineList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machines {id="_apismachineopenshiftiov1beta1namespaces_namespace_machines"}
+### /apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machines {asciidoc-title="/apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machines"}
 
 
 HTTP method
@@ -449,7 +449,7 @@ Description
 | 202 - Accepted | [`Machine`](/rest_api/machine_apis/machine-machine-openshift-io-v1beta1#machine-machine-openshift-io-v1beta1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machines/{{ name }} {id="_apismachineopenshiftiov1beta1namespaces_namespace_machines_name"}
+### /apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machines/{{ name }} {asciidoc-title="/apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machines/{{ name }}"}
 
 **Global path parameters**
 
@@ -545,7 +545,7 @@ Description
 | 201 - Created | [`Machine`](/rest_api/machine_apis/machine-machine-openshift-io-v1beta1#machine-machine-openshift-io-v1beta1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machines/{{ name }}/status {id="_apismachineopenshiftiov1beta1namespaces_namespace_machines_name_status"}
+### /apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machines/{{ name }}/status {asciidoc-title="/apis/machine.openshift.io/v1beta1/namespaces/{{ namespace }}/machines/{{ name }}/status"}
 
 **Global path parameters**
 

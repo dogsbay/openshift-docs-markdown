@@ -29,7 +29,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec describes the configuration of this pinned image set. |
 
 ### .spec {id="_spec"}
@@ -50,7 +50,7 @@ Required
 | `pinnedImages` | `array` | pinnedImages is a list of OCI Image referenced by digest that should be pinned and pre-loaded by the nodes of a MachineConfigPool. Translates into a new file inside the /etc/crio/crio.conf.d directory with content similar to this:<br>     pinned_images = [              "quay.io/openshift-release-dev/ocp-release@sha256:...",              "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:...",              "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:...",              ...      ]<br>Image references must be by digest. A maximum of 500 images may be specified. |
 | `pinnedImages[]` | `object` | PinnedImageRef represents a reference to an OCI image |
 
-### .spec.pinnedImages {id="_specpinnedimages"}
+### .spec.pinnedImages {id="_spec_pinnedimages"}
 
 Description
 :   pinnedImages is a list of OCI Image referenced by digest that should be
@@ -73,7 +73,7 @@ Description
 Type
 :     `array`
 
-### .spec.pinnedImages[] {id="_specpinnedimages"}
+### .spec.pinnedImages[] {id="_spec_pinnedimages_2"}
 
 Description
 :   PinnedImageRef represents a reference to an OCI image
@@ -104,7 +104,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update the specified PinnedImageSet
     *   `PUT`: replace the specified PinnedImageSet
 
-### /apis/machineconfiguration.openshift.io/v1/pinnedimagesets {id="_apismachineconfigurationopenshiftiov1pinnedimagesets"}
+### /apis/machineconfiguration.openshift.io/v1/pinnedimagesets {id="_apismachineconfiguration_openshift_iov1pinnedimagesets"}
 
 
 HTTP method
@@ -166,7 +166,7 @@ Description
 | 202 - Accepted | [`PinnedImageSet`](/rest_api/machine_apis/pinnedimageset-machineconfiguration-openshift-io-v1#pinnedimageset-machineconfiguration-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machineconfiguration.openshift.io/v1/pinnedimagesets/{{ name }} {id="_apismachineconfigurationopenshiftiov1pinnedimagesets_name"}
+### /apis/machineconfiguration.openshift.io/v1/pinnedimagesets/{{ name }} {asciidoc-title="/apis/machineconfiguration.openshift.io/v1/pinnedimagesets/{{ name }}"}
 
 **Global path parameters**
 

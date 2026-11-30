@@ -28,7 +28,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec holds user settable values for configuration |
 | `status` | `object` | status holds observed values from the cluster. They may not be overridden. |
 
@@ -46,7 +46,7 @@ Type
 | `projectRequestMessage` | `string` | projectRequestMessage is the string presented to a user if they are unable to request a project via the projectrequest api endpoint |
 | `projectRequestTemplate` | `object` | projectRequestTemplate is the template to use for creating projects in response to projectrequest. This must point to a template in 'openshift-config' namespace. It is optional. If it is not specified, a default template is used. |
 
-### .spec.projectRequestTemplate {id="_specprojectrequesttemplate"}
+### .spec.projectRequestTemplate {id="_spec_projectrequesttemplate"}
 
 Description
 :   projectRequestTemplate is the template to use for creating projects in response to projectrequest.
@@ -88,7 +88,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified Project
     *   `PUT`: replace status of the specified Project
 
-### /apis/config.openshift.io/v1/projects {id="_apisconfigopenshiftiov1projects"}
+### /apis/config.openshift.io/v1/projects {id="_apisconfig_openshift_iov1projects"}
 
 
 HTTP method
@@ -150,7 +150,7 @@ Description
 | 202 - Accepted | [`Project`](/rest_api/config_apis/project-config-openshift-io-v1#project-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/projects/{{ name }} {id="_apisconfigopenshiftiov1projects_name"}
+### /apis/config.openshift.io/v1/projects/{{ name }} {asciidoc-title="/apis/config.openshift.io/v1/projects/{{ name }}"}
 
 **Global path parameters**
 
@@ -246,7 +246,7 @@ Description
 | 201 - Created | [`Project`](/rest_api/config_apis/project-config-openshift-io-v1#project-config-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/config.openshift.io/v1/projects/{{ name }}/status {id="_apisconfigopenshiftiov1projects_name_status"}
+### /apis/config.openshift.io/v1/projects/{{ name }}/status {asciidoc-title="/apis/config.openshift.io/v1/projects/{{ name }}/status"}
 
 **Global path parameters**
 

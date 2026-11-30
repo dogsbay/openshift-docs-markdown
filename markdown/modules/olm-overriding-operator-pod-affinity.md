@@ -16,7 +16,7 @@
 {% endif %}
 
 {% if pod %}
-# Using pod affinity and anti-affinity to control where an Operator is installed {id="_using_pod_affinity_and_anti-affinity_to_control_where_an_operator_is_installed"}
+# Using pod affinity and anti-affinity to control where an Operator is installed {id="_using_pod_affinity_and_anti_affinity_to_control_where_an_operator_is_installed"}
 
 {% endif %}
 
@@ -37,15 +37,15 @@ By default, when you install an Operator, {{ product_title }} installs the Opera
 *   If you want Operators dispersed throughout the infrastructure to avoid downtime due to network or hardware issues
 
 {% if oplm %}
-You can control where an Operator pod is installed by adding node affinity, pod affinity, or pod anti-affinity constraints to the Operator’s `Subscription` object. Node affinity is a set of rules used by the scheduler to determine where a pod can be placed. Pod affinity enables you to ensure that related pods are scheduled to the same node. Pod anti-affinity allows you to prevent a pod from being scheduled on a node.
+You can control where an Operator pod is installed by adding node affinity, pod affinity, or pod anti-affinity constraints to the Operator's `Subscription` object. Node affinity is a set of rules used by the scheduler to determine where a pod can be placed. Pod affinity enables you to ensure that related pods are scheduled to the same node. Pod anti-affinity allows you to prevent a pod from being scheduled on a node.
 {% endif %}
 
 {% if pod %}
-You can control where an Operator pod is installed by adding a pod affinity or anti-affinity to the Operator’s `Subscription` object.
+You can control where an Operator pod is installed by adding a pod affinity or anti-affinity to the Operator's `Subscription` object.
 {% endif %}
 
 {% if node %}
-You can control where an Operator pod is installed by adding a node affinity constraints to the Operator’s `Subscription` object.
+You can control where an Operator pod is installed by adding a node affinity constraints to the Operator's `Subscription` object.
 {% endif %}
 
 {% if oplm %}
@@ -80,7 +80,7 @@ spec:
 #...
 ```
 
-This node affinity requires the Operator’s pod be scheduled on a node named `ip-10-0-163-94.us-west-2.compute.internal`.
+This node affinity requires the Operator's pod be scheduled on a node named `ip-10-0-163-94.us-west-2.compute.internal`.
 
 The following node affinity example places the Operator pod on a node with a specific platform:
 ```yaml
@@ -110,7 +110,7 @@ spec:
 #...
 ```
 
-This node affinity requires the Operator’s pod be scheduled on a node with the `kubernetes.io/arch=arm64` and `kubernetes.io/os=linux` labels.
+This node affinity requires the Operator's pod be scheduled on a node with the `kubernetes.io/arch=arm64` and `kubernetes.io/os=linux` labels.
 {% endif %}
 
 {% if pod %}
@@ -143,7 +143,7 @@ spec:
 #...
 ```
 
-This pod affinity places the Operator’s pod on a node that has pods with the `app=test` label.
+This pod affinity places the Operator's pod on a node that has pods with the `app=test` label.
 
 The following pod anti-affinity example prevents the Operator pod from one or more specific nodes:
 ```yaml
@@ -170,7 +170,7 @@ spec:
 #...
 ```
 
-This pod anti-affinity prevents the Operator’s pod from being scheduled on a node that has pods with the `cpu=high` label.
+This pod anti-affinity prevents the Operator's pod from being scheduled on a node that has pods with the `cpu=high` label.
 {% endif %}
 
 To control the placement of an Operator pod, complete the following steps.

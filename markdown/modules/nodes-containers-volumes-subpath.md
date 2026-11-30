@@ -3,7 +3,7 @@
 
 You can configure a volume to share one volume for
 multiple uses in a single pod by using the `volumeMounts.subPath` property to specify a `subPath` value inside a volume
-instead of the volume’s root. {._abstract}
+instead of the volume's root. {._abstract}
 
 
 :::note

@@ -23,7 +23,7 @@ Once the user assigns the roles to the corresponding policy permissions, the fin
 
 ![cloud-experts-sts-explained_creation_flow](/images/cloud-experts-sts-explained_creation_flow.png)
 
-When a new role is needed, the workload currently using the Red&#160;Hat role will assume the role in the AWS account, obtain temporary credentials from AWS STS, and begin performing the actions using API calls within the customer’s AWS account as permitted by the assumed role’s permissions policy. The credentials are temporary and have a maximum duration of one hour.
+When a new role is needed, the workload currently using the Red&#160;Hat role will assume the role in the AWS account, obtain temporary credentials from AWS STS, and begin performing the actions using API calls within the customer's AWS account as permitted by the assumed role's permissions policy. The credentials are temporary and have a maximum duration of one hour.
 
 ![cloud-experts-sts-explained_highlevel](/images/cloud-experts-sts-explained_highlevel.png)
 
@@ -37,6 +37,6 @@ Operators use the following process to obtain the requisite credentials to perfo
 
 ## {{ product_title }} with STS use cases {id="cloud-experts-sts-use-cases_{{ context }}"}
 
-Creating nodes at cluster install: The Red&#160;Hat installation program uses the `RH-Managed-OpenShift-Installer` role and a trust policy to assume the `Managed-OpenShift-Installer-Role` role in the customer’s account. This process returns temporary credentials from AWS STS. The installation program begins making the required API calls with the temporary credentials just received from STS. The installation program creates the required infrastructure in AWS. The credentials expire within an hour and the installation program no longer has access to the customer’s account.
+Creating nodes at cluster install: The Red&#160;Hat installation program uses the `RH-Managed-OpenShift-Installer` role and a trust policy to assume the `Managed-OpenShift-Installer-Role` role in the customer's account. This process returns temporary credentials from AWS STS. The installation program begins making the required API calls with the temporary credentials just received from STS. The installation program creates the required infrastructure in AWS. The credentials expire within an hour and the installation program no longer has access to the customer's account.
 
 The same process also applies for support cases. In support cases, a Red&#160;Hat site reliability engineer (SRE) replaces the installation program.

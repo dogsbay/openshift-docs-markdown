@@ -12,7 +12,7 @@ The following reference table highlights differences in who can apply policies, 
 | Drop traffic | Supported with an explicit `Deny` action set as a rule. | Supported via implicit `Deny` isolation at policy creation time. |
 | Delegate traffic | Supported with an `Pass` action set as a rule. | Not applicable. |
 | Allow traffic | Supported with an explicit `Allow` action set as a rule. | The default action for all rules is to allow. |
-| Rule precedence within the policy | Depends on the order in which they appear within an ANP. The higher the rule’s position the higher the precedence. | Rules are additive. |
+| Rule precedence within the policy | Depends on the order in which they appear within an ANP. The higher the rule's position the higher the precedence. | Rules are additive. |
 | Policy precedence | Among ANPs the `priority` field sets the order for evaluation. The lower the priority number higher the policy precedence. | There is no policy ordering between policies. |
 | Feature precedence | Evaluated first via tier 1 ACL and BANP is evaluated last via tier 3 ACL. | Enforced after ANP and before BANP, they are evaluated in tier 2 of the ACL. |
 | Matching pod selection | Can apply different rules across namespaces. | Can apply different rules across pods in single namespace. |

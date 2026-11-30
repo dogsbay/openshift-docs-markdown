@@ -10,4 +10,4 @@ cluster administrators
 {%- if openshift_dedicated or openshift_rosa %}
 administrators with the `dedicated-admin` role
 {%- endif %}
-can view in the {{ product_title }} web console from the **Administration** → **Cluster Settings** page. Each cluster Operator provides a simple API for determining cluster functionality. The Operator hides the details of managing the lifecycle of that component. Operators can manage a single component or tens of components, but the end goal is always to reduce operational burden by automating common actions.
+can view in the {{ product_title }} web console from the **Administration** -> **Cluster Settings** page. Each cluster Operator provides a simple API for determining cluster functionality. The Operator hides the details of managing the lifecycle of that component. Operators can manage a single component or tens of components, but the end goal is always to reduce operational burden by automating common actions.

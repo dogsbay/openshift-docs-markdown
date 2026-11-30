@@ -339,7 +339,7 @@ spec:
 Follow this procedure to edit the `ServiceMeshControlPlane` with the {{ product_title }} web console. This example uses the `red-mesh` as an example.
 
 1.  Log in to the {{ product_title }} web console as a user with the cluster-admin role.
-1.  Navigate to **Ecosystem** → **Installed Operators**.
+1.  Navigate to **Ecosystem** -> **Installed Operators**.
 1.  Click the **Project** menu and select the project where you installed the {{ SMProductShortName }} control plane. For example, `red-mesh-system`.
 1.  Click the {{ SMProductName }} Operator.
 1.  On the **Istio Service Mesh Control Plane** tab, click the name of your `ServiceMeshControlPlane`, for example `red-mesh`.

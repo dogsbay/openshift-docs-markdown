@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | Metal3RemediationSpec defines the desired state of Metal3Remediation. |
 | `status` | `object` | Metal3RemediationStatus defines the observed state of Metal3Remediation. |
 
@@ -38,7 +38,7 @@ Type
 | --- | --- | --- |
 | `strategy` | `object` | Strategy field defines remediation strategy. |
 
-### .spec.strategy {id="_specstrategy"}
+### .spec.strategy {id="_spec_strategy"}
 
 Description
 :   Strategy field defines remediation strategy.
@@ -88,7 +88,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified Metal3Remediation
     *   `PUT`: replace status of the specified Metal3Remediation
 
-### /apis/infrastructure.cluster.x-k8s.io/v1beta1/metal3remediations {id="_apisinfrastructureclusterx-k8siov1beta1metal3remediations"}
+### /apis/infrastructure.cluster.x-k8s.io/v1beta1/metal3remediations {id="_apisinfrastructure_cluster_x_k8s_iov1beta1metal3remediations"}
 
 
 HTTP method
@@ -105,7 +105,7 @@ Description
 | 200 - OK | [`Metal3RemediationList`](/rest_api/objects/index#io-x-k8s-cluster-infrastructure-v1beta1-Metal3RemediationList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/infrastructure.cluster.x-k8s.io/v1beta1/namespaces/{{ namespace }}/metal3remediations {id="_apisinfrastructureclusterx-k8siov1beta1namespaces_namespace_metal3remediations"}
+### /apis/infrastructure.cluster.x-k8s.io/v1beta1/namespaces/{{ namespace }}/metal3remediations {asciidoc-title="/apis/infrastructure.cluster.x-k8s.io/v1beta1/namespaces/{{ namespace }}/metal3remediations"}
 
 
 HTTP method
@@ -167,7 +167,7 @@ Description
 | 202 - Accepted | [`Metal3Remediation`](/rest_api/provisioning_apis/metal3remediation-infrastructure-cluster-x-k8s-io-v1beta1#metal3remediation-infrastructure-cluster-x-k8s-io-v1beta1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/infrastructure.cluster.x-k8s.io/v1beta1/namespaces/{{ namespace }}/metal3remediations/{{ name }} {id="_apisinfrastructureclusterx-k8siov1beta1namespaces_namespace_metal3remediations_name"}
+### /apis/infrastructure.cluster.x-k8s.io/v1beta1/namespaces/{{ namespace }}/metal3remediations/{{ name }} {asciidoc-title="/apis/infrastructure.cluster.x-k8s.io/v1beta1/namespaces/{{ namespace }}/metal3remediations/{{ name }}"}
 
 **Global path parameters**
 
@@ -263,7 +263,7 @@ Description
 | 201 - Created | [`Metal3Remediation`](/rest_api/provisioning_apis/metal3remediation-infrastructure-cluster-x-k8s-io-v1beta1#metal3remediation-infrastructure-cluster-x-k8s-io-v1beta1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/infrastructure.cluster.x-k8s.io/v1beta1/namespaces/{{ namespace }}/metal3remediations/{{ name }}/status {id="_apisinfrastructureclusterx-k8siov1beta1namespaces_namespace_metal3remediations_name_status"}
+### /apis/infrastructure.cluster.x-k8s.io/v1beta1/namespaces/{{ namespace }}/metal3remediations/{{ name }}/status {asciidoc-title="/apis/infrastructure.cluster.x-k8s.io/v1beta1/namespaces/{{ namespace }}/metal3remediations/{{ name }}/status"}
 
 **Global path parameters**
 

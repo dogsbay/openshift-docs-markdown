@@ -101,7 +101,7 @@ Annotations
 
 {{ olmv1 }} validates configuration against a JSON schema generated from Kubernetes API definitions. The schema derives from the `SubscriptionConfig` type used in {{ olmv0 }}, providing consistent validation across versions.
 
-Invalid configurations prevent installation and report errors in the `ClusterExtension` resource’s `Progressing` condition. Common validation errors include:
+Invalid configurations prevent installation and report errors in the `ClusterExtension` resource's `Progressing` condition. Common validation errors include:
 
 *   Unknown field errors when using unsupported configuration options
 *   Type mismatch errors when field values do not match the expected type

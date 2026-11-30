@@ -9,7 +9,7 @@ computing resource requests and limits by using a volume plugin to describe the 
 :::note
 
 If the resource limits are not included in the container configuration, the
-Downward API defaults to the node’s CPU and memory allocatable values.
+Downward API defaults to the node's CPU and memory allocatable values.
 
 :::
 

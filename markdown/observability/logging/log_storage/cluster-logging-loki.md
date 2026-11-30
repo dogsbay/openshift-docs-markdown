@@ -3,7 +3,7 @@
 {% include "./_attributes/common-attributes.md" %}
 # Configuring the LokiStack log store {id="cluster-logging-loki"}
 
-In {{ logging }} documentation, _LokiStack_ refers to the {{ logging }} supported combination of Loki and web proxy with {{ product_title }} authentication integration. LokiStack’s proxy uses {{ product_title }} authentication to enforce multi-tenancy. _Loki_ refers to the log store as either the individual component or an external store.
+In {{ logging }} documentation, _LokiStack_ refers to the {{ logging }} supported combination of Loki and web proxy with {{ product_title }} authentication integration. LokiStack's proxy uses {{ product_title }} authentication to enforce multi-tenancy. _Loki_ refers to the log store as either the individual component or an external store.
 
 {% leveloffset +1 %}{% include "./modules/logging-creating-new-group-cluster-admin-user-role.md" %}{% endleveloffset %}
 

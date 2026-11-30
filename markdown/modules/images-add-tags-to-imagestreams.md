@@ -6,7 +6,7 @@ To organize images and create aliases for specific versions or automatically tra
 There are two types of tags available in {{ product_title }}:
 
 *   Permanent tags: A permanent tag points to a specific image in time. If the permanent tag is in use and the source changes, the tag does not change for the destination.
-*   Tracking tags: A tracking tag means that the destination tag’s metadata is updated during the import of the source tag.
+*   Tracking tags: A tracking tag means that the destination tag's metadata is updated during the import of the source tag.
 
 The default behavior creates a permanent tag that is pinned to an image ID.
 

@@ -22,12 +22,12 @@ If insufficient information is available to define a complete `image-registry` r
 The Cluster Image Registry Operator runs in the `openshift-image-registry` namespace and it also manages the registry instance in that location. All configuration and workload resources for the registry reside in that namespace.
 
 {% if cluster_caps %}
-In order to integrate the image registry into the cluster’s user authentication and authorization system, an image pull secret is generated for each service account in the cluster.
+In order to integrate the image registry into the cluster's user authentication and authorization system, an image pull secret is generated for each service account in the cluster.
 
 
 :::important
 
-If you disable the `ImageRegistry` capability or if you disable the integrated {{ product_registry }} in the Cluster Image Registry Operator’s configuration, the image pull secret is not generated for each service account.
+If you disable the `ImageRegistry` capability or if you disable the integrated {{ product_registry }} in the Cluster Image Registry Operator's configuration, the image pull secret is not generated for each service account.
 
 :::
 

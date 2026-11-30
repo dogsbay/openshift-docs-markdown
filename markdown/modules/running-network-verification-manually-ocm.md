@@ -4,7 +4,7 @@
 
 {% endif %}
 {% if openshift_rosa %}
-# Running the network verification manually using {{ cluster_manager }} {id="_running_the_network_verification_manually_using_cluster_manager"}
+# Running the network verification manually using {{ cluster_manager }} {asciidoc-title="Running the network verification manually using {{ cluster_manager }}"}
 
 {% endif %}
 

@@ -18,7 +18,7 @@ Refer to this list of troubleshooting tips if you run into issues loading your p
 *   Verify any certificates or connection errors in the console pod logs.
 *   Verify the feature flag your plugin relies on is not disabled.
 *   Verify your plugin does not have any `consolePlugin.dependencies` in `package.json` that are not met.
-    *   This can include console version dependencies or dependencies on other plugins. Filter the JS console in your browser for your plugin’s name to see messages that are logged.
+    *   This can include console version dependencies or dependencies on other plugins. Filter the JS console in your browser for your plugin's name to see messages that are logged.
 *   Verify there are no typos in the nav extension perspective or section IDs.
     *   Your plugin might be loaded, but nav items missing if IDs are incorrect. Try navigating to a plugin page directly by editing the URL.
 *   Verify there are no network policies that are blocking traffic from the console pod to your plugin service.

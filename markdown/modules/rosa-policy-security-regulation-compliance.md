@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "CONCEPT" %}
 # Security and regulation compliance {id="rosa-policy-security-regulation-compliance_{{ context }}"}
 
-Security and regulation compliance includes tasks such as the implementation of security controls and compliance certification. Review these controls to determine how {{ product_title }} aligns with your organization’s requirements. {._abstract}
+Security and regulation compliance includes tasks such as the implementation of security controls and compliance certification. Review these controls to determine how {{ product_title }} aligns with your organization's requirements. {._abstract}
 
 ## Data classification {id="rosa-policy-data-classification_{{ context }}"}
 Red&#160;Hat defines and follows a data classification standard to determine the sensitivity of data and highlight inherent risk to the confidentiality and integrity of that data while it is collected, used, transmitted, stored, and processed. Customer-owned data is classified at the highest level of sensitivity and handling requirements.

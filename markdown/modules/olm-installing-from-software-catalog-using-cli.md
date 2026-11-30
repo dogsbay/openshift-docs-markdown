@@ -93,7 +93,7 @@ the `dedicated-admin` role.
 
     :::tip
 
-    You can print an Operator’s version and channel information in YAML format by running the following command:
+    You can print an Operator's version and channel information in YAML format by running the following command:
 
     ```terminal
     $ oc get packagemanifests <operator_name> -n <catalog_namespace> -o yaml
@@ -111,7 +111,7 @@ the `dedicated-admin` role.
 
     :::important
 
-    If you do not specify the Operator’s catalog, running the `oc get packagemanifest` and `oc describe packagemanifest` commands might return a package from an unexpected catalog if the following conditions are met:
+    If you do not specify the Operator's catalog, running the `oc get packagemanifest` and `oc describe packagemanifest` commands might return a package from an unexpected catalog if the following conditions are met:
 
     *   Multiple catalogs are installed in the same namespace.
     *   The catalogs contain the same Operators or Operators with the same name.
@@ -256,7 +256,7 @@ the `dedicated-admin` role.
             ```
 
             Set the `spec.installPlanApproval` parameter to `Manual`. Subscriptions with manual approvals for updates ensure that administrators have the opportunity to verify the permissions of the later version, take any necessary steps, and then update. Subscriptions with automatic approvals for updates are not recommended because there might be permission changes to make before updating.
-        1.  Include the relevant cloud provider-specific fields in the `Subscription` object’s `config` section:
+        1.  Include the relevant cloud provider-specific fields in the `Subscription` object's `config` section:
 
             If the cluster is in AWS STS mode, include the following fields:
             ```yaml title="Example Subscription object with {{ aws_short }} {{ sts_short }} variables"

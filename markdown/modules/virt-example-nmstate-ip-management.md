@@ -160,7 +160,7 @@ Setting a DNS configuration is comparable to modifying the `/etc/resolv.conf` fi
 :::
 
 
-To define a DNS configuration for a network interface, you must initially specify the `dns-resolver` section in the network interface’s YAML configuration file. To apply an NNCP configuration to your network interface, you need to run the `oc apply -f <nncp_file_name>` command.
+To define a DNS configuration for a network interface, you must initially specify the `dns-resolver` section in the network interface's YAML configuration file. To apply an NNCP configuration to your network interface, you need to run the `oc apply -f <nncp_file_name>` command.
 
 The following example shows a default situation that stores DNS values globally:
 

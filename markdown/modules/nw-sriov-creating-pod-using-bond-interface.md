@@ -55,7 +55,7 @@ You can create a pod that uses a bond interface by applying a YAML configuration
     44: net2: <BROADCAST,MULTICAST,UP,LOWER_UP800> mtu 1500 qdisc mq master bond0 state UP qlen 1000
     link/ether 9e:23:69:42:fb:8a brd ff:ff:ff:ff:ff:ff
     ```
-    *   The bond interface is automatically named `net3`. To set a specific interface name, add the `@name` suffix to the pod’s `k8s.v1.cni.cncf.io/networks` annotation.
+    *   The bond interface is automatically named `net3`. To set a specific interface name, add the `@name` suffix to the pod's `k8s.v1.cni.cncf.io/networks` annotation.
     *   The `net1` interface is based on an SR-IOV virtual function.
     *   The `net2` interface is based on an SR-IOV virtual function.
 

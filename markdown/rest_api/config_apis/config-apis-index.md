@@ -7,7 +7,7 @@ title: Config APIs
 {%- set toc = "macro" -%}
 {%- set toc_title = true %}
 
-## APIServer [config.openshift.io/v1] {id="_apiserver_configopenshiftiov1"}
+## APIServer [config.openshift.io/v1] {id="_apiserver_config_openshift_iov1"}
 
 
 Description
@@ -22,7 +22,7 @@ Description
 Type
 :     `object`
 
-## Authentication [config.openshift.io/v1] {id="_authentication_configopenshiftiov1"}
+## Authentication [config.openshift.io/v1] {id="_authentication_config_openshift_iov1"}
 
 
 Description
@@ -36,7 +36,7 @@ Description
 Type
 :     `object`
 
-## Build [config.openshift.io/v1] {id="_build_configopenshiftiov1"}
+## Build [config.openshift.io/v1] {id="_build_config_openshift_iov1"}
 
 
 Description
@@ -53,7 +53,7 @@ Description
 Type
 :     `object`
 
-## ClusterImagePolicy [config.openshift.io/v1] {id="_clusterimagepolicy_configopenshiftiov1"}
+## ClusterImagePolicy [config.openshift.io/v1] {id="_clusterimagepolicy_config_openshift_iov1"}
 
 
 Description
@@ -66,7 +66,7 @@ Description
 Type
 :     `object`
 
-## ClusterOperator [config.openshift.io/v1] {id="_clusteroperator_configopenshiftiov1"}
+## ClusterOperator [config.openshift.io/v1] {id="_clusteroperator_config_openshift_iov1"}
 
 
 Description
@@ -79,7 +79,7 @@ Description
 Type
 :     `object`
 
-## ClusterVersion [config.openshift.io/v1] {id="_clusterversion_configopenshiftiov1"}
+## ClusterVersion [config.openshift.io/v1] {id="_clusterversion_config_openshift_iov1"}
 
 
 Description
@@ -93,7 +93,7 @@ Description
 Type
 :     `object`
 
-## Console [config.openshift.io/v1] {id="_console_configopenshiftiov1"}
+## Console [config.openshift.io/v1] {id="_console_config_openshift_iov1"}
 
 
 Description
@@ -108,7 +108,7 @@ Description
 Type
 :     `object`
 
-## DNS [config.openshift.io/v1] {id="_dns_configopenshiftiov1"}
+## DNS [config.openshift.io/v1] {id="_dns_config_openshift_iov1"}
 
 
 Description
@@ -121,7 +121,7 @@ Description
 Type
 :     `object`
 
-## FeatureGate [config.openshift.io/v1] {id="_featuregate_configopenshiftiov1"}
+## FeatureGate [config.openshift.io/v1] {id="_featuregate_config_openshift_iov1"}
 
 
 Description
@@ -134,7 +134,7 @@ Description
 Type
 :     `object`
 
-## HelmChartRepository [helm.openshift.io/v1beta1] {id="_helmchartrepository_helmopenshiftiov1beta1"}
+## HelmChartRepository [helm.openshift.io/v1beta1] {id="_helmchartrepository_helm_openshift_iov1beta1"}
 
 
 Description
@@ -147,7 +147,7 @@ Description
 Type
 :     `object`
 
-## Image [config.openshift.io/v1] {id="_image_configopenshiftiov1"}
+## Image [config.openshift.io/v1] {id="_image_config_openshift_iov1"}
 
 
 Description
@@ -155,7 +155,7 @@ Description
     for external registries. It allows cluster admins to configure which registries
     OpenShift is allowed to import images from, extra CA trust bundles for external
     registries, and policies to block or allow registry hostnames.
-    When exposing OpenShift’s image registry to the public, this also lets cluster
+    When exposing OpenShift's image registry to the public, this also lets cluster
     admins specify the external hostname.
 
 
@@ -165,7 +165,7 @@ Description
 Type
 :     `object`
 
-## ImageDigestMirrorSet [config.openshift.io/v1] {id="_imagedigestmirrorset_configopenshiftiov1"}
+## ImageDigestMirrorSet [config.openshift.io/v1] {id="_imagedigestmirrorset_config_openshift_iov1"}
 
 
 Description
@@ -179,7 +179,7 @@ Description
 Type
 :     `object`
 
-## ImageContentPolicy [config.openshift.io/v1] {id="_imagecontentpolicy_configopenshiftiov1"}
+## ImageContentPolicy [config.openshift.io/v1] {id="_imagecontentpolicy_config_openshift_iov1"}
 
 
 Description
@@ -193,7 +193,7 @@ Description
 Type
 :     `object`
 
-## ImagePolicy [config.openshift.io/v1] {id="_imagepolicy_configopenshiftiov1"}
+## ImagePolicy [config.openshift.io/v1] {id="_imagepolicy_config_openshift_iov1"}
 
 
 Description
@@ -206,7 +206,7 @@ Description
 Type
 :     `object`
 
-## ImageTagMirrorSet [config.openshift.io/v1] {id="_imagetagmirrorset_configopenshiftiov1"}
+## ImageTagMirrorSet [config.openshift.io/v1] {id="_imagetagmirrorset_config_openshift_iov1"}
 
 
 Description
@@ -220,7 +220,7 @@ Description
 Type
 :     `object`
 
-## InsightsDataGather [config.openshift.io/v1] {id="_insightsdatagather_configopenshiftiov1"}
+## InsightsDataGather [config.openshift.io/v1] {id="_insightsdatagather_config_openshift_iov1"}
 
 
 Description
@@ -233,7 +233,7 @@ Description
 Type
 :     `object`
 
-## Infrastructure [config.openshift.io/v1] {id="_infrastructure_configopenshiftiov1"}
+## Infrastructure [config.openshift.io/v1] {id="_infrastructure_config_openshift_iov1"}
 
 
 Description
@@ -246,7 +246,7 @@ Description
 Type
 :     `object`
 
-## Ingress [config.openshift.io/v1] {id="_ingress_configopenshiftiov1"}
+## Ingress [config.openshift.io/v1] {id="_ingress_config_openshift_iov1"}
 
 
 Description
@@ -260,7 +260,7 @@ Description
 Type
 :     `object`
 
-## Network [config.openshift.io/v1] {id="_network_configopenshiftiov1"}
+## Network [config.openshift.io/v1] {id="_network_config_openshift_iov1"}
 
 
 Description
@@ -274,7 +274,7 @@ Description
 Type
 :     `object`
 
-## Node [config.openshift.io/v1] {id="_node_configopenshiftiov1"}
+## Node [config.openshift.io/v1] {id="_node_config_openshift_iov1"}
 
 
 Description
@@ -287,7 +287,7 @@ Description
 Type
 :     `object`
 
-## OAuth [config.openshift.io/v1] {id="_oauth_configopenshiftiov1"}
+## OAuth [config.openshift.io/v1] {id="_oauth_config_openshift_iov1"}
 
 
 Description
@@ -302,7 +302,7 @@ Description
 Type
 :     `object`
 
-## OperatorHub [config.openshift.io/v1] {id="_operatorhub_configopenshiftiov1"}
+## OperatorHub [config.openshift.io/v1] {id="_operatorhub_config_openshift_iov1"}
 
 
 Description
@@ -317,7 +317,7 @@ Description
 Type
 :     `object`
 
-## Project [config.openshift.io/v1] {id="_project_configopenshiftiov1"}
+## Project [config.openshift.io/v1] {id="_project_config_openshift_iov1"}
 
 
 Description
@@ -330,7 +330,7 @@ Description
 Type
 :     `object`
 
-## ProjectHelmChartRepository [helm.openshift.io/v1beta1] {id="_projecthelmchartrepository_helmopenshiftiov1beta1"}
+## ProjectHelmChartRepository [helm.openshift.io/v1beta1] {id="_projecthelmchartrepository_helm_openshift_iov1beta1"}
 
 
 Description
@@ -343,7 +343,7 @@ Description
 Type
 :     `object`
 
-## Proxy [config.openshift.io/v1] {id="_proxy_configopenshiftiov1"}
+## Proxy [config.openshift.io/v1] {id="_proxy_config_openshift_iov1"}
 
 
 Description
@@ -356,7 +356,7 @@ Description
 Type
 :     `object`
 
-## Scheduler [config.openshift.io/v1] {id="_scheduler_configopenshiftiov1"}
+## Scheduler [config.openshift.io/v1] {id="_scheduler_config_openshift_iov1"}
 
 
 Description

@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | BareMetalHostSpec defines the desired state of BareMetalHost. |
 | `status` | `object` | BareMetalHostStatus defines the observed state of BareMetalHost. |
 
@@ -49,7 +49,7 @@ Required
 | `customDeploy` | `object` | A custom deploy procedure. This is an advanced feature that allows using a custom deploy step provided by a site-specific deployment ramdisk. Most users will want to use "image" instead. Setting this field triggers provisioning. |
 | `description` | `string` | Description is a human-entered text used to help identify the host. |
 | `disablePowerOff` | `boolean` | When set to true, power off of the node will be disabled, instead, a reboot will be used in place of power on/off |
-| `externallyProvisioned` | `boolean` | ExternallyProvisioned means something else has provisioned the image running on the host, and the operator should only manage the power status. This field is used for integration with already provisioned hosts and when pivoting hosts between clusters.<br>This field can be set to true either: 1. During initial host creation (e.g., for pre-provisioned hosts) 2. After inspection completes when the host reaches Available state<br>When used in environments with Cluster API Provider Metal3 (CAPM3), ensure hosts are labeled appropriately so CAPM3’s host selector can distinguish them from CAPM3-managed hosts. If unsure, leave this field as false. |
+| `externallyProvisioned` | `boolean` | ExternallyProvisioned means something else has provisioned the image running on the host, and the operator should only manage the power status. This field is used for integration with already provisioned hosts and when pivoting hosts between clusters.<br>This field can be set to true either: 1. During initial host creation (e.g., for pre-provisioned hosts) 2. After inspection completes when the host reaches Available state<br>When used in environments with Cluster API Provider Metal3 (CAPM3), ensure hosts are labeled appropriately so CAPM3's host selector can distinguish them from CAPM3-managed hosts. If unsure, leave this field as false. |
 | `firmware` | `object` | Firmware (BIOS) configuration for bare metal server. If set, the requested settings will be applied before the host is provisioned.<br>Deprecated: no longer supported by any driver. An alternative is to use HostFirmwareSettings resources that allow changing arbitrary values and support the generic Redfish-based drivers. |
 | `hardwareProfile` | `string` | What is the name of the hardware profile for this host? Hardware profiles are deprecated and should not be used. Use the separate fields Architecture and RootDeviceHints instead. Set to "empty" to prepare for the future version of the API without hardware profiles. |
 | `image` | `object` | Image holds the details of the image to be provisioned. Populating the image will cause the host to start provisioning. |
@@ -64,7 +64,7 @@ Required
 | `taints[]` | `object` | The node this Taint is attached to has the "effect" on any pod that does not tolerate the Taint. |
 | `userData` | `object` | UserData holds the reference to the Secret containing the user data which is passed to the Config Drive and interpreted by the first-boot software such as cloud-init. The format of user data is specific to the first-boot software. |
 
-### .spec.bmc {id="_specbmc"}
+### .spec.bmc {id="_spec_bmc"}
 
 Description
 :   How do we connect to the BMC (Baseboard Management Controller) on
@@ -85,7 +85,7 @@ Required
 | `credentialsName` | `string` | The name of the secret containing the BMC credentials (requires keys "username" and "password"). |
 | `disableCertificateVerification` | `boolean` | DisableCertificateVerification disables verification of server certificates when using HTTPS to connect to the BMC. This is required when the server certificate is self-signed, but is insecure because it allows a man-in-the-middle to intercept the connection. |
 
-### .spec.consumerRef {id="_specconsumerref"}
+### .spec.consumerRef {id="_spec_consumerref"}
 
 Description
 :   ConsumerRef can be used to store information about something
@@ -107,7 +107,7 @@ Type
 | `resourceVersion` | `string` | Specific resourceVersion to which this reference is made, if any. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency |
 | `uid` | `string` | UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids |
 
-### .spec.customDeploy {id="_speccustomdeploy"}
+### .spec.customDeploy {id="_spec_customdeploy"}
 
 Description
 :   A custom deploy procedure. This is an advanced feature that allows
@@ -125,9 +125,9 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `method` | `string` | Custom deploy method name. This name is specific to the deploy ramdisk used. If you don’t have a custom deploy ramdisk, you shouldn’t use CustomDeploy. |
+| `method` | `string` | Custom deploy method name. This name is specific to the deploy ramdisk used. If you don't have a custom deploy ramdisk, you shouldn't use CustomDeploy. |
 
-### .spec.firmware {id="_specfirmware"}
+### .spec.firmware {id="_spec_firmware"}
 
 Description
 :   Firmware (BIOS) configuration for bare metal server. If set, the
@@ -148,7 +148,7 @@ Type
 | `sriovEnabled` | `boolean` | SR-IOV support enables a hypervisor to create virtual instances of a PCI-express device, potentially increasing performance. |
 | `virtualizationEnabled` | `boolean` | Supports the virtualization of platform hardware. |
 
-### .spec.image {id="_specimage"}
+### .spec.image {id="_spec_image"}
 
 Description
 :   Image holds the details of the image to be provisioned. Populating
@@ -169,7 +169,7 @@ Required
 | `format` | `string` | Format contains the format of the image (raw, qcow2, ...). When set to "live-iso", an ISO 9660 image referenced by the url will be live-booted and not deployed to disk. |
 | `url` | `string` | URL is a location of an image to deploy. |
 
-### .spec.metaData {id="_specmetadata"}
+### .spec.metaData {id="_spec_metadata"}
 
 Description
 :   MetaData holds the reference to the Secret containing host metadata
@@ -185,7 +185,7 @@ Type
 | `name` | `string` | name is unique within a namespace to reference a secret resource. |
 | `namespace` | `string` | namespace defines the space within which the secret name must be unique. |
 
-### .spec.networkData {id="_specnetworkdata"}
+### .spec.networkData {id="_spec_networkdata"}
 
 Description
 :   NetworkData holds the reference to the Secret containing network
@@ -201,7 +201,7 @@ Type
 | `name` | `string` | name is unique within a namespace to reference a secret resource. |
 | `namespace` | `string` | namespace defines the space within which the secret name must be unique. |
 
-### .spec.raid {id="_specraid"}
+### .spec.raid {id="_spec_raid"}
 
 Description
 :   RAID configuration for bare metal server. If set, the RAID settings
@@ -216,10 +216,10 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `hardwareRAIDVolumes` | `` | The list of logical disks for hardware RAID, if rootDeviceHints isn’t used, first volume is root volume. You can set the value of this field to `[]` to clear all the hardware RAID configurations. |
-| `softwareRAIDVolumes` | `` | The list of logical disks for software RAID, if rootDeviceHints isn’t used, first volume is root volume. If HardwareRAIDVolumes is set this item will be invalid. The number of created Software RAID devices must be 1 or 2. If there is only one Software RAID device, it has to be a RAID-1. If there are two, the first one has to be a RAID-1, while the RAID level for the second one can be 0, 1, or 1+0. As the first RAID device will be the deployment device, enforcing a RAID-1 reduces the risk of ending up with a non-booting host in case of a disk failure. Software RAID will always be deleted. |
+| `hardwareRAIDVolumes` | `` | The list of logical disks for hardware RAID, if rootDeviceHints isn't used, first volume is root volume. You can set the value of this field to `[]` to clear all the hardware RAID configurations. |
+| `softwareRAIDVolumes` | `` | The list of logical disks for software RAID, if rootDeviceHints isn't used, first volume is root volume. If HardwareRAIDVolumes is set this item will be invalid. The number of created Software RAID devices must be 1 or 2. If there is only one Software RAID device, it has to be a RAID-1. If there are two, the first one has to be a RAID-1, while the RAID level for the second one can be 0, 1, or 1+0. As the first RAID device will be the deployment device, enforcing a RAID-1 reduces the risk of ending up with a non-booting host in case of a disk failure. Software RAID will always be deleted. |
 
-### .spec.rootDeviceHints {id="_specrootdevicehints"}
+### .spec.rootDeviceHints {id="_spec_rootdevicehints"}
 
 Description
 :   Provide guidance about how to choose the device for the image
@@ -243,7 +243,7 @@ Type
 | `wwnVendorExtension` | `string` | Unique vendor storage identifier. The hint must match the actual value exactly. |
 | `wwnWithExtension` | `string` | Unique storage identifier with the vendor extension appended. The hint must match the actual value exactly. |
 
-### .spec.taints {id="_spectaints"}
+### .spec.taints {id="_spec_taints"}
 
 Description
 :   Taints is the full, authoritative list of taints to apply to
@@ -254,7 +254,7 @@ Description
 Type
 :     `array`
 
-### .spec.taints[] {id="_spectaints"}
+### .spec.taints[] {id="_spec_taints_2"}
 
 Description
 :   The node this Taint is attached to has the "effect" on
@@ -276,7 +276,7 @@ Required
 | `timeAdded` | `string` | TimeAdded represents the time at which the taint was added. |
 | `value` | `string` | The taint value corresponding to the taint key. |
 
-### .spec.userData {id="_specuserdata"}
+### .spec.userData {id="_spec_userdata"}
 
 Description
 :   UserData holds the reference to the Secret containing the user data
@@ -327,7 +327,7 @@ Required
 | `provisioning` | `object` | Information tracked by the provisioner. |
 | `triedCredentials` | `object` | The last credentials we sent to the provisioning backend. |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   Conditions defines current service state of the BareMetalHost.
@@ -336,7 +336,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   Condition contains details for one aspect of the current state of this API Resource.
@@ -358,11 +358,11 @@ Required
 | `lastTransitionTime` | `string` | lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable. |
 | `message` | `string` | message is a human readable message indicating details about the transition. This may be an empty string. |
 | `observedGeneration` | `integer` | observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. |
-| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition’s last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
+| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.goodCredentials {id="_statusgoodcredentials"}
+### .status.goodCredentials {id="_status_goodcredentials"}
 
 Description
 :   The last credentials we were able to validate as working.
@@ -376,7 +376,7 @@ Type
 | `credentials` | `object` | SecretReference represents a Secret Reference. It has enough information to retrieve secret in any namespace |
 | `credentialsVersion` | `string` |  |
 
-### .status.goodCredentials.credentials {id="_statusgoodcredentialscredentials"}
+### .status.goodCredentials.credentials {id="_status_goodcredentials_credentials"}
 
 Description
 :   SecretReference represents a Secret Reference. It has enough information to retrieve secret
@@ -391,7 +391,7 @@ Type
 | `name` | `string` | name is unique within a namespace to reference a secret resource. |
 | `namespace` | `string` | namespace defines the space within which the secret name must be unique. |
 
-### .status.hardware {id="_statushardware"}
+### .status.hardware {id="_status_hardware"}
 
 Description
 :   The hardware discovered to exist on the host.
@@ -409,12 +409,12 @@ Type
 | `hostname` | `string` | Name of the host at the inspection time. |
 | `nics` | `array` | List of network interfaces for the host. |
 | `nics[]` | `object` | NIC describes one network interface on the host. |
-| `ramMebibytes` | `integer` | The host’s amount of memory in Mebibytes. |
+| `ramMebibytes` | `integer` | The host's amount of memory in Mebibytes. |
 | `storage` | `array` | List of storage (disk, SSD, etc.) available to the host. |
 | `storage[]` | `object` | Storage describes one storage device (disk, SSD, etc.) on the host. |
 | `systemVendor` | `object` | System vendor information. |
 
-### .status.hardware.cpu {id="_statushardwarecpu"}
+### .status.hardware.cpu {id="_status_hardware_cpu"}
 
 Description
 :   Details of the CPU(s) in the system.
@@ -431,7 +431,7 @@ Type
 | `flags` | `array (string)` |  |
 | `model` | `string` |  |
 
-### .status.hardware.firmware {id="_statushardwarefirmware"}
+### .status.hardware.firmware {id="_status_hardware_firmware"}
 
 Description
 :   System firmware information.
@@ -444,7 +444,7 @@ Type
 | --- | --- | --- |
 | `bios` | `object` | The BIOS for this firmware |
 
-### .status.hardware.firmware.bios {id="_statushardwarefirmwarebios"}
+### .status.hardware.firmware.bios {id="_status_hardware_firmware_bios"}
 
 Description
 :   The BIOS for this firmware
@@ -459,7 +459,7 @@ Type
 | `vendor` | `string` | The vendor name for this BIOS |
 | `version` | `string` | The version of the BIOS |
 
-### .status.hardware.nics {id="_statushardwarenics"}
+### .status.hardware.nics {id="_status_hardware_nics"}
 
 Description
 :   List of network interfaces for the host.
@@ -468,7 +468,7 @@ Description
 Type
 :     `array`
 
-### .status.hardware.nics[] {id="_statushardwarenics"}
+### .status.hardware.nics[] {id="_status_hardware_nics_2"}
 
 Description
 :   NIC describes one network interface on the host.
@@ -491,7 +491,7 @@ Type
 | `vlans` | `array` | The VLANs available |
 | `vlans[]` | `object` | VLAN represents the name and ID of a VLAN. |
 
-### .status.hardware.nics[].lldp {id="_statushardwarenicslldp"}
+### .status.hardware.nics[].lldp {id="_status_hardware_nics_lldp"}
 
 Description
 :   LLDP data for this interface
@@ -506,7 +506,7 @@ Type
 | `switchID` | `string` | The switch chassis ID from LLDP |
 | `switchSystemName` | `string` | The switch system name from LLDP |
 
-### .status.hardware.nics[].vlans {id="_statushardwarenicsvlans"}
+### .status.hardware.nics[].vlans {id="_status_hardware_nics_vlans"}
 
 Description
 :   The VLANs available
@@ -515,7 +515,7 @@ Description
 Type
 :     `array`
 
-### .status.hardware.nics[].vlans[] {id="_statushardwarenicsvlans"}
+### .status.hardware.nics[].vlans[] {id="_status_hardware_nics_vlans_2"}
 
 Description
 :   VLAN represents the name and ID of a VLAN.
@@ -529,7 +529,7 @@ Type
 | `id` | `integer` | VLANID is a 12-bit 802.1Q VLAN identifier |
 | `name` | `string` |  |
 
-### .status.hardware.storage {id="_statushardwarestorage"}
+### .status.hardware.storage {id="_status_hardware_storage"}
 
 Description
 :   List of storage (disk, SSD, etc.) available to the host.
@@ -538,7 +538,7 @@ Description
 Type
 :     `array`
 
-### .status.hardware.storage[] {id="_statushardwarestorage"}
+### .status.hardware.storage[] {id="_status_hardware_storage_2"}
 
 Description
 :   Storage describes one storage device (disk, SSD, etc.) on the host.
@@ -562,7 +562,7 @@ Type
 | `wwnVendorExtension` | `string` | The WWN Vendor extension of the device |
 | `wwnWithExtension` | `string` | The WWN with the extension |
 
-### .status.hardware.systemVendor {id="_statushardwaresystemvendor"}
+### .status.hardware.systemVendor {id="_status_hardware_systemvendor"}
 
 Description
 :   System vendor information.
@@ -577,7 +577,7 @@ Type
 | `productName` | `string` |  |
 | `serialNumber` | `string` |  |
 
-### .status.operationHistory {id="_statusoperationhistory"}
+### .status.operationHistory {id="_status_operationhistory"}
 
 Description
 :   OperationHistory holds information about operations performed
@@ -594,7 +594,7 @@ Type
 | `provision` | `object` | OperationMetric contains metadata about an operation (inspection, provisioning, etc.) used for tracking metrics. |
 | `register` | `object` | OperationMetric contains metadata about an operation (inspection, provisioning, etc.) used for tracking metrics. |
 
-### .status.operationHistory.deprovision {id="_statusoperationhistorydeprovision"}
+### .status.operationHistory.deprovision {id="_status_operationhistory_deprovision"}
 
 Description
 :   OperationMetric contains metadata about an operation (inspection,
@@ -609,7 +609,7 @@ Type
 | `end` | `` |  |
 | `start` | `` |  |
 
-### .status.operationHistory.inspect {id="_statusoperationhistoryinspect"}
+### .status.operationHistory.inspect {id="_status_operationhistory_inspect"}
 
 Description
 :   OperationMetric contains metadata about an operation (inspection,
@@ -624,7 +624,7 @@ Type
 | `end` | `` |  |
 | `start` | `` |  |
 
-### .status.operationHistory.provision {id="_statusoperationhistoryprovision"}
+### .status.operationHistory.provision {id="_status_operationhistory_provision"}
 
 Description
 :   OperationMetric contains metadata about an operation (inspection,
@@ -639,7 +639,7 @@ Type
 | `end` | `` |  |
 | `start` | `` |  |
 
-### .status.operationHistory.register {id="_statusoperationhistoryregister"}
+### .status.operationHistory.register {id="_status_operationhistory_register"}
 
 Description
 :   OperationMetric contains metadata about an operation (inspection,
@@ -654,7 +654,7 @@ Type
 | `end` | `` |  |
 | `start` | `` |  |
 
-### .status.provisioning {id="_statusprovisioning"}
+### .status.provisioning {id="_status_provisioning"}
 
 Description
 :   Information tracked by the provisioner.
@@ -670,7 +670,7 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `ID` | `string` | The hosts’s ID from the underlying provisioning tool (e.g. the Ironic node UUID). |
+| `ID` | `string` | The hosts's ID from the underlying provisioning tool (e.g. the Ironic node UUID). |
 | `bootMode` | `string` | BootMode indicates the boot mode used to provision the host. |
 | `customDeploy` | `object` | Custom deploy procedure applied to the host. |
 | `firmware` | `object` | The firmware settings that have been applied. |
@@ -679,7 +679,7 @@ Required
 | `rootDeviceHints` | `object` | The root device hints used to provision the host. |
 | `state` | `string` | An indicator for what the provisioner is doing with the host. |
 
-### .status.provisioning.customDeploy {id="_statusprovisioningcustomdeploy"}
+### .status.provisioning.customDeploy {id="_status_provisioning_customdeploy"}
 
 Description
 :   Custom deploy procedure applied to the host.
@@ -694,9 +694,9 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `method` | `string` | Custom deploy method name. This name is specific to the deploy ramdisk used. If you don’t have a custom deploy ramdisk, you shouldn’t use CustomDeploy. |
+| `method` | `string` | Custom deploy method name. This name is specific to the deploy ramdisk used. If you don't have a custom deploy ramdisk, you shouldn't use CustomDeploy. |
 
-### .status.provisioning.firmware {id="_statusprovisioningfirmware"}
+### .status.provisioning.firmware {id="_status_provisioning_firmware"}
 
 Description
 :   The firmware settings that have been applied.
@@ -711,7 +711,7 @@ Type
 | `sriovEnabled` | `boolean` | SR-IOV support enables a hypervisor to create virtual instances of a PCI-express device, potentially increasing performance. |
 | `virtualizationEnabled` | `boolean` | Supports the virtualization of platform hardware. |
 
-### .status.provisioning.image {id="_statusprovisioningimage"}
+### .status.provisioning.image {id="_status_provisioning_image"}
 
 Description
 :   Image holds the details of the last image successfully
@@ -732,7 +732,7 @@ Required
 | `format` | `string` | Format contains the format of the image (raw, qcow2, ...). When set to "live-iso", an ISO 9660 image referenced by the url will be live-booted and not deployed to disk. |
 | `url` | `string` | URL is a location of an image to deploy. |
 
-### .status.provisioning.raid {id="_statusprovisioningraid"}
+### .status.provisioning.raid {id="_status_provisioning_raid"}
 
 Description
 :   The RAID configuration that has been applied.
@@ -743,10 +743,10 @@ Type
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `hardwareRAIDVolumes` | `` | The list of logical disks for hardware RAID, if rootDeviceHints isn’t used, first volume is root volume. You can set the value of this field to `[]` to clear all the hardware RAID configurations. |
-| `softwareRAIDVolumes` | `` | The list of logical disks for software RAID, if rootDeviceHints isn’t used, first volume is root volume. If HardwareRAIDVolumes is set this item will be invalid. The number of created Software RAID devices must be 1 or 2. If there is only one Software RAID device, it has to be a RAID-1. If there are two, the first one has to be a RAID-1, while the RAID level for the second one can be 0, 1, or 1+0. As the first RAID device will be the deployment device, enforcing a RAID-1 reduces the risk of ending up with a non-booting host in case of a disk failure. Software RAID will always be deleted. |
+| `hardwareRAIDVolumes` | `` | The list of logical disks for hardware RAID, if rootDeviceHints isn't used, first volume is root volume. You can set the value of this field to `[]` to clear all the hardware RAID configurations. |
+| `softwareRAIDVolumes` | `` | The list of logical disks for software RAID, if rootDeviceHints isn't used, first volume is root volume. If HardwareRAIDVolumes is set this item will be invalid. The number of created Software RAID devices must be 1 or 2. If there is only one Software RAID device, it has to be a RAID-1. If there are two, the first one has to be a RAID-1, while the RAID level for the second one can be 0, 1, or 1+0. As the first RAID device will be the deployment device, enforcing a RAID-1 reduces the risk of ending up with a non-booting host in case of a disk failure. Software RAID will always be deleted. |
 
-### .status.provisioning.rootDeviceHints {id="_statusprovisioningrootdevicehints"}
+### .status.provisioning.rootDeviceHints {id="_status_provisioning_rootdevicehints"}
 
 Description
 :   The root device hints used to provision the host.
@@ -768,7 +768,7 @@ Type
 | `wwnVendorExtension` | `string` | Unique vendor storage identifier. The hint must match the actual value exactly. |
 | `wwnWithExtension` | `string` | Unique storage identifier with the vendor extension appended. The hint must match the actual value exactly. |
 
-### .status.triedCredentials {id="_statustriedcredentials"}
+### .status.triedCredentials {id="_status_triedcredentials"}
 
 Description
 :   The last credentials we sent to the provisioning backend.
@@ -782,7 +782,7 @@ Type
 | `credentials` | `object` | SecretReference represents a Secret Reference. It has enough information to retrieve secret in any namespace |
 | `credentialsVersion` | `string` |  |
 
-### .status.triedCredentials.credentials {id="_statustriedcredentialscredentials"}
+### .status.triedCredentials.credentials {id="_status_triedcredentials_credentials"}
 
 Description
 :   SecretReference represents a Secret Reference. It has enough information to retrieve secret
@@ -817,7 +817,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified BareMetalHost
     *   `PUT`: replace status of the specified BareMetalHost
 
-### /apis/metal3.io/v1alpha1/baremetalhosts {id="_apismetal3iov1alpha1baremetalhosts"}
+### /apis/metal3.io/v1alpha1/baremetalhosts {id="_apismetal3_iov1alpha1baremetalhosts"}
 
 
 HTTP method
@@ -834,7 +834,7 @@ Description
 | 200 - OK | [`BareMetalHostList`](/rest_api/objects/index#io-metal3-v1alpha1-BareMetalHostList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/baremetalhosts {id="_apismetal3iov1alpha1namespaces_namespace_baremetalhosts"}
+### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/baremetalhosts {asciidoc-title="/apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/baremetalhosts"}
 
 
 HTTP method
@@ -896,7 +896,7 @@ Description
 | 202 - Accepted | [`BareMetalHost`](/rest_api/provisioning_apis/baremetalhost-metal3-io-v1alpha1#baremetalhost-metal3-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/baremetalhosts/{{ name }} {id="_apismetal3iov1alpha1namespaces_namespace_baremetalhosts_name"}
+### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/baremetalhosts/{{ name }} {asciidoc-title="/apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/baremetalhosts/{{ name }}"}
 
 **Global path parameters**
 
@@ -992,7 +992,7 @@ Description
 | 201 - Created | [`BareMetalHost`](/rest_api/provisioning_apis/baremetalhost-metal3-io-v1alpha1#baremetalhost-metal3-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/baremetalhosts/{{ name }}/status {id="_apismetal3iov1alpha1namespaces_namespace_baremetalhosts_name_status"}
+### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/baremetalhosts/{{ name }}/status {asciidoc-title="/apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/baremetalhosts/{{ name }}/status"}
 
 **Global path parameters**
 

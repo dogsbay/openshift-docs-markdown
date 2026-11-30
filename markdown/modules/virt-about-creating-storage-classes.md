@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "CONCEPT" %}
 # About creating storage classes {id="virt-about-creating-storage-classes_{{ context }}"}
 
-When you create a storage class, you set parameters that affect the dynamic provisioning of persistent volumes (PVs) that belong to that storage class. You cannot update a `StorageClass` object’s parameters after you create it. {._abstract}
+When you create a storage class, you set parameters that affect the dynamic provisioning of persistent volumes (PVs) that belong to that storage class. You cannot update a `StorageClass` object's parameters after you create it. {._abstract}
 
 To use the hostpath provisioner (HPP) you must create an associated storage class for the CSI driver with the `storagePools` stanza.
 

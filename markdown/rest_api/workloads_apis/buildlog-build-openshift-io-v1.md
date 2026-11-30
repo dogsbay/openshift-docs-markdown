@@ -32,7 +32,7 @@ The following API endpoints are available:
 *   `/apis/build.openshift.io/v1/namespaces/{{ namespace }}/builds/{{ name }}/log`{minja}
     *   `GET`: read log of the specified Build
 
-### /apis/build.openshift.io/v1/namespaces/{{ namespace }}/builds/{{ name }}/log {id="_apisbuildopenshiftiov1namespaces_namespace_builds_name_log"}
+### /apis/build.openshift.io/v1/namespaces/{{ namespace }}/builds/{{ name }}/log {asciidoc-title="/apis/build.openshift.io/v1/namespaces/{{ namespace }}/builds/{{ name }}/log"}
 
 **Global path parameters**
 

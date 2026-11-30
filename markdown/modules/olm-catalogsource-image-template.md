@@ -98,7 +98,7 @@ cluster, which uses Kubernetes 1.35, the `olm.catalogImageTemplate` annotation i
 quay.io/example-org/example-catalog:v1.35
 ```
 
-For future releases of {{ product_title }}, you can create updated index images for your custom catalogs that target the later Kubernetes version that is used by the later {{ product_title }} version. With the `olm.catalogImageTemplate` annotation set before the upgrade, upgrading the cluster to the later {{ product_title }} version would then automatically update the catalog’s index image as well.
+For future releases of {{ product_title }}, you can create updated index images for your custom catalogs that target the later Kubernetes version that is used by the later {{ product_title }} version. With the `olm.catalogImageTemplate` annotation set before the upgrade, upgrading the cluster to the later {{ product_title }} version would then automatically update the catalog's index image as well.
 
 {% if openshift_origin %}
 {%- set global_ns = "" -%}

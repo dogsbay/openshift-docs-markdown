@@ -27,7 +27,7 @@ If you are using a Linux distribution that does not have RPM or another package 
     *   [Linux on {{ ibm_power_name }} (ppc64le)](https://mirror.openshift.com/pub/openshift-v4/clients/serverless/latest/kn-linux-ppc64le.tar.gz)
 {%- endif %}
 
-    You can also download any version of `kn` by navigating to that version’s corresponding directory in the [Serverless client download mirror](https://mirror.openshift.com/pub/openshift-v4/clients/serverless/).
+    You can also download any version of `kn` by navigating to that version's corresponding directory in the [Serverless client download mirror](https://mirror.openshift.com/pub/openshift-v4/clients/serverless/).
 1.  Unpack the archive:
     ```terminal
     $ tar -xf <filename>

@@ -12,7 +12,7 @@ HTTP-01
 
 :::note
 
-HTTP-01 requires that the Let’s Encrypt servers can access the route of the cluster. If an internal or private cluster is behind a proxy, the HTTP-01 validations for certificate issuance fail.
+HTTP-01 requires that the Let's Encrypt servers can access the route of the cluster. If an internal or private cluster is behind a proxy, the HTTP-01 validations for certificate issuance fail.
 
 The HTTP-01 challenge is restricted to port 80.
 

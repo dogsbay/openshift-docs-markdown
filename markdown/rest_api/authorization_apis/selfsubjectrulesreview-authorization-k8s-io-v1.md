@@ -9,7 +9,7 @@ title: "SelfSubjectRulesReview [authorization.k8s.io/v1]"
 
 
 Description
-:   SelfSubjectRulesReview enumerates the set of actions the current user can perform within a namespace. The returned list of actions may be incomplete depending on the server’s authorization mode, and any errors experienced during the evaluation. SelfSubjectRulesReview should be used by UIs to show/hide actions, or to quickly let an end user reason about their permissions. It should NOT Be used by external systems to drive authorization decisions as this raises confused deputy, cache lifetime/revocation, and correctness concerns. SubjectAccessReview, and LocalAccessReview are the correct way to defer authorization decisions to the API server.
+:   SelfSubjectRulesReview enumerates the set of actions the current user can perform within a namespace. The returned list of actions may be incomplete depending on the server's authorization mode, and any errors experienced during the evaluation. SelfSubjectRulesReview should be used by UIs to show/hide actions, or to quickly let an end user reason about their permissions. It should NOT Be used by external systems to drive authorization decisions as this raises confused deputy, cache lifetime/revocation, and correctness concerns. SubjectAccessReview, and LocalAccessReview are the correct way to defer authorization decisions to the API server.
 
 
 Type
@@ -27,7 +27,7 @@ Required
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
 | `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard list metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | SelfSubjectRulesReviewSpec defines the specification for SelfSubjectRulesReview. |
-| `status` | `object` | SubjectRulesReviewStatus contains the result of a rules check. This check can be incomplete depending on the set of authorizers the server is configured with and any errors experienced during evaluation. Because authorization rules are additive, if a rule appears in a list it’s safe to assume the subject has that permission, even if that list is incomplete. |
+| `status` | `object` | SubjectRulesReviewStatus contains the result of a rules check. This check can be incomplete depending on the set of authorizers the server is configured with and any errors experienced during evaluation. Because authorization rules are additive, if a rule appears in a list it's safe to assume the subject has that permission, even if that list is incomplete. |
 
 ### .spec {id="_spec"}
 
@@ -45,7 +45,7 @@ Type
 ### .status {id="_status"}
 
 Description
-:   SubjectRulesReviewStatus contains the result of a rules check. This check can be incomplete depending on the set of authorizers the server is configured with and any errors experienced during evaluation. Because authorization rules are additive, if a rule appears in a list it’s safe to assume the subject has that permission, even if that list is incomplete.
+:   SubjectRulesReviewStatus contains the result of a rules check. This check can be incomplete depending on the set of authorizers the server is configured with and any errors experienced during evaluation. Because authorization rules are additive, if a rule appears in a list it's safe to assume the subject has that permission, even if that list is incomplete.
 
 
 Type
@@ -59,23 +59,23 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `evaluationError` | `string` | EvaluationError can appear in combination with Rules. It indicates an error occurred during rule evaluation, such as an authorizer that doesn’t support rule evaluation, and that ResourceRules and/or NonResourceRules may be incomplete. |
-| `incomplete` | `boolean` | Incomplete is true when the rules returned by this call are incomplete. This is most commonly encountered when an authorizer, such as an external authorizer, doesn’t support rules evaluation. |
-| `nonResourceRules` | `array` | NonResourceRules is the list of actions the subject is allowed to perform on non-resources. The list ordering isn’t significant, may contain duplicates, and possibly be incomplete. |
+| `evaluationError` | `string` | EvaluationError can appear in combination with Rules. It indicates an error occurred during rule evaluation, such as an authorizer that doesn't support rule evaluation, and that ResourceRules and/or NonResourceRules may be incomplete. |
+| `incomplete` | `boolean` | Incomplete is true when the rules returned by this call are incomplete. This is most commonly encountered when an authorizer, such as an external authorizer, doesn't support rules evaluation. |
+| `nonResourceRules` | `array` | NonResourceRules is the list of actions the subject is allowed to perform on non-resources. The list ordering isn't significant, may contain duplicates, and possibly be incomplete. |
 | `nonResourceRules[]` | `object` | NonResourceRule holds information that describes a rule for the non-resource |
-| `resourceRules` | `array` | ResourceRules is the list of actions the subject is allowed to perform on resources. The list ordering isn’t significant, may contain duplicates, and possibly be incomplete. |
-| `resourceRules[]` | `object` | ResourceRule is the list of actions the subject is allowed to perform on resources. The list ordering isn’t significant, may contain duplicates, and possibly be incomplete. |
+| `resourceRules` | `array` | ResourceRules is the list of actions the subject is allowed to perform on resources. The list ordering isn't significant, may contain duplicates, and possibly be incomplete. |
+| `resourceRules[]` | `object` | ResourceRule is the list of actions the subject is allowed to perform on resources. The list ordering isn't significant, may contain duplicates, and possibly be incomplete. |
 
-### .status.nonResourceRules {id="_statusnonresourcerules"}
+### .status.nonResourceRules {id="_status_nonresourcerules"}
 
 Description
-:   NonResourceRules is the list of actions the subject is allowed to perform on non-resources. The list ordering isn’t significant, may contain duplicates, and possibly be incomplete.
+:   NonResourceRules is the list of actions the subject is allowed to perform on non-resources. The list ordering isn't significant, may contain duplicates, and possibly be incomplete.
 
 
 Type
 :     `array`
 
-### .status.nonResourceRules[] {id="_statusnonresourcerules"}
+### .status.nonResourceRules[] {id="_status_nonresourcerules_2"}
 
 Description
 :   NonResourceRule holds information that describes a rule for the non-resource
@@ -93,19 +93,19 @@ Required
 | `nonResourceURLs` | `array (string)` | NonResourceURLs is a set of partial urls that a user should have access to.  **s are allowed, but only as the full, final step in the path.  "**" means all. |
 | `verbs` | `array (string)` | Verb is a list of kubernetes non-resource API verbs, like: get, post, put, delete, patch, head, options.  "*" means all. |
 
-### .status.resourceRules {id="_statusresourcerules"}
+### .status.resourceRules {id="_status_resourcerules"}
 
 Description
-:   ResourceRules is the list of actions the subject is allowed to perform on resources. The list ordering isn’t significant, may contain duplicates, and possibly be incomplete.
+:   ResourceRules is the list of actions the subject is allowed to perform on resources. The list ordering isn't significant, may contain duplicates, and possibly be incomplete.
 
 
 Type
 :     `array`
 
-### .status.resourceRules[] {id="_statusresourcerules"}
+### .status.resourceRules[] {id="_status_resourcerules_2"}
 
 Description
-:   ResourceRule is the list of actions the subject is allowed to perform on resources. The list ordering isn’t significant, may contain duplicates, and possibly be incomplete.
+:   ResourceRule is the list of actions the subject is allowed to perform on resources. The list ordering isn't significant, may contain duplicates, and possibly be incomplete.
 
 
 Type
@@ -129,7 +129,7 @@ The following API endpoints are available:
 *   `/apis/authorization.k8s.io/v1/selfsubjectrulesreviews`
     *   `POST`: create a SelfSubjectRulesReview
 
-### /apis/authorization.k8s.io/v1/selfsubjectrulesreviews {id="_apisauthorizationk8siov1selfsubjectrulesreviews"}
+### /apis/authorization.k8s.io/v1/selfsubjectrulesreviews {id="_apisauthorization_k8s_iov1selfsubjectrulesreviews"}
 
 **Global query parameters**
 

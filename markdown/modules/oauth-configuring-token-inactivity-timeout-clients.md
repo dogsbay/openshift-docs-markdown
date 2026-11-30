@@ -49,7 +49,7 @@ If the token inactivity timeout is also configured in the internal OAuth server 
 
 1.  Log in to the cluster with an identity from your IDP. Be sure to use the OAuth client that you just configured.
 1.  Perform an action and verify that it was successful.
-1.  Wait longer than the configured timeout without using the identity. In this procedure’s example, wait longer than 600 seconds.
-1.  Try to perform an action from the same identity’s session.
+1.  Wait longer than the configured timeout without using the identity. In this procedure's example, wait longer than 600 seconds.
+1.  Try to perform an action from the same identity's session.
 
     This attempt should fail because the token should have expired due to inactivity longer than the configured timeout.

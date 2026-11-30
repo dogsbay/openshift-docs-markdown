@@ -6,7 +6,7 @@
 
 ## Errata updates {id="errata-updates-1-8-1_{{ context }}"}
 
-### RHSA-2023:1452 - {{ gitops_title }} 1.8.1 security update advisory {id="_rhsa-20231452_-_gitops_title_181_security_update_advisory"}
+### RHSA-2023:1452 - {{ gitops_title }} 1.8.1 security update advisory {asciidoc-title="RHSA-2023:1452 - {{ gitops_title }} 1.8.1 security update advisory"}
 
 Issued: 2023-03-23
 

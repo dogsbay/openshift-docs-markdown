@@ -4,7 +4,7 @@
 
 {% endif %}
 {% if openshift_rosa %}
-# Glossary of common terms for {{ product_title }} {id="_glossary_of_common_terms_for_product_title"}
+# Glossary of common terms for {{ product_title }} {asciidoc-title="Glossary of common terms for {{ product_title }}"}
 
 {% endif %}
 

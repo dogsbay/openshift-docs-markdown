@@ -74,7 +74,7 @@ You can view the status of an Operator catalog source by using the CLI. {._abstr
     redhat-operators-smxx8                  1/1     Running            0          36m
     ```
 
-    When a catalog source is created in a namespace, a pod for the catalog source is created in that namespace. In the preceding example output, the status for the `example-catalog-bwt8z` pod is `ImagePullBackOff`. This status indicates that there is an issue pulling the catalog source’s index image.
+    When a catalog source is created in a namespace, a pod for the catalog source is created in that namespace. In the preceding example output, the status for the `example-catalog-bwt8z` pod is `ImagePullBackOff`. This status indicates that there is an issue pulling the catalog source's index image.
 1.  Use the `oc describe` command to inspect a pod for more detailed information:
     ```terminal {minja}
     $ oc describe pod example-catalog-bwt8z -n {{ global_ns }}
@@ -97,7 +97,7 @@ You can view the status of an Operator catalog source by using the CLI. {._abstr
       Warning  Failed          8s (x3 over 47s)   kubelet            Error: ErrImagePull
     ```
 
-    In the preceding example output, the error messages indicate that the catalog source’s index image is failing to pull successfully because of an authorization issue. For example, the index image might be stored in a registry that requires login credentials.
+    In the preceding example output, the error messages indicate that the catalog source's index image is failing to pull successfully because of an authorization issue. For example, the index image might be stored in a registry that requires login credentials.
 
 {% if openshift_origin %}
 {%- set global_ns = "" -%}

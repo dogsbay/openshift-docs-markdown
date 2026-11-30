@@ -43,7 +43,7 @@ provisioning VFs on the host.
 :::
 
 
-## Creating SR-IOV plug-ins and daemonsets {id="_creating_sr-iov_plug-ins_and_daemonsets"}
+## Creating SR-IOV plug-ins and daemonsets {id="_creating_sr_iov_plug_ins_and_daemonsets"}
 
 
 :::note
@@ -219,7 +219,7 @@ contents:
     $ oc create -f sriov-cni.yaml
     ```
 
-## Configuring additional interfaces using SR-IOV {id="_configuring_additional_interfaces_using_sr-iov"}
+## Configuring additional interfaces using SR-IOV {id="_configuring_additional_interfaces_using_sr_iov"}
 
 1.  Create a YAML file for the Custom Resource (CR) with SR-IOV configuration. The
 `name` field in the following CR  has the value `sriov-conf`.

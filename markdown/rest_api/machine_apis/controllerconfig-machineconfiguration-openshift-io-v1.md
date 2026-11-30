@@ -29,7 +29,7 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | spec contains the desired controller config configuration. |
 | `status` | `object` | status contains observed information about the controller config. |
 
@@ -81,7 +81,7 @@ Required
 | `releaseImage` | `string` | releaseImage is the image used when installing the cluster |
 | `rootCAData` | `string` | rootCAData specifies the root CA data |
 
-### .spec.dns {id="_specdns"}
+### .spec.dns {id="_spec_dns"}
 
 Description
 :   dns holds the cluster dns details
@@ -100,9 +100,9 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | apiVersion defines the versioned schema of this representation of an object. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | kind is a string value representing the type of this object. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 
-### .spec.imageRegistryBundleData {id="_specimageregistrybundledata"}
+### .spec.imageRegistryBundleData {id="_spec_imageregistrybundledata"}
 
 Description
 :   imageRegistryBundleData is the ImageRegistryData
@@ -111,7 +111,7 @@ Description
 Type
 :     `array`
 
-### .spec.imageRegistryBundleData[] {id="_specimageregistrybundledata"}
+### .spec.imageRegistryBundleData[] {id="_spec_imageregistrybundledata_2"}
 
 Description
 :   ImageRegistryBundle contains information for writing image registry certificates
@@ -130,7 +130,7 @@ Required
 | `data` | `string` | data holds the contents of the bundle that will be written to the file location |
 | `file` | `string` | file holds the name of the file where the bundle will be written to disk |
 
-### .spec.imageRegistryBundleUserData {id="_specimageregistrybundleuserdata"}
+### .spec.imageRegistryBundleUserData {id="_spec_imageregistrybundleuserdata"}
 
 Description
 :   imageRegistryBundleUserData is Image Registry Data provided by the user
@@ -139,7 +139,7 @@ Description
 Type
 :     `array`
 
-### .spec.imageRegistryBundleUserData[] {id="_specimageregistrybundleuserdata"}
+### .spec.imageRegistryBundleUserData[] {id="_spec_imageregistrybundleuserdata_2"}
 
 Description
 :   ImageRegistryBundle contains information for writing image registry certificates
@@ -158,7 +158,7 @@ Required
 | `data` | `string` | data holds the contents of the bundle that will be written to the file location |
 | `file` | `string` | file holds the name of the file where the bundle will be written to disk |
 
-### .spec.infra {id="_specinfra"}
+### .spec.infra {id="_spec_infra"}
 
 Description
 :   infra holds the infrastructure details
@@ -177,9 +177,9 @@ Required
 | --- | --- | --- |
 | `apiVersion` | `string` | apiVersion defines the versioned schema of this representation of an object. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | kind is a string value representing the type of this object. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 
-### .spec.pullSecret {id="_specpullsecret"}
+### .spec.pullSecret {id="_spec_pullsecret"}
 
 Description
 :   pullSecret is the default pull secret that needs to be installed
@@ -216,7 +216,7 @@ Type
 | `controllerCertificates[]` | `object` | ControllerCertificate contains info about a specific cert. |
 | `observedGeneration` | `integer` | observedGeneration represents the generation observed by the controller. |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   conditions represents the latest available observations of current state.
@@ -225,7 +225,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   ControllerConfigStatusCondition contains condition information for ControllerConfigStatus
@@ -243,11 +243,11 @@ Required
 | --- | --- | --- |
 | `lastTransitionTime` | `` | lastTransitionTime is the time of the last update to the current status object. |
 | `message` | `string` | message provides additional information about the current condition. This is only to be consumed by humans. |
-| `reason` | `string` | reason is the reason for the condition’s last transition.  Reasons are PascalCase |
+| `reason` | `string` | reason is the reason for the condition's last transition.  Reasons are PascalCase |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
-| `type` | `string` | type specifies the state of the operator’s reconciliation functionality. |
+| `type` | `string` | type specifies the state of the operator's reconciliation functionality. |
 
-### .status.controllerCertificates {id="_statuscontrollercertificates"}
+### .status.controllerCertificates {id="_status_controllercertificates"}
 
 Description
 :   controllerCertificates represents the latest available observations of the automatically rotating certificates in the MCO.
@@ -256,7 +256,7 @@ Description
 Type
 :     `array`
 
-### .status.controllerCertificates[] {id="_statuscontrollercertificates"}
+### .status.controllerCertificates[] {id="_status_controllercertificates_2"}
 
 Description
 :   ControllerCertificate contains info about a specific cert.
@@ -297,7 +297,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified ControllerConfig
     *   `PUT`: replace status of the specified ControllerConfig
 
-### /apis/machineconfiguration.openshift.io/v1/controllerconfigs {id="_apismachineconfigurationopenshiftiov1controllerconfigs"}
+### /apis/machineconfiguration.openshift.io/v1/controllerconfigs {id="_apismachineconfiguration_openshift_iov1controllerconfigs"}
 
 
 HTTP method
@@ -359,7 +359,7 @@ Description
 | 202 - Accepted | [`ControllerConfig`](/rest_api/machine_apis/controllerconfig-machineconfiguration-openshift-io-v1#controllerconfig-machineconfiguration-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machineconfiguration.openshift.io/v1/controllerconfigs/{{ name }} {id="_apismachineconfigurationopenshiftiov1controllerconfigs_name"}
+### /apis/machineconfiguration.openshift.io/v1/controllerconfigs/{{ name }} {asciidoc-title="/apis/machineconfiguration.openshift.io/v1/controllerconfigs/{{ name }}"}
 
 **Global path parameters**
 
@@ -455,7 +455,7 @@ Description
 | 201 - Created | [`ControllerConfig`](/rest_api/machine_apis/controllerconfig-machineconfiguration-openshift-io-v1#controllerconfig-machineconfiguration-openshift-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/machineconfiguration.openshift.io/v1/controllerconfigs/{{ name }}/status {id="_apismachineconfigurationopenshiftiov1controllerconfigs_name_status"}
+### /apis/machineconfiguration.openshift.io/v1/controllerconfigs/{{ name }}/status {asciidoc-title="/apis/machineconfiguration.openshift.io/v1/controllerconfigs/{{ name }}/status"}
 
 **Global path parameters**
 

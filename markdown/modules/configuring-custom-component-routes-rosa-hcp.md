@@ -12,7 +12,7 @@ You can configure custom component routes for the web console and downloads page
 
 **Procedure**
 
-1.  Create a TLS secret in the `openshift-config` namespace that has your custom domain’s certificate and private key by running the following command:
+1.  Create a TLS secret in the `openshift-config` namespace that has your custom domain's certificate and private key by running the following command:
     ```terminal
     $ oc create secret tls <secret_name> --cert=<path_to_tls_cert> --key=<path_to_tls_key> -n openshift-config
     ```
@@ -27,10 +27,10 @@ You can configure custom component routes for the web console and downloads page
 
     `<path_to_tls_key>`
     :   Specifies the path to your TLS private key file.
-1.  In your DNS provider’s management console, add a `CNAME` or an `A` record pointing your custom domain to your cluster’s router canonical domain name. The router canonical domain name is the load balancer hostname value for your cluster.
+1.  In your DNS provider's management console, add a `CNAME` or an `A` record pointing your custom domain to your cluster's router canonical domain name. The router canonical domain name is the load balancer hostname value for your cluster.
     *   For example, in your AWS Route 53 Dashboard, add a CNAME record where
         *   Name: `my-custom-hostname.dev` (your custom hostname)
-        *   Value: `a234gsr3242rsfsfs-1342r624.us-east-1.elb.amazonaws.com` (your cluster’s load balancer hostname)
+        *   Value: `a234gsr3242rsfsfs-1342r624.us-east-1.elb.amazonaws.com` (your cluster's load balancer hostname)
 
             :::important
 

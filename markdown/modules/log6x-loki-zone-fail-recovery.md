@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Recovering Loki pods from failed zones {id="logging-loki-zone-fail-recovery_{{ context }}"}
 
-In {{ product_title }} a zone failure happens when specific availability zone resources become inaccessible. Availability zones are isolated areas within a cloud provider’s data center, aimed at enhancing redundancy and fault tolerance. If your {{ product_title }} cluster is not configured to handle this, a zone failure can lead to service or data loss.
+In {{ product_title }} a zone failure happens when specific availability zone resources become inaccessible. Availability zones are isolated areas within a cloud provider's data center, aimed at enhancing redundancy and fault tolerance. If your {{ product_title }} cluster is not configured to handle this, a zone failure can lead to service or data loss.
 
 Loki pods are part of a [StatefulSet](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/), and they come with Persistent Volume Claims (PVCs) provisioned by a `StorageClass` object. Each Loki pod and its PVCs reside in the same zone. When a zone failure occurs in a cluster, the StatefulSet controller automatically attempts to recover the affected pods in the failed zone.
 

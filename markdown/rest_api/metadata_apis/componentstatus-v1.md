@@ -23,7 +23,7 @@ Type
 | `conditions` | `array` | List of component conditions observed |
 | `conditions[]` | `object` | Information about the condition of a component. |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 
 ### .conditions {id="_conditions"}
 
@@ -34,7 +34,7 @@ Description
 Type
 :     `array`
 
-### .conditions[] {id="_conditions"}
+### .conditions[] {id="_conditions_2"}
 
 Description
 :   Information about the condition of a component.
@@ -81,7 +81,7 @@ Description
 | 200 - OK | [`ComponentStatusList`](/rest_api/objects/index#io-k8s-api-core-v1-ComponentStatusList) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/componentstatuses/{{ name }} {id="_apiv1componentstatuses_name"}
+### /api/v1/componentstatuses/{{ name }} {asciidoc-title="/api/v1/componentstatuses/{{ name }}"}
 
 **Global path parameters**
 

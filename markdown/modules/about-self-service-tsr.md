@@ -11,7 +11,7 @@ The `must-gather` tool collects diagnostic information about your cluster, inclu
 :::
 
 
-The self-service TSR uses AI to evaluate your cluster’s `must-gather` data and provides a prioritized executive summary of recommendations. This serves as a starting point to help you identify and resolve potential issues before they impact your environment.
+The self-service TSR uses AI to evaluate your cluster's `must-gather` data and provides a prioritized executive summary of recommendations. This serves as a starting point to help you identify and resolve potential issues before they impact your environment.
 
 The TSR performs hundreds of checks across the {{ product_title }} platform, including {{ VirtProductName }}. Coverage is continually expanding.
 
@@ -33,7 +33,7 @@ Critical event preparation
 
 ## How to access the TSR {id="how-to-access-tsr_{{ context }}"}
 
-To run a self-service review, upload your cluster’s `must-gather` data to the **Analyze** tab in the **Support** section of the Red&#160;Hat Customer Portal. For a direct link, see "Technical Supportability Review with AI tool" in the Additional resources section. The **Analyze** feature generates a prioritized executive summary that identifies your cluster’s top risks and recommends corrective actions. Review the recommendations and implement the suggested corrective actions to address the identified risks.
+To run a self-service review, upload your cluster's `must-gather` data to the **Analyze** tab in the **Support** section of the Red&#160;Hat Customer Portal. For a direct link, see "Technical Supportability Review with AI tool" in the Additional resources section. The **Analyze** feature generates a prioritized executive summary that identifies your cluster's top risks and recommends corrective actions. Review the recommendations and implement the suggested corrective actions to address the identified risks.
 
 The self-service TSR provides a solid baseline for cluster health. If you need additional guidance or a more comprehensive review, contact your Red&#160;Hat account team to arrange an assisted review through a Technical Account Manager (TAM) or Red&#160;Hat consultant. An assisted review includes human analysis, deeper coverage, and access to checks that are updated more frequently than the self-service version.
 

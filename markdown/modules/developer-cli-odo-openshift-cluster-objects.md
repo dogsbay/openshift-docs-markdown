@@ -8,7 +8,7 @@ The pod created by {{ odo_title }} executes two Init Containers:
 *   The `copy-supervisord` Init container.
 *   The `copy-files-to-volume` Init container.
 
-### `copy-supervisord` {id="_copy-supervisord"}
+### `copy-supervisord` {id="_copy_supervisord"}
 
 The `copy-supervisord` Init container copies necessary files onto an `emptyDir` volume. The main application container utilizes these files from the `emptyDir` volume.
 
@@ -28,7 +28,7 @@ The `copy-supervisord` Init container copies necessary files onto an `emptyDir` 
 
 The `emptyDir` volume is mounted at the `/opt/odo` mount point for both the Init container and the application container.
 
-### `copy-files-to-volume` {id="_copy-files-to-volume"}
+### `copy-files-to-volume` {id="_copy_files_to_volume"}
 The `copy-files-to-volume` Init container copies files that are in `/opt/app-root` in the S2I builder image onto the persistent volume. The volume is then mounted at the same location (`/opt/app-root`) in an application container.
 
 Without the persistent volume on `/opt/app-root` the data in this directory is lost when the persistent volume claim is mounted at the same location.

@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "CONCEPT" %}
 # Create redistributable images with UBI {id="security-container-content-universal_{{ context }}"}
 
-You can typically start with a trusted base image that offers the components that are usually provided by the operating system to create containerized applications. These include the libraries, utilities, and other features the application expects to see in the operating system’s file system. {._abstract}
+You can typically start with a trusted base image that offers the components that are usually provided by the operating system to create containerized applications. These include the libraries, utilities, and other features the application expects to see in the operating system's file system. {._abstract}
 
 Red&#160;Hat Universal Base Images (UBI) were created to encourage anyone building their own containers to start with one that is made entirely from Red&#160;Hat Enterprise Linux RPM packages and other content. These UBI images are updated regularly to keep up with security patches and free to use and redistribute with container images built to include your own software.
 

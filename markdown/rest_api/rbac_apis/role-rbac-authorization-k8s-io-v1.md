@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. |
 | `rules` | `array` | Rules holds all the PolicyRules for this Role |
 | `rules[]` | `object` | PolicyRule holds information that describes a policy rule, but does not contain information about who the rule applies to or which namespace the rule applies to. |
 
@@ -34,7 +34,7 @@ Description
 Type
 :     `array`
 
-### .rules[] {id="_rules"}
+### .rules[] {id="_rules_2"}
 
 Description
 :   PolicyRule holds information that describes a policy rule, but does not contain information about who the rule applies to or which namespace the rule applies to.
@@ -77,7 +77,7 @@ The following API endpoints are available:
 *   `/apis/rbac.authorization.k8s.io/v1/watch/namespaces/{{ namespace }}/roles/{{ name }}`{minja}
     *   `GET`: watch changes to an object of kind Role. deprecated: use the &#x27;watch&#x27; parameter with a list operation instead, filtered to a single item with the &#x27;fieldSelector&#x27; parameter.
 
-### /apis/rbac.authorization.k8s.io/v1/roles {id="_apisrbacauthorizationk8siov1roles"}
+### /apis/rbac.authorization.k8s.io/v1/roles {id="_apisrbac_authorization_k8s_iov1roles"}
 
 
 HTTP method
@@ -94,7 +94,7 @@ Description
 | 200 - OK | [`RoleList`](/rest_api/objects/index#io-k8s-api-rbac-v1-RoleList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/rbac.authorization.k8s.io/v1/watch/roles {id="_apisrbacauthorizationk8siov1watchroles"}
+### /apis/rbac.authorization.k8s.io/v1/watch/roles {id="_apisrbac_authorization_k8s_iov1watchroles"}
 
 
 HTTP method
@@ -111,7 +111,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/rbac.authorization.k8s.io/v1/namespaces/{{ namespace }}/roles {id="_apisrbacauthorizationk8siov1namespaces_namespace_roles"}
+### /apis/rbac.authorization.k8s.io/v1/namespaces/{{ namespace }}/roles {asciidoc-title="/apis/rbac.authorization.k8s.io/v1/namespaces/{{ namespace }}/roles"}
 
 
 HTTP method
@@ -179,7 +179,7 @@ Description
 | 202 - Accepted | [`Role`](/rest_api/rbac_apis/role-rbac-authorization-k8s-io-v1#role-rbac-authorization-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/rbac.authorization.k8s.io/v1/watch/namespaces/{{ namespace }}/roles {id="_apisrbacauthorizationk8siov1watchnamespaces_namespace_roles"}
+### /apis/rbac.authorization.k8s.io/v1/watch/namespaces/{{ namespace }}/roles {asciidoc-title="/apis/rbac.authorization.k8s.io/v1/watch/namespaces/{{ namespace }}/roles"}
 
 
 HTTP method
@@ -196,7 +196,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/rbac.authorization.k8s.io/v1/namespaces/{{ namespace }}/roles/{{ name }} {id="_apisrbacauthorizationk8siov1namespaces_namespace_roles_name"}
+### /apis/rbac.authorization.k8s.io/v1/namespaces/{{ namespace }}/roles/{{ name }} {asciidoc-title="/apis/rbac.authorization.k8s.io/v1/namespaces/{{ namespace }}/roles/{{ name }}"}
 
 **Global path parameters**
 
@@ -293,7 +293,7 @@ Description
 | 201 - Created | [`Role`](/rest_api/rbac_apis/role-rbac-authorization-k8s-io-v1#role-rbac-authorization-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/rbac.authorization.k8s.io/v1/watch/namespaces/{{ namespace }}/roles/{{ name }} {id="_apisrbacauthorizationk8siov1watchnamespaces_namespace_roles_name"}
+### /apis/rbac.authorization.k8s.io/v1/watch/namespaces/{{ namespace }}/roles/{{ name }} {asciidoc-title="/apis/rbac.authorization.k8s.io/v1/watch/namespaces/{{ namespace }}/roles/{{ name }}"}
 
 **Global path parameters**
 

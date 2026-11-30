@@ -62,6 +62,6 @@ You can create alerts that notify you when:
     $ oc apply -f monitoring-stack-alerts.yaml
     ```
 1.  Additionally, you can check if a target has hit the configured limit:
-    1.  In the {{ product_title }} web console, go to **Observe** → **Targets** and select an endpoint with a `Down` status that you want to check.
+    1.  In the {{ product_title }} web console, go to **Observe** -> **Targets** and select an endpoint with a `Down` status that you want to check.
 
         The **Scrape failed: sample limit exceeded** message is displayed if the endpoint failed because of an exceeded sample limit.

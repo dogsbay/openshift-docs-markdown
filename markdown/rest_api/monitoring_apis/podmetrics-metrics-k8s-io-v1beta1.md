@@ -29,7 +29,7 @@ Required
 | `containers` | `array` | Metrics for all containers are collected within the same time window. |
 | `containers[]` | `object` | ContainerMetrics sets resource usage metrics of a container. |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `timestamp` | [`Time`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Time) | The following fields define time interval from which metrics were collected from the interval [Timestamp-Window, Timestamp]. |
 | `window` | [`Duration`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-Duration) |  |
 
@@ -42,7 +42,7 @@ Description
 Type
 :     `array`
 
-### .containers[] {id="_containers"}
+### .containers[] {id="_containers_2"}
 
 Description
 :   ContainerMetrics sets resource usage metrics of a container.
@@ -72,7 +72,7 @@ The following API endpoints are available:
 *   `/apis/metrics.k8s.io/v1beta1/namespaces/{{ namespace }}/pods/{{ name }}`{minja}
     *   `GET`: read the specified PodMetrics
 
-### /apis/metrics.k8s.io/v1beta1/pods {id="_apismetricsk8siov1beta1pods"}
+### /apis/metrics.k8s.io/v1beta1/pods {id="_apismetrics_k8s_iov1beta1pods"}
 
 
 HTTP method
@@ -88,7 +88,7 @@ Description
 | --- | --- |
 | 200 - OK | [`PodMetricsList`](/rest_api/objects/index#io-k8s-metrics-pkg-apis-metrics-v1beta1-PodMetricsList) schema |
 
-### /apis/metrics.k8s.io/v1beta1/namespaces/{{ namespace }}/pods {id="_apismetricsk8siov1beta1namespaces_namespace_pods"}
+### /apis/metrics.k8s.io/v1beta1/namespaces/{{ namespace }}/pods {asciidoc-title="/apis/metrics.k8s.io/v1beta1/namespaces/{{ namespace }}/pods"}
 
 
 HTTP method
@@ -104,7 +104,7 @@ Description
 | --- | --- |
 | 200 - OK | [`PodMetricsList`](/rest_api/objects/index#io-k8s-metrics-pkg-apis-metrics-v1beta1-PodMetricsList) schema |
 
-### /apis/metrics.k8s.io/v1beta1/namespaces/{{ namespace }}/pods/{{ name }} {id="_apismetricsk8siov1beta1namespaces_namespace_pods_name"}
+### /apis/metrics.k8s.io/v1beta1/namespaces/{{ namespace }}/pods/{{ name }} {asciidoc-title="/apis/metrics.k8s.io/v1beta1/namespaces/{{ namespace }}/pods/{{ name }}"}
 
 **Global path parameters**
 

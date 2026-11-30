@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "CONCEPT" %}
 # Host-model CPU for homogeneous clusters {id="virt-about-host-model_{{ context }}"}
 
-By default, a virtual machine instance (VMI) uses the `host-model` CPU configuration, which selects the CPU model closest to the node’s physical CPU. This gives the VMI all CPU features that the node provides, and suits homogeneous clusters. {._abstract}
+By default, a virtual machine instance (VMI) uses the `host-model` CPU configuration, which selects the CPU model closest to the node's physical CPU. This gives the VMI all CPU features that the node provides, and suits homogeneous clusters. {._abstract}
 
 The CPU model chosen by `host-model` is often not a standard named model supported by libvirt, which can include additional CPU features. Libvirt creates a CPU definition that only includes the available features on the initial node. This approach ensures:
 

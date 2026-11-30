@@ -96,7 +96,7 @@ You can gather debugging information about specific features by using the `oc ad
 
 :::note
 
-To determine the latest version for an {{ product_title }} component’s image, see the [OpenShift Operator Life Cycles](https://access.redhat.com/support/policy/updates/openshift_operators) web page on the Red Hat Customer Portal.
+To determine the latest version for an {{ product_title }} component's image, see the [OpenShift Operator Life Cycles](https://access.redhat.com/support/policy/updates/openshift_operators) web page on the Red Hat Customer Portal.
 
 :::
 

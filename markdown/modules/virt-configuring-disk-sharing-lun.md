@@ -23,7 +23,7 @@ For a LUN disk with an SCSi connection and a persistent reservation, as required
 
     If the VMs that are sharing disks are running on the same node, `ReadWriteOnce` (RWO) volume access mode is sufficient.
 *   The storage provider must support a Container Storage Interface (CSI) driver that uses Fibre Channel (FC), Fibre Channel over Ethernet (FCoE), or iSCSI storage protocols.
-*   If you are a cluster administrator and intend to configure disk sharing by using LUN, you must enable the cluster’s feature gate on the `HyperConverged` custom resource (CR).
+*   If you are a cluster administrator and intend to configure disk sharing by using LUN, you must enable the cluster's feature gate on the `HyperConverged` custom resource (CR).
 *   Disks that you want to share must be in block mode.
 
 **Procedure**

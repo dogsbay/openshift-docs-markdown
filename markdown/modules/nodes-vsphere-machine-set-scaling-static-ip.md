@@ -13,7 +13,7 @@ The example in the procedure demonstrates the use of controllers for scaling mac
 
 **Procedure**
 
-1.  Configure a machine set by specifying IP pool information in the `network.devices.addressesFromPools` schema of the machine set’s YAML file:
+1.  Configure a machine set by specifying IP pool information in the `network.devices.addressesFromPools` schema of the machine set's YAML file:
     ```yaml
     apiVersion: machine.openshift.io/v1beta1
     kind: MachineSet
@@ -77,7 +77,7 @@ The example in the procedure demonstrates the use of controllers for scaling mac
     where:
 
     `addressesFromPools`
-    :   Specifies an IP pool, which lists a static IP address or a range of static IP addresses. The IP Pool can either be a reference to a custom resource definition (CRD) or a resource supported by the `IPAddressClaims` resource handler. The machine controller accesses static IP addresses listed in the machine set’s configuration and then allocates each address to each machine.
+    :   Specifies an IP pool, which lists a static IP address or a range of static IP addresses. The IP Pool can either be a reference to a custom resource definition (CRD) or a resource supported by the `IPAddressClaims` resource handler. The machine controller accesses static IP addresses listed in the machine set's configuration and then allocates each address to each machine.
 
     `nameservers`
     :   Lists a name server. You must specify a name server for nodes that receive static IP address, because the Dynamic Host Configuration Protocol (DHCP) network configuration does not support static IP addresses.

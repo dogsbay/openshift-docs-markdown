@@ -4,7 +4,7 @@
 
 You can enable a `provisioning` network after installation by using the Cluster Baremetal Operator (CBO) for bare-metal clusters that were deployed without one. {._abstract}
 
-This is useful for clusters that were initially deployed as proof-of-concept or exclusively with Redfish virtual media when each node’s baseboard management controller is routable via the `bare-metal` network.
+This is useful for clusters that were initially deployed as proof-of-concept or exclusively with Redfish virtual media when each node's baseboard management controller is routable via the `bare-metal` network.
 
 **Prerequisites**
 

@@ -17,7 +17,7 @@ This approach is ideal for disconnected environments.
     *   Additionally, you can deploy a cluster without an external registry, using self-contained installation media that also provides a simplified user interface similar to the {{ ai_full }} during on-premise installations.
     For more information, see "Installing a cluster without an external registry".
 *   **Automated**: You can deploy a cluster on installer-provisioned infrastructure. 
-The installation program uses each cluster host’s baseboard management controller (BMC) for provisioning. 
+The installation program uses each cluster host's baseboard management controller (BMC) for provisioning. 
 You can deploy clusters in connected or disconnected environments.
 *   **Full control**: You can deploy a cluster on infrastructure that you prepare and maintain, which provides maximum customizability. 
 You can deploy clusters in connected or disconnected environments.

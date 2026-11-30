@@ -12,7 +12,7 @@ As a cluster administrator or as a user with view permissions for all projects, 
 
 **Procedure**
 
-1.  In the {{ product_title }} web console, click **Observe** → **Metrics**.
+1.  In the {{ product_title }} web console, click **Observe** -> **Metrics**.
 1.  To add one or more queries, perform any of the following actions:
     | Option | Description |
     | --- | --- |

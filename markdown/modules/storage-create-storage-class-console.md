@@ -5,7 +5,7 @@ To enable dynamic provisioning of AWS Elastic File System (EFS) volumes using th
 
 **Procedure**
 
-1.  In the {{ product_title }} web console, click **Storage** → **StorageClasses**.
+1.  In the {{ product_title }} web console, click **Storage** -> **StorageClasses**.
 1.  On the **StorageClasses** page, click **Create StorageClass**.
 1.  On the **StorageClass** page, perform the following steps:
     1.  Enter a name to reference the storage class.

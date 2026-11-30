@@ -18,7 +18,7 @@ data:
 
 **Procedure**
 
-*   To inject values into a command in a container, you must consume the keys you want to use as environment variables. Then you can refer to them in a container’s command using the `$(VAR_NAME)` syntax.
+*   To inject values into a command in a container, you must consume the keys you want to use as environment variables. Then you can refer to them in a container's command using the `$(VAR_NAME)` syntax.
     ```yaml title="Sample pod specification configured to inject specific environment variables"
     apiVersion: v1
     kind: Pod

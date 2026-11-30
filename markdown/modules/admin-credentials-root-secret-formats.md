@@ -46,7 +46,7 @@ stringData:
   azure_region: <base64-encoded_region>
 ```
 
-On Microsoft Azure, the credentials secret format includes two properties that must contain the cluster’s infrastructure ID, generated randomly for each cluster installation. This value can be found after running create manifests:
+On Microsoft Azure, the credentials secret format includes two properties that must contain the cluster's infrastructure ID, generated randomly for each cluster installation. This value can be found after running create manifests:
 
 ```terminal
 $ cat .openshift_install_state.json | jq '."*installconfig.ClusterID".InfraID' -r

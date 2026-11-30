@@ -9,7 +9,7 @@
 {% endif %}
 
 {% if non_bm %}
-# Handling ingress in a hosted cluster on non-bare-metal agent machines {id="_handling_ingress_in_a_hosted_cluster_on_non-bare-metal_agent_machines"}
+# Handling ingress in a hosted cluster on non-bare-metal agent machines {id="_handling_ingress_in_a_hosted_cluster_on_non_bare_metal_agent_machines"}
 
 {% endif %}
 

@@ -17,7 +17,7 @@ Velero backs up {{ product_title }} resources, Kubernetes objects, and internal 
 
 ## Snapshot locations {id="snapshot-locations_{{ context }}"}
 
-If you use your cloud provider’s native snapshot API to back up persistent volumes, you must specify the cloud provider as the snapshot location.
+If you use your cloud provider's native snapshot API to back up persistent volumes, you must specify the cloud provider as the snapshot location.
 
 If you use Container Storage Interface (CSI) snapshots, you do not need to specify a snapshot location because you will create a `VolumeSnapshotClass` CR to register the CSI driver.
 

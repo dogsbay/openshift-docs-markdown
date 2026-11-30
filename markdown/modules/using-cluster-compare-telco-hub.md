@@ -2,7 +2,7 @@
 
 # Comparing a cluster with the telco hub reference configuration {id="using-cluster-compare-telco_hub_{{ context }}"}
 
-After you deploy a telco hub cluster, you can use the `cluster-compare` plugin to assess the cluster’s compliance with the telco hub reference design specifications (RDS).  {._abstract}
+After you deploy a telco hub cluster, you can use the `cluster-compare` plugin to assess the cluster's compliance with the telco hub reference design specifications (RDS).  {._abstract}
 
 The `cluster-compare` plugin is an OpenShift CLI (`oc`) plugin. The plugin uses a telco hub reference configuration to validate the cluster with the telco hub custom resources (CRs).
 

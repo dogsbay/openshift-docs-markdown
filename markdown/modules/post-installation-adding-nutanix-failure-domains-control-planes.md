@@ -5,7 +5,7 @@ You distribute control planes across Nutanix failure domains by modifying the co
 
 **Prerequisites**
 
-*   You have configured the failure domains in the cluster’s Infrastructure custom resource (CR).
+*   You have configured the failure domains in the cluster's Infrastructure custom resource (CR).
 *   The control plane machine set custom resource (CR) is in an active state.
 
 For more information on checking the control plane machine set custom resource state, see "Additional resources".

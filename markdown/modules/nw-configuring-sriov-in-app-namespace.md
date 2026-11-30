@@ -70,7 +70,7 @@ As an application owner you need to have administrator privileges on the applica
     $ oc create -f sriovnetwork.yaml
     ```
 
-    After an application owner has created the SriovNetwork resource, they can create a pod that uses the newly defined network. You attach a pod to the additional network by adding a specific annotation to the pod’s YAML manifest.
+    After an application owner has created the SriovNetwork resource, they can create a pod that uses the newly defined network. You attach a pod to the additional network by adding a specific annotation to the pod's YAML manifest.
 1.  Create a YAML file, for example, `test-pod.yaml`, to define a pod that uses the new network attachment:
     ```yaml
     apiVersion: v1

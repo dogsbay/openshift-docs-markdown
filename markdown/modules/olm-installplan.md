@@ -7,8 +7,8 @@ To install an Operator, a cluster administrator, or a user who has been granted 
 
 The install plan must then be approved according to one of the following approval strategies:
 
-*   If the subscription’s `spec.installPlanApproval` field is set to `Automatic`, the install plan is approved automatically.
-*   If the subscription’s `spec.installPlanApproval` field is set to `Manual`, the install plan must be manually approved by a cluster administrator or user with proper permissions.
+*   If the subscription's `spec.installPlanApproval` field is set to `Automatic`, the install plan is approved automatically.
+*   If the subscription's `spec.installPlanApproval` field is set to `Manual`, the install plan must be manually approved by a cluster administrator or user with proper permissions.
 
 After the install plan is approved, OLM creates the specified resources and installs the Operator in the namespace that is specified by the subscription.
 

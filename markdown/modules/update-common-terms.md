@@ -25,4 +25,4 @@ Channels
 
 
 Recommended update edge
-:   A _recommended update edge_ is a recommended update between {{ product_title }} releases. Whether a given update is recommended can depend on the cluster’s configured channel, current version, known bugs, and other information. OSUS communicates the recommended edges to the CVO, which runs in every cluster.
+:   A _recommended update edge_ is a recommended update between {{ product_title }} releases. Whether a given update is recommended can depend on the cluster's configured channel, current version, known bugs, and other information. OSUS communicates the recommended edges to the CVO, which runs in every cluster.

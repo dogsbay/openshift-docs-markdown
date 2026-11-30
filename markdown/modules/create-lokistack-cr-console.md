@@ -11,7 +11,7 @@ You can create a `LokiStack` custom resource (CR) by using the {{ product_title 
 
 **Procedure**
 
-1.  Go to the **Ecosystem** → **Installed Operators** page. Click the **All instances** tab.
+1.  Go to the **Ecosystem** -> **Installed Operators** page. Click the **All instances** tab.
 1.  From the **Create new** drop-down list, select **LokiStack**.
 1.  Select **YAML view**, and then use the following template to create a `LokiStack` CR:
     ```yaml

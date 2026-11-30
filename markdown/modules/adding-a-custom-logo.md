@@ -32,7 +32,7 @@ You can create custom branding by adding a custom logo or custom product name. Y
     
     :::
 
-1.  Edit the web console’s Operator configuration to include `customLogoFile` and `customProductName`:
+1.  Edit the web console's Operator configuration to include `customLogoFile` and `customProductName`:
     ```terminal
     $ oc edit consoles.operator.openshift.io cluster
     ```

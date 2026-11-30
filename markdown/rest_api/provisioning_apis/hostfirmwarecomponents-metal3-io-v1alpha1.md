@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | HostFirmwareComponentsSpec defines the desired state of HostFirmwareComponents. |
 | `status` | `object` | HostFirmwareComponentsStatus defines the observed state of HostFirmwareComponents. |
 
@@ -43,7 +43,7 @@ Required
 | `updates` | `array` |  |
 | `updates[]` | `object` | FirmwareUpdate defines a firmware update specification. |
 
-### .spec.updates {id="_specupdates"}
+### .spec.updates {id="_spec_updates"}
 
 Description
 
@@ -51,7 +51,7 @@ Description
 Type
 :     `array`
 
-### .spec.updates[] {id="_specupdates"}
+### .spec.updates[] {id="_spec_updates_2"}
 
 Description
 :   FirmwareUpdate defines a firmware update specification.
@@ -89,7 +89,7 @@ Type
 | `updates` | `array` | Updates is the list of all firmware components that should be updated they are specified via name and url fields. |
 | `updates[]` | `object` | FirmwareUpdate defines a firmware update specification. |
 
-### .status.components {id="_statuscomponents"}
+### .status.components {id="_status_components"}
 
 Description
 :   Components is the list of all available firmware components and their information.
@@ -98,7 +98,7 @@ Description
 Type
 :     `array`
 
-### .status.components[] {id="_statuscomponents"}
+### .status.components[] {id="_status_components_2"}
 
 Description
 :   FirmwareComponentStatus defines the status of a firmware component.
@@ -120,7 +120,7 @@ Required
 | `lastVersionFlashed` | `string` |  |
 | `updatedAt` | `string` |  |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   Track whether updates stored in the spec are valid based on the schema
@@ -129,7 +129,7 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
 :   Condition contains details for one aspect of the current state of this API Resource.
@@ -151,11 +151,11 @@ Required
 | `lastTransitionTime` | `string` | lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable. |
 | `message` | `string` | message is a human readable message indicating details about the transition. This may be an empty string. |
 | `observedGeneration` | `integer` | observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. |
-| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition’s last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
+| `reason` | `string` | reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. |
 | `status` | `string` | status of the condition, one of True, False, Unknown. |
 | `type` | `string` | type of condition in CamelCase or in foo.example.com/CamelCase. |
 
-### .status.updates {id="_statusupdates"}
+### .status.updates {id="_status_updates"}
 
 Description
 :   Updates is the list of all firmware components that should be updated
@@ -165,7 +165,7 @@ Description
 Type
 :     `array`
 
-### .status.updates[] {id="_statusupdates"}
+### .status.updates[] {id="_status_updates_2"}
 
 Description
 :   FirmwareUpdate defines a firmware update specification.
@@ -204,7 +204,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified HostFirmwareComponents
     *   `PUT`: replace status of the specified HostFirmwareComponents
 
-### /apis/metal3.io/v1alpha1/hostfirmwarecomponents {id="_apismetal3iov1alpha1hostfirmwarecomponents"}
+### /apis/metal3.io/v1alpha1/hostfirmwarecomponents {id="_apismetal3_iov1alpha1hostfirmwarecomponents"}
 
 
 HTTP method
@@ -221,7 +221,7 @@ Description
 | 200 - OK | [`HostFirmwareComponentsList`](/rest_api/objects/index#io-metal3-v1alpha1-HostFirmwareComponentsList) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/hostfirmwarecomponents {id="_apismetal3iov1alpha1namespaces_namespace_hostfirmwarecomponents"}
+### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/hostfirmwarecomponents {asciidoc-title="/apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/hostfirmwarecomponents"}
 
 
 HTTP method
@@ -283,7 +283,7 @@ Description
 | 202 - Accepted | [`HostFirmwareComponents`](/rest_api/provisioning_apis/hostfirmwarecomponents-metal3-io-v1alpha1#hostfirmwarecomponents-metal3-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/hostfirmwarecomponents/{{ name }} {id="_apismetal3iov1alpha1namespaces_namespace_hostfirmwarecomponents_name"}
+### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/hostfirmwarecomponents/{{ name }} {asciidoc-title="/apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/hostfirmwarecomponents/{{ name }}"}
 
 **Global path parameters**
 
@@ -379,7 +379,7 @@ Description
 | 201 - Created | [`HostFirmwareComponents`](/rest_api/provisioning_apis/hostfirmwarecomponents-metal3-io-v1alpha1#hostfirmwarecomponents-metal3-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/hostfirmwarecomponents/{{ name }}/status {id="_apismetal3iov1alpha1namespaces_namespace_hostfirmwarecomponents_name_status"}
+### /apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/hostfirmwarecomponents/{{ name }}/status {asciidoc-title="/apis/metal3.io/v1alpha1/namespaces/{{ namespace }}/hostfirmwarecomponents/{{ name }}/status"}
 
 **Global path parameters**
 

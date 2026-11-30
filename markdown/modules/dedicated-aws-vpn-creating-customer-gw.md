@@ -25,4 +25,4 @@ Create a customer gateway and, if needed, a virtual private gateway to prepare f
     1.  Click **Create virtual private gateway**, leaving the **Amazon default ASN**.
     1.  Select the newly created gateway.
     1.  Select **Actions** from the list and click **Attach to VPC**.
-    1.  Select the newly created gateway under Available VPC’s and click **Attach to VPC** to attach it to the cluster VPC you identified earlier.
+    1.  Select the newly created gateway under Available VPC's and click **Attach to VPC** to attach it to the cluster VPC you identified earlier.

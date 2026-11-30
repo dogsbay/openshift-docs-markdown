@@ -11,6 +11,6 @@ You can upgrade a Helm release to use a new chart version or update your release
 
     :::note
 
-    If you installed the Helm chart using a direct URL, you can’t change **Chart Version**. Instead, edit the values in **Form view** or **YAML view**.
+    If you installed the Helm chart using a direct URL, you can't change **Chart Version**. Instead, edit the values in **Form view** or **YAML view**.
     
     :::

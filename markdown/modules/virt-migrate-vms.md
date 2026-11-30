@@ -7,7 +7,7 @@ Live migration moves a running VM to a different node without interrupting the w
 
 To move a VM to a different {{ product_title }} cluster, configure a Migration Toolkit for Virtualization (MTV) provider for each cluster that you include in the migration.
 
-To optimize performance or reduce costs, you can migrate a VM’s disks to a different storage class within a single cluster, individually or in bulk, by using the web console. You can migrate storage on both online and offline VMs.
+To optimize performance or reduce costs, you can migrate a VM's disks to a different storage class within a single cluster, individually or in bulk, by using the web console. You can migrate storage on both online and offline VMs.
 
 **Additional resources**
 {._additional-resources}

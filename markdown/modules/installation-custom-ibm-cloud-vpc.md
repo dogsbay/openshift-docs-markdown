@@ -11,7 +11,7 @@
 {%- set _mod_docs_content_type = "CONCEPT" %}
 # About using a custom VPC {id="installation-custom-ibm-cloud-vpc_{{ context }}"}
 
-You can deploy {{ product_title }} into the subnets of an existing {{ ibm_name }} Virtual Private Cloud (VPC) to avoid account limit constraints or comply with your company’s infrastructure guidelines. {._abstract}
+You can deploy {{ product_title }} into the subnets of an existing {{ ibm_name }} Virtual Private Cloud (VPC) to avoid account limit constraints or comply with your company's infrastructure guidelines. {._abstract}
 
 Because the installation program cannot know what other components are in your existing subnets, it cannot choose subnet CIDRs and so forth. You must configure networking for the subnets to which you will install the cluster.
 

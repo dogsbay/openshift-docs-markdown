@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Preparing your Google Cloud Dedicated environment {id="installation-gcp-dedicated-preparing_{{ context }}"}
 
-To ensure your {{ product_title }} cluster can authenticate and communicate with GCD’s isolated infrastructure, you configure project settings, credentials, and networking that comply with sovereignty requirements. {._abstract}
+To ensure your {{ product_title }} cluster can authenticate and communicate with GCD's isolated infrastructure, you configure project settings, credentials, and networking that comply with sovereignty requirements. {._abstract}
 
 In addition to the standard {{ gcp_short }} project configuration, GCD requires configurations described in the following procedure.
 
@@ -73,7 +73,7 @@ In addition to the standard {{ gcp_short }} project configuration, GCD requires 
 
     `<gcd_project_id>`
     :   Specifies your domain-scoped GCD project ID, such as `eu0:my-project`.
-1.  Configure a private DNS zone for your cluster’s base domain by running the following command. GCD supports only private DNS zones.
+1.  Configure a private DNS zone for your cluster's base domain by running the following command. GCD supports only private DNS zones.
     ```terminal
     $ gcloud dns managed-zones create <zone_name> \
         --dns-name=<base_domain> \

@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "REFERENCE" %}
 # Overview of update channels {id="understanding-update-channels-overview_{{ context }}"}
 
-Update channels correspond to a minor version of {{ product_title }}. The version number in the channel represents the target minor version that the cluster will eventually be updated to, even if it is higher than the cluster’s current minor version. {._abstract}
+Update channels correspond to a minor version of {{ product_title }}. The version number in the channel represents the target minor version that the cluster will eventually be updated to, even if it is higher than the cluster's current minor version. {._abstract}
 
 For instance, {{ product_title }} 4.10 update channels provide the following recommendations:
 

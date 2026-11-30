@@ -28,7 +28,7 @@ where:
 
 
 `spec.containers`
-:   Pods contain a `securityContext` definition specific to each container and a pod’s `securityContext`, which applies to all containers defined in the pod.
+:   Pods contain a `securityContext` definition specific to each container and a pod's `securityContext`, which applies to all containers defined in the pod.
 
 `spec.securityContext.runAsUser`
 :   Specifies the user ID to run the container as. In this example, `65534` is the `nfsnobody` user.
@@ -41,7 +41,7 @@ user ID of `65534`. While all policies of the SCCs are checked, the focus
 here is on user ID.
 *   Because all available SCCs use `MustRunAsRange` for their `runAsUser`
 strategy, UID range checking is required.
-*   `65534` is not included in the SCC or project’s user ID range.
+*   `65534` is not included in the SCC or project's user ID range.
 
 It is generally considered a good practice not to modify the predefined
 SCCs. The preferred way to fix this situation is to create a custom SCC

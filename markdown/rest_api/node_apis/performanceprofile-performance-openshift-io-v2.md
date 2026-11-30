@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | PerformanceProfileSpec defines the desired state of PerformanceProfile. |
 | `status` | `object` | PerformanceProfileStatus defines the observed state of PerformanceProfile. |
 
@@ -52,10 +52,10 @@ Required
 | `net` | `object` | Net defines a set of network related features |
 | `nodeSelector` | `object (string)` | NodeSelector defines the Node label to use in the NodeSelectors of resources like Tuned created by the operator. It most likely should, but does not have to match the node label in the NodeSelector of the MachineConfigPool which targets this performance profile. In the case when machineConfigLabels or machineConfigPoolSelector are not set, we are expecting a certain NodeSelector format &lt;domain>/&lt;role>: "" in order to be able to calculate the default values for the former mentioned fields. |
 | `numa` | `object` | NUMA defines options related to topology aware affinities |
-| `realTimeKernel` | `object` | RealTimeKernel defines a set of real time kernel related parameters. RT kernel won’t be installed when not set. |
+| `realTimeKernel` | `object` | RealTimeKernel defines a set of real time kernel related parameters. RT kernel won't be installed when not set. |
 | `workloadHints` | `object` | WorkloadHints defines hints for different types of workloads. It will allow defining exact set of tuned and kernel arguments that should be applied on top of the node. |
 
-### .spec.cpu {id="_speccpu"}
+### .spec.cpu {id="_spec_cpu"}
 
 Description
 :   CPU defines a set of CPU related parameters.
@@ -77,7 +77,7 @@ Required
 | `reserved` | `string` | Reserved defines a set of CPUs that will not be used for any container workloads initiated by kubelet. |
 | `shared` | `string` | Shared defines a set of CPUs that will be shared among guaranteed workloads that needs additional cpus which are not exclusive, alongside the isolated, exclusive resources that are being used already by those workloads. |
 
-### .spec.hardwareTuning {id="_spechardwaretuning"}
+### .spec.hardwareTuning {id="_spec_hardwaretuning"}
 
 Description
 :   HardwareTuning defines a set of CPU frequencies for isolated and reserved cpus.
@@ -91,7 +91,7 @@ Type
 | `isolatedCpuFreq` | `integer` | IsolatedCpuFreq defines a minimum frequency to be set across isolated cpus |
 | `reservedCpuFreq` | `integer` | ReservedCpuFreq defines a maximum frequency to be set across reserved cpus |
 
-### .spec.hugepages {id="_spechugepages"}
+### .spec.hugepages {id="_spec_hugepages"}
 
 Description
 :   HugePages defines a set of huge pages related parameters.
@@ -110,7 +110,7 @@ Type
 | `pages` | `array` | Pages defines huge pages that we want to allocate at boot time. |
 | `pages[]` | `object` | HugePage defines the number of allocated huge pages of the specific size. |
 
-### .spec.hugepages.pages {id="_spechugepagespages"}
+### .spec.hugepages.pages {id="_spec_hugepages_pages"}
 
 Description
 :   Pages defines huge pages that we want to allocate at boot time.
@@ -119,7 +119,7 @@ Description
 Type
 :     `array`
 
-### .spec.hugepages.pages[] {id="_spechugepagespages"}
+### .spec.hugepages.pages[] {id="_spec_hugepages_pages_2"}
 
 Description
 :   HugePage defines the number of allocated huge pages of the specific size.
@@ -134,7 +134,7 @@ Type
 | `node` | `integer` | Node defines the NUMA node where hugepages will be allocated, if not specified, pages will be allocated equally between NUMA nodes |
 | `size` | `string` | Size defines huge page size, maps to the 'hugepagesz' kernel boot parameter. |
 
-### .spec.net {id="_specnet"}
+### .spec.net {id="_spec_net"}
 
 Description
 :   Net defines a set of network related features
@@ -149,7 +149,7 @@ Type
 | `devices[]` | `object` | Device defines a way to represent a network device in several options: device name, vendor ID, model ID, PCI path and MAC address |
 | `userLevelNetworking` | `boolean` | UserLevelNetworking when enabled - sets either all or specified network devices queue size to the amount of reserved CPUs. Defaults to "false". |
 
-### .spec.net.devices {id="_specnetdevices"}
+### .spec.net.devices {id="_spec_net_devices"}
 
 Description
 :   Devices contains a list of network device representations that will be
@@ -160,7 +160,7 @@ Description
 Type
 :     `array`
 
-### .spec.net.devices[] {id="_specnetdevices"}
+### .spec.net.devices[] {id="_spec_net_devices_2"}
 
 Description
 :   Device defines a way to represent a network device in several options:
@@ -176,7 +176,7 @@ Type
 | `interfaceName` | `string` | Network device name to be matched. It uses a syntax of shell-style wildcards which are either positive or negative. |
 | `vendorID` | `string` | Network device vendor ID represnted as a 16 bit Hexmadecimal number. |
 
-### .spec.numa {id="_specnuma"}
+### .spec.numa {id="_spec_numa"}
 
 Description
 :   NUMA defines options related to topology aware affinities
@@ -189,10 +189,10 @@ Type
 | --- | --- | --- |
 | `topologyPolicy` | `string` | Name of the policy applied when TopologyManager is enabled Operator defaults to "best-effort" |
 
-### .spec.realTimeKernel {id="_specrealtimekernel"}
+### .spec.realTimeKernel {id="_spec_realtimekernel"}
 
 Description
-:   RealTimeKernel defines a set of real time kernel related parameters. RT kernel won’t be installed when not set.
+:   RealTimeKernel defines a set of real time kernel related parameters. RT kernel won't be installed when not set.
 
 
 Type
@@ -202,7 +202,7 @@ Type
 | --- | --- | --- |
 | `enabled` | `boolean` | Enabled defines if the real time kernel packages should be installed. Defaults to "false" |
 
-### .spec.workloadHints {id="_specworkloadhints"}
+### .spec.workloadHints {id="_spec_workloadhints"}
 
 Description
 :   WorkloadHints defines hints for different types of workloads. It will allow defining exact set of tuned and
@@ -231,11 +231,11 @@ Type
 | Property | Type | Description |
 | --- | --- | --- |
 | `conditions` | `array` | Conditions represents the latest available observations of current state. |
-| `conditions[]` | `object` | Condition represents the state of the operator’s reconciliation functionality. |
+| `conditions[]` | `object` | Condition represents the state of the operator's reconciliation functionality. |
 | `runtimeClass` | `string` | RuntimeClass contains the name of the RuntimeClass resource created by the operator. |
 | `tuned` | `string` | Tuned points to the Tuned custom resource object that contains the tuning values generated by this operator. |
 
-### .status.conditions {id="_statusconditions"}
+### .status.conditions {id="_status_conditions"}
 
 Description
 :   Conditions represents the latest available observations of current state.
@@ -244,10 +244,10 @@ Description
 Type
 :     `array`
 
-### .status.conditions[] {id="_statusconditions"}
+### .status.conditions[] {id="_status_conditions_2"}
 
 Description
-:   Condition represents the state of the operator’s
+:   Condition represents the state of the operator's
     reconciliation functionality.
 
 
@@ -266,7 +266,7 @@ Required
 | `message` | `string` |  |
 | `reason` | `string` |  |
 | `status` | `string` |  |
-| `type` | `string` | ConditionType is the state of the operator’s reconciliation functionality. |
+| `type` | `string` | ConditionType is the state of the operator's reconciliation functionality. |
 
 ## API endpoints {id="_api_endpoints"}
 
@@ -286,7 +286,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified PerformanceProfile
     *   `PUT`: replace status of the specified PerformanceProfile
 
-### /apis/performance.openshift.io/v2/performanceprofiles {id="_apisperformanceopenshiftiov2performanceprofiles"}
+### /apis/performance.openshift.io/v2/performanceprofiles {id="_apisperformance_openshift_iov2performanceprofiles"}
 
 
 HTTP method
@@ -348,7 +348,7 @@ Description
 | 202 - Accepted | [`PerformanceProfile`](/rest_api/node_apis/performanceprofile-performance-openshift-io-v2#performanceprofile-performance-openshift-io-v2) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/performance.openshift.io/v2/performanceprofiles/{{ name }} {id="_apisperformanceopenshiftiov2performanceprofiles_name"}
+### /apis/performance.openshift.io/v2/performanceprofiles/{{ name }} {asciidoc-title="/apis/performance.openshift.io/v2/performanceprofiles/{{ name }}"}
 
 **Global path parameters**
 
@@ -444,7 +444,7 @@ Description
 | 201 - Created | [`PerformanceProfile`](/rest_api/node_apis/performanceprofile-performance-openshift-io-v2#performanceprofile-performance-openshift-io-v2) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/performance.openshift.io/v2/performanceprofiles/{{ name }}/status {id="_apisperformanceopenshiftiov2performanceprofiles_name_status"}
+### /apis/performance.openshift.io/v2/performanceprofiles/{{ name }}/status {asciidoc-title="/apis/performance.openshift.io/v2/performanceprofiles/{{ name }}/status"}
 
 **Global path parameters**
 

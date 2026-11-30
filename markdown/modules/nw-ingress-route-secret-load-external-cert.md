@@ -14,7 +14,7 @@ By using the externally managed certificate, you can reduce errors to ensure a s
     Note the following considerations for externally managed certificates:
 
     *   When using `externalCertificate`, the router does not automatically pull a CA bundle from the secret. If your route requires a specific `tls.caCertificate` (for example, for client authentication or re-encryption), you must either provide it manually in the `Route` spec or bundle the full certificate chain directly into the `tls.crt` entry of the secret.
-    *   The Ingress Controller uses `SubjectAccessReview` to load external certificates. This means the ability of the router to serve the certificate is tied to the route creator’s permissions on that secret. If the user’s permissions are revoked, the router will eventually lose its lease on that certificate, and the route status will reflect a validation failure.
+    *   The Ingress Controller uses `SubjectAccessReview` to load external certificates. This means the ability of the router to serve the certificate is tied to the route creator's permissions on that secret. If the user's permissions are revoked, the router will eventually lose its lease on that certificate, and the route status will reflect a validation failure.
     
     :::
 
@@ -89,7 +89,7 @@ By using the externally managed certificate, you can reduce errors to ensure a s
 
 **Troubleshooting**
 
-If your route is not serving the externally managed certificate, check the route’s status conditions by running the following command:
+If your route is not serving the externally managed certificate, check the route's status conditions by running the following command:
 
 ```terminal
 $ oc describe route <route-name> -n <route-namespace>

@@ -16,7 +16,7 @@ Collect `kubelet.service`, `crio.service` journald unit logs and the worker node
 *   You have installed the OpenShift CLI (`oc`).
 *   You have SSH access to your hosts.
 *   You have the fully qualified domain names of the bootstrap and worker nodes.
-*   If you are hosting Ignition configuration files by using an HTTP server, you must have the HTTP server’s fully qualified domain name and the port number. You must also have SSH access to the HTTP host.
+*   If you are hosting Ignition configuration files by using an HTTP server, you must have the HTTP server's fully qualified domain name and the port number. You must also have SSH access to the HTTP host.
 
     :::note
 
@@ -27,10 +27,10 @@ Collect `kubelet.service`, `crio.service` journald unit logs and the worker node
 
 **Procedure**
 
-1.  If you have access to the worker node’s console, monitor the console until the node reaches the login prompt. During the installation, Ignition log messages are output to the console.
+1.  If you have access to the worker node's console, monitor the console until the node reaches the login prompt. During the installation, Ignition log messages are output to the console.
 1.  Verify Ignition file configuration.
     *   If you are hosting Ignition configuration files by using an HTTP server.
-        1.  Verify the worker node Ignition file URL. Replace `<http_server_fqdn>` with HTTP server’s fully qualified domain name:
+        1.  Verify the worker node Ignition file URL. Replace `<http_server_fqdn>` with HTTP server's fully qualified domain name:
             ```terminal
             $ curl -I http://<http_server_fqdn>:<port>/worker.ign
             ```
@@ -44,8 +44,8 @@ Collect `kubelet.service`, `crio.service` journald unit logs and the worker node
             If the worker Ignition file is received, the associated `HTTP GET` log message will include a `200 OK` success status, indicating that the request succeeded.
         1.  If the Ignition file was not received, check that it exists on the serving host directly. Ensure that the appropriate file and web server permissions are in place.
     *   If you are using a cloud provider mechanism to inject Ignition configuration files into hosts as part of their initial deployment.
-        1.  Review the worker node’s console to determine if the mechanism is injecting the worker node Ignition file correctly.
-1.  Check the availability of the worker node’s assigned storage device.
+        1.  Review the worker node's console to determine if the mechanism is injecting the worker node Ignition file correctly.
+1.  Check the availability of the worker node's assigned storage device.
 1.  Verify that the worker node has been assigned an IP address from the DHCP server.
 1.  Determine worker node status.
     1.  Query node status:
@@ -68,7 +68,7 @@ Collect `kubelet.service`, `crio.service` journald unit logs and the worker node
         ```terminal
         $ oc get pods -n openshift-machine-api
         ```
-    1.  If the Machine API Operator pod does not have a `Ready` status, detail the pod’s events:
+    1.  If the Machine API Operator pod does not have a `Ready` status, detail the pod's events:
         ```terminal
         $ oc describe pod/<machine_api_operator_pod_name> -n openshift-machine-api
         ```
@@ -123,7 +123,7 @@ Collect `kubelet.service`, `crio.service` journald unit logs and the worker node
         ```terminal
         $ ssh core@<worker-node>.<cluster_name>.<base_domain> sudo crictl ps -a
         ```
-    1.  Retrieve a container’s logs using `crictl`:
+    1.  Retrieve a container's logs using `crictl`:
         ```terminal
         $ ssh core@<worker-node>.<cluster_name>.<base_domain> sudo crictl logs -f <container_id>
         ```
@@ -133,7 +133,7 @@ Collect `kubelet.service`, `crio.service` journald unit logs and the worker node
         $ curl https://api-int.<cluster_name>:22623/config/worker
         ```
     1.  If the endpoint is unresponsive, verify load balancer configuration. Ensure that the endpoint is configured to run on port 22623.
-    1.  Verify that the MCO endpoint’s DNS record is configured and resolves to the load balancer.
+    1.  Verify that the MCO endpoint's DNS record is configured and resolves to the load balancer.
         1.  Run a DNS lookup for the defined MCO endpoint name:
             ```terminal
             $ dig api-int.<cluster_name> @<dns_server>
@@ -142,11 +142,11 @@ Collect `kubelet.service`, `crio.service` journald unit logs and the worker node
             ```terminal
             $ dig -x <load_balancer_mco_ip_address> @<dns_server>
             ```
-    1.  Verify that the MCO is functioning from the bootstrap node directly. Replace `<bootstrap_fqdn>` with the bootstrap node’s fully qualified domain name:
+    1.  Verify that the MCO is functioning from the bootstrap node directly. Replace `<bootstrap_fqdn>` with the bootstrap node's fully qualified domain name:
         ```terminal
         $ ssh core@<bootstrap_fqdn> curl https://api-int.<cluster_name>:22623/config/worker
         ```
-    1.  System clock time must be synchronized between bootstrap, master, and worker nodes. Check each node’s system clock reference time and time synchronization statistics:
+    1.  System clock time must be synchronized between bootstrap, master, and worker nodes. Check each node's system clock reference time and time synchronization statistics:
         ```terminal
         $ ssh core@<node>.<cluster_name>.<base_domain> chronyc tracking
         ```

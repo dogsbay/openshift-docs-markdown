@@ -4,7 +4,7 @@
 
 {% endif %}
 {% if openshift_rosa or openshift_rosa_hcp %}
-# Delete a machine pool using {{ cluster_manager }} {id="_delete_a_machine_pool_using_cluster_manager"}
+# Delete a machine pool using {{ cluster_manager }} {asciidoc-title="Delete a machine pool using {{ cluster_manager }}"}
 
 {% endif %}
 

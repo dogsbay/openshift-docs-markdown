@@ -10,7 +10,7 @@ Running the tests using Istio 1.12.3, generated the following results:
 *   The legacy `istio-telemetry` service (disabled by default in Service Mesh 2.0) uses **0.6 vCPU** per 1000 mesh-wide requests per second for deployments that use Mixer.
 The data plane components, the Envoy proxies, handle data flowing through the system. The {{ SMProductShortName }} control plane component, Istiod, configures the data plane. The data plane and control plane have distinct performance concerns.
 
-## {{ SMProductShortName }} Control plane performance {id="_smproductshortname_control_plane_performance"}
+## {{ SMProductShortName }} Control plane performance {asciidoc-title="{{ SMProductShortName }} Control plane performance"}
 
 Istiod configures sidecar proxies based on user authored configuration files and the current state of the system.
 In a Kubernetes environment, Custom Resource Definitions (CRDs) and deployments constitute the configuration and state of the system.
@@ -18,7 +18,7 @@ The Istio configuration objects like gateways and virtual services, provide the 
 To produce the configuration for the proxies, Istiod processes the combined configuration and system state from the Kubernetes environment and the user-authored configuration.
 
 The {{ SMProductShortName }} control plane supports thousands of services, spread across thousands of pods with a similar number of user authored virtual services and other configuration objects.
-Istiod’s CPU and memory requirements scale with the number of configurations and possible system states.
+Istiod's CPU and memory requirements scale with the number of configurations and possible system states.
 The CPU consumption scales with the following factors:
 
 *   The rate of deployment changes.

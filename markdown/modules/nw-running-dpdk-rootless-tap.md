@@ -105,7 +105,7 @@ In {{ product_title }} version 4.14 and later, you can use non-privileged pods t
     :::
 
 
-    An optional library, `app-netutil`, provides several API methods for gathering network information about a container’s parent pod.
+    An optional library, `app-netutil`, provides several API methods for gathering network information about a container's parent pod.
 1.  Create the `SriovNetwork` object by running the following command:
     ```terminal
     $ oc create -f sriov-network-attachment.yaml
@@ -215,7 +215,7 @@ In {{ product_title }} version 4.14 and later, you can use non-privileged pods t
     :   Specifies the DPDK image that contains your application and the DPDK library used by application.
 
     `spec.containers.securityContext.capabilities.drop`
-    :   Removing all capabilities (`ALL`) from the container’s `securityContext` means that the container has no special privileges beyond what is necessary for normal operation.
+    :   Removing all capabilities (`ALL`) from the container's `securityContext` means that the container has no special privileges beyond what is necessary for normal operation.
 
     `spec.containers.securityContext.capabilities.add`
     :   Specifies additional capabilities required by the application inside the container for hugepage allocation, system resource allocation, and network interface access. These capabilities must also be set in the binary file by using the `setcap` command. Mellanox network interface controller (NIC) requires the `NET_RAW` capability.

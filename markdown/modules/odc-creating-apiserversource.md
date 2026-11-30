@@ -38,7 +38,7 @@ After Knative Eventing is installed on your cluster, you can create an API serve
 
     :::note
 
-    If a URI sink is used, modify the URI by right-clicking on **URI sink** → **Edit URI**.
+    If a URI sink is used, modify the URI by right-clicking on **URI sink** -> **Edit URI**.
     
     :::
 

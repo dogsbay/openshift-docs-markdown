@@ -18,7 +18,7 @@ Digest-based references required
 Trusted digest list
 :   To be valid, the image digest must meet one of the following conditions:
 
-    *   Included in the Operator’s trusted list of production scheduler images for the current release channel.
+    *   Included in the Operator's trusted list of production scheduler images for the current release channel.
     *   The final digest released in the previous release channel.
     *   Added to the trusted list by setting the `SCHEDULER_IMAGE_DIGESTS` environment variable in the NUMA Resources Operator subscription. For more information, see "Extending the trusted scheduler image list".
 

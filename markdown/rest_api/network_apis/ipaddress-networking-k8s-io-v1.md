@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | IPAddressSpec describe the attributes in an IP Address. |
 
 ### .spec {id="_spec"}
@@ -41,7 +41,7 @@ Required
 | --- | --- | --- |
 | `parentRef` | `object` | ParentReference describes a reference to a parent object. |
 
-### .spec.parentRef {id="_specparentref"}
+### .spec.parentRef {id="_spec_parentref"}
 
 Description
 :   ParentReference describes a reference to a parent object.
@@ -80,7 +80,7 @@ The following API endpoints are available:
 *   `/apis/networking.k8s.io/v1/watch/ipaddresses/{{ name }}`{minja}
     *   `GET`: watch changes to an object of kind IPAddress. deprecated: use the &#x27;watch&#x27; parameter with a list operation instead, filtered to a single item with the &#x27;fieldSelector&#x27; parameter.
 
-### /apis/networking.k8s.io/v1/ipaddresses {id="_apisnetworkingk8siov1ipaddresses"}
+### /apis/networking.k8s.io/v1/ipaddresses {id="_apisnetworking_k8s_iov1ipaddresses"}
 
 
 HTTP method
@@ -148,7 +148,7 @@ Description
 | 202 - Accepted | [`IPAddress`](/rest_api/network_apis/ipaddress-networking-k8s-io-v1#ipaddress-networking-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/networking.k8s.io/v1/watch/ipaddresses {id="_apisnetworkingk8siov1watchipaddresses"}
+### /apis/networking.k8s.io/v1/watch/ipaddresses {id="_apisnetworking_k8s_iov1watchipaddresses"}
 
 
 HTTP method
@@ -165,7 +165,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/networking.k8s.io/v1/ipaddresses/{{ name }} {id="_apisnetworkingk8siov1ipaddresses_name"}
+### /apis/networking.k8s.io/v1/ipaddresses/{{ name }} {asciidoc-title="/apis/networking.k8s.io/v1/ipaddresses/{{ name }}"}
 
 **Global path parameters**
 
@@ -262,7 +262,7 @@ Description
 | 201 - Created | [`IPAddress`](/rest_api/network_apis/ipaddress-networking-k8s-io-v1#ipaddress-networking-k8s-io-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/networking.k8s.io/v1/watch/ipaddresses/{{ name }} {id="_apisnetworkingk8siov1watchipaddresses_name"}
+### /apis/networking.k8s.io/v1/watch/ipaddresses/{{ name }} {asciidoc-title="/apis/networking.k8s.io/v1/watch/ipaddresses/{{ name }}"}
 
 **Global path parameters**
 

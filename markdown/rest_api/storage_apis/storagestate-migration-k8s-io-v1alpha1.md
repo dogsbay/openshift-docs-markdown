@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | Specification of the storage state. |
 | `status` | `object` | Status of the storage state. |
 
@@ -38,7 +38,7 @@ Type
 | --- | --- | --- |
 | `resource` | `object` | The resource this storageState is about. |
 
-### .spec.resource {id="_specresource"}
+### .spec.resource {id="_spec_resource"}
 
 Description
 :   The resource this storageState is about.
@@ -85,7 +85,7 @@ The following API endpoints are available:
     *   `PATCH`: partially update status of the specified StorageState
     *   `PUT`: replace status of the specified StorageState
 
-### /apis/migration.k8s.io/v1alpha1/storagestates {id="_apismigrationk8siov1alpha1storagestates"}
+### /apis/migration.k8s.io/v1alpha1/storagestates {id="_apismigration_k8s_iov1alpha1storagestates"}
 
 
 HTTP method
@@ -147,7 +147,7 @@ Description
 | 202 - Accepted | [`StorageState`](/rest_api/storage_apis/storagestate-migration-k8s-io-v1alpha1#storagestate-migration-k8s-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/migration.k8s.io/v1alpha1/storagestates/{{ name }} {id="_apismigrationk8siov1alpha1storagestates_name"}
+### /apis/migration.k8s.io/v1alpha1/storagestates/{{ name }} {asciidoc-title="/apis/migration.k8s.io/v1alpha1/storagestates/{{ name }}"}
 
 **Global path parameters**
 
@@ -243,7 +243,7 @@ Description
 | 201 - Created | [`StorageState`](/rest_api/storage_apis/storagestate-migration-k8s-io-v1alpha1#storagestate-migration-k8s-io-v1alpha1) schema |
 | 401 - Unauthorized | Empty |
 
-### /apis/migration.k8s.io/v1alpha1/storagestates/{{ name }}/status {id="_apismigrationk8siov1alpha1storagestates_name_status"}
+### /apis/migration.k8s.io/v1alpha1/storagestates/{{ name }}/status {asciidoc-title="/apis/migration.k8s.io/v1alpha1/storagestates/{{ name }}/status"}
 
 **Global path parameters**
 

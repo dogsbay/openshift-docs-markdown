@@ -77,7 +77,7 @@ You can deploy workloads that request GPU slices managed by the Dynamic Accelera
     13950288-57df-4ab5-82bc-6138f646633e-harpatil000034jma-qh5fm-worker-f-57md9-cuda-vectoradd-0   2m
     ce997b60-a0b8-4ea4-9107-cf59b425d049-harpatil000034jma-qh5fm-worker-f-fl4wg-cuda-vectoradd-0   2m
     ```
-1.  Verify that the GPU slices are properly allocated by checking one of the pod’s resource allocation by running the following command:
+1.  Verify that the GPU slices are properly allocated by checking one of the pod's resource allocation by running the following command:
     ```terminal
     $ oc describe pod -l app=cuda-vectoradd
     ```

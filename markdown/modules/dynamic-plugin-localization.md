@@ -43,7 +43,7 @@ The `console-plugin-template` plugin template demonstrates how you can translate
     ```
 
     `loadType: Preload`
-    :   Loads all the plugin’s localization resources from the `i18n` namespace after the dynamic plugin during loading.
+    :   Loads all the plugin's localization resources from the `i18n` namespace after the dynamic plugin during loading.
 1.  Use the format `+%plugin__console-plugin-template~My Label%+` for labels in `console-extensions.json`. The console replaces the value with the message for the current language from the `plugin__console-plugin-template` namespace. For example:
     ```json
       {

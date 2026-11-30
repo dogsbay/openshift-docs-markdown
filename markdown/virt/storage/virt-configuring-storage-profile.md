@@ -9,7 +9,7 @@ title: Configuring storage profiles
 
 A storage profile provides recommended storage settings based on the associated storage class and is allocated for each storage class. {._abstract}
 
-The Containerized Data Importer (CDI) recognizes a storage provider if it has been configured to identify and interact with the storage provider’s capabilities.
+The Containerized Data Importer (CDI) recognizes a storage provider if it has been configured to identify and interact with the storage provider's capabilities.
 
 For recognized storage types, the CDI provides values that optimize the creation of PVCs. You can also configure automatic settings for the storage class by customizing the storage profile. If the CDI does not recognize your storage provider, you must configure storage profiles.
 

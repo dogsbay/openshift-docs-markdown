@@ -22,7 +22,7 @@ In the following procedure, the _tenant_ is a user or group of users that share 
 **Procedure**
 
 {%- if not (openshift_dedicated or openshift_rosa or openshift_rosa_hcp) %}
-1.  Before installing the Operator, create a namespace for the tenant Operator that is separate from the tenant’s namespace. For example, if the tenant’s namespace is `team1`, you might create a `team1-operator` namespace:
+1.  Before installing the Operator, create a namespace for the tenant Operator that is separate from the tenant's namespace. For example, if the tenant's namespace is `team1`, you might create a `team1-operator` namespace:
     1.  Define a `Namespace` resource and save the YAML file, for example, `team1-operator.yaml`:
         ```yaml
         apiVersion: v1
@@ -36,12 +36,12 @@ In the following procedure, the _tenant_ is a user or group of users that share 
         ```
 {%- endif %}
 {%- if openshift_dedicated or openshift_rosa or openshift_rosa_hcp %}
-1.  Before installing the Operator, create a namespace for the tenant Operator that is separate from the tenant’s namespace. You can do this by creating a project. For example, if the tenant’s namespace is `team1`, you might create a `team1-operator` project:
+1.  Before installing the Operator, create a namespace for the tenant Operator that is separate from the tenant's namespace. You can do this by creating a project. For example, if the tenant's namespace is `team1`, you might create a `team1-operator` project:
     ```terminal
     $ oc new-project team1-operator
     ```
 {%- endif %}
-1.  Create an Operator group for the tenant Operator scoped to the tenant’s namespace, with only that one namespace entry in the `spec.targetNamespaces` list:
+1.  Create an Operator group for the tenant Operator scoped to the tenant's namespace, with only that one namespace entry in the `spec.targetNamespaces` list:
     1.  Define an `OperatorGroup` resource and save the YAML file, for example, `team1-operatorgroup.yaml`:
         ```yaml
         apiVersion: operators.coreos.com/v1
@@ -54,7 +54,7 @@ In the following procedure, the _tenant_ is a user or group of users that share 
           - team1
         ```
 
-        Define only the tenant’s namespace in the `spec.targetNamespaces` list.
+        Define only the tenant's namespace in the `spec.targetNamespaces` list.
     1.  Create the Operator group by running the following command:
         ```terminal
         $ oc create -f team1-operatorgroup.yaml

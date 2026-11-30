@@ -17,8 +17,8 @@ The following table provides a list of pod error states along with their descrip
 | `ErrRegistryUnavailable` | When attempting to retrieve an image from a registry, an HTTP error was encountered. |
 | `ErrContainerNotFound` | The specified container is either not present or not managed by the kubelet, within the declared pod. |
 | `ErrRunInitContainer` | Container initialization failed. |
-| `ErrRunContainer` | None of the pod’s containers started successfully. |
-| `ErrKillContainer` | None of the pod’s containers were killed successfully. |
+| `ErrRunContainer` | None of the pod's containers started successfully. |
+| `ErrKillContainer` | None of the pod's containers were killed successfully. |
 | `ErrCrashLoopBackOff` | A container has terminated. The kubelet will not attempt to restart it. |
 | `ErrVerifyNonRoot` | A container or image attempted to run with root privileges. |
 | `ErrCreatePodSandbox` | Pod sandbox creation did not succeed. |

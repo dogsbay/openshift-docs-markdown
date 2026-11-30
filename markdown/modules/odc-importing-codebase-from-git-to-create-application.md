@@ -42,7 +42,7 @@ The following procedure walks you through the **From Git** option in the **Devel
 
         :::note
 
-        To set the default resource preference for importing an application, go to **User Preferences** → **Applications** → **Resource type** field. The **Serverless Deployment** option is displayed in the **Import from Git** form only if the {{ ServerlessOperatorName }} is installed in your cluster. The **Resources** section is not available while creating a serverless function. For further details, refer to the {{ ServerlessProductName }} documentation.
+        To set the default resource preference for importing an application, go to **User Preferences** -> **Applications** -> **Resource type** field. The **Serverless Deployment** option is displayed in the **Import from Git** form only if the {{ ServerlessOperatorName }} is installed in your cluster. The **Resources** section is not available while creating a serverless function. For further details, refer to the {{ ServerlessProductName }} documentation.
         
         :::
 
@@ -60,7 +60,7 @@ The following procedure walks you through the **From Git** option in the **Devel
     :::
 
 1.  Add a webhook to your repository. If **Configure PAC** is checked and the GitHub App is set up, you can see the **Use GitHub App** and **Setup a webhook** options. If GitHub App is not set up, you can only see the **Setup a webhook** option:
-    1.  Go to **Settings** → **Webhooks** and click **Add webhook**.
+    1.  Go to **Settings** -> **Webhooks** and click **Add webhook**.
     1.  Set the **Payload URL** to the Pipelines as Code controller public URL.
     1.  Select the content type as **application/json**.
     1.  Add a webhook secret and note it in an alternate location. With `openssl` installed on your local machine, generate a random secret.

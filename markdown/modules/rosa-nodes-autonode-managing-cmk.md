@@ -19,7 +19,7 @@ You cannot modify the `blockDeviceMappings` field on an existing `OpenshiftEC2No
 
 **Procedure**
 
-1.  Obtain the ARN of the KMS key you want to use. If you want to use the cluster’s default KMS key, run the following command:
+1.  Obtain the ARN of the KMS key you want to use. If you want to use the cluster's default KMS key, run the following command:
     ```terminal
     $ rosa describe cluster -c $CLUSTER_NAME -o json | jq -r '.aws.kms_key_arn'
     ```

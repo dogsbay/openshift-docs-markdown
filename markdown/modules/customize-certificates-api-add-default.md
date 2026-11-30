@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Add an API server default certificate {id="add-default-api-server_{{ context }}"}
 
-To allow clients outside the cluster to validate the API server’s
+To allow clients outside the cluster to validate the API server's
 certificate, you can replace the default certificate
 with one that is issued by a public or organizational CA.
 

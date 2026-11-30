@@ -6,7 +6,7 @@ Enable the {{ autonode }} on your cluster by using {{ cluster_manager }} after i
 **Prerequisites**
 
 *   You have created an AWS Identity and Access Management (IAM) role to be configured for the {{ autonode }}.
-*   You have your cluster’s OpenID Connect (OIDC) Endpoint URL.
+*   You have your cluster's OpenID Connect (OIDC) Endpoint URL.
 
     :::note
 

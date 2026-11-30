@@ -8,12 +8,12 @@
 To create the required DNS zones for a user-provisioned cluster, you can add public and private DNS zones that resolve your cluster domain. You should choose the DNS strategy that fits your scenario. {._abstract}
 
 {% if not ash %}
-For this example, [Azure’s DNS solution](https://docs.microsoft.com/en-us/azure/dns/dns-overview)
+For this example, [Azure's DNS solution](https://docs.microsoft.com/en-us/azure/dns/dns-overview)
 is used, so you will create a new public DNS zone for external (internet)
 visibility and a private DNS zone for internal cluster resolution.
 {% endif %}
 {% if ash %}
-For this example, [Azure Stack Hub’s datacenter DNS integration](https://docs.microsoft.com/en-us/azure-stack/operator/azure-stack-integrate-dns?view=azs-2102) is used, so you will create a DNS zone.
+For this example, [Azure Stack Hub's datacenter DNS integration](https://docs.microsoft.com/en-us/azure-stack/operator/azure-stack-integrate-dns?view=azs-2102) is used, so you will create a DNS zone.
 {% endif %}
 
 {% if not ash %}

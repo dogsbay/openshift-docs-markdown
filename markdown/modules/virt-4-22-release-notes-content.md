@@ -45,7 +45,7 @@ Support for IPv6 single-stack clusters is generally available
 
 
 Live update NAD reference for secondary VM networks
-:   The virtual machine (VM) administrator and the VM owner can change the Network Attachment Definition (NAD) of a running VM’s secondary network interface. Edit the `networkName` field in the VM custom resource (CR) to enter a NAD with a different VLAN. This triggers a live migration. The hot swap capability gives the flexibility to change VM networks, such as to a different VLAN, for a better link or an isolated segment while preserving the guest interface name and MAC address, without rebooting the VM.
+:   The virtual machine (VM) administrator and the VM owner can change the Network Attachment Definition (NAD) of a running VM's secondary network interface. Edit the `networkName` field in the VM custom resource (CR) to enter a NAD with a different VLAN. This triggers a live migration. The hot swap capability gives the flexibility to change VM networks, such as to a different VLAN, for a better link or an isolated segment while preserving the guest interface name and MAC address, without rebooting the VM.
 
     [CNV-72329](https://redhat.atlassian.net/browse/CNV-72329)
 

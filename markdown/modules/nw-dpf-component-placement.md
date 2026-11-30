@@ -13,7 +13,7 @@ NVIDIA DPF Operator
 
 
 DPF HCP Provisioner Operator
-:   Automates the hosted control plane’s cluster lifecycle for the DPU nodes.
+:   Automates the hosted control plane's cluster lifecycle for the DPU nodes.
 
 
 MultiCluster Engine (MCE) and hosted control planes

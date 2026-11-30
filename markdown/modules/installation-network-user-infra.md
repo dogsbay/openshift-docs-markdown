@@ -227,7 +227,7 @@ In a {{ op_system_base }} KVM environment the host must be configured to use bri
 
 {% if not (azure or gcp) %}
 
-## NTP configuration for user-provisioned infrastructure {id="_ntp_configuration_for_user-provisioned_infrastructure"}
+## NTP configuration for user-provisioned infrastructure {id="_ntp_configuration_for_user_provisioned_infrastructure"}
 
 {{ product_title }} clusters are configured to use a public Network Time Protocol (NTP) server by default. If you want to use a local enterprise NTP server, or if your cluster is being deployed in a disconnected network, you can configure the cluster to use a specific time server. For more information, see the documentation for _Configuring chrony time service_.
 

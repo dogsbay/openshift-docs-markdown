@@ -20,7 +20,7 @@ This section only applies to clusters that were deployed into existing VPCs. If 
     $ export PRIVATE_SUBNET_IDS=<private-subnets>
     $ export CLUSTER_NAME=$(oc get infrastructure cluster -o=jsonpath="{.status.infrastructureName}")
     ```
-1.  Add a tag to your cluster’s VPC with the cluster name:
+1.  Add a tag to your cluster's VPC with the cluster name:
     ```terminal
     $ aws ec2 create-tags --resources ${VPC_ID} --tags Key=kubernetes.io/cluster/${CLUSTER_NAME},Value=owned --region ${REGION}
     ```

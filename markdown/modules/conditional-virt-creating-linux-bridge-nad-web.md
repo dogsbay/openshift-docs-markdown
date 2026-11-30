@@ -13,7 +13,7 @@ Configuring IP address management (IPAM) in a network attachment definition for 
 
 **Procedure**
 
-1.  In the web console, click **Networking** → **NetworkAttachmentDefinitions**.
+1.  In the web console, click **Networking** -> **NetworkAttachmentDefinitions**.
 1.  Click **Create Network Attachment Definition**.
 
     :::note
@@ -34,7 +34,7 @@ Configuring IP address management (IPAM) in a network attachment definition for 
     :::
 
 1.  Optional: Select **MAC Spoof Check** to enable MAC spoof filtering. This feature provides security against a MAC spoofing attack by allowing only a single MAC address to exit the pod.
-1.  Optional: In the **YAML** tab, add the `spec.config.disableContainerInterface` field. When set to `true`, the Bridge CNI plug-in skips creating a standard container virtual ethernet (`veth`) interface inside the pod’s network namespace. This enables the virtualization networking backend to attach the layer-2 interface directly to the guest VM instead of a standard container.
+1.  Optional: In the **YAML** tab, add the `spec.config.disableContainerInterface` field. When set to `true`, the Bridge CNI plug-in skips creating a standard container virtual ethernet (`veth`) interface inside the pod's network namespace. This enables the virtualization networking backend to attach the layer-2 interface directly to the guest VM instead of a standard container.
 
     Example YAML:
     ```yaml

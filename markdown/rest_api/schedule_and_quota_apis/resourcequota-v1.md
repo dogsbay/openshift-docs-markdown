@@ -21,7 +21,7 @@ Type
 | --- | --- | --- |
 | `apiVersion` | `string` | APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources |
 | `kind` | `string` | Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds |
-| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object’s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
+| `metadata` | [`ObjectMeta`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-ObjectMeta) | Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata |
 | `spec` | `object` | ResourceQuotaSpec defines the desired hard limits to enforce for Quota. |
 | `status` | `object` | ResourceQuotaStatus defines the enforced hard limits and observed use. |
 
@@ -40,7 +40,7 @@ Type
 | `scopeSelector` | `object` | A scope selector represents the AND of the selectors represented by the scoped-resource selector requirements. |
 | `scopes` | `array (string)` | A collection of filters that must match each object tracked by a quota. If not specified, the quota matches all objects. |
 
-### .spec.scopeSelector {id="_specscopeselector"}
+### .spec.scopeSelector {id="_spec_scopeselector"}
 
 Description
 :   A scope selector represents the AND of the selectors represented by the scoped-resource selector requirements.
@@ -54,7 +54,7 @@ Type
 | `matchExpressions` | `array` | A list of scope selector requirements by scope of the resources. |
 | `matchExpressions[]` | `object` | A scoped-resource selector requirement is a selector that contains values, a scope name, and an operator that relates the scope name and values. |
 
-### .spec.scopeSelector.matchExpressions {id="_specscopeselectormatchexpressions"}
+### .spec.scopeSelector.matchExpressions {id="_spec_scopeselector_matchexpressions"}
 
 Description
 :   A list of scope selector requirements by scope of the resources.
@@ -63,7 +63,7 @@ Description
 Type
 :     `array`
 
-### .spec.scopeSelector.matchExpressions[] {id="_specscopeselectormatchexpressions"}
+### .spec.scopeSelector.matchExpressions[] {id="_spec_scopeselector_matchexpressions_2"}
 
 Description
 :   A scoped-resource selector requirement is a selector that contains values, a scope name, and an operator that relates the scope name and values.
@@ -79,7 +79,7 @@ Required
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `operator` | `string` | Represents a scope’s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist.<br>Possible enum values:  - `"DoesNotExist"`  - `"Exists"`  - `"In"`  - `"NotIn"` |
+| `operator` | `string` | Represents a scope's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist.<br>Possible enum values:  - `"DoesNotExist"`  - `"Exists"`  - `"In"`  - `"NotIn"` |
 | `scopeName` | `string` | The name of the scope that the selector applies to.<br>Possible enum values:  - `"BestEffort"` Match all pod objects that have best effort quality of service  - `"CrossNamespacePodAffinity"` Match all pod objects that have cross-namespace pod (anti)affinity mentioned.  - `"NotBestEffort"` Match all pod objects that do not have best effort quality of service  - `"NotTerminating"` Match all pod objects where spec.activeDeadlineSeconds is nil  - `"PriorityClass"` Match all pod objects that have priority class mentioned  - `"Terminating"` Match all pod objects where spec.activeDeadlineSeconds >=0  - `"VolumeAttributesClass"` Match all pvc objects that have volume attributes class mentioned. |
 | `values` | `array (string)` | An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. |
 
@@ -157,7 +157,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/{{ namespace }}/resourcequotas {id="_apiv1namespaces_namespace_resourcequotas"}
+### /api/v1/namespaces/{{ namespace }}/resourcequotas {asciidoc-title="/api/v1/namespaces/{{ namespace }}/resourcequotas"}
 
 
 HTTP method
@@ -225,7 +225,7 @@ Description
 | 202 - Accepted | [`ResourceQuota`](/rest_api/schedule_and_quota_apis/resourcequota-v1#resourcequota-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/namespaces/{{ namespace }}/resourcequotas {id="_apiv1watchnamespaces_namespace_resourcequotas"}
+### /api/v1/watch/namespaces/{{ namespace }}/resourcequotas {asciidoc-title="/api/v1/watch/namespaces/{{ namespace }}/resourcequotas"}
 
 
 HTTP method
@@ -242,7 +242,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/{{ namespace }}/resourcequotas/{{ name }} {id="_apiv1namespaces_namespace_resourcequotas_name"}
+### /api/v1/namespaces/{{ namespace }}/resourcequotas/{{ name }} {asciidoc-title="/api/v1/namespaces/{{ namespace }}/resourcequotas/{{ name }}"}
 
 **Global path parameters**
 
@@ -339,7 +339,7 @@ Description
 | 201 - Created | [`ResourceQuota`](/rest_api/schedule_and_quota_apis/resourcequota-v1#resourcequota-v1) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/watch/namespaces/{{ namespace }}/resourcequotas/{{ name }} {id="_apiv1watchnamespaces_namespace_resourcequotas_name"}
+### /api/v1/watch/namespaces/{{ namespace }}/resourcequotas/{{ name }} {asciidoc-title="/api/v1/watch/namespaces/{{ namespace }}/resourcequotas/{{ name }}"}
 
 **Global path parameters**
 
@@ -362,7 +362,7 @@ Description
 | 200 - OK | [`WatchEvent`](/rest_api/objects/index#io-k8s-apimachinery-pkg-apis-meta-v1-WatchEvent) schema |
 | 401 - Unauthorized | Empty |
 
-### /api/v1/namespaces/{{ namespace }}/resourcequotas/{{ name }}/status {id="_apiv1namespaces_namespace_resourcequotas_name_status"}
+### /api/v1/namespaces/{{ namespace }}/resourcequotas/{{ name }}/status {asciidoc-title="/api/v1/namespaces/{{ namespace }}/resourcequotas/{{ name }}/status"}
 
 **Global path parameters**
 

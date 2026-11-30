@@ -1,7 +1,7 @@
 {%- set _mod_docs_content_type = "PROCEDURE" %}
 # Configure masquerade mode by using the CLI {id="virt-configuring-masquerade-mode-cli_{{ context }}"}
 
-You can use masquerade mode to hide a virtual machine’s outgoing traffic behind
+You can use masquerade mode to hide a virtual machine's outgoing traffic behind
 the pod IP address. Masquerade mode uses Network Address Translation (NAT) to
 connect virtual machines to the pod network backend through a Linux bridge. {._abstract}
 

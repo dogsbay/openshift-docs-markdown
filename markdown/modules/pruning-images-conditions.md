@@ -48,4 +48,4 @@ Image pruning by age and tag
     *   Deployments, replication controllers, replica sets, or stateful sets.
     *   Builds, build configurations, jobs, or cronjobs.
 
-        With this method, the primary trigger is the project’s size, but the safety check to ensure that the image is not actively in use is still performed.
+        With this method, the primary trigger is the project's size, but the safety check to ensure that the image is not actively in use is still performed.

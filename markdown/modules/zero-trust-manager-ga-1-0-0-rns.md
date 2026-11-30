@@ -34,7 +34,7 @@ SPIRE federation support
 
     *   Key capabilities:
     *   Configuration of bundle endpoints using `https_spiffe` (TLS) or `https_web` (Web PKI) profiles.
-    *   Automatic certificate management via the ACME protocol, such as Let’s Encrypt.
+    *   Automatic certificate management via the ACME protocol, such as Let's Encrypt.
     *   Automatic {{ product_title }} route creation for federation endpoints.
     *   Ability to configure relationships with multiple federated trust domains.
 *   Customer action required:
@@ -139,7 +139,7 @@ Enhanced Security Context Constraints for SPIRE Agent
 
 
 SpireServer updates now propagate without Operator restart
-:   *   Before this update, the Operator failed to trigger reconciliation after updating the Operand CR spec. As a consequence, user updates to the `SpireServer` CR resources were not propagated to the StatefulSet pods, causing reconciliation to fail and changes to be ignored, leading to inconsistent resource allocation. With this release, the race condition between the manager and reconciler’s cache to trigger reconciliation after CR updates has been fixed. As a result, any patches applied to the `SpireServer` CRs reliably trigger reconciliation, ensuring updated values are applied to the StatefulSet pods without manual Operator restart.
+:   *   Before this update, the Operator failed to trigger reconciliation after updating the Operand CR spec. As a consequence, user updates to the `SpireServer` CR resources were not propagated to the StatefulSet pods, causing reconciliation to fail and changes to be ignored, leading to inconsistent resource allocation. With this release, the race condition between the manager and reconciler's cache to trigger reconciliation after CR updates has been fixed. As a result, any patches applied to the `SpireServer` CRs reliably trigger reconciliation, ensuring updated values are applied to the StatefulSet pods without manual Operator restart.
 
     ([SPIRE-68](https://issues.redhat.com/browse/SPIRE-68))
 

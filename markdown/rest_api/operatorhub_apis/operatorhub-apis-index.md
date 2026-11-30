@@ -7,7 +7,7 @@ title: OperatorHub APIs
 {%- set toc = "macro" -%}
 {%- set toc_title = true %}
 
-## CatalogSource [operators.coreos.com/v1alpha1] {id="_catalogsource_operatorscoreoscomv1alpha1"}
+## CatalogSource [operators.coreos.com/v1alpha1] {id="_catalogsource_operators_coreos_comv1alpha1"}
 
 
 Description
@@ -17,7 +17,7 @@ Description
 Type
 :     `object`
 
-## ClusterCatalog [olm.operatorframework.io/v1] {id="_clustercatalog_olmoperatorframeworkiov1"}
+## ClusterCatalog [olm.operatorframework.io/v1] {id="_clustercatalog_olm_operatorframework_iov1"}
 
 
 Description
@@ -28,7 +28,7 @@ Description
 Type
 :     `object`
 
-## ClusterExtension [olm.operatorframework.io/v1] {id="_clusterextension_olmoperatorframeworkiov1"}
+## ClusterExtension [olm.operatorframework.io/v1] {id="_clusterextension_olm_operatorframework_iov1"}
 
 
 Description
@@ -38,7 +38,7 @@ Description
 Type
 :     `object`
 
-## ClusterServiceVersion [operators.coreos.com/v1alpha1] {id="_clusterserviceversion_operatorscoreoscomv1alpha1"}
+## ClusterServiceVersion [operators.coreos.com/v1alpha1] {id="_clusterserviceversion_operators_coreos_comv1alpha1"}
 
 
 Description
@@ -48,7 +48,7 @@ Description
 Type
 :     `object`
 
-## InstallPlan [operators.coreos.com/v1alpha1] {id="_installplan_operatorscoreoscomv1alpha1"}
+## InstallPlan [operators.coreos.com/v1alpha1] {id="_installplan_operators_coreos_comv1alpha1"}
 
 
 Description
@@ -58,7 +58,7 @@ Description
 Type
 :     `object`
 
-## OLM [operator.openshift.io/v1] {id="_olm_operatoropenshiftiov1"}
+## OLM [operator.openshift.io/v1] {id="_olm_operator_openshift_iov1"}
 
 
 Description
@@ -71,7 +71,7 @@ Description
 Type
 :     `object`
 
-## OLMConfig [operators.coreos.com/v1] {id="_olmconfig_operatorscoreoscomv1"}
+## OLMConfig [operators.coreos.com/v1] {id="_olmconfig_operators_coreos_comv1"}
 
 
 Description
@@ -81,7 +81,7 @@ Description
 Type
 :     `object`
 
-## Operator [operators.coreos.com/v1] {id="_operator_operatorscoreoscomv1"}
+## Operator [operators.coreos.com/v1] {id="_operator_operators_coreos_comv1"}
 
 
 Description
@@ -91,7 +91,7 @@ Description
 Type
 :     `object`
 
-## OperatorCondition [operators.coreos.com/v2] {id="_operatorcondition_operatorscoreoscomv2"}
+## OperatorCondition [operators.coreos.com/v2] {id="_operatorcondition_operators_coreos_comv2"}
 
 
 Description
@@ -101,7 +101,7 @@ Description
 Type
 :     `object`
 
-## OperatorGroup [operators.coreos.com/v1] {id="_operatorgroup_operatorscoreoscomv1"}
+## OperatorGroup [operators.coreos.com/v1] {id="_operatorgroup_operators_coreos_comv1"}
 
 
 Description
@@ -112,7 +112,7 @@ Description
 Type
 :     `object`
 
-## PackageManifest [packages.operators.coreos.com/v1] {id="_packagemanifest_packagesoperatorscoreoscomv1"}
+## PackageManifest [packages.operators.coreos.com/v1] {id="_packagemanifest_packages_operators_coreos_comv1"}
 
 
 Description
@@ -122,7 +122,7 @@ Description
 Type
 :     `object`
 
-## Subscription [operators.coreos.com/v1alpha1] {id="_subscription_operatorscoreoscomv1alpha1"}
+## Subscription [operators.coreos.com/v1alpha1] {id="_subscription_operators_coreos_comv1alpha1"}
 
 
 Description

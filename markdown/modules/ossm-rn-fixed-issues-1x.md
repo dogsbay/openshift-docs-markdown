@@ -7,7 +7,7 @@ The following issues been resolved in the current release:
 *   [MAISTRA-2371](https://issues.redhat.com/browse/MAISTRA-2371) Handle tombstones in listerInformer. The updated cache codebase was not handling tombstones when translating the events from the namespace caches to the aggregated cache, leading to a panic in the go routine.
 *   [OSSM-542](https://issues.redhat.com/browse/OSSM-542) Galley is not using the new certificate after rotation.
 *   [OSSM-99](https://issues.jboss.org/browse/OSSM-99) Workloads generated from direct pod without labels may crash Kiali.
-*   [OSSM-93](https://issues.jboss.org/browse/OSSM-93) IstioConfigList can’t filter by two or more names.
+*   [OSSM-93](https://issues.jboss.org/browse/OSSM-93) IstioConfigList can't filter by two or more names.
 *   [OSSM-92](https://issues.jboss.org/browse/OSSM-92) Cancelling unsaved changes on the VS/DR YAML edit page does not cancel the changes.
 *   [OSSM-90](https://issues.jboss.org/browse/OSSM-90) Traces not available on the service details page.
 

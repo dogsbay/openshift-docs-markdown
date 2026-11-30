@@ -12,7 +12,7 @@ This cluster hosts the DPF Operators and the hosted control planes for managing 
 **Procedure**
 
 1.  Go to the [{{ hybrid_console }} cluster creation page](https://console.redhat.com/openshift/create) and create a cluster with control-plane nodes only.
-Select **Data center** → **Assisted Installer**.
+Select **Data center** -> **Assisted Installer**.
 1.  Optional: Configure jumbo MTU for each control plane node.
     1.  Under **Hosts' network configuration** in the Assisted Installer wizard, select **Static IP, bridges, and bonds**.
     1.  Set the **Static network configurations** section per node according to the following template, using the relevant MAC address and interface name for each node:
@@ -32,14 +32,14 @@ Select **Data center** → **Assisted Installer**.
 
         *   You can alternatively configure MTU allocation on the DHCP server that allocates IPs to the control plane nodes.
         *   If virtual machines are used for control-plane nodes, the MTU must be set on the bridge of the hypervisor used by the VMs.
-        *   When using MTU 9000, ensure the switch ports that connect the cluster’s control-plane nodes are set to handle jumbo frames.
+        *   When using MTU 9000, ensure the switch ports that connect the cluster's control-plane nodes are set to handle jumbo frames.
         
         :::
 
 1.  Select the following operators to install with the cluster:
-    *   **Storage** → **Logical Volume Manager Storage**
-    *   **Platform Operations & Lifecycle** → **MultiCluster Engine**
-    *   **Scheduling** → **Node Feature Discovery**
+    *   **Storage** -> **Logical Volume Manager Storage**
+    *   **Platform Operations & Lifecycle** -> **MultiCluster Engine**
+    *   **Scheduling** -> **Node Feature Discovery**
 1.  Click **Add hosts** to add hosts to the cluster.
 Only control plane nodes are required at this stage.
 1.  After the installation completes, download the `KUBECONFIG` file and save it as `mgmt-kubeconfig`.

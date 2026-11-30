@@ -252,7 +252,7 @@ The following scenario demonstrates how to configure and verify LACP state monit
             "mode": "active-backup", "failOverMac": 1, "linksInContainer": true, "miimon": "100", "mtu": 1450,
             "links": [{"name": "net1"},{"name": "net2"}], "capabilities": {"ips": true}, "ipam": {"type": "static"}}
         ```
-        *   `linksInContainer: true` creates the bond inside the pod’s network namespace.
+        *   `linksInContainer: true` creates the bond inside the pod's network namespace.
         *   `mode: active-backup` configures the bond to use active-backup mode.
         *   `links` specifies the pod-level interfaces to include in the bond.
 

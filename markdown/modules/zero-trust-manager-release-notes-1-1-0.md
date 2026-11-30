@@ -57,7 +57,7 @@ Vault UpstreamAuthority plugin
 
 Single-cluster Service Mesh integration with SPIRE
 
-:   {{ zero_trust_full }} now supports single-cluster integration with {{ SMProductName }}. SPIRE replaces Istio’s built-in certificate authority (CA) with SPIFFE-compliant identities and short-lived certificates that rotate automatically for workload mutual Transport Layer Security (mTLS).
+:   {{ zero_trust_full }} now supports single-cluster integration with {{ SMProductName }}. SPIRE replaces Istio's built-in certificate authority (CA) with SPIFFE-compliant identities and short-lived certificates that rotate automatically for workload mutual Transport Layer Security (mTLS).
 
 
 Multi-cluster Service Mesh integration with SPIRE federation
